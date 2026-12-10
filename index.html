@@ -1619,13 +1619,13 @@ async function loadCloudAndMerge(showToast){
  if(!SB||!USER)return;
  SYNC_ST='syncing';updUserPill();
  try{
-  const [{data:pr,error:pe},{data:ud,error:ue},{data:acfg}]=await Promise.all([
+  const [{data:pr,error:pe},{data:ud,error:ue}]=await Promise.all([
    SB.from('profiles').select('*').eq('id',USER.id).maybeSingle(),
-   SB.from('user_data').select('*').eq('user_id',USER.id).maybeSingle(),
-   SB.from('app_config').select('ai_cfg').eq('id','global').maybeSingle().catch(()=>({data:null}))]);
+   SB.from('user_data').select('*').eq('user_id',USER.id).maybeSingle()]);
   if(pe&&!/does not exist/i.test(pe.message))throw pe;
   if(ue)throw ue;
-  if(acfg&&acfg.ai_cfg&&acfg.ai_cfg.keys&&Object.keys(acfg.ai_cfg.keys).length){SHARED_AI=acfg.ai_cfg}
+  try{const {data:acfg}=await SB.from('app_config').select('ai_cfg').eq('id','global').maybeSingle();
+   if(acfg&&acfg.ai_cfg&&acfg.ai_cfg.keys&&Object.keys(acfg.ai_cfg.keys).length)SHARED_AI=acfg.ai_cfg}catch(e){}
   const defName=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'';
   if(pr){PROF=pr;
    if(pr.locked&&pr.role!='admin'){
