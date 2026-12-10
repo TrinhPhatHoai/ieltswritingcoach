@@ -536,8 +536,8 @@ async function gem(p,c,json,useSearch){const parts=[{text:p}];if(hasImg()&&!json
   if(srch){const chunks=(cand&&cand.groundingMetadata&&cand.groundingMetadata.groundingChunks)||[];window._lastCite=chunks.map(x=>x.web).filter(x=>x&&x.uri).slice(0,5)}
   return t};
  try{return await call(true,!!useSearch)}catch(e){
-  if(useSearch&&/tool|search|ground/i.test(e.message)){try{return await call(true,false)}catch(e2){if(/think/i.test(e2.message))return call(false,false);throw e2}}
-  if(/think/i.test(e.message))return call(false,!!useSearch);
+  if(/think/i.test(e.message)){try{return await call(false,!!useSearch)}catch(e2){if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e2.message))return call(false,false);throw e2}}
+  if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e.message))return call(true,false);
   throw e}}
 async function groq(p,k){const r=await fetch(PV.groq.u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({model:mdl('groq',k),messages:[{role:'user',content:p}]})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||JSON.stringify(j.error)))||('HTTP '+r.status));
@@ -545,14 +545,22 @@ async function groq(p,k){const r=await fetch(PV.groq.u,{method:'POST',headers:{'
 async function cl2(p,el){if(!sample)throw new Error('Claude không khả dụng ở đây');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
 async function run1(id,full,json,el,useSearch){const k=(cf().keys||{})[id]||{};
  if(id=='claude'){if(!sample)throw new Error('Claude không khả dụng ở đây');if(json&&typeof sample.json=='function')return JSON.stringify(await sample.json(full,{cache:false}));return cl2(full,json?null:el)}
- if(id=='gemini'){const m=mdl('gemini',k);try{return await gem(full,{key:k.key,model:m},json,useSearch)}catch(e){if(/demand|overload|unavailable|503|no longer|not found|not exist|time ?out|abort/i.test(String(e.name+' '+e.message))&&m!=PV.gemini.fb)return gem(full,{key:k.key,model:PV.gemini.fb},json,useSearch);throw e}}
+ if(id=='gemini'){const m=mdl('gemini',k);const cands=[m,PV.gemini.fb,'gemini-2.5-flash','gemini-2.0-flash'].filter((x,i,a)=>x&&a.indexOf(x)==i);let last;
+  for(const cm of cands){try{return await gem(full,{key:k.key,model:cm},json,useSearch)}catch(e){last=e;if(!/demand|overload|unavailable|503|404|no longer|not found|not exist|not supported|time ?out|abort/i.test(String(e.name+' '+e.message)))throw e}}throw last}
  return groq(full,k)}
 function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(hasImg())o=o.filter(x=>x=='claude'||x=='gemini');return o}
 const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
 const NOAI='Chưa có AI nào dùng được. Vào tab ⚙️ AI để nhập API key Gemini hoặc Groq (hoặc mở file này trong claude.ai để dùng Claude).';
 async function aiJ(p,useSearch){window._lastCite=[];const ch=chain();if(!ch.length)throw new Error(NOAI);
  const ord=useSearch?[...ch.filter(x=>x=='gemini'),...ch.filter(x=>x!='gemini')]:ch;
- let last;for(const id of ord){try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,useSearch))}catch(e){last=new Error(nm(id)+': '+em(e))}}throw last}
+ const errs=[];
+ for(const id of ord){
+  try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,useSearch))}
+  catch(e){
+   if(id=='gemini'&&useSearch&&!/api key|permission|quota|429|401|403/i.test(String(e.message||e))){
+    try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,false))}catch(e2){errs.push(nm(id)+': '+em(e2));continue}}
+   errs.push(nm(id)+': '+em(e))}}
+ throw new Error(errs.join('\n'))}
 
 
 </script>
@@ -2026,9 +2034,9 @@ function pgSettings(){const c=cf(),ks=c.keys,ids=Object.keys(PV);
  <div class="col">${ids.map(i=>`<div class="card pad"><h3>${PV[i].n}</h3><input type="password" autocomplete="off" class="inp" id="k_${i}" placeholder="API key" value="${esc((ks[i]||{}).key||'')}"><input type="text" class="inp mt" id="m_${i}" value="${esc(mdl(i,ks[i]||{}))}"><div class="mut sm mt">Lấy key miễn phí: <a href="${PV[i].link}" target="_blank" rel="noopener">${PV[i].link.replace('https://','')}</a> · tên model sửa được nếu hãng đổi tên.</div><div class="row gap mt"><button class="btn sm sec" id="t_${i}">Lưu & thử</button></div><div class="out sm mt" id="o_${i}"></div></div>`).join('')}
   <div class="card pad"><h3>⚠️ Lưu ý</h3><p class="mut sm" style="margin:0">Gemini và Groq chỉ gọi được khi bạn <b>tải file HTML về và mở trên máy</b> (trang claude.ai chặn gọi ra ngoài).</p></div></div></div>`;
  $('#sb').value=BAND;$('#sb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);$('#gb').value=BAND;updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};$('#sg').onchange=e=>{GOAL=Math.max(50,+e.target.value||250);store.set('goal',GOAL);updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};
- const save=()=>{const keys={};ids.forEach(i=>{const k=$('#k_'+i).value.trim();if(k)keys[i]={key:k,model:$('#m_'+i).value.trim()||PV[i].m}});store.set('cfg2',{main:$('#sp').value,keys})};
+ const save=()=>{const keys={};ids.forEach(i=>{const k=$('#k_'+i).value.replace(/\s+/g,'');if(k)keys[i]={key:k,model:$('#m_'+i).value.trim()||PV[i].m}});store.set('cfg2',{main:$('#sp').value,keys})};
  $('#sp').value=c.main||'claude';$('#sp').onchange=save;
- ids.forEach(i=>{$('#t_'+i).onclick=async()=>{save();const o=$('#o_'+i);if(!cf().keys[i]){o.textContent='Nhập key trước.';return}o.textContent='Đang thử…';try{const t=await run1(i,'Trả lời đúng 1 câu: xin chào!',0);o.innerHTML='<span class="ok">✓ OK: '+esc(t.slice(0,80))+'</span>'}catch(e){o.innerHTML='<span class="err">'+esc(em(e))+'</span>'}}});
+ ids.forEach(i=>{$('#k_'+i).oninput=$('#m_'+i).oninput=save;$('#t_'+i).onclick=async()=>{save();const o=$('#o_'+i);if(!cf().keys[i]){o.textContent='Nhập key trước.';return}o.textContent='Đang thử…';try{const t=await run1(i,'Trả lời đúng 1 câu: xin chào!',0);o.innerHTML='<span class="ok">✓ OK: '+esc(t.slice(0,80))+'</span>'}catch(e){o.innerHTML='<span class="err">'+esc(em(e))+'</span>'}}});
  $('#bki').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);KEYS.forEach(k=>{if(o[k]!==undefined)store.set(k,o[k])});toast('✓ Đã nhập sao lưu, đang tải lại…');setTimeout(()=>location.reload(),700)}catch(x){toast('File không hợp lệ')}};r.readAsText(f)}}
 H.bk=()=>{const o={};KEYS.forEach(k=>{if(k!='cfg2')o[k]=store.get(k,null)});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='ielts-coach-backup-'+dayKey()+'.json';a.click()};
 H.reset=()=>{if(confirm('Xóa TOÀN BỘ bài viết, từ vựng, tiến độ? (không xóa API key)')&&confirm('Chắc chắn chứ? Không thể hoàn tác.')){KEYS.filter(k=>k!='cfg2').forEach(k=>localStorage.removeItem(k));location.reload()}};
