@@ -251,6 +251,9 @@ html[data-theme=dark] .vtab{background:linear-gradient(180deg,#332717,#2a1f12);c
 .imgthumb img{display:block;max-width:100%;max-height:220px;object-fit:contain;cursor:zoom-in}
 .imgthumb .rm{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,18,28,.75);color:#fff;cursor:pointer;font-size:13px;display:grid;place-items:center}
 .imgthumb .rm:hover{background:var(--pr)}
+.visbox{margin-top:10px;border:1px solid var(--bd);border-radius:14px;background:#fff;padding:8px;position:relative;cursor:zoom-in;box-shadow:var(--sh)}
+.visbox:hover{border-color:var(--pr)}
+.visbox .vzoom{position:absolute;right:8px;bottom:8px;background:rgba(15,23,42,.75);color:#fff;border:0;border-radius:8px;padding:3px 9px;font-size:11.5px;font-weight:700;cursor:pointer}
 
 /* ===== misc ===== */
 .modal{position:fixed;inset:0;background:rgba(10,12,20,.55);z-index:100;display:grid;place-items:center;padding:16px}
@@ -290,6 +293,17 @@ body.gated .page{max-width:100%;padding:24px;display:grid;place-items:center;min
 .avpick button{width:38px;height:38px;border-radius:12px;border:2px solid var(--bd);background:var(--card);font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.12s}
 .avpick button:hover{border-color:var(--pr)}
 .avpick button.on{border-color:var(--pr);background:var(--prl);transform:scale(1.06)}
+
+/* ===== admin dashboard ===== */
+.atbl{width:100%;border-collapse:collapse;font-size:14px}
+.atbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--bd);background:var(--bg);white-space:nowrap}
+.atbl td{padding:12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.atbl tr:last-child td{border-bottom:0}
+.atbl tbody tr:hover{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.uav{width:38px;height:38px;border-radius:12px;background:var(--prl);display:grid;place-items:center;font-size:19px;flex:none}
+.tscroll{overflow-x:auto}
+.sc-mini{display:inline-flex;gap:4px;flex-wrap:wrap;font-size:11.5px}
+.sc-mini span{background:var(--bg);border-radius:6px;padding:1px 6px;font-weight:700}
 
 .hg{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 @media(max-width:1000px){.hg{grid-template-columns:1fr}.studio,.two{grid-template-columns:1fr}.st-left{position:static;max-height:none}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
@@ -590,8 +604,8 @@ H.vdseed=()=>{let n=0;Object.values(VB).forEach(arr=>{const s=arr[0].split('|');
 H.vdins=d=>{if(typeof insertAtWrite=='function'){insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')}else copyText(d.w,()=>toast('✓ Đã copy "'+d.w+'"'))};
 function updTop(){updVTab();const s=streak();const e=$('#topstreak');if(e)e.textContent='🔥 '+s+' ngày';const f=$('#sfoot');if(f){const w=(ACTV[dayKey()]||{}).words||0,p=Math.min(100,Math.round(w/GOAL*100));f.innerHTML=`<div class="row between sm"><b>🎯 Mục tiêu hôm nay</b><span class="mut">${w}/${GOAL} từ</span></div><div class="bar mt" style="margin-top:8px"><i style="width:${p}%"></i></div><div class="mut sm" style="margin-top:8px">Band mục tiêu: <b>${BAND}</b> · 🔥 ${s} ngày</div>`}}
 const NAV=[['Học',[['home','🏠','Trang chủ'],['practice','📚','Luyện đề'],['write','✍️','Phòng viết'],['templates','🧩','Template'],['vocab','🔤','Từ vựng']]],['Theo dõi',[['history','📈','Lịch sử & tiến bộ'],['account','👤','Tài khoản & Đồng bộ'],['settings','⚙️','Cài đặt & AI']]]];
-const TITLES={home:'Trang chủ',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Template',vocab:'Từ vựng',history:'Lịch sử & tiến bộ',account:'Tài khoản & Đồng bộ',settings:'Cài đặt & AI'};
-function drawNav(cur){const d=dueN();$('#snav').innerHTML=NAV.map(([t,l])=>`<div class="sec-t">${t}</div>`+l.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}</a>`).join('')).join('')}
+const TITLES={home:'Trang chủ',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Template',vocab:'Từ vựng',history:'Lịch sử & tiến bộ',account:'Tài khoản & Đồng bộ',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt & AI'};
+function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin();$('#snav').innerHTML=NAV.map(([t,l])=>{const items=(t=='Theo dõi'&&adm)?[['admin','👑','Quản lý (Admin)'],...l]:l;return `<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}</a>`).join('')}).join('')}
 function nav(p,a){const h='#/'+p+(a!=null?'/'+encodeURIComponent(a):'');if(location.hash==h)route();else location.hash=h}
 let CLEAN=null;
 const ROUTES={};
@@ -658,6 +672,300 @@ TM.left=tmTotal();
 
 
 /* ====================================================================
+   KHO ĐỀ THI THẬT / CAMBRIDGE + VẼ BIỂU ĐỒ / BẢN ĐỒ / PROCESS TASK 1
+   ==================================================================== */
+const REAL_T1=[
+ {id:'t1_c18_line',src:'Cambridge Style · Line Graph',t:'Line graph (xu hướng)',
+  q:'The line graph below shows the percentage of households with internet access in three countries (A, B and C) between 2000 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Line graph (% of households with internet access, 2000–2020): 2000/2005/2010/2015/2020 -> Country A: 10, 30, 55, 80, 92; Country B: 5, 15, 40, 65, 85; Country C: 2, 6, 12, 25, 45.',
+  vis:{kind:'line',title:'Households with Internet Access (2000–2020)',unit:'%',labels:['2000','2005','2010','2015','2020'],max:100,series:[{n:'Country A',c:'#dc2626',v:[10,30,55,80,92]},{n:'Country B',c:'#2563eb',v:[5,15,40,65,85]},{n:'Country C',c:'#16a34a',v:[2,6,12,25,45]}]}},
+
+ {id:'t1_c16_line',src:'Actual Test · Line Graph',t:'Line graph (xu hướng)',
+  q:'The graph below shows the consumption of three spreads (margarine, low-fat spreads and butter) in grams per person per week between 1981 and 2007.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Line graph (grams/week, 1981–2007): 1981/1986/1991/1996/2001/2007 -> Butter: 140, 160, 100, 65, 50, 45; Margarine: 90, 82, 95, 70, 58, 40; Low-fat spreads: 0, 0, 15, 75, 82, 70.',
+  vis:{kind:'line',title:'Consumption of Spreads (g / person / week)',unit:'g',labels:['1981','1986','1991','1996','2001','2007'],max:180,series:[{n:'Butter',c:'#d97706',v:[140,160,100,65,50,45]},{n:'Margarine',c:'#2563eb',v:[90,82,95,70,58,40]},{n:'Low-fat spreads',c:'#16a34a',v:[0,0,15,75,82,70]}]}},
+
+ {id:'t1_c17_line',src:'Cambridge Style · Line Graph',t:'Line graph (xu hướng)',
+  q:'The line graph below gives information about the number of international tourists (in millions) visiting three European countries from 1995 to 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Line graph (millions of tourists, 1995–2020): 1995/2000/2005/2010/2015/2020 -> France: 60, 75, 76, 78, 84, 42; Spain: 35, 48, 56, 53, 68, 25; Italy: 31, 41, 37, 44, 51, 28.',
+  vis:{kind:'line',title:'International Tourists (millions)',unit:'M',labels:['1995','2000','2005','2010','2015','2020'],max:100,series:[{n:'France',c:'#dc2626',v:[60,75,76,78,84,42]},{n:'Spain',c:'#f59e0b',v:[35,48,56,53,68,25]},{n:'Italy',c:'#0ea5e9',v:[31,41,37,44,51,28]}]}},
+
+ {id:'t1_bar1',src:'Official Practice · Bar Chart',t:'Bar chart (so sánh)',
+  q:'The bar chart below compares the average monthly spending (in USD) of university students on four items in 2010 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Bar chart (USD/month, 2010 vs 2020): Housing 400 vs 520; Food 250 vs 280; Transport 90 vs 70; Entertainment 80 vs 130.',
+  vis:{kind:'bar',title:'Monthly Student Spending (USD)',unit:'$',cats:['Housing','Food','Transport','Entertainment'],max:600,series:[{n:'2010',c:'#3b82f6',v:[400,250,90,80]},{n:'2020',c:'#dc2626',v:[520,280,70,130]}]}},
+
+ {id:'t1_c18_bar',src:'Cambridge Style · Bar Chart',t:'Bar chart (so sánh)',
+  q:'The chart below shows the percentage of households in owned and rented accommodation in England and Wales between 1918 and 2011.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Bar chart (% of households, England & Wales): 1918 (Owned 23%, Rented 77%), 1953 (Owned 32%, Rented 68%), 1971 (Owned 50%, Rented 50%), 1991 (Owned 68%, Rented 32%), 2001 (Owned 69%, Rented 31%), 2011 (Owned 64%, Rented 36%).',
+  vis:{kind:'bar',title:'Owned vs Rented Accommodation (%)',unit:'%',cats:['1918','1953','1971','1991','2001','2011'],max:100,series:[{n:'Owned',c:'#16a34a',v:[23,32,50,68,69,64]},{n:'Rented',c:'#f97316',v:[77,68,50,32,31,36]}]}},
+
+ {id:'t1_c15_bar',src:'Actual Test · Bar Chart',t:'Bar chart (so sánh)',
+  q:'The bar chart shows the percentage of men and women in different age groups who did regular physical activity in Australia in 2010.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Bar chart (% regular physical activity, Australia 2010): 15–24 (M 52.8%, F 47.7%), 25–34 (M 42.2%, F 48.9%), 35–44 (M 39.5%, F 52.5%), 45–54 (M 43.1%, F 53.3%), 55–64 (M 45.1%, F 53.0%), 65+ (M 46.7%, F 47.1%).',
+  vis:{kind:'bar',title:'Regular Physical Activity in Australia (2010, %)',unit:'%',cats:['15–24','25–34','35–44','45–54','55–64','65+'],max:60,series:[{n:'Male',c:'#2563eb',v:[53,42,40,43,45,47]},{n:'Female',c:'#ec4899',v:[48,49,53,53,53,47]}]}},
+
+ {id:'t1_pie1',src:'Official Practice · Pie Charts',t:'Pie chart (tỷ lệ)',
+  q:'The two pie charts below illustrate how electricity was generated by fuel source in a European country in 1990 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Two pie charts (Electricity generation, 1990 vs 2020): 1990 -> Coal 50%, Oil 25%, Natural Gas 15%, Renewables 5%, Nuclear 5%. 2020 -> Coal 20%, Oil 15%, Natural Gas 30%, Renewables 30%, Nuclear 5%.',
+  vis:{kind:'pies',title:'Electricity Generation by Source (%)',legend:[['Coal','#475569'],['Oil','#d97706'],['Gas','#2563eb'],['Renewables','#16a34a'],['Nuclear','#a855f7']],charts:[{t:'1990',v:[50,25,15,5,5]},{t:'2020',v:[20,15,30,30,5]}]}},
+
+ {id:'t1_c16_pie',src:'Cambridge Style · Pie Charts',t:'Pie chart (tỷ lệ)',
+  q:'The pie charts below compare water usage for three different purposes (industrial, agricultural and domestic) in two regions of the world.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Two pie charts (Water usage %): North America -> Industrial 48%, Agricultural 39%, Domestic 13%. South East Asia -> Industrial 12%, Agricultural 81%, Domestic 7%.',
+  vis:{kind:'pies',title:'Water Usage by Sector (%)',legend:[['Industrial','#2563eb'],['Agricultural','#16a34a'],['Domestic','#f59e0b']],charts:[{t:'North America',v:[48,39,13]},{t:'South East Asia',v:[12,81,7]}]}},
+
+ {id:'t1_tbl1',src:'Official Practice · Table',t:'Table (bảng số liệu)',
+  q:'The table below shows the percentage of workers using four modes of transport to commute to work in three cities in 2022.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (% commuters by transport mode, 2022): City X (Car 62%, Bus 18%, Bicycle 5%, Walking 15%); City Y (Car 30%, Bus 45%, Bicycle 15%, Walking 10%); City Z (Car 20%, Bus 25%, Bicycle 40%, Walking 15%).',
+  vis:{kind:'table',title:'Commuter Transport Modes by City (2022, %)',head:['City','Car','Bus','Bicycle','Walking'],rows:[['City X','62%','18%','5%','15%'],['City Y','30%','45%','15%','10%'],['City Z','20%','25%','40%','15%']]}},
+
+ {id:'t1_c17_tbl',src:'Cambridge Style · Table',t:'Table (bảng số liệu)',
+  q:'The table below gives information about underground railway systems in six major cities.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (Underground railway systems): London (Opened 1863, 394 km, 775M passengers/yr); Paris (1900, 199 km, 1191M); Tokyo (1927, 155 km, 1927M); Washington DC (1976, 126 km, 144M); Kyoto (1981, 11 km, 45M); Los Angeles (2001, 28 km, 50M).',
+  vis:{kind:'table',title:'Underground Railway Systems in Six Cities',head:['City','Date opened','Kilometres of route','Passengers / year (M)'],rows:[['London','1863','394','775'],['Paris','1900','199','1,191'],['Tokyo','1927','155','1,927'],['Washington DC','1976','126','144'],['Kyoto','1981','11','45'],['Los Angeles','2001','28','50']]}},
+
+ {id:'t1_mix1',src:'Actual Test · Mixed Charts',t:'Mixed charts (2 biểu đồ khác loại)',
+  q:'The bar chart below shows the number of international tourists (in millions) visiting Country X between 2000 and 2020, while the pie chart illustrates their main reasons for visiting in 2015.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Mixed charts: Bar chart (International tourists to Country X, millions): 2000: 4, 2005: 6, 2010: 9, 2015: 13, 2020: 7. Pie chart (Reasons for visiting in 2015): Holiday 55%, Business 20%, Visiting relatives 15%, Study 10%.',
+  vis:{kind:'mixed',bar:{title:'Tourists to Country X (millions)',unit:'M',cats:['2000','2005','2010','2015','2020'],max:15,series:[{n:'Visitors',c:'#2563eb',v:[4,6,9,13,7]}]},pie:{title:'Reasons in 2015 (%)',legend:[['Holiday','#dc2626'],['Business','#2563eb'],['Relatives','#16a34a'],['Study','#f59e0b']],v:[55,20,15,10]}}},
+
+ {id:'t1_map1',src:'Cambridge Style · Maps',t:'Map (thay đổi bản đồ)',
+  q:'The two maps below show the development of a coastal village between 1995 and the present day.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Maps (Coastal village 1995 vs Today): 1995 -> Farmland in north-west, Forest in east, Main road west-to-east, few houses around a small Harbour in south by the sea. Today -> Houses doubled and expanded north onto former farmland; Harbour converted into a Marina; Hotel & Car park built in east replacing part of the forest; new north road links village to Highway in the north.',
+  vis:{kind:'map',title:'Coastal Village: 1995 vs Today',variant:'coastal'}},
+
+ {id:'t1_map2',src:'Actual Test · Maps',t:'Map (thay đổi bản đồ)',
+  q:'The maps below show the layout of a public library 20 years ago and how it looks today.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Maps (Central Library 20 years ago vs Today): 20 years ago -> Entrance south; Reception centre-south; Tables & chairs in centre; Adult fiction west; Adult non-fiction east; Reading room NW; Enquiry desk SW; CDs/videos/games NE; Children books SE. Today -> Self-service machines replace enquiry desk; Open-plan space in centre; All reference/fiction moved to west; Café in SE; Storytelling & children area in NW; Lecture room in NE; Computer desks along east wall.',
+  vis:{kind:'map',title:'Central Library: 20 Years Ago vs Today',variant:'library'}},
+
+ {id:'t1_proc1',src:'Cambridge Style · Process',t:'Process (quy trình)',
+  q:'The diagram below shows how recycled paper is manufactured from waste paper.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Process (Making recycled paper, 7 stages): 1. Collect waste paper -> 2. Sort by grade & type -> 3. Shred & mix with water (making pulp) -> 4. De-inking with chemicals -> 5. Clean & screen pulp -> 6. Press, roll & dry into sheets -> 7. Cut into rolls & deliver to shops.',
+  vis:{kind:'process',title:'Manufacturing Process of Recycled Paper',steps:[['1','Collect','Waste paper gathered from bins'],['2','Sort','Separated by paper grade'],['3','Pulping','Shredded & mixed with water'],['4','De-inking','Chemicals remove ink & glue'],['5','Cleaning','Filtered & screened pulp'],['6','Rolling','Pressed, heated & dried'],['7','Finished','Cut into rolls & shipped']]}},
+
+ {id:'t1_proc2',src:'Actual Test · Process',t:'Process (quy trình)',
+  q:'The diagram below illustrates the stages in the life cycle of a salmon.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Natural life cycle of salmon (6 stages): 1. Eggs laid among reeds & small stones in slow-moving upper river (approx. 5–6 months) -> 2. Fry (3–8 cm) swims to fast-flowing lower river (~4 years) -> 3. Smolt (12–15 cm) migrates to open sea (~5 years) -> 4. Adult salmon (70–76 cm) matures in ocean -> 5. Returns upstream to upper river to spawn -> 6. Cycle repeats.',
+  vis:{kind:'process',title:'Life Cycle of the Salmon',steps:[['1','Eggs','Upper river · slow water (5–6 mos)'],['2','Fry (3–8 cm)','Moves to fast lower river (~4 yrs)'],['3','Smolt (12–15 cm)','Migrates out to open sea'],['4','Adult (70–76 cm)','Lives in ocean (~5 yrs)'],['5','Migration','Swims back to upper river'],['6','Spawning','Lays eggs & cycle repeats']]}},
+
+ {id:'t1_gt1',src:'General Training · Formal',t:'Thư trang trọng (Formal letter, GT)',
+  q:'You recently bought a laptop online, but it arrived damaged. Write a letter to the customer service manager. In your letter:\n- describe the problem\n- explain what you have already done about it\n- say what you want the company to do\nBegin your letter with Dear Sir or Madam.',aiData:''},
+ {id:'t1_gt2',src:'General Training · Semi-formal',t:'Thư bán trang trọng (Semi-formal, GT)',
+  q:'You need to change your work shift next week. Write a letter to your supervisor. In your letter:\n- explain why you need to change\n- suggest another time you could work\n- ask for confirmation\nBegin your letter with Dear Mr/Ms ...',aiData:''},
+ {id:'t1_gt3',src:'General Training · Informal',t:'Thư thân mật (Informal letter, GT)',
+  q:'A friend from another country is going to visit your city for a week. Write a letter to your friend. In your letter:\n- suggest where your friend could stay\n- describe what there is to see and do\n- say what your friend should bring\nBegin your letter with Dear ...',aiData:''}
+];
+
+/* Bộ đề Task 2 Cambridge & Actual Tests mới nhất */
+const REAL_T2=[
+ {src:'Cambridge 19 · Test 1',t:'Opinion',q:'In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?'},
+ {src:'Cambridge 19 · Test 2',t:'Discussion',q:'The working week should be shorter and workers should have a longer weekend. Do you agree or disagree?'},
+ {src:'Cambridge 19 · Test 3',t:'Problem/Solution',q:'It is important for everyone, including young people, to save money for their future. To what extent do you agree or disagree?'},
+ {src:'Cambridge 18 · Test 1',t:'Opinion',q:'The most important aim of science should be to improve people’s lives. To what extent do you agree or disagree?'},
+ {src:'Cambridge 18 · Test 2',t:'Discussion',q:'Some university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification. Discuss both these views and give your own opinion.'},
+ {src:'Cambridge 18 · Test 3',t:'Outweigh',q:'In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing. Do you think this is a positive or a negative development?'},
+ {src:'Cambridge 18 · Test 4',t:'Adv/Disadv',q:'In many countries today, people in cities either live alone or in small family units, rather than in large family groups. Is this a positive or negative trend?'},
+ {src:'Cambridge 17 · Test 1',t:'Discussion',q:'It is important for people to take risks, both in their professional lives and their personal lives. Do you think the advantages of taking risks outweigh the disadvantages?'},
+ {src:'Cambridge 17 · Test 2',t:'Opinion',q:'Some children spend hours every day on their smartphones. Why is this the case? Do you think this is a positive or a negative development?'},
+ {src:'Actual Test 2025',t:'Opinion',q:'Artificial intelligence is increasingly being used in education to personalize learning. Do the advantages of this development outweigh the disadvantages?'},
+ {src:'Actual Test 2025',t:'Problem/Solution',q:'Many young people today prefer short-form videos to reading books or long articles. What are the causes of this trend and what effects might it have on society?'},
+ {src:'British Council Official',t:'Discussion',q:'Some people think that governments should invest more in public transport than in building new roads. To what extent do you agree or disagree?'}
+];
+
+/* Nguồn tìm đề uy tín trên mạng */
+const WEB_SRCS=[
+ {n:'IELTS Liz · Task 1 (có ảnh)',ic:'📊',tag:'Task 1',u:'https://ieltsliz.com/ielts-writing-task-1-lessons-and-tips/',d:'Đề mẫu kèm ảnh biểu đồ, bản đồ, process chuẩn band 9'},
+ {n:'IELTS Liz · Task 2',ic:'📝',tag:'Task 2',u:'https://ieltsliz.com/100-ielts-essay-questions/',d:'100+ đề Task 2 phân loại theo chủ đề rõ ràng'},
+ {n:'IELTS-Mentor · Task 1',ic:'📈',tag:'Task 1',u:'https://www.ielts-mentor.com/writing-sample/academic-writing-task-1',d:'Hàng trăm đề Task 1 thi thật có hình ảnh biểu đồ'},
+ {n:'IELTS-Mentor · Task 2',ic:'✍️',tag:'Task 2',u:'https://www.ielts-mentor.com/writing-sample/writing-task-2',d:'Kho đề Task 2 thi thật kèm bài tham khảo'},
+ {n:'British Council Practice',ic:'🇬🇧',tag:'Chính thức',u:'https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/writing',d:'Đề mẫu chính thức từ Hội đồng Anh'},
+ {n:'IDP IELTS Sample Tests',ic:'🏛️',tag:'Chính thức',u:'https://ielts.idp.com/prepare/article-ielts-writing-practice-tests',d:'Đề thi mẫu chính thức từ IDP'},
+ {n:'Google Images · Task 1 Charts',ic:'🔎',tag:'Google',u:'https://www.google.com/search?tbm=isch&q=ielts+writing+task+1+academic+chart+map+process+cambridge',d:'Tìm nhanh ảnh đề Task 1 → chụp / copy ảnh rồi Ctrl+V vào web'},
+ {n:'Google · Đề thi thật 2025–2026',ic:'🌐',tag:'Google',u:'https://www.google.com/search?q=ielts+writing+actual+test+2025+2026+task+1+task+2',d:'Tìm các bộ đề IELTS Writing thi thật mới nhất trên Google'}
+];
+
+/* ---- Bộ vẽ SVG chuẩn Cambridge cho mọi dạng Task 1 ---- */
+function svgLine(v){
+ const W=560,H=275,pl=48,pr=20,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length,mx=v.max||100;
+ const X=i=>pl+(n==1?pw/2:i*pw/(n-1)),Y=val=>pt+ph-(val/mx)*ph;
+ let g='';
+ for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=Y(val);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${val}${v.unit||''}</text>`}
+ v.labels.forEach((lb,i)=>{g+=`<text x="${X(i)}" y="${pt+ph+18}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">${esc(lb)}</text>`});
+ const lines=v.series.map(s=>{
+  const d=s.v.map((val,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(val).toFixed(1)).join(' ');
+  const pts=s.v.map((val,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(val).toFixed(1)}" r="4" fill="${s.c}" stroke="#fff" stroke-width="1.5"/><text x="${X(i).toFixed(1)}" y="${(Y(val)-8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${s.c}">${val}</text>`).join('');
+  return `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.6" stroke-linejoin="round"/>${pts}`}).join('');
+ const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*140},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c}"/><text x="17" y="0" font-size="11.5" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>${g}${lines}${leg}</svg>`}
+
+function svgBar(v){
+ const W=560,H=275,pl=48,pr=18,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,nc=v.cats.length,ns=v.series.length,mx=v.max||100;
+ const gw=pw/nc,bw=Math.min(30,(gw-14)/ns);
+ let g='';
+ for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${v.unit=='$'?('$'+val):val+(v.unit||'')}</text>`}
+ let bars='';
+ v.cats.forEach((cat,ci)=>{
+  const gx=pl+ci*gw+(gw-bw*ns)/2;
+  v.series.forEach((s,si)=>{
+   const val=s.v[ci],bh=(val/mx)*ph,x=gx+si*bw,y=pt+ph-bh;
+   bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${s.c}"/><text x="${(x+bw/2-1).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${val}</text>`});
+  bars+=`<text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(cat)}</text>`});
+ const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*120},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c}"/><text x="17" y="0" font-size="11.5" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>${g}${bars}${leg}</svg>`}
+
+function pieSlices(vals,colors,cx,cy,r){
+ let ang=-Math.PI/2,out='';const tot=vals.reduce((a,b)=>a+b,0)||100;
+ vals.forEach((val,i)=>{
+  const da=(val/tot)*Math.PI*2,a2=ang+da,x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+  const lg=da>Math.PI?1:0,ma=ang+da/2,lx=cx+r*0.64*Math.cos(ma),ly=cy+r*0.64*Math.sin(ma);
+  out+=`<path d="M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="#fff" stroke-width="1.5"/>`;
+  if(val>=5)out+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${val}%</text>`;
+  ang=a2});
+ return out}
+
+function svgPies(v){
+ const W=560,H=260,cols=v.legend.map(x=>x[1]);
+ const c1=pieSlices(v.charts[0].v,cols,155,132,74),c2=pieSlices(v.charts[1].v,cols,405,132,74);
+ const leg=v.legend.map((x,i)=>`<g transform="translate(${24+i*106},${H-14})"><rect width="11" height="11" rx="3" y="-9" fill="${x[1]}"/><text x="15" y="0" font-size="11" font-weight="600" fill="#334155">${esc(x[0])}</text></g>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text><text x="155" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">${esc(v.charts[0].t)}</text><text x="405" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">${esc(v.charts[1].t)}</text>${c1}${c2}${leg}</svg>`}
+
+function svgMixed(v){
+ const bar=svgBar(v.bar).replace('<svg ','<svg style="width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid #e2e8f0" ');
+ const cols=v.pie.legend.map(x=>x[1]);
+ const pie=`<svg viewBox="0 0 360 220" style="width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid #e2e8f0"><text x="180" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${esc(v.pie.title)}</text>${pieSlices(v.pie.v,cols,120,122,74)}${v.pie.legend.map((x,i)=>`<g transform="translate(222,${76+i*28})"><rect width="12" height="12" rx="3" y="-10" fill="${x[1]}"/><text x="18" y="0" font-size="12" font-weight="600" fill="#334155">${esc(x[0])} (${v.pie.v[i]}%)</text></g>`).join('')}</svg>`;
+ return `<div class="col" style="gap:8px">${bar}${pie}</div>`}
+
+function svgTable(v){
+ return `<div style="background:#fff;color:#0f172a;border-radius:10px;padding:12px;border:1px solid #e2e8f0"><div style="font-weight:800;font-size:13.5px;text-align:center;margin-bottom:8px">${esc(v.title)}</div><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>${v.head.map(h=>`<th style="background:#f1f5f9;border:1px solid #cbd5e1;padding:6px 8px;text-align:left;font-weight:700">${esc(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r=>`<tr>${r.map((c,i)=>`<td style="border:1px solid #cbd5e1;padding:6px 8px;${i==0?'font-weight:700':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+
+function svgMap(v){
+ if(v.variant=='library'){
+  return `<svg viewBox="0 0 600 280" style="width:100%;height:auto;background:#fff;border-radius:10px">
+   <text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>
+   <text x="150" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">20 YEARS AGO</text>
+   <text x="450" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">TODAY</text>
+   <g transform="translate(18,48)">
+    <rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="8" y="8" width="90" height="58" rx="4" fill="#dbeafe" stroke="#60a5fa"/><text x="53" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Reading Room</text>
+    <rect x="166" y="8" width="90" height="58" rx="4" fill="#ede9fe" stroke="#a78bfa"/><text x="211" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">CDs, Videos</text><text x="211" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">&amp; Games</text>
+    <rect x="8" y="76" width="66" height="62" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="41" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Adult</text><text x="41" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Fiction</text>
+    <rect x="190" y="76" width="66" height="62" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="223" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Adult</text><text x="223" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Non-fiction</text>
+    <rect x="92" y="82" width="80" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8"/><text x="132" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Tables &amp; Chairs</text>
+    <rect x="8" y="148" width="84" height="44" rx="4" fill="#fee2e2" stroke="#f87171"/><text x="50" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Enquiry Desk</text>
+    <rect x="172" y="148" width="84" height="44" rx="4" fill="#dcfce7" stroke="#4ade80"/><text x="214" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Children Books</text>
+    <rect x="108" y="200" width="48" height="14" fill="#475569"/><text x="132" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">ENTRANCE</text>
+   </g>
+   <g transform="translate(318,48)">
+    <rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <rect x="8" y="8" width="102" height="58" rx="4" fill="#dcfce7" stroke="#22c55e"/><text x="59" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Storytelling &amp;</text><text x="59" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Children Area</text>
+    <rect x="160" y="8" width="96" height="58" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="208" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Lecture Room</text>
+    <rect x="8" y="76" width="68" height="62" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="42" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">All Reference</text><text x="42" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">&amp; Fiction</text>
+    <rect x="192" y="76" width="64" height="62" rx="4" fill="#ede9fe" stroke="#8b5cf6"/><text x="224" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">Computer</text><text x="224" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">Desks</text>
+    <text x="132" y="110" text-anchor="middle" font-size="10" font-style="italic" fill="#64748b">Open Space</text>
+    <rect x="8" y="148" width="90" height="44" rx="4" fill="#e0f2fe" stroke="#0ea5e9"/><text x="53" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Self-service</text><text x="53" y="180" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Machines</text>
+    <rect x="176" y="148" width="80" height="44" rx="4" fill="#ffedd5" stroke="#f97316"/><text x="216" y="174" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">☕ Café</text>
+    <rect x="108" y="200" width="48" height="14" fill="#475569"/><text x="132" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">ENTRANCE</text>
+   </g>
+  </svg>`}
+ return `<svg viewBox="0 0 600 280" style="width:100%;height:auto;background:#fff;border-radius:10px">
+  <text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>
+  <text x="150" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">1995</text>
+  <text x="450" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">TODAY</text>
+  <g transform="translate(18,48)">
+   <rect width="264" height="214" rx="8" fill="#ecfdf5" stroke="#94a3b8" stroke-width="2"/>
+   <rect x="12" y="12" width="136" height="68" rx="6" fill="#fef08a" stroke="#eab308" stroke-dasharray="4 2"/><text x="80" y="50" text-anchor="middle" font-size="11" font-weight="700" fill="#854d0e">Farmland</text>
+   <rect x="166" y="14" width="86" height="86" rx="14" fill="#86efac" stroke="#16a34a"/><text x="209" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">🌲 Forest</text>
+   <line x1="0" y1="112" x2="264" y2="112" stroke="#64748b" stroke-width="6"/><text x="132" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">Main Road (W → E)</text>
+   <rect x="46" y="124" width="22" height="16" rx="2" fill="#f97316"/><rect x="78" y="124" width="22" height="16" rx="2" fill="#f97316"/><rect x="148" y="124" width="22" height="16" rx="2" fill="#f97316"/><text x="110" y="153" text-anchor="middle" font-size="9.5" font-weight="700" fill="#9a3412">Houses</text>
+   <path d="M0 168 Q132 154 264 170 L264 214 L0 214 Z" fill="#bae6fd"/><text x="210" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">SEA</text>
+   <rect x="94" y="160" width="54" height="22" rx="4" fill="#334155"/><text x="121" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Harbour</text>
+   <text x="248" y="28" font-size="10" font-weight="800" fill="#334155">N↑</text>
+  </g>
+  <g transform="translate(318,48)">
+   <rect width="264" height="214" rx="8" fill="#ecfdf5" stroke="#94a3b8" stroke-width="2"/>
+   <line x1="0" y1="16" x2="264" y2="16" stroke="#1e293b" stroke-width="11"/><text x="132" y="19" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">HIGHWAY</text>
+   <line x1="126" y1="18" x2="126" y2="112" stroke="#64748b" stroke-width="5"/>
+   <rect x="14" y="34" width="22" height="15" rx="2" fill="#dc2626"/><rect x="44" y="34" width="22" height="15" rx="2" fill="#dc2626"/><rect x="74" y="34" width="22" height="15" rx="2" fill="#dc2626"/>
+   <rect x="14" y="58" width="22" height="15" rx="2" fill="#dc2626"/><rect x="44" y="58" width="22" height="15" rx="2" fill="#dc2626"/><rect x="74" y="58" width="22" height="15" rx="2" fill="#dc2626"/>
+   <text x="55" y="88" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">New Housing</text>
+   <rect x="150" y="32" width="54" height="36" rx="4" fill="#7c3aed"/><text x="177" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">Hotel</text>
+   <rect x="210" y="32" width="44" height="36" rx="4" fill="#cbd5e1" stroke="#64748b"/><text x="232" y="54" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b">Car Park</text>
+   <rect x="178" y="74" width="76" height="28" rx="8" fill="#86efac" stroke="#16a34a"/><text x="216" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">🌲 Forest</text>
+   <line x1="0" y1="112" x2="264" y2="112" stroke="#64748b" stroke-width="6"/>
+   <rect x="34" y="124" width="22" height="15" rx="2" fill="#f97316"/><rect x="64" y="124" width="22" height="15" rx="2" fill="#f97316"/><rect x="144" y="124" width="22" height="15" rx="2" fill="#f97316"/><rect x="174" y="124" width="22" height="15" rx="2" fill="#f97316"/>
+   <path d="M0 168 Q132 154 264 170 L264 214 L0 214 Z" fill="#bae6fd"/><text x="215" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">SEA</text>
+   <rect x="78" y="156" width="84" height="26" rx="5" fill="#0284c7"/><text x="120" y="173" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">⚓ Marina</text>
+  </g>
+ </svg>`}
+
+function svgProcess(v){
+ const steps=v.steps,cols=steps.length<=6?3:4,rows=Math.ceil(steps.length/cols),W=580,H=56+rows*104;
+ let boxes='';
+ steps.forEach((st,i)=>{
+  const r=Math.floor(i/cols),c=i%cols,bw=Math.floor((W-32-(cols-1)*18)/cols),x=16+c*(bw+18),y=46+r*102;
+  boxes+=`<rect x="${x}" y="${y}" width="${bw}" height="78" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="1.6"/>
+   <circle cx="${x+16}" cy="${y+16}" r="11" fill="#dc2626"/><text x="${x+16}" y="${y+20}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${st[0]}</text>
+   <text x="${x+32}" y="${y+20}" font-size="11.5" font-weight="800" fill="#0f172a">${esc(st[1])}</text>
+   <foreignObject x="${x+8}" y="${y+30}" width="${bw-16}" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font:11px/1.35 Segoe UI,sans-serif;color:#475569">${esc(st[2])}</div></foreignObject>`;
+  if(i<steps.length-1&&c<cols-1)boxes+=`<text x="${x+bw+9}" y="${y+44}" text-anchor="middle" font-size="16" font-weight="800" fill="#dc2626">→</text>`;
+  else if(i<steps.length-1&&c==cols-1)boxes+=`<path d="M${x+bw/2} ${y+79} V${y+90} H${16+bw/2} V${y+100}" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>`});
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>${boxes}</svg>`}
+
+function renderT1Vis(vis){
+ if(!vis)return'';
+ if(vis.kind=='line')return svgLine(vis);
+ if(vis.kind=='bar')return svgBar(vis);
+ if(vis.kind=='pies')return svgPies(vis);
+ if(vis.kind=='table')return svgTable(vis);
+ if(vis.kind=='mixed')return svgMixed(vis);
+ if(vis.kind=='map')return svgMap(vis);
+ if(vis.kind=='process')return svgProcess(vis);
+ return ''}
+
+const findRealT1=id=>REAL_T1.find(x=>x.id==id)||null;
+
+/* ---- Modal Tìm đề trên mạng & Bộ đề thi thật có ảnh ---- */
+let WB_TAB='t1';
+function openWebBank(defaultTab){
+ WB_TAB=defaultTab||(S.m=='1'?'t1':'t2');
+ drawWebBank()}
+function drawWebBank(){
+ let body='';
+ if(WB_TAB=='t1'){
+  body=`<p class="mut sm" style="margin:0 0 10px">Mỗi đề Task 1 Academic đều kèm sẵn <b>hình ảnh biểu đồ / bảng / bản đồ / quy trình</b> chuẩn Cambridge + số liệu chính xác cho AI chấm bài.</p>
+  <div class="grid g2" style="gap:10px">${REAL_T1.map(x=>`<div class="card pad" style="display:flex;flex-direction:column;gap:6px">
+   <div class="row between gap"><span class="tag r">${esc(x.src)}</span><span class="tag n">${x.vis?'🖼️ Có ảnh biểu đồ':'✉️ Thư GT'}</span></div>
+   <div class="b sm">${esc(x.t)}</div>
+   <div class="mut sm" style="flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(x.q.split('\n')[0])}</div>
+   <button class="btn sm full" data-a="pickt1" data-id="${x.id}">Chọn đề này ▶</button>
+  </div>`).join('')}</div>`}
+ else if(WB_TAB=='t2'){
+  body=`<p class="mut sm" style="margin:0 0 10px">Bộ đề Task 2 tuyển chọn từ <b>Cambridge IELTS 17–19</b>, <b>British Council</b> và <b>Actual Tests 2025</b>.</p>
+  <div class="card">${REAL_T2.map((x,i)=>`<div class="prow"><div class="q"><div>${esc(x.q)}</div><span class="tag r">${esc(x.src)}</span> <span class="tag n">${esc(x.t)}</span></div><button class="btn sm" data-a="pickt2" data-i="${i}">Làm đề ▶</button></div>`).join('')}</div>`}
+ else{
+  body=`<p class="mut sm" style="margin:0 0 10px">Mở đề trực tiếp từ <b>Google</b> và các trang IELTS uy tín. Thấy đề/biểu đồ hay chỉ cần <b>chụp ảnh màn hình</b> (<code>Win+Shift+S</code>) hoặc copy link ảnh rồi quay lại đây dán vào!</p>
+  <div class="grid g2" style="gap:10px">${WEB_SRCS.map(s=>`<a class="card pad" style="text-decoration:none;color:inherit;display:flex;gap:12px;align-items:flex-start" href="${s.u}" target="_blank" rel="noopener"><span style="font-size:26px">${s.ic}</span><div class="grow"><div class="row between gap"><b class="sm">${esc(s.n)}</b><span class="tag n">${esc(s.tag)}</span></div><div class="mut sm" style="margin-top:3px">${esc(s.d)}</div></div></a>`).join('')}</div>
+  <div class="card pad mt" style="background:var(--bg)"><b>🔗 Hoặc dán link ảnh biểu đồ (URL) trực tiếp từ Google / web</b>
+   <div class="row gap mt"><input class="inp grow" id="webimgurl" placeholder="https://...png hoặc .jpg (chuột phải vào ảnh trên Google → Copy image address)"><button class="btn sm" data-a="addimgurl">Thêm ảnh</button></div>
+  </div>`}
+ modal(`<div class="row between wrap gap mb"><h3 style="margin:0">🌐 Đề thi thật &amp; Tìm đề trên mạng</h3><button class="iconbtn" data-a="close">✕</button></div>
+  <div class="tabs mb"><button data-a="wbtab" data-v="t1" class="${WB_TAB=='t1'?'on':''}">📊 Task 1 (có ảnh · ${REAL_T1.length})</button><button data-a="wbtab" data-v="t2" class="${WB_TAB=='t2'?'on':''}">📝 Task 2 Cambridge (${REAL_T2.length})</button><button data-a="wbtab" data-v="web" class="${WB_TAB=='web'?'on':''}">🔎 Google &amp; Web uy tín</button></div>
+  ${body}`)}
+
+H.webbank=()=>openWebBank();
+H.wbtab=d=>{WB_TAB=d.v;drawWebBank()};
+H.pickt1=d=>{const x=findRealT1(d.id);if(!x)return;closeModal();setPrompt(x.q,{m:'1',t:x.t,visId:x.id,aiData:x.aiData,src:x.src})};
+H.pickt2=d=>{const x=REAL_T2[+d.i];if(!x)return;closeModal();setPrompt(x.q,{m:'2',src:x.src})};
+H.zoomvis=()=>{const x=S.visId?findRealT1(S.visId):null;if(!x||!x.vis)return;modal(`<div class="row between mb"><h3 style="margin:0">📊 ${esc(x.vis.title||x.t)}</h3><button class="iconbtn" data-a="close">✕</button></div><div style="background:#fff;border-radius:12px;padding:8px">${renderT1Vis(x.vis)}</div>`)};
+H.addimgurl=()=>{const u=($('#webimgurl').value||'').trim();if(!/^https?:\/\//.test(u))return toast('Link ảnh phải bắt đầu bằng http:// hoặc https://');
+ S.imgUrls=[...(S.imgUrls||[]),u];saveS();closeModal();if((location.hash.replace(/^#\/?/,'').split('/')[0])!='write')nav('write');else drawLeft();toast('🖼️ Đã gắn ảnh từ link web!')};
+H.rmurlimg=d=>{S.imgUrls=(S.imgUrls||[]).filter((_,i)=>i!=+d.i);saveS();drawLeft()};
+H.zoomurl=d=>{const u=(S.imgUrls||[])[+d.i];if(!u)return;modal(`<div class="row between mb"><h3 style="margin:0">🖼️ Ảnh đề bài</h3><button class="iconbtn" data-a="close">✕</button></div><img src="${esc(u)}" style="width:100%;max-height:76vh;object-fit:contain;border-radius:12px">`)};
+
+
+/* ====================================================================
    TRANG CHỦ
    ==================================================================== */
 const dailyPrompt=()=>ALLP[Math.floor(Date.now()/864e5)%ALLP.length];
@@ -709,15 +1017,15 @@ function histRow(h){const o=h.scores&&h.scores.overall;return `<div class="li" s
    ==================================================================== */
 const PS={t:2,q:'',f:'all',y:'all'};let PL=[];
 function pgPractice(){
- $('#m').innerHTML=`<div class="page-h"><div><h1>Luyện đề Writing</h1><div class="mut">${ALLP.length} đề Task 2 · ${T1P.length} đề Task 1 – chọn đề, viết bài, nhận chấm điểm từ AI</div></div><div class="tabs" style="min-width:320px"><button data-a="pt" data-v="2" class="${PS.t==2?'on':''}">Task 2 · Essay</button><button data-a="pt" data-v="1" class="${PS.t==1?'on':''}">Task 1 · Biểu đồ / Thư</button></div></div>
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Luyện đề Writing</h1><div class="mut">${ALLP.length+(typeof REAL_T2!='undefined'?REAL_T2.length:0)} đề Task 2 · ${(typeof REAL_T1!='undefined'?REAL_T1.length:T1P.length)} đề Task 1 (có ảnh biểu đồ / bản đồ / process)</div></div><div class="row gap wrap"><button class="btn sm sec" data-a="webbank">🌐 Đề Cambridge &amp; Web</button><div class="tabs" style="min-width:300px"><button data-a="pt" data-v="2" class="${PS.t==2?'on':''}">Task 2 · Essay</button><button data-a="pt" data-v="1" class="${PS.t==1?'on':''}">Task 1 · Biểu đồ / Thư</button></div></div></div>
  <div class="card pad mb row wrap gap"><input id="pq" class="inp grow" style="min-width:200px" placeholder="🔍 Tìm đề theo từ khóa, vd: technology, tourism, tax…" value="${esc(PS.q)}"><select id="pf" class="inp" style="width:auto"><option value="all">Tất cả</option><option value="todo">Chưa làm</option><option value="done">Đã làm</option></select>${PS.t==2?`<select id="py" class="inp" style="width:auto"><option value="all">Mọi dạng đề</option>${PTYPES.map(x=>`<option>${x}</option>`).join('')}</select>`:''}</div>
  <div id="pb"></div>`;
  $('#pf').value=PS.f;if($('#py'))$('#py').value=PS.y;
  $('#pq').oninput=e=>{PS.q=e.target.value;drawPB()};$('#pf').onchange=e=>{PS.f=e.target.value;drawPB()};if($('#py'))$('#py').onchange=e=>{PS.y=e.target.value;drawPB()};drawPB()}
 H.pt=d=>{PS.t=+d.v;pgPractice()};
 function drawPB(){const done=doneSet(),q=PS.q.toLowerCase().trim(),el=$('#pb');
- if(PS.t==1){const L=T1P.map((x,i)=>({...x,i})).filter(x=>(!q||(x.t+x.q).toLowerCase().includes(q))&&(PS.f=='all'||(PS.f=='done')==done.has(x.q.trim())));
-  el.innerHTML=L.length?`<div class="grid cards">${L.map(x=>{const c=T1C[x.i%T1C.length].split('|'),dn=done.has(x.q.trim());return `<div class="card tcard"><div class="tp" style="${grad(c[0],c[1])}"><span class="em">${t1e(x.t)}</span><span class="chipc">Task 1</span><h3>${esc(x.t.split(' (')[0])}</h3></div><div class="bt"><div class="vn">${esc(x.t)}</div><div class="mut sm" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(x.q.split('\n')[0])}</div><div class="row between sm"><span class="tag ${dn?'g':'n'}">${dn?'✓ Đã làm':'Chưa làm'}</span><span class="mut">${x.t.includes('GT')?'General':'Academic'}</span></div><button class="btn full" data-a="t1" data-i="${x.i}">LÀM BÀI</button></div></div>`}).join('')}</div>`:empty('🔎','Không tìm thấy đề','Thử đổi từ khóa hoặc bộ lọc.');return}
+ if(PS.t==1){const srcList=typeof REAL_T1!='undefined'?REAL_T1:T1P;const L=srcList.map((x,i)=>({...x,i})).filter(x=>(!q||(x.t+x.q+(x.src||'')).toLowerCase().includes(q))&&(PS.f=='all'||(PS.f=='done')==done.has(x.q.trim())));
+  el.innerHTML=L.length?`<div class="grid cards">${L.map(x=>{const c=T1C[x.i%T1C.length].split('|'),dn=done.has(x.q.trim());return `<div class="card tcard"><div class="tp" style="${grad(c[0],c[1])}"><span class="em">${t1e(x.t)}</span><span class="chipc">${x.vis?'🖼️ Có ảnh biểu đồ':'✉️ Thư GT'}</span><h3>${esc(x.t.split(' (')[0])}</h3></div><div class="bt"><div class="vn">${esc(x.src||x.t)}</div><div class="mut sm" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(x.q.split('\n')[0])}</div><div class="row between sm"><span class="tag ${dn?'g':'n'}">${dn?'✓ Đã làm':'Chưa làm'}</span><span class="mut">${x.t.includes('GT')?'General':'Academic'}</span></div><button class="btn full" data-a="t1" data-i="${x.i}">LÀM BÀI</button></div></div>`}).join('')}</div>`:empty('🔎','Không tìm thấy đề','Thử đổi từ khóa hoặc bộ lọc.');return}
  const flat=!!q||PS.f!='all'||PS.y!='all';
  if(!flat){const tk=Object.keys(TOP);
   el.innerHTML=`<div class="grid cards"><div class="card dashed pad col" style="align-items:center;justify-content:center;text-align:center;min-height:260px"><div style="font-size:40px">✨</div><b>Tự nhập đề riêng</b><span class="mut sm">Có đề từ trường/lớp học? Dán vào phòng viết hoặc để app chọn ngẫu nhiên một đề.</span><div class="row gap wrap" style="justify-content:center"><button class="btn sm" data-a="newq">Dán đề</button><button class="btn sm sec" data-a="rndq">🎲 Ngẫu nhiên</button></div></div>${tk.map(k=>{const c=tc(k),n=TOP[k].length,d=TOP[k].filter(x=>done.has(x.trim())).length;return `<div class="card tcard" style="cursor:pointer" data-a="topic" data-k="${esc(k)}"><div class="tp" style="${grad(c[1],c[2])}"><span class="em">${c[0]}</span><span class="chipc">${n} đề</span><h3>${esc(k)}</h3></div><div class="bt"><div class="row2"><span>${d}/${n} đề đã làm</span><span>›</span></div><div class="bar ${d==n?'g':''}"><i style="width:${d/n*100}%"></i></div><button class="btn full" data-a="topic" data-k="${esc(k)}">XEM ĐỀ</button></div></div>`}).join('')}</div>`;return}
@@ -726,7 +1034,7 @@ function drawPB(){const done=doneSet(),q=PS.q.toLowerCase().trim(),el=$('#pb');
  el.innerHTML=PL.length?`<div class="card">${PL.map((x,i)=>promptRow(x,i,done)).join('')}</div><p class="mut sm" style="text-align:center">${PL.length} đề phù hợp</p>`:empty('🔎','Không tìm thấy đề','Thử đổi từ khóa hoặc bộ lọc.')}
 function promptRow(x,i,done){const dn=done.has(x.q.trim());return `<div class="prow ${dn?'done':''}"><div class="q"><div>${esc(x.q)}</div><span class="tag" style="background:${tc(x.k)[1]}22;color:${tc(x.k)[2]}">${tc(x.k)[0]} ${esc(x.k)}</span> <span class="tag n">${x.ty}</span> ${dn?'<span class="tag g">✓ Đã làm</span>':''}</div><button class="btn sm" data-a="doq" data-i="${i}">Làm bài ▶</button></div>`}
 H.doq=d=>setPrompt(PL[+d.i].q,{topic:PL[+d.i].k});
-H.t1=d=>{const x=T1P[+d.i];setPrompt(x.q,{m:'1',t:x.t})};
+H.t1=d=>{const srcList=typeof REAL_T1!='undefined'?REAL_T1:T1P;const x=srcList[+d.i];setPrompt(x.q,{m:'1',t:x.t,visId:x.id||null,aiData:x.aiData||'',src:x.src||''})};
 H.newq=()=>{setPrompt('')};
 H.topic=d=>nav('topic',d.k);
 
@@ -835,8 +1143,8 @@ function addPromptImgs(fileList){
  if(added){showImg();toast('🖼️ Đã thêm '+added+' ảnh đề (tổng '+IMGS.length+' ảnh)')}
  return added}
 function removeImgAt(idx){if(idx<0||idx>=IMGS.length)return;try{URL.revokeObjectURL(IMG_URLS[idx])}catch(e){}IMGS.splice(idx,1);IMG_URLS.splice(idx,1);showImg()}
-function imgGridHTML(){if(!IMGS.length)return'';
- return `<div class="imggrid">${IMG_URLS.map((u,i)=>`<div class="imgthumb"><img src="${u}" data-a="zoomimg" data-i="${i}" title="Bấm để phóng to ảnh"><button class="rm" data-a="rmimg" data-i="${i}" title="Xóa ảnh">✕</button></div>`).join('')}</div>`}
+function imgGridHTML(){const uImgs=S.imgUrls||[];if(!IMGS.length&&!uImgs.length)return'';
+ return `<div class="imggrid">${IMG_URLS.map((u,i)=>`<div class="imgthumb"><img src="${u}" data-a="zoomimg" data-i="${i}" title="Bấm để phóng to ảnh"><button class="rm" data-a="rmimg" data-i="${i}" title="Xóa ảnh">✕</button></div>`).join('')}${uImgs.map((u,i)=>`<div class="imgthumb"><img src="${esc(u)}" data-a="zoomurl" data-i="${i}" title="Bấm để phóng to ảnh"><button class="rm" data-a="rmurlimg" data-i="${i}" title="Xóa ảnh">✕</button></div>`).join('')}</div>`}
 function imgDropHTML(fid,hint){
  return `<div class="imgdrop" id="imgdrop">
   <div class="imgdrop-bar"><span>🖼️ <b>Ảnh đề Task ${S.m}</b> — bấm <kbd>Ctrl+V</kbd> để dán ảnh chụp, kéo thả vào đây, hoặc</span><label class="btn sec sm" style="padding:4px 10px">📁 Chọn ảnh<input type="file" id="${fid}" accept="image/*" multiple hidden></label></div>
@@ -864,7 +1172,7 @@ document.addEventListener('paste',e=>{
 
 function setPrompt(p,o={}){archiveDraft();const m=o.m||'2',t=o.t||'';
  const tplIdx=detectTplIdx(p,m,t);
- S={id:uid(),p,e:o.e||'',m,t,secs:0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx,parts:null};
+ S={id:uid(),p,e:o.e||'',m,t,secs:0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx,parts:null,visId:o.visId||null,aiData:o.aiData||'',src:o.src||'',imgUrls:o.imgUrls||[]};
  if(o.e)syncEssayToParts();
  clearImgs();W_EDIT=!p.trim();W_TR=false;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write')}
 function archiveDraft(){if(wordsN(S.e)>=30&&!HIST.find(h=>h.id==S.id))saveEntry()}
@@ -908,7 +1216,7 @@ function analyze(e,m,t){const text=e||'',w=text.match(/[A-Za-z][A-Za-z'’-]*/g)
 const T1s=()=>S.m=='1'?'IELTS Writing Task 1 ('+(S.t?'dạng: '+S.t:'tự nhận diện chính xác dạng: Line graph / Bar chart / Pie chart / Table / Mixed charts / Map / Process hoặc Thư General Training')+'; yêu cầu TỐI THIỂU 150 từ, bài mẫu chuẩn 170–210 từ; Academic TUYỆT ĐỐI không nêu ý kiến cá nhân và BẮT BUỘC có Overview nêu xu hướng/đặc điểm nổi bật nhất; Thư GT phải giải quyết đủ 3 gạch đầu dòng và đúng sắc thái formal/semi-formal/informal)':'IELTS Writing Task 2 (yêu cầu TỐI THIỂU 250 từ, bài mẫu chuẩn 270–310 từ; bắt buộc trả lời đầy đủ mọi phần của đề, lập trường nhất quán xuyên suốt, 4 đoạn rõ ràng theo P-E-E-L)';
 const crit=()=>S.m=='1'?'Task Achievement (TA)':'Task Response (TR)';
 const upBand=()=>Math.max(7.0,+BAND).toFixed(1);
-const promptRef=()=>S.p.trim()?`"${S.p.trim()}"`:'(xem kỹ toàn bộ đề bài / biểu đồ / số liệu trong hình ảnh đính kèm)';
+const promptRef=()=>(S.p.trim()?`"${S.p.trim()}"`:'(xem kỹ toàn bộ đề bài / biểu đồ / số liệu trong hình ảnh đính kèm)')+(S.aiData?`\n[Dữ liệu chính xác của biểu đồ/bản đồ/quy trình đính kèm: ${S.aiData}]`:'');
 
 const ASK={
  an:['🔍','Phân tích đề + dàn ý chuẩn IELTS','Dạng bài, yêu cầu bắt buộc cho band '+BAND+', dàn ý chi tiết',()=>`${T1s()}.\nĐề: ${promptRef()}\nHãy phân tích theo đúng chuẩn giám khảo IELTS cho mục tiêu **Band ${BAND}**:\n`+(S.m=='1'?`1) **Xác định dạng bài & Thì/Văn phong cần dùng**.\n2) **Các đặc điểm nổi bật (Key Features) bắt buộc phải chọn** (đỉnh, đáy, xu hướng chính, so sánh nổi bật — không bỏ sót số liệu quan trọng và không bịa số ngoài đề).\n3) **2 câu Overview chuẩn Band ${BAND}** (chỉ nêu bức tranh tổng thể, không liệt kê số chi tiết).\n4) **Dàn ý 4 đoạn chi tiết** (Introduction / Overview / Body 1 / Body 2 — hoặc cấu trúc thư GT đủ 3 ý), ghi rõ cách nhóm thông tin để đạt Coherence & Cohesion Band ${BAND}.\n5) **Checklist 4 tiêu chí IELTS (TA, CC, LR, GRA)** cần thỏa mãn cho đề này ở Band ${BAND} và **2 lỗi mất điểm hay gặp nhất**.`:`1) **Xác định chính xác dạng bài & tất cả câu hỏi/yêu cầu bắt buộc** (nếu thiếu sẽ bị kẹt dưới Band 6.0 TR).\n2) **Lập trường (Thesis / Position) rõ ràng & nhất quán**.\n3) **Dàn ý 4 đoạn theo P-E-E-L** (Introduction: paraphrase + thesis; Body 1 & Body 2: Point → Explain sâu → Example cụ thể → Link; Conclusion), ước lượng số từ mỗi đoạn để đạt **270–300 từ**.\n4) **Yêu cầu cụ thể ở Band ${BAND}** cho 4 tiêu chí (TR, CC, LR, GRA) áp dụng vào đề này (gợi ý 6–8 collocation & 3 cấu trúc câu phức nên dùng).\n5) **2 lỗi mất điểm hay gặp nhất** cho dạng đề này.`)],
@@ -964,14 +1272,17 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
  if(W_LT=='prompt'){
   const t1n=T.filter(x=>x.g==1).map(x=>x.n);
   const trTxt=TRANS[S.p.trim()]||'';
+  const visObj=S.visId&&typeof findRealT1=='function'?findRealT1(S.visId):null;
   el.innerHTML=`
-   <div class="pbox-meta"><span>TASK ${S.m} · ${mins} PHÚT · ${min} TỪ</span>${S.p.trim()?`<button class="btn sm ghost" data-a="wedit" style="padding:2px 8px">${W_EDIT?'✓ Xong':'✏️ Sửa đề'}</button>`:''}</div>
+   <div class="pbox-meta"><span>TASK ${S.m} · ${mins} PHÚT · ${min} TỪ${S.src?' · '+esc(S.src):''}</span>${S.p.trim()?`<button class="btn sm ghost" data-a="wedit" style="padding:2px 8px">${W_EDIT?'✓ Xong':'✏️ Sửa đề'}</button>`:''}</div>
    ${t1?`<select id="ws" class="inp mb"><option value="">Tự nhận diện dạng Task 1</option>${t1n.map(n=>`<option value="${esc(n)}" ${n==S.t?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
    ${(W_EDIT||!S.p.trim())?`<textarea id="wp" class="inp" rows="4" placeholder="Dán đề bài dạng chữ vào đây, hoặc bấm Ctrl+V để dán thẳng ảnh chụp đề (${t1?'biểu đồ / bảng / bản đồ / process / thư':'đề Task 2'})…">${esc(S.p)}</textarea>`:`<div class="pbox">${esc(S.p).replace(/\n/g,'<br>')}</div>`}
+   ${visObj&&visObj.vis?`<div class="visbox" data-a="zoomvis" title="Bấm để phóng to biểu đồ">${renderT1Vis(visObj.vis)}<button class="vzoom" data-a="zoomvis">🔍 Phóng to</button></div>`:''}
    ${imgDropHTML('wi',t1?'Hỗ trợ dán nhiều ảnh (biểu đồ kép, bản đồ before/after…) · Bấm vào ảnh để phóng to.':'Chụp màn hình đề Task 2 rồi bấm Ctrl+V trực tiếp vào đây (cần Gemini/Claude để AI đọc ảnh).')}
    ${S.p.trim()?`<button class="tr-btn" data-a="wtr">${W_TR?'▾':'▸'} Bản dịch tiếng Việt</button>
     <div id="trwrap" class="${W_TR?'':'hide'}"><div class="tr-box" id="trbox">${trTxt?esc(trTxt).replace(/\n/g,'<br>'):'<span class="mut">Chưa có bản dịch cho đề này.</span>'}<div class="row gap wrap mt"><button class="btn sm sec" data-a="aitr">🤖 AI dịch đề</button><button class="btn sm sec" data-a="edittr">✏️ Tự ghi chú</button></div></div></div>`:''}
    <div class="row wrap gap mt2" style="padding-top:12px;border-top:1px dashed var(--bd)">
+    <button class="btn sm" data-a="webbank">🌐 Đề Cambridge &amp; Web</button>
     <button class="btn sec sm" data-a="rnd">🎲 Đề ngẫu nhiên</button>
     <a class="btn sec sm" href="#/practice">📚 Thư viện đề</a>
     <button class="btn sec sm" data-a="newp">🆕 Bài mới</button>
@@ -1065,7 +1376,7 @@ H.pnext=async(d,b)=>{if(!S.p.trim()&&!hasImg())return toast('Hãy nhập đề b
 H.insw=d=>{insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')};
 H.cpessay=()=>copyText(S.e,()=>toast(S.e.trim()?'✓ Đã copy toàn bộ bài viết':'Bài viết đang trống'));
 H.wm=d=>{S.m=d.v;S.t='';S.tplIdx=detectTplIdx(S.p,S.m,'');S.parts=null;TM.left=tmTotal();saveS();pgWrite()};
-H.rnd=()=>{if(S.m=='1'){const x=T1P[Math.floor(Math.random()*T1P.length)];setPrompt(x.q,{m:'1',t:x.t})}else setPrompt(ALLP[Math.floor(Math.random()*ALLP.length)])};
+H.rnd=()=>{if(S.m=='1'){const pool=typeof REAL_T1!='undefined'?REAL_T1:T1P;const x=pool[Math.floor(Math.random()*pool.length)];setPrompt(x.q,{m:'1',t:x.t,visId:x.id||null,aiData:x.aiData||'',src:x.src||''})}else{const pool=Math.random()<0.35&&typeof REAL_T2!='undefined'?REAL_T2:null;if(pool){const x=pool[Math.floor(Math.random()*pool.length)];setPrompt(x.q,{m:'2',src:x.src})}else setPrompt(ALLP[Math.floor(Math.random()*ALLP.length)])}};
 H.newp=()=>{if(S.e.trim()&&!confirm('Bắt đầu bài mới? Bài hiện tại sẽ được lưu vào lịch sử (nếu đủ dài).'))return;setPrompt('',{m:S.m})};
 H.focus=()=>document.body.classList.toggle('focus');
 H.savehist=()=>{if(!S.e.trim())return toast('Chưa có nội dung để lưu.');saveEntry();toast('💾 Đã lưu vào Lịch sử');updTop()};
@@ -1139,6 +1450,7 @@ const G_ICON=`<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA433
 
 const hasSupa=()=>!!(SUPA_URL&&SUPA_ANON_KEY);
 let SB=null,USER=null,PROF=null,AUTH_TAB='login',SYNC_ST='idle',LAST_SYNC=null,SYNC_TM=null,SYNC_LOCK=false,RECOVERY=false,AUTH_READY=!hasSupa();
+const isAdmin=()=>!!(PROF&&PROF.role=='admin');
 
 function ensureSupaSDK(){
  if(window.supabase&&window.supabase.createClient)return Promise.resolve(window.supabase);
@@ -1157,7 +1469,7 @@ async function getSB(){
  SB.auth.onAuthStateChange(async(ev,sess)=>{
   const prev=USER&&USER.id;USER=sess&&sess.user||null;AUTH_READY=true;
   if(ev=='PASSWORD_RECOVERY'){RECOVERY=true;updUserPill();nav('account');toast('🔐 Hãy đặt mật khẩu mới bên dưới');return}
-  if(USER&&USER.id!=prev){await loadCloudAndMerge(false);updUserPill();if((location.hash.replace(/^#\/?/,'').split('/')[0])=='account'&&!RECOVERY)nav('home');else route()}
+  if(USER&&USER.id!=prev){await loadCloudAndMerge(false);updUserPill();const hk=location.hash.replace(/^#\/?/,'').split('/')[0];if((hk=='account'||/access_token=|type=/.test(location.hash))&&!RECOVERY)nav('home');else route()}
   else if(!USER){PROF=null;SYNC_ST='idle';updUserPill();route()}
   else updUserPill()});
  return SB}
@@ -1188,10 +1500,14 @@ async function loadCloudAndMerge(showToast){
   if(ue)throw ue;
   const defName=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'';
   if(pr){PROF=pr;
+   if(pr.locked&&pr.role!='admin'){
+    await SB.auth.signOut().catch(()=>{});USER=null;PROF=null;SYNC_ST='idle';updUserPill();route();
+    toast('🔒 Tài khoản của bạn đã bị quản trị viên khóa.');return}
+   if(!pr.email&&USER.email){PROF.email=USER.email;SB.from('profiles').update({email:USER.email}).eq('id',USER.id).then(()=>{})}
    if(pr.target_band){BAND=String(pr.target_band);store.set('band',BAND);if($('#gb'))$('#gb').value=BAND}
    if(pr.daily_goal){GOAL=+pr.daily_goal||250;store.set('goal',GOAL)}}
-  else{PROF={id:USER.id,full_name:defName,avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL};
-   await SB.from('profiles').upsert(PROF)}
+  else{PROF={id:USER.id,full_name:defName,email:USER.email||'',avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL,role:'user',locked:false};
+   await SB.from('profiles').upsert({id:USER.id,full_name:defName,email:USER.email||'',avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL})}
   if(ud){
    SYNC_LOCK=true;
    HIST=mergeHist(HIST,ud.hist);store.set('hist',HIST);
@@ -1221,8 +1537,8 @@ async function pushCloud(showToast){
 
 async function syncProfileToCloud(){
  if(!SB||!USER)return;
- const p={id:USER.id,full_name:(PROF&&PROF.full_name)||'',avatar_emoji:(PROF&&PROF.avatar_emoji)||'🎓',target_band:BAND,daily_goal:GOAL,updated_at:new Date().toISOString()};
- PROF=p;try{await SB.from('profiles').upsert(p)}catch(e){}updUserPill()}
+ const p={id:USER.id,full_name:(PROF&&PROF.full_name)||'',email:USER.email||(PROF&&PROF.email)||'',avatar_emoji:(PROF&&PROF.avatar_emoji)||'🎓',target_band:BAND,daily_goal:GOAL,updated_at:new Date().toISOString()};
+ PROF={...(PROF||{}),...p};try{await SB.from('profiles').upsert(p)}catch(e){}updUserPill()}
 
 function scheduleSync(){
  if(!USER||!SB||SYNC_LOCK)return;
@@ -1340,9 +1656,9 @@ H.saveprof=async(d,b)=>{
  try{
   const fn=$('#p_name').value.trim(),bd=$('#p_band').value,gl=Math.max(50,+$('#p_goal').value||250);
   BAND=bd;GOAL=gl;store.set('band',BAND);store.set('goal',GOAL);if($('#gb'))$('#gb').value=BAND;
-  PROF={...(PROF||{}),id:USER.id,full_name:fn,avatar_emoji:(PROF&&PROF.avatar_emoji)||'🎓',target_band:BAND,daily_goal:GOAL};
+  PROF={...(PROF||{}),id:USER.id,full_name:fn,email:USER.email||(PROF&&PROF.email)||'',avatar_emoji:(PROF&&PROF.avatar_emoji)||'🎓',target_band:BAND,daily_goal:GOAL};
   const sb=await getSB();
-  const {error}=await sb.from('profiles').upsert({...PROF,updated_at:new Date().toISOString()});
+  const {error}=await sb.from('profiles').upsert({id:USER.id,full_name:fn,email:PROF.email,avatar_emoji:PROF.avatar_emoji,target_band:BAND,daily_goal:GOAL,updated_at:new Date().toISOString()});
   if(error)throw error;
   await sb.auth.updateUser({data:{full_name:fn}}).catch(()=>{});
   updTop();updUserPill();toast('✓ Đã lưu hồ sơ cá nhân!')}
@@ -1362,9 +1678,159 @@ H.chpass=async(d,b)=>{
 H.syncnow=()=>loadCloudAndMerge(true);
 H.logout=async()=>{if(!confirm('Đăng xuất khỏi tài khoản này?'))return;
  try{const sb=await getSB();if(sb)await sb.auth.signOut()}catch(e){}
- USER=null;PROF=null;SYNC_ST='idle';RECOVERY=false;updUserPill();toast('Đã đăng xuất');route()};
+ USER=null;PROF=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;updUserPill();toast('Đã đăng xuất');route()};
 
 ROUTES.account=pgAccount;
+
+/* ====================================================================
+   TRANG QUẢN LÝ ADMIN: XEM TÀI KHOẢN, ĐIỂM SỐ, TỪ VỰNG & HOẠT ĐỘNG
+   ==================================================================== */
+const ADM={list:[],sel:null,tab:'essays',q:'',f:'all',vq:'',loading:false,err:''};
+function calcStreak(actObj){let n=0;const d=new Date();if(!anyAct((actObj||{})[dayKey(d)]))d.setDate(d.getDate()-1);while(anyAct((actObj||{})[dayKey(d)])){n++;d.setDate(d.getDate()-1)}return n}
+function userStats(u){
+ const h=Array.isArray(u.hist)?u.hist:[],v=Array.isArray(u.vocab)?u.vocab:[],ac=u.activity||{};
+ const scored=h.filter(x=>x&&x.scores&&x.scores.overall!=null);
+ const avg=scored.length?scored.reduce((a,x)=>a+x.scores.overall,0)/scored.length:null;
+ const best=scored.length?Math.max(...scored.map(x=>x.scores.overall)):null;
+ const words=h.reduce((a,x)=>a+(x.words||0),0);
+ const mins=Math.round(h.reduce((a,x)=>a+(x.secs||0),0)/60);
+ const days=Object.keys(ac).filter(k=>anyAct(ac[k])).sort();
+ const lastDay=days.length?days[days.length-1]:null;
+ return{essays:h.length,scored:scored.length,avg,best,vocab:v.length,mast:v.filter(x=>(x.box||0)>=4).length,words,mins,streak:calcStreak(ac),lastDay}}
+
+async function loadAdminData(){
+ ADM.loading=true;ADM.err='';drawAdmin();
+ try{
+  const sb=await getSB();
+  const [{data:ps,error:pe},{data:ds,error:de}]=await Promise.all([
+   sb.from('profiles').select('*').order('updated_at',{ascending:false}),
+   sb.from('user_data').select('*')]);
+  if(pe)throw pe;if(de)throw de;
+  const dm=new Map((ds||[]).map(x=>[x.user_id,x]));
+  ADM.list=(ps||[]).map(p=>{const d=dm.get(p.id)||{};return{...p,hist:d.hist||[],vocab:d.vocab||[],activity:d.activity||{},draft:d.draft||null,data_at:d.updated_at||p.updated_at}});
+ }catch(e){ADM.err=String(e.message||e)}
+ ADM.loading=false;drawAdmin()}
+
+function pgAdmin(){
+ if(!isAdmin()){toast('Chỉ tài khoản Admin mới truy cập được trang này.');nav('home');return}
+ if(!ADM.list.length&&!ADM.loading)loadAdminData();else drawAdmin()}
+
+function drawAdmin(){
+ const m=$('#m');if(!m)return;
+ if(ADM.loading&&!ADM.list.length){m.innerHTML='<div class="card pad"><div class="skel"></div><div class="skel" style="width:75%"></div><div class="skel" style="width:55%"></div></div>';return}
+ if(ADM.err){m.innerHTML=`<div class="card pad"><h3 class="err">Không tải được dữ liệu quản lý</h3><p class="mut sm">${esc(ADM.err)}</p><p class="mut sm">Hãy chắc chắn bạn đã chạy file <code>supabase_admin.sql</code> trong Supabase SQL Editor.</p><button class="btn sm" data-a="admref">↻ Thử lại</button></div>`;return}
+ if(ADM.sel){const u=ADM.list.find(x=>x.id==ADM.sel);if(u)return drawAdminDetail(u);ADM.sel=null}
+
+ const allS=ADM.list.map(u=>({u,st:userStats(u)}));
+ const totEssays=allS.reduce((a,x)=>a+x.st.essays,0),totVocab=allS.reduce((a,x)=>a+x.st.vocab,0);
+ const allScores=ADM.list.flatMap(u=>(u.hist||[]).filter(h=>h&&h.scores&&h.scores.overall!=null).map(h=>h.scores.overall));
+ const sysAvg=allScores.length?allScores.reduce((a,b)=>a+b,0)/allScores.length:null;
+ const lockedN=ADM.list.filter(u=>u.locked).length;
+
+ const q=ADM.q.toLowerCase().trim();
+ const filtered=allS.filter(({u})=>{
+  if(q&&!((u.full_name||'')+' '+(u.email||'')).toLowerCase().includes(q))return false;
+  if(ADM.f=='admin')return u.role=='admin';
+  if(ADM.f=='user')return u.role!='admin';
+  if(ADM.f=='locked')return!!u.locked;
+  return true});
+
+ m.innerHTML=`
+  <div class="page-h"><div><h1>👑 Quản lý tài khoản &amp; hoạt động</h1><div class="mut">Theo dõi tiến độ viết, điểm chấm AI, sổ từ vựng và quản trị quyền tài khoản</div></div>
+   <button class="btn sm sec" data-a="admref" ${ADM.loading?'disabled':''}>${ADM.loading?'⏳ Đang tải…':'↻ Làm mới'}</button></div>
+  <div class="grid g4 mb">
+   <div class="card stat"><div class="si">👥</div><div><b>${ADM.list.length}</b><span>Tài khoản${lockedN?' · '+lockedN+' khóa':''}</span></div></div>
+   <div class="card stat"><div class="si">📝</div><div><b>${totEssays}</b><span>Tổng bài viết (${allScores.length} đã chấm)</span></div></div>
+   <div class="card stat"><div class="si">🏅</div><div><b>${sysAvg==null?'–':sysAvg.toFixed(1)}</b><span>Band TB toàn hệ thống</span></div></div>
+   <div class="card stat"><div class="si">🔤</div><div><b>${totVocab}</b><span>Tổng từ vựng đã lưu</span></div></div>
+  </div>
+  <div class="card pad mb row wrap gap">
+   <input class="inp grow" id="admq" style="min-width:220px" placeholder="🔍 Tìm học viên theo tên hoặc email…" value="${esc(ADM.q)}">
+   <select class="inp" id="admf" style="width:auto"><option value="all">Tất cả (${ADM.list.length})</option><option value="user">Học viên</option><option value="admin">Admin</option><option value="locked">Đang khóa</option></select>
+  </div>
+  <div class="card tscroll">
+   ${filtered.length?`<table class="atbl"><thead><tr><th>Tài khoản</th><th>Mục tiêu</th><th>Band TB</th><th>Bài viết</th><th>Từ vựng</th><th>Hoạt động</th><th style="text-align:right">Thao tác</th></tr></thead><tbody>
+   ${filtered.map(({u,st})=>{const self=USER&&u.id==USER.id;return `<tr>
+    <td><div class="row gap"><span class="uav">${esc(u.avatar_emoji||'🎓')}</span><div><div class="b">${esc(u.full_name||'(Chưa đặt tên)')} ${u.role=='admin'?'<span class="tag r">👑 Admin</span>':''} ${u.locked?'<span class="tag o">🔒 Khóa</span>':''} ${self?'<span class="tag g">Bạn</span>':''}</div><div class="mut sm">${esc(u.email||u.id)}</div></div></div></td>
+    <td><span class="tag n">Band ${esc(u.target_band||'6.5')}</span></td>
+    <td><span class="score ${st.avg==null?'na':bandCls(st.avg,+(u.target_band||6.5))}" style="display:inline-block;padding:3px 9px;font-size:14px">${st.avg==null?'–':st.avg.toFixed(1)}</span></td>
+    <td><b>${st.essays}</b> <span class="mut sm">(${st.scored} chấm)</span></td>
+    <td><b>${st.vocab}</b> <span class="mut sm">(${st.mast} thuộc)</span></td>
+    <td><div class="sm">🔥 ${st.streak} ngày</div><div class="mut" style="font-size:12px">${st.lastDay||'Chưa có'}</div></td>
+    <td style="text-align:right;white-space:nowrap">
+     <button class="btn sm" data-a="admview" data-id="${u.id}">👁 Xem</button>
+     ${!self?`<button class="btn sm sec" data-a="admlock" data-id="${u.id}" title="${u.locked?'Mở khóa tài khoản':'Khóa tài khoản'}">${u.locked?'🔓':'🔒'}</button>
+     <button class="btn sm sec" data-a="admrole" data-id="${u.id}" title="${u.role=='admin'?'Hạ về học viên':'Cấp quyền Admin'}">${u.role=='admin'?'👤':'👑'}</button>`:''}
+    </td>
+   </tr>`}).join('')}</tbody></table>`:empty('👥','Không tìm thấy tài khoản phù hợp','Thử đổi từ khóa tìm kiếm hoặc bộ lọc.')}
+  </div>`;
+ $('#admf').value=ADM.f;
+ $('#admq').oninput=e=>{ADM.q=e.target.value;drawAdmin();const x=$('#admq');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}};
+ $('#admf').onchange=e=>{ADM.f=e.target.value;drawAdmin()}}
+
+function drawAdminDetail(u){
+ const st=userStats(u),self=USER&&u.id==USER.id,h=u.hist||[],v=u.vocab||[],ac=u.activity||{};
+ const scored=h.filter(x=>x&&x.scores&&x.scores.overall!=null);
+ const m=$('#m');
+ let body='';
+ if(ADM.tab=='essays'){
+  body=`<div class="card pad mb"><h3>📈 Biểu đồ tiến bộ Band điểm</h3>${scored.length?lineChart(scored.slice(0,20).reverse().map(x=>({v:x.scores.overall,l:fmtDate(x.ts)})),+(u.target_band||6.5)):empty('📊','Chưa có bài nào được AI chấm','Học viên chưa nộp chấm bài nào.')}</div>
+  <div class="card pad"><h3>📝 Danh sách bài viết (${h.length})</h3>${h.length?h.map((x,i)=>{const s=x.scores;return `<div class="li" style="cursor:pointer" data-a="admessay" data-i="${i}"><span class="score ${bandCls(s&&s.overall,+(u.target_band||6.5))}">${s&&s.overall!=null?s.overall.toFixed(1):'–'}</span><div class="tx"><div class="b sm">${esc(x.prompt||'(đề dạng ảnh)')}</div><div class="row wrap gap" style="margin-top:4px"><span class="mut sm">${fmtDate(x.ts)} · Task ${x.task||'2'} · ${x.words||0} từ</span>${s?`<span class="sc-mini"><span>TR ${s.tr??'–'}</span><span>CC ${s.cc??'–'}</span><span>LR ${s.lr??'–'}</span><span>GRA ${s.gra??'–'}</span></span>`:''}</div></div><button class="btn sm sec" data-a="admessay" data-i="${i}">Đọc bài</button></div>`}).join(''):empty('📭','Chưa có bài viết','Học viên chưa lưu bài viết nào.')}</div>`}
+ else if(ADM.tab=='vocab'){
+  const q=ADM.vq.toLowerCase().trim(),now=Date.now();
+  const vl=v.filter(x=>!q||((x.word||'')+' '+(x.vi||'')).toLowerCase().includes(q));
+  body=`<div class="row gap wrap mb"><input class="inp grow" id="admvq" style="min-width:200px" placeholder="🔍 Tìm trong ${v.length} từ vựng của học viên…" value="${esc(ADM.vq)}"><span class="tag g">✓ ${st.mast} đã thuộc</span><span class="tag o">⏰ ${v.filter(x=>(x.due||0)<=now).length} cần ôn</span></div>
+  ${vl.length?`<div class="grid cards">${vl.map(x=>`<div class="card vcard"><div class="row between"><span class="w">${esc(x.word)}</span><button class="iconbtn" style="height:28px;min-width:28px;padding:0 6px" data-a="say" data-w="${esc(x.word)}">🔊</button></div><span class="mut sm">${esc(x.pos||'')}${x.ipa?' · /'+esc(String(x.ipa).replace(/\//g,''))+'/':''}</span><div class="b">${esc(x.vi||'')}</div>${x.example?`<i class="sm mut">${esc(x.example)}</i>`:''}<div class="row between mt"><span class="box" title="Mức nhớ ${x.box||0}/5">${[1,2,3,4,5].map(n=>`<i class="${(x.box||0)>=n?'f':''}"></i>`).join('')}</span><span class="mut sm">Box ${x.box||0}/5</span></div></div>`).join('')}</div>`:`<div class="card">${empty('🔤',v.length?'Không tìm thấy từ khớp':'Sổ từ đang trống','Học viên chưa lưu từ vựng nào.')}</div>`}`}
+ else{
+  const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);const k=dayKey(d);return{k,o:ac[k]||{words:0,essays:0,vocab:0,secs:0}}});
+  const totW=Object.values(ac).reduce((a,o)=>a+(o.words||0),0),totV=Object.values(ac).reduce((a,o)=>a+(o.vocab||0),0),totM=Math.round(Object.values(ac).reduce((a,o)=>a+(o.secs||0),0)/60);
+  body=`<div class="grid g3 mb"><div class="card stat"><div class="si">✍️</div><div><b>${totW}</b><span>Tổng từ đã viết</span></div></div><div class="card stat"><div class="si">🎴</div><div><b>${totV}</b><span>Tổng lượt ôn từ</span></div></div><div class="card stat"><div class="si">⏱</div><div><b>${totM} phút</b><span>Tổng thời gian bấm giờ</span></div></div></div>
+  <div class="card tscroll"><table class="atbl"><thead><tr><th>Ngày</th><th>Số từ viết</th><th>Bài viết</th><th>Lượt ôn từ</th><th>Thời gian</th></tr></thead><tbody>
+   ${days.map(({k,o})=>`<tr><td class="b">${k}</td><td>${o.words||0} từ</td><td>${o.essays||0}</td><td>${o.vocab||0}</td><td>${Math.round((o.secs||0)/60)} phút</td></tr>`).join('')}
+  </tbody></table></div>`}
+
+ m.innerHTML=`
+  <div class="mb"><button class="btn sm sec" data-a="admback">‹ Quay lại danh sách tài khoản</button></div>
+  <div class="card pad mb">
+   <div class="row between wrap gap">
+    <div class="row gap"><span class="uav" style="width:52px;height:52px;font-size:28px">${esc(u.avatar_emoji||'🎓')}</span>
+     <div><h2 style="margin:0">${esc(u.full_name||'(Chưa đặt tên)')} ${u.role=='admin'?'<span class="tag r">👑 Admin</span>':''} ${u.locked?'<span class="tag o">🔒 Đã khóa</span>':''}</h2>
+      <div class="mut sm">${esc(u.email||u.id)} · Mục tiêu: <b>Band ${esc(u.target_band||'6.5')}</b> (${u.daily_goal||250} từ/ngày)</div></div></div>
+    ${!self?`<div class="row gap wrap"><button class="btn sm sec" data-a="admlock" data-id="${u.id}">${u.locked?'🔓 Mở khóa':'🔒 Khóa tài khoản'}</button><button class="btn sm sec" data-a="admrole" data-id="${u.id}">${u.role=='admin'?'👤 Hạ về Học viên':'👑 Cấp quyền Admin'}</button></div>`:''}
+   </div>
+   <div class="grid g4 mt">
+    <div class="kv" style="margin:0"><b>📝 Bài viết</b><span style="font-size:20px;font-weight:800">${st.essays}</span> <span class="mut sm">(${st.scored} đã chấm)</span></div>
+    <div class="kv" style="margin:0"><b>🏅 Band TB / Cao nhất</b><span style="font-size:20px;font-weight:800">${st.avg==null?'–':st.avg.toFixed(1)}</span> <span class="mut sm">/ ${st.best==null?'–':st.best.toFixed(1)}</span></div>
+    <div class="kv" style="margin:0"><b>🔤 Từ vựng</b><span style="font-size:20px;font-weight:800">${st.vocab}</span> <span class="mut sm">(${st.mast} thuộc)</span></div>
+    <div class="kv" style="margin:0"><b>🔥 Chuỗi ngày</b><span style="font-size:20px;font-weight:800">${st.streak} ngày</span> <span class="mut sm">· ${st.mins} phút</span></div>
+   </div>
+  </div>
+  <div class="tabs mb" style="max-width:560px">
+   <button data-a="admtab" data-v="essays" class="${ADM.tab=='essays'?'on':''}">📝 Bài viết &amp; Điểm (${h.length})</button>
+   <button data-a="admtab" data-v="vocab" class="${ADM.tab=='vocab'?'on':''}">🔤 Từ vựng (${v.length})</button>
+   <button data-a="admtab" data-v="act" class="${ADM.tab=='act'?'on':''}">📊 Hoạt động ngày</button>
+  </div>
+  ${body}`;
+ if($('#admvq'))$('#admvq').oninput=e=>{ADM.vq=e.target.value;drawAdminDetail(u);const x=$('#admvq');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}}}
+
+H.admref=()=>loadAdminData();
+H.admview=d=>{ADM.sel=d.id;ADM.tab='essays';ADM.vq='';drawAdmin()};
+H.admback=()=>{ADM.sel=null;drawAdmin()};
+H.admtab=d=>{ADM.tab=d.v;drawAdmin()};
+H.admessay=d=>{const u=ADM.list.find(x=>x.id==ADM.sel);if(!u)return;const h=(u.hist||[])[+d.i];if(!h)return;const s=h.scores;
+ modal(`<div class="row between"><h3 style="margin:0">${esc(u.full_name||u.email)} · Task ${h.task||'2'} · ${fmtDate(h.ts)}</h3><button class="iconbtn" data-a="close">✕</button></div>
+ <div class="kv mt"><b>Đề bài</b>${esc(h.prompt||'')}</div>
+ ${s?`<div class="scores">${scTile(h.task=='1'?'Task Achievement':'Task Response',s.tr)}${scTile('Coherence',s.cc)}${scTile('Lexical',s.lr)}${scTile('Grammar',s.gra)}${scTile('TỔNG',s.overall,'tot')}</div>`:''}
+ <h4 class="mt">Bài làm (${h.words||0} từ)</h4><div class="card pad" style="white-space:pre-wrap;font-size:16px;line-height:1.75">${esc(h.essay||'')}</div>
+ ${h.feedback?`<h4 class="mt2">Nhận xét &amp; Chấm điểm AI</h4><div class="out">${md(h.feedback)}</div>`:'<p class="mut sm mt">Bài viết này chưa được bấm chấm AI.</p>'}`)};
+H.admlock=async d=>{const u=ADM.list.find(x=>x.id==d.id);if(!u)return;const nv=!u.locked;
+ if(!confirm((nv?'Khóa':'Mở khóa')+' tài khoản "'+(u.full_name||u.email)+'"?'))return;
+ try{const sb=await getSB();const {error}=await sb.from('profiles').update({locked:nv}).eq('id',u.id);if(error)throw error;u.locked=nv;toast(nv?'🔒 Đã khóa tài khoản':'🔓 Đã mở khóa tài khoản');drawAdmin()}catch(e){toast('Lỗi: '+e.message)}};
+H.admrole=async d=>{const u=ADM.list.find(x=>x.id==d.id);if(!u)return;const nv=u.role=='admin'?'user':'admin';
+ if(!confirm((nv=='admin'?'Cấp quyền Admin cho':'Hạ về Học viên cho')+' "'+(u.full_name||u.email)+'"?'))return;
+ try{const sb=await getSB();const {error}=await sb.from('profiles').update({role:nv}).eq('id',u.id);if(error)throw error;u.role=nv;toast(nv=='admin'?'👑 Đã cấp quyền Admin':'👤 Đã đổi về Học viên');drawAdmin()}catch(e){toast('Lỗi: '+e.message)}};
+
+ROUTES.admin=pgAdmin;
 
 
 /* ====================================================================
