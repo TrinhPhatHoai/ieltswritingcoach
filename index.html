@@ -241,18 +241,16 @@ html[data-theme=dark] .vtab{background:linear-gradient(180deg,#332717,#2a1f12);c
 .opt.right{border-color:var(--ok);background:var(--okl)}.opt.wrong{border-color:var(--pr);background:var(--prl)}
 .box{display:inline-flex;gap:3px}.box i{width:8px;height:8px;border-radius:50%;background:var(--bd)}.box i.f{background:var(--ok)}
 
-/* ===== video ===== */
-.vid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
-.player{aspect-ratio:16/9;background:#0b0b10;border-radius:16px;overflow:hidden;position:relative;display:grid;place-items:center;color:#aab}
-.player iframe,.player video{position:absolute;inset:0;width:100%;height:100%;border:0}
-.note{display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed var(--bd);font-size:14px}
-.note .ts{flex:none;background:var(--prl);color:var(--pr);font-weight:700;border-radius:8px;padding:0 8px;height:24px;cursor:pointer;border:0}
-.vl{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;cursor:pointer;border:1px solid var(--bd);margin-bottom:8px;background:var(--card)}
-.vl:hover,.vl.on{border-color:var(--pr)}
-.vl .th{width:64px;height:40px;border-radius:8px;background:#222 center/cover;flex:none}
-.kw{padding:14px 16px;display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--tx);transition:.15s}
-.kw:hover{border-color:var(--pr);transform:translateY(-2px)}
-.kw .e{font-size:26px}
+/* ===== image paste / drop zone ===== */
+.imgdrop{border:2px dashed var(--bd);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 60%,transparent);transition:.15s;margin-top:10px}
+.imgdrop.over{border-color:var(--pr);background:var(--prl)}
+.imgdrop-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.imgdrop-bar kbd{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:700;color:var(--tx)}
+.imggrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.imgthumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--bd);background:var(--card);max-width:100%}
+.imgthumb img{display:block;max-width:100%;max-height:220px;object-fit:contain;cursor:zoom-in}
+.imgthumb .rm{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,18,28,.75);color:#fff;cursor:pointer;font-size:13px;display:grid;place-items:center}
+.imgthumb .rm:hover{background:var(--pr)}
 
 /* ===== misc ===== */
 .modal{position:fixed;inset:0;background:rgba(10,12,20,.55);z-index:100;display:grid;place-items:center;padding:16px}
@@ -270,8 +268,31 @@ html[data-theme=dark] .vtab{background:linear-gradient(180deg,#332717,#2a1f12);c
 .ai-btn:disabled{opacity:.5}
 .keyline{display:flex;align-items:center;gap:8px;margin:8px 0}
 
+/* ===== auth & profile ===== */
+.upill{border:1px solid var(--bd);background:var(--card);border-radius:30px;height:38px;padding:0 12px 0 6px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;transition:.15s;max-width:200px}
+.upill:hover{border-color:var(--pr);background:var(--prl)}
+.upill .av{width:28px;height:28px;border-radius:50%;background:var(--prl);display:grid;place-items:center;font-size:15px;flex:none}
+.upill .un{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.upill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.upill .dot.sync{background:var(--wr);animation:bl 1s infinite}
+.upill .dot.err{background:var(--pr)}
+.auth-wrap{width:100%;max-width:440px;margin:0 auto}
+body.gated .side,body.gated .top,body.gated .vtab,body.gated .vdrawer,body.gated .vdscrim{display:none!important}
+body.gated .main{min-height:100vh;justify-content:center}
+body.gated .page{max-width:100%;padding:24px;display:grid;place-items:center;min-height:100vh}
+.gate-thm{position:fixed;top:16px;right:16px;z-index:50}
+.gbtn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--card);color:var(--tx);border:1.5px solid var(--bd);border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14.5px;box-shadow:0 2px 0 var(--bd);transition:.12s}
+.gbtn:hover{border-color:var(--pr);background:var(--bg)}
+.gbtn:disabled{opacity:.55;cursor:not-allowed}
+.orline{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--mut);font-size:12.5px}
+.orline:before,.orline:after{content:"";flex:1;height:1px;background:var(--bd)}
+.avpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.avpick button{width:38px;height:38px;border-radius:12px;border:2px solid var(--bd);background:var(--card);font-size:20px;cursor:pointer;display:grid;place-items:center;transition:.12s}
+.avpick button:hover{border-color:var(--pr)}
+.avpick button.on{border-color:var(--pr);background:var(--prl);transform:scale(1.06)}
+
 .hg{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-@media(max-width:1000px){.hg{grid-template-columns:1fr}.studio,.vid,.two{grid-template-columns:1fr}.st-left{position:static;max-height:none}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.hg{grid-template-columns:1fr}.studio,.two{grid-template-columns:1fr}.st-left{position:static;max-height:none}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
  .side{position:fixed;left:0;top:0;transform:translateX(-100%);transition:.2s;box-shadow:var(--sh2)}
  body.nav .side{transform:none}
@@ -282,7 +303,7 @@ html[data-theme=dark] .vtab{background:linear-gradient(180deg,#332717,#2a1f12);c
 @media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.scores{grid-template-columns:repeat(2,1fr)}.top .hm{display:none}.cards{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body class="gated">
 <div class="app">
  <aside class="side" id="side">
   <a class="brand" href="#/home"><span class="logo" id="logo"></span><span><b>IELTS</b> Writing</span></a>
@@ -299,6 +320,7 @@ html[data-theme=dark] .vtab{background:linear-gradient(180deg,#332717,#2a1f12);c
    <span class="sbadge hm" id="topstreak" title="Chuỗi ngày luyện tập liên tiếp"></span>
    <select id="gb" title="Band mục tiêu" aria-label="Band mục tiêu"><option value="6.0">🎯 Band 6.0</option><option value="6.5">🎯 Band 6.5</option><option value="7.0">🎯 Band 7.0</option><option value="7.5">🎯 Band 7.5</option><option value="8.0">🎯 Band 8.0</option></select>
    <button class="iconbtn" id="thm" onclick="toggleTheme()" title="Đổi giao diện sáng/tối">🌙</button>
+   <button class="upill" id="upill" data-a="goacc" title="Tài khoản & Đồng bộ"><span class="av">👤</span><span class="un">Đăng nhập</span></button>
   </header>
   <main class="page" id="m"></main>
  </div>
@@ -333,7 +355,25 @@ let sample=null;try{typeof claude!='undefined'&&claude.use('sample').then(s=>{sa
 <script>
 /* ====== DỮ LIỆU + AI (giữ nguyên từ bản cũ) ====== */
 
-const SYS="Bạn là giáo viên IELTS Writing giàu kinh nghiệm cho học sinh Việt Nam. Giải thích bằng tiếng Việt ngắn gọn, ví dụ và câu mẫu bằng tiếng Anh. Dùng ## cho tiêu đề, **đậm** cho ý quan trọng, '- ' cho gạch đầu dòng. ";
+const SYS=`Bạn là giám khảo IELTS Writing chính thức (British Council / IDP) có nhiều năm kinh nghiệm giảng dạy học sinh Việt Nam.
+NGUYÊN TẮC BẮT BUỘC:
+1. Bám sát 4 tiêu chí chấm điểm IELTS chính thức (Band Descriptors):
+   - Task Achievement (Task 1) / Task Response (Task 2)
+   - Coherence & Cohesion (CC)
+   - Lexical Resource (LR)
+   - Grammatical Range & Accuracy (GRA)
+2. Quy chuẩn độ dài IELTS (KHÔNG ĐƯỢC VIẾT THIẾU CHỮ):
+   - Task 1: TỐI THIỂU 150 từ. Khi viết bài mẫu / điền template / viết lại bài, BẮT BUỘC viết bài HOÀN CHỈNH dài 170–210 từ (4 đoạn rõ ràng: Introduction, Overview, Body 1, Body 2; Academic tuyệt đối KHÔNG nêu ý kiến cá nhân và BẮT BUỘC có Overview; thư GT phải trả lời đủ cả 3 gạch đầu dòng đúng sắc thái).
+   - Task 2: TỐI THIỂU 250 từ. Khi viết bài mẫu / điền template / viết lại bài, BẮT BUỘC viết bài HOÀN CHỈNH dài 270–310 từ (4 đoạn rõ ràng: Introduction, Body 1, Body 2, Conclusion; mỗi thân bài phát triển sâu theo P-E-E-L có giải thích & ví dụ cụ thể; KHÔNG để lại dấu ngoặc [...] hay viết rút gọn).
+3. Chấm điểm trung thực như giám khảo thật (KHÔNG nới tay, KHÔNG chấm cao ảo). Overall = trung bình cộng 4 tiêu chí làm tròn về bội 0.5 gần nhất (.25 → .5; .75 → làm tròn lên).
+4. Giải thích bằng tiếng Việt ngắn gọn, rõ ràng; bài mẫu, ví dụ và câu sửa bằng tiếng Anh chuẩn học thuật. Dùng ## cho tiêu đề, **đậm** cho ý quan trọng, '- ' cho gạch đầu dòng.\n`;
+const BAND_SPEC={
+ '6.0':'TR/TA: trả lời đủ các phần của đề, có lập trường/overview rõ dù một số ý phát triển chưa thật sâu. CC: chia đoạn hợp lý, dùng từ nối rõ ràng (đôi chỗ hơi máy móc). LR: từ vựng chủ đề đủ dùng, có thể lặp nhẹ hoặc sai nhỏ không gây hiểu nhầm. GRA: kết hợp câu đơn và câu phức, còn vài lỗi ngữ pháp/dấu câu nhưng người đọc vẫn hiểu.',
+ '6.5':'TR/TA: trả lời đủ mọi phần của đề, lập trường/overview nhất quán, ý chính có giải thích và ví dụ nhưng một số chỗ cần cụ thể hơn. CC: bố cục mạch lạc, liên kết câu tốt, dùng đại từ thay thế hợp lý. LR: có vốn từ chủ đề tốt và một số collocation tự nhiên, rất ít lỗi dùng từ. GRA: đa dạng hơn về câu phức (mệnh đề quan hệ, câu điều kiện, nhượng bộ), đa số câu đúng ngữ pháp.',
+ '7.0':'TR/TA: trả lời ĐẦY ĐỦ tất cả các phần của đề; lập trường (T2) hoặc overview (T1) rõ ràng xuyên suốt; ý chính được mở rộng, giải thích sâu và có ví dụ/số liệu so sánh cụ thể (không nói chung chung). CC: mỗi đoạn có 1 ý trung tâm rõ, mạch lập luận tiến triển tự nhiên, dùng từ nối & tham chiếu linh hoạt không rập khuôn. LR: từ vựng ít phổ biến hơn + collocation chuẩn xác, đúng văn phong học thuật, ít lỗi. GRA: nhiều cấu trúc câu phức đa dạng (mệnh đề quan hệ, bị động, phân từ, nhượng bộ, điều kiện), phần lớn câu hoàn toàn không lỗi.',
+ '7.5':'TR/TA: giải quyết toàn diện và sắc bén mọi yêu cầu của đề; lập luận thuyết phục/chọn lọc và so sánh số liệu tinh tế, không có chi tiết thừa hay khái quát hóa quá mức. CC: liên kết mượt mà tự nhiên giữa câu và đoạn, gần như không dùng từ nối máy móc. LR: vốn từ rộng, chính xác, dùng collocation học thuật tự nhiên, kiểm soát tốt sắc thái nghĩa. GRA: dùng linh hoạt cấu trúc phức tạp (đảo ngữ, mệnh đề phân từ, danh từ hóa...), đa số câu chính xác tuyệt đối.',
+ '8.0':'TR/TA: giải quyết đầy đủ, sâu sắc và tinh tế mọi khía cạnh của đề với lập luận chặt chẽ, ví dụ/dẫn chứng sắc nét (T2) hoặc tổng quan xuất sắc + chọn lọc & so sánh số liệu chính xác (T1). CC: mạch văn trôi chảy tự nhiên như người viết thành thạo, chia đoạn và tham chiếu hoàn hảo. LR: từ vựng phong phú, chính xác, tự nhiên, sắc thái học thuật cao, gần như không có lỗi. GRA: kiểm soát toàn diện đa dạng cấu trúc câu nâng cao, tuyệt đại đa số câu hoàn toàn không lỗi.'
+};
 const T_BASE=[{n:'Opinion (Agree/Disagree)',k:'To what extent do you agree/disagree? What is your opinion?',s:'Chọn 1 trong 3: đồng ý / không đồng ý / đồng ý một phần (nói rõ phần nào). Mở bài nêu lập trường + 2 lý do.',
 t:[['Mở bài','It is often argued that [CLAIM]. I [completely agree / disagree / partly agree] with this view because [REASON 1] and [REASON 2].'],['Thân bài 1','The first reason is that [REASON 1]. This is important because [EXPLANATION]. For example, [EXAMPLE]. Therefore, [LINK TO QUESTION].'],['Thân bài 2','Another reason is that [REASON 2]. If [CONDITION], [GROUP] are more likely to [RESULT]. This can be seen in [EXAMPLE]. For this reason, I believe [CLAIM] is reasonable.'],['Kết bài','In conclusion, I [position] that [CLAIM], mainly because [REASON 1] and [REASON 2].'],['Đồng ý một phần (mở bài)','I agree with this view to some extent. While [PART YOU AGREE WITH] is true in certain situations, I believe [LIMITATION].']]},
 {n:'Discussion (both views)',k:'Discuss both views and give your opinion.',s:'Body 1: view bạn ít đồng ý. Body 2: view bạn đồng ý + lý do. Nêu opinion ngay mở bài và nhắc lại ở kết bài.',
@@ -458,7 +498,8 @@ const TOP_BASE={Education:['Some people think university education should be fre
 const TOP={...TOP_BASE,...TOP_NEW};
 
 const ALLP=Object.values(TOP).flat();
-let BAND=store.get('band','6.5'),IMG=null,DRAFT=null;
+let BAND=store.get('band','6.5'),IMGS=[],DRAFT=null;
+const hasImg=()=>IMGS.length>0;
 
 /* ===== AI: chỉ còn Claude · Gemini · Groq ===== */
 const PV={gemini:{n:'Gemini',m:'gemini-3.8-flash',fb:'gemini-3.5-flash',link:'https://aistudio.google.com/apikey'},groq:{n:'Groq',u:'https://api.groq.com/openai/v1/chat/completions',m:'openai/gpt-oss-120b',link:'https://console.groq.com/keys'}};
@@ -470,7 +511,7 @@ const cf=()=>{let o=store.get('cfg2',null);if(!o){const old=store.get('cfg',null
 const em=e=>e&&(e.name=='TimeoutError'||e.name=='AbortError')?'quá thời gian chờ':e&&e.name=='TypeError'?'không kết nối được (mạng/VPN, tiện ích chặn, hoặc đang mở trong claude.ai nên bị chặn gọi ra ngoài)':String((e&&(e.message||e.code))||e).slice(0,200);
 const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 const parseJ=t=>{t=String(t).replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/),e=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(a,e+1))};
-async function gem(p,c,json){const parts=[{text:p}];if(IMG&&!json)parts.push({inline_data:{mime_type:IMG.type,data:await b64(IMG)}});
+async function gem(p,c,json){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inline_data:{mime_type:f.type||'image/png',data:await b64(f)}})}
  const call=async think=>{const gc={...(think?{thinkingConfig:{thinkingLevel:'low'}}:{}),...(json?{responseMimeType:'application/json'}:{})};
   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+c.model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({contents:[{parts}],generationConfig:gc})});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
@@ -480,13 +521,13 @@ async function gem(p,c,json){const parts=[{text:p}];if(IMG&&!json)parts.push({in
 async function groq(p,k){const r=await fetch(PV.groq.u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({model:mdl('groq',k),messages:[{role:'user',content:p}]})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||JSON.stringify(j.error)))||('HTTP '+r.status));
  const t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';if(!t)throw new Error('Groq trả về rỗng');return t}
-async function cl2(p,el){if(!sample)throw new Error('Claude không khả dụng ở đây');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(IMG)o.images=[IMG];const r=await sample(p,o);return t||(r&&r.text)||''}
+async function cl2(p,el){if(!sample)throw new Error('Claude không khả dụng ở đây');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
 async function run1(id,full,json,el){const k=(cf().keys||{})[id]||{};
  if(id=='claude'){if(!sample)throw new Error('Claude không khả dụng ở đây');if(json&&typeof sample.json=='function')return JSON.stringify(await sample.json(full,{cache:false}));return cl2(full,json?null:el)}
  if(id=='gemini'){const m=mdl('gemini',k);try{return await gem(full,{key:k.key,model:m},json)}catch(e){if(/demand|overload|unavailable|503|no longer|not found|not exist|time ?out|abort/i.test(String(e.name+' '+e.message))&&m!=PV.gemini.fb)return gem(full,{key:k.key,model:PV.gemini.fb},json);throw e}}
  return groq(full,k)}
-function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(IMG)o=o.filter(x=>x=='claude'||x=='gemini');return o}
-const PRE=()=>SYS+'Học sinh nhắm band '+BAND+': chọn từ vựng/cấu trúc vừa tầm band này; khi chấm hãy nêu khoảng cách tới band mục tiêu. '+(IMG?'Đề bài/biểu đồ nằm trong hình đính kèm. ':'');
+function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(hasImg())o=o.filter(x=>x=='claude'||x=='gemini');return o}
+const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
 const NOAI='Chưa có AI nào dùng được. Vào tab ⚙️ AI để nhập API key Gemini hoặc Groq (hoặc mở file này trong claude.ai để dùng Claude).';
 async function aiJ(p){const ch=chain();if(!ch.length)throw new Error(NOAI);let last;for(const id of ch){try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1))}catch(e){last=new Error(nm(id)+': '+em(e))}}throw last}
 
@@ -514,11 +555,12 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeModal();closeVD
 /* ---- dữ liệu người dùng ---- */
 let HIST=store.get('hist',[]),ACTV=store.get('activity',{}),GOAL=store.get('goal',250);
 let V=store.get('vocab',[]);V.forEach(v=>{if(v.box==null)v.box=0;if(v.due==null)v.due=0});
-let VIDS=store.get('videos',[]),TRANS=store.get('trans',{});
+let TRANS=store.get('trans',{});
 let S=store.get('draft',null)||{id:uid(),p:'',e:'',m:'2',t:'',secs:0,mode:'guided',guide:true,tplIdx:0,parts:null};
-const saveH=()=>store.set('hist',HIST),saveV=()=>{store.set('vocab',V);updVTab()},saveA=()=>store.set('activity',ACTV),saveS=()=>store.set('draft',S),saveVid=()=>store.set('videos',VIDS),saveTr=()=>store.set('trans',TRANS);
-const anyAct=o=>o&&(o.words||o.essays||o.vocab||o.videos||o.secs>=60);
-function act(k,n){const d=dayKey(),o=ACTV[d]||(ACTV[d]={words:0,essays:0,vocab:0,secs:0,videos:0});o[k]=(o[k]||0)+n;saveA();updTop()}
+const _sync=()=>typeof scheduleSync=='function'&&scheduleSync();
+const saveH=()=>{store.set('hist',HIST);_sync()},saveV=()=>{store.set('vocab',V);updVTab();_sync()},saveA=()=>{store.set('activity',ACTV);_sync()},saveS=()=>{store.set('draft',S);_sync()},saveTr=()=>{store.set('trans',TRANS);_sync()};
+const anyAct=o=>o&&(o.words||o.essays||o.vocab||o.secs>=60);
+function act(k,n){const d=dayKey(),o=ACTV[d]||(ACTV[d]={words:0,essays:0,vocab:0,secs:0});o[k]=(o[k]||0)+n;saveA();updTop()}
 function streak(){let n=0;const d=new Date();if(!anyAct(ACTV[dayKey(d)]))d.setDate(d.getDate()-1);while(anyAct(ACTV[dayKey(d)])){n++;d.setDate(d.getDate()-1)}return n}
 const dueN=()=>V.filter(v=>v.due<=Date.now()).length;
 const bandCls=(x,tg)=>x==null?'na':x>=(tg||+BAND)?'hi':x>=(tg||+BAND)-1?'mid':'lo';
@@ -547,8 +589,8 @@ H.vdadd=()=>{const w=$('#vdw').value.trim(),m=$('#vdm').value.trim();if(!w||!m)r
 H.vdseed=()=>{let n=0;Object.values(VB).forEach(arr=>{const s=arr[0].split('|');if(!hasW(s[0])){V.unshift({word:s[0],pos:s[1],ipa:'',vi:s[2],example:s[3],example_vi:'',synonyms:[],collocations:[],box:0,due:0});n++}});saveV();toast('✓ Đã thêm '+n+' từ IELTS cốt lõi');drawVDrawer();drawNav(location.hash.replace(/^#\/?/,'').split('/')[0]||'home')};
 H.vdins=d=>{if(typeof insertAtWrite=='function'){insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')}else copyText(d.w,()=>toast('✓ Đã copy "'+d.w+'"'))};
 function updTop(){updVTab();const s=streak();const e=$('#topstreak');if(e)e.textContent='🔥 '+s+' ngày';const f=$('#sfoot');if(f){const w=(ACTV[dayKey()]||{}).words||0,p=Math.min(100,Math.round(w/GOAL*100));f.innerHTML=`<div class="row between sm"><b>🎯 Mục tiêu hôm nay</b><span class="mut">${w}/${GOAL} từ</span></div><div class="bar mt" style="margin-top:8px"><i style="width:${p}%"></i></div><div class="mut sm" style="margin-top:8px">Band mục tiêu: <b>${BAND}</b> · 🔥 ${s} ngày</div>`}}
-const NAV=[['Học',[['home','🏠','Trang chủ'],['practice','📚','Luyện đề'],['write','✍️','Phòng viết'],['templates','🧩','Template'],['vocab','🔤','Từ vựng'],['video','🎬','Video bài giảng']]],['Theo dõi',[['history','📈','Lịch sử & tiến bộ'],['settings','⚙️','Cài đặt & AI']]]];
-const TITLES={home:'Trang chủ',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Template',vocab:'Từ vựng',video:'Video bài giảng',history:'Lịch sử & tiến bộ',settings:'Cài đặt & AI'};
+const NAV=[['Học',[['home','🏠','Trang chủ'],['practice','📚','Luyện đề'],['write','✍️','Phòng viết'],['templates','🧩','Template'],['vocab','🔤','Từ vựng']]],['Theo dõi',[['history','📈','Lịch sử & tiến bộ'],['account','👤','Tài khoản & Đồng bộ'],['settings','⚙️','Cài đặt & AI']]]];
+const TITLES={home:'Trang chủ',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Template',vocab:'Từ vựng',history:'Lịch sử & tiến bộ',account:'Tài khoản & Đồng bộ',settings:'Cài đặt & AI'};
 function drawNav(cur){const d=dueN();$('#snav').innerHTML=NAV.map(([t,l])=>`<div class="sec-t">${t}</div>`+l.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}</a>`).join('')).join('')}
 function nav(p,a){const h='#/'+p+(a!=null?'/'+encodeURIComponent(a):'');if(location.hash==h)route();else location.hash=h}
 let CLEAN=null;
@@ -556,6 +598,14 @@ const ROUTES={};
 function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=ROUTES[h[0]]?h[0]:'home';const arg=h[1]?decodeURIComponent(h[1]):null;
  if(CLEAN){try{CLEAN()}catch(e){}CLEAN=null}
  document.body.classList.remove('nav');if(k!='write')document.body.classList.remove('focus');
+ if(typeof USER!='undefined'&&!USER){
+  document.body.classList.add('gated');
+  document.title='Đăng nhập · IELTS Writing Coach';
+  if(typeof AUTH_READY!='undefined'&&!AUTH_READY){
+   $('#m').innerHTML='<div class="auth-wrap"><div class="card pad" style="text-align:center;padding:36px 24px"><div style="font-size:38px">🎓</div><div class="b mt">Đang tải tài khoản…</div></div></div>';
+   return}
+  ROUTES.account&&ROUTES.account();return}
+ document.body.classList.remove('gated');
  $('#ptitle').textContent=TITLES[k];document.title=TITLES[k]+' · IELTS Writing Coach';drawNav(k);updTop();window.scrollTo(0,0);
  try{ROUTES[k](arg)}catch(e){console.error(e);$('#m').innerHTML='<div class="card pad err">Lỗi hiển thị: '+esc(e.message)+'</div>'}}
 window.addEventListener('hashchange',route);
@@ -565,7 +615,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
    AI (bọc lại các hàm có sẵn)
    ==================================================================== */
 const skel=n=>`<div class="mut sm">🤖 Đang hỏi ${esc(n)}… (có thể mất 10–30 giây)</div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:60%"></div>`;
-async function aiT(p,el){const ch=chain();if(!ch.length)throw new Error(IMG?'Chưa có AI đọc được ảnh (chỉ Claude/Gemini đọc ảnh). Nhập key Gemini trong Cài đặt, hoặc bỏ ảnh và dán đề dạng chữ.':NOAI);
+async function aiT(p,el){const ch=chain();if(!ch.length)throw new Error(hasImg()?'Chưa có AI đọc được ảnh (chỉ Claude/Gemini đọc ảnh). Nhập key Gemini trong Cài đặt, hoặc bỏ ảnh và dán đề dạng chữ.':NOAI);
  const full=PRE()+p,errs=[];for(const id of ch){if(el)el.innerHTML=skel(nm(id));try{const t=await run1(id,full,0,el);return{t,id,errs}}catch(e){errs.push(nm(id)+': '+em(e))}}
  throw new Error(errs.join('\n'))}
 const aiErr=e=>`<div class="err">${esc(e.message)}</div><p><a href="#/settings">⚙️ Mở Cài đặt AI để nhập API key</a></p>`;
@@ -644,7 +694,7 @@ function pgHome(){
    <div class="card pad"><h3>🔤 Ôn từ vựng</h3><p class="mut" style="margin:0 0 10px">${d?`Bạn có <b>${d}</b> từ đến hạn ôn hôm nay.`:'Hôm nay không có từ nào đến hạn. Thêm từ mới nhé!'}</p><a class="btn full" href="#/vocab" data-a="goflash">🎴 Ôn flashcard</a></div>
    <div class="grid g2" style="gap:12px">
     <a class="card tool" href="#/templates"><span class="e">🧩</span><b>Template</b><span>${T.length} dạng bài</span></a>
-    <a class="card tool" href="#/video"><span class="e">🎬</span><b>Video</b><span>Học & ghi chú</span></a>
+    <a class="card tool" href="#/history"><span class="e">📈</span><b>Lịch sử</b><span>Tiến bộ &amp; bài cũ</span></a>
    </div>
   </div>
  </div>`;
@@ -713,7 +763,7 @@ ROUTES.home=pgHome;ROUTES.practice=pgPractice;ROUTES.topic=pgTopic;
 
 
 /* ====================================================================
-   PHÒNG VIẾT (Split-screen + Viết từng đoạn theo khung mẫu như video)
+   PHÒNG VIẾT (Split-screen + Viết từng đoạn + Dán ảnh đề Task 1 & 2)
    ==================================================================== */
 function detectTplIdx(q,m,t){const g=m=='1'?1:2,L=TT(g);if(!L.length)return 0;
  if(g==1){if(t){const i=L.findIndex(x=>x.n==t);if(i>=0)return i}
@@ -740,7 +790,7 @@ function detectTplIdx(q,m,t){const g=m=='1'?1:2,L=TT(g);if(!L.length)return 0;
 
 function findTopic(q){const s=(q||'').trim().toLowerCase();if(!s)return null;
  for(const k of Object.keys(TOP)){if(TOP[k].some(x=>x.trim().toLowerCase()==s))return k}
- const kw={Education:/school|student|universit|grade|teacher|study|homework|uniform|tuition/,Technology:/smartphone|ai |tech|online|social media|data|internet|screen|robot/,Environment:/environment|waste|car|zoo|climate|pollution|plastic|planet|nature/,Health:/fast food|health|diet|exercise|active|mental|hospital|illness|sugar/,Work:/work|salary|job|retire|career|employ|hour|office/,Society:/older|alone|local language|success|artist|custom|tradition|communit/, 'Media & Crime':/news|media|crime|punish|celebrit|advertis|prison|criminal/,'City & Transport':/railway|road|city|cities|traffic|transport|urban|commute/,'Food & Science':/food|scien|genetically|space|animal test|research/,'Family & Children':/parent|child|housework|young adult|family/,'Travel & Tourism':/touris|travel|historic site|attraction/,'Sport & Leisure':/athlete|sport|hobb|olympic|leisure/,'Government & Money':/government|tax|rich|poor|aid|cash|public service/,'Globalisation & Culture':/global|brand|culture|english|abroad|festival/,'Arts & Heritage':/historic building|museum|music|art |heritage/,'Housing & Ageing':/home|living longer|retire|rent|elderly|ageing|aging/};
+ const kw={Education:/school|student|universit|grade|teacher|study|homework|uniform|tuition/,Technology:/smartphone|ai |tech|online|social media|data|internet|screen|robot/,Environment:/environment|waste|car|zoo|climate|pollution|plastic|planet|nature/,Health:/fast food|health|diet|exercise|active|mental|hospital|illness|sugar/,Work:/work|salary|job|retire|career|employ|hour|office/,Society:/older|alone|local language|success|artist|custom|tradition|communit/,'Media & Crime':/news|media|crime|punish|celebrit|advertis|prison|criminal/,'City & Transport':/railway|road|city|cities|traffic|transport|urban|commute/,'Food & Science':/food|scien|genetically|space|animal test|research/,'Family & Children':/parent|child|housework|young adult|family/,'Travel & Tourism':/touris|travel|historic site|attraction/,'Sport & Leisure':/athlete|sport|hobb|olympic|leisure/,'Government & Money':/government|tax|rich|poor|aid|cash|public service/,'Globalisation & Culture':/global|brand|culture|english|abroad|festival/,'Arts & Heritage':/historic building|museum|music|art |heritage/,'Housing & Ageing':/home|living longer|retire|rent|elderly|ageing|aging/};
  for(const [k,re] of Object.entries(kw))if(re.test(s))return k;return null}
 
 function getSections(tpl){if(!tpl)return{secs:[],extras:[]};const secs=[],extras=[];
@@ -774,14 +824,52 @@ function syncEssayToParts(){const g=S.m=='1'?1:2,L=TT(g),{secs}=getSections(L[S.
  const chunks=(S.e||'').trim()?S.e.trim().split(/\n\s*\n/):[];const arr=Array(n).fill('');
  chunks.forEach((x,i)=>{if(i<n)arr[i]=x;else arr[n-1]=(arr[n-1]?arr[n-1]+'\n\n':'')+x});S.parts=arr}
 
+/* ---- quản lý ảnh đề (hỗ trợ dán Ctrl+V, kéo thả, chọn file cho cả Task 1 & 2) ---- */
+let IMG_URLS=[];
+function clearImgs(){IMG_URLS.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});IMGS=[];IMG_URLS=[]}
+function addPromptImgs(fileList){
+ const files=[...(fileList||[])].filter(f=>f&&f.type&&f.type.startsWith('image/'));
+ if(!files.length)return 0;
+ let added=0;
+ for(const f of files){if(IMGS.length>=4){toast('Tối đa 4 ảnh đề mỗi bài.');break}IMGS.push(f);IMG_URLS.push(URL.createObjectURL(f));added++}
+ if(added){showImg();toast('🖼️ Đã thêm '+added+' ảnh đề (tổng '+IMGS.length+' ảnh)')}
+ return added}
+function removeImgAt(idx){if(idx<0||idx>=IMGS.length)return;try{URL.revokeObjectURL(IMG_URLS[idx])}catch(e){}IMGS.splice(idx,1);IMG_URLS.splice(idx,1);showImg()}
+function imgGridHTML(){if(!IMGS.length)return'';
+ return `<div class="imggrid">${IMG_URLS.map((u,i)=>`<div class="imgthumb"><img src="${u}" data-a="zoomimg" data-i="${i}" title="Bấm để phóng to ảnh"><button class="rm" data-a="rmimg" data-i="${i}" title="Xóa ảnh">✕</button></div>`).join('')}</div>`}
+function imgDropHTML(fid,hint){
+ return `<div class="imgdrop" id="imgdrop">
+  <div class="imgdrop-bar"><span>🖼️ <b>Ảnh đề Task ${S.m}</b> — bấm <kbd>Ctrl+V</kbd> để dán ảnh chụp, kéo thả vào đây, hoặc</span><label class="btn sec sm" style="padding:4px 10px">📁 Chọn ảnh<input type="file" id="${fid}" accept="image/*" multiple hidden></label></div>
+  ${hint?`<div class="mut" style="font-size:11.5px;margin-top:3px">${hint}</div>`:''}
+  <div id="wimbox">${imgGridHTML()}</div>
+ </div>`}
+function bindImgDrop(fid){
+ const inp=$('#'+fid);if(inp)inp.onchange=e=>{addPromptImgs(e.target.files);inp.value=''};
+ const dz=$('#imgdrop');if(!dz)return;
+ dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};
+ dz.ondragleave=()=>dz.classList.remove('over');
+ dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');addPromptImgs(e.dataTransfer&&e.dataTransfer.files)}}
+function showImg(){const b=$('#wimbox');if(b)b.innerHTML=imgGridHTML();const tt=$('#wrtt');if(tt&&!S.p.trim())tt.textContent=hasImg()?`Đề dạng ảnh (${IMGS.length} ảnh đính kèm)`:'Chưa nhập đề bài — dán chữ hoặc Ctrl+V ảnh đề'}
+H.rmimg=d=>removeImgAt(+d.i);
+H.zoomimg=d=>{const u=IMG_URLS[+d.i];if(!u)return;modal(`<div class="row between mb"><h3 style="margin:0">🖼️ Ảnh đề bài</h3><button class="iconbtn" data-a="close">✕</button></div><img src="${u}" style="width:100%;max-height:76vh;object-fit:contain;border-radius:12px">`)};
+document.addEventListener('paste',e=>{
+ const routeKey=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';
+ if(routeKey!='write'&&routeKey!='templates')return;
+ const items=[...((e.clipboardData&&e.clipboardData.items)||[])];
+ const imgFiles=items.filter(x=>x.kind=='file'&&x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);
+ if(!imgFiles.length)return;
+ e.preventDefault();
+ if(routeKey=='write'&&W_LT!='prompt'){W_LT='prompt';drawLeft()}
+ addPromptImgs(imgFiles)});
+
 function setPrompt(p,o={}){archiveDraft();const m=o.m||'2',t=o.t||'';
  const tplIdx=detectTplIdx(p,m,t);
  S={id:uid(),p,e:o.e||'',m,t,secs:0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx,parts:null};
  if(o.e)syncEssayToParts();
- IMG=null;W_EDIT=!p.trim();W_TR=false;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write')}
+ clearImgs();W_EDIT=!p.trim();W_TR=false;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write')}
 function archiveDraft(){if(wordsN(S.e)>=30&&!HIST.find(h=>h.id==S.id))saveEntry()}
 function saveEntry(extra){const w=wordsN(S.e);let h=HIST.find(x=>x.id==S.id);const prev=h?h.words:0;if(!h){h={id:S.id};HIST.unshift(h);act('essays',1)}
- Object.assign(h,{ts:Date.now(),task:S.m,type:S.t,prompt:S.p||(IMG?'(đề dạng ảnh)':''),essay:S.e,words:w,secs:S.secs||0},extra||{});saveH();if(w>prev)act('words',w-prev);return h}
+ Object.assign(h,{ts:Date.now(),task:S.m,type:S.t,prompt:S.p||(hasImg()?'(đề dạng ảnh)':''),essay:S.e,words:w,secs:S.secs||0},extra||{});saveH();if(w>prev)act('words',w-prev);return h}
 
 const LINK=['however','moreover','furthermore','in addition','therefore','consequently','as a result','for example','for instance','in contrast','on the other hand','whereas','while','nevertheless','although','despite','in conclusion','overall','firstly','secondly','finally','besides','thus','similarly','by contrast','admittedly','meanwhile','additionally','in particular','as well as','not only','due to','owing to','because of'];
 const STOP=new Set('the a an and or but of to in on at for with by from as is are was were be been being it its this that these those they them their there here which who whom whose what when where why how not no do does did done have has had will would can could should may might must than then so such very more most much many also just only into out over under about between among can i we you he she his her our your my me us people one two three first second'.split(' '));
@@ -816,25 +904,31 @@ function analyze(e,m,t){const text=e||'',w=text.match(/[A-Za-z][A-Za-z'’-]*/g)
  if(rep.length)add('w','Từ lặp nhiều','Cân nhắc dùng từ đồng nghĩa: '+rep.slice(0,3).map(x=>x[0]+' ×'+x[1]).join(', '));
  return{st,link,rep,c}}
 
-/* ---- prompt AI ---- */
-const T1s=()=>S.m=='1'?'IELTS Task 1 ('+(S.t?'dạng: '+S.t:'hãy tự nhận diện dạng: biểu đồ đường/cột/tròn/bảng/hỗn hợp/bản đồ/process hoặc thư General Training')+'; ≥150 từ; Academic không nêu ý kiến và phải có overview; thư GT phải đủ 3 ý và đúng giọng điệu)':'IELTS Task 2 (≥250 từ)';
-const crit=()=>S.m=='1'?'Task Achievement':'Task Response';
+/* ---- prompt AI chuẩn tiêu chí IELTS Band Descriptors ---- */
+const T1s=()=>S.m=='1'?'IELTS Writing Task 1 ('+(S.t?'dạng: '+S.t:'tự nhận diện chính xác dạng: Line graph / Bar chart / Pie chart / Table / Mixed charts / Map / Process hoặc Thư General Training')+'; yêu cầu TỐI THIỂU 150 từ, bài mẫu chuẩn 170–210 từ; Academic TUYỆT ĐỐI không nêu ý kiến cá nhân và BẮT BUỘC có Overview nêu xu hướng/đặc điểm nổi bật nhất; Thư GT phải giải quyết đủ 3 gạch đầu dòng và đúng sắc thái formal/semi-formal/informal)':'IELTS Writing Task 2 (yêu cầu TỐI THIỂU 250 từ, bài mẫu chuẩn 270–310 từ; bắt buộc trả lời đầy đủ mọi phần của đề, lập trường nhất quán xuyên suốt, 4 đoạn rõ ràng theo P-E-E-L)';
+const crit=()=>S.m=='1'?'Task Achievement (TA)':'Task Response (TR)';
+const upBand=()=>Math.max(7.0,+BAND).toFixed(1);
+const promptRef=()=>S.p.trim()?`"${S.p.trim()}"`:'(xem kỹ toàn bộ đề bài / biểu đồ / số liệu trong hình ảnh đính kèm)';
+
 const ASK={
- an:['🔍','Phân tích đề + dàn ý','Dạng bài, câu hỏi cần trả lời, dàn ý',()=>`${T1s()}. Đề: "${S.p}"\n`+(S.m=='1'?`1) Xác định dạng bài. 2) Các đặc điểm chính (key features) nên chọn và cách nhóm thành 2 body. 3) Overview mẫu. 4) Dàn ý Introduction/Overview/Body 1/Body 2 (hoặc cấu trúc thư). 5) Template phù hợp. 6) 1 lỗi hay gặp cho dạng này.`:`1) Xác định dạng bài. 2) Liệt kê các câu hỏi phải trả lời. 3) Lập trường gợi ý (nếu có). 4) Dàn ý Introduction/Body 1/Body 2/Conclusion theo P-E-E-L. 5) Template phù hợp. 6) 1 lỗi hay gặp cho dạng này.`)],
- idea:['💡','Ý tưởng & ví dụ','2 hướng lập luận, ví dụ, 8 từ vựng',()=>S.m=='1'?`${T1s()}. Đề: "${S.p}"\nChỉ ra thông tin nổi bật nên đưa vào, nhóm thông tin thế nào, 2 câu overview mẫu và 8 từ/cấu trúc hữu ích cho dạng này (kèm nghĩa Việt). Không bịa số liệu ngoài đề.`:`Đề: "${S.p}"\nĐưa 2 hướng lập luận, mỗi hướng 2 lý do + ví dụ cụ thể hợp lý (không cần số liệu thật), và 8 collocation/từ vựng chủ đề (kèm nghĩa Việt).`],
- tpl:['📖','Template đã điền mẫu','Khung câu + bài mẫu đã điền cho đề này',()=>`${T1s()}. Đề: "${S.p}"\nTrình bày template đúng dạng đề này cho từng đoạn (có [ ]), rồi viết VÍ DỤ đã điền cho đề này để tôi học theo. Chỉ ra cụm nào tôi nên ghi nhớ.`],
- para:['🔁','Luyện paraphrase mở bài','4 cách viết lại + bài tập',()=>`${T1s()}. Đề: "${S.p}"\nViết 4 cách paraphrase câu mở bài (band 6.0 / 6.5 / 7.0 / một bản thay đổi cấu trúc), mỗi cách giải thích kỹ thuật (đổi từ loại, đảo cấu trúc, từ đồng nghĩa). Sau đó cho tôi 1 bài tập paraphrase câu khác để tự làm.`],
- rewrite:['⬆️','Viết lại band 7+','Giữ ý của bạn + 6 nâng cấp đáng học',()=>`${T1s()}. Đề: "${S.p}"\nBài gốc:\n"""${S.e}"""\nViết lại thành phiên bản band 7+ giữ ý của tôi, rồi liệt kê 6 thay đổi quan trọng nhất để tôi học (trước → sau).`],
- next:['🧩','Gợi ý câu tiếp theo','3 cách viết tiếp mà không viết hộ cả bài',()=>`${T1s()}. Đề: "${S.p}"\nBài đang viết dở:\n"""${S.e}"""\nĐừng viết hộ cả bài. Gợi ý 3 cách viết câu tiếp theo (mỗi cách 1 câu tiếng Anh) và nói đoạn này còn thiếu gì${S.m=='1'?' (overview/số liệu/so sánh)':' (Explain/Example/Link)'}.`],
- grade:['✅','Chấm bài (4 tiêu chí)','',()=>`${T1s()}. Đề: "${S.p}"\nBài làm:\n"""${S.e}"""\n`+`QUAN TRỌNG: dòng ĐẦU TIÊN của câu trả lời phải đúng định dạng sau, không thêm chữ nào trước nó (mỗi số là bội của 0.5):\nSCORES: TR=6.5; CC=6.0; LR=6.5; GRA=6.0; OVERALL=6.5\n(TR = ${crit()}, CC = Coherence & Cohesion, LR = Lexical Resource, GRA = Grammatical Range & Accuracy.)\nSau dòng đó, viết nhận xét bằng markdown: ## Nhận xét chung (2-3 câu); ## Từng tiêu chí (mỗi tiêu chí 1-2 gạch đầu dòng, nêu khoảng cách tới band ${BAND}); ## Lỗi cụ thể (tối đa 8: trích câu gốc → sửa → vì sao); ## 3 việc ưu tiên để lên 0.5 band; kiểm tra số từ và có đủ yêu cầu đề chưa.`]
+ an:['🔍','Phân tích đề + dàn ý chuẩn IELTS','Dạng bài, yêu cầu bắt buộc cho band '+BAND+', dàn ý chi tiết',()=>`${T1s()}.\nĐề: ${promptRef()}\nHãy phân tích theo đúng chuẩn giám khảo IELTS cho mục tiêu **Band ${BAND}**:\n`+(S.m=='1'?`1) **Xác định dạng bài & Thì/Văn phong cần dùng**.\n2) **Các đặc điểm nổi bật (Key Features) bắt buộc phải chọn** (đỉnh, đáy, xu hướng chính, so sánh nổi bật — không bỏ sót số liệu quan trọng và không bịa số ngoài đề).\n3) **2 câu Overview chuẩn Band ${BAND}** (chỉ nêu bức tranh tổng thể, không liệt kê số chi tiết).\n4) **Dàn ý 4 đoạn chi tiết** (Introduction / Overview / Body 1 / Body 2 — hoặc cấu trúc thư GT đủ 3 ý), ghi rõ cách nhóm thông tin để đạt Coherence & Cohesion Band ${BAND}.\n5) **Checklist 4 tiêu chí IELTS (TA, CC, LR, GRA)** cần thỏa mãn cho đề này ở Band ${BAND} và **2 lỗi mất điểm hay gặp nhất**.`:`1) **Xác định chính xác dạng bài & tất cả câu hỏi/yêu cầu bắt buộc** (nếu thiếu sẽ bị kẹt dưới Band 6.0 TR).\n2) **Lập trường (Thesis / Position) rõ ràng & nhất quán**.\n3) **Dàn ý 4 đoạn theo P-E-E-L** (Introduction: paraphrase + thesis; Body 1 & Body 2: Point → Explain sâu → Example cụ thể → Link; Conclusion), ước lượng số từ mỗi đoạn để đạt **270–300 từ**.\n4) **Yêu cầu cụ thể ở Band ${BAND}** cho 4 tiêu chí (TR, CC, LR, GRA) áp dụng vào đề này (gợi ý 6–8 collocation & 3 cấu trúc câu phức nên dùng).\n5) **2 lỗi mất điểm hay gặp nhất** cho dạng đề này.`)],
+ idea:['💡','Ý tưởng, ví dụ & từ vựng','2 hướng lập luận, ví dụ cụ thể, collocation chuẩn band',()=>S.m=='1'?`${T1s()}.\nĐề: ${promptRef()}\nCho mục tiêu **Band ${BAND}**:\n1) Liệt kê các **Key Features** quan trọng nhất và cách nhóm hợp lý thành Body 1 / Body 2.\n2) Viết **2 mẫu Overview** đạt tiêu chí TA Band ${BAND}.\n3) Đưa **10 từ/cụm so sánh, mô tả xu hướng hoặc từ vựng chuyên biệt** đúng dạng này (kèm nghĩa Việt + câu ví dụ gắn với số liệu của đề, tuyệt đối không bịa số).`:`${T1s()}.\nĐề: ${promptRef()}\nCho mục tiêu **Band ${BAND}**:\n1) Đưa **2 hướng lập luận rõ ràng**, mỗi hướng gồm 2 lý do sâu (giải thích nguyên nhân → kết quả theo chuỗi logic) + **ví dụ đời thường cụ thể** (không nói chung chung).\n2) Đưa **10 collocation / từ vựng học thuật đúng tầm Band ${BAND}** (kèm nghĩa Việt + 1 cụm/câu áp dụng thẳng vào đề này).`],
+ tpl:['📖','Bài mẫu hoàn chỉnh đúng band','Bài viết ĐỦ CHỮ chuẩn tiêu chí IELTS cho band mục tiêu',()=>`${T1s()}.\nĐề: ${promptRef()}\nHãy viết một **BÀI MẪU HOÀN CHỈNH ĐẠT CHUẨN BAND ${BAND}** cho đề này:\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'170–210 từ (tuyệt đối ≥ 150 từ)':'270–310 từ (tuyệt đối ≥ 250 từ)'}. KHÔNG viết tắt, KHÔNG để lại dấu [...], viết đầy đủ 4 đoạn hoàn chỉnh.\n- **Tiêu chí Band ${BAND} cần thể hiện rõ**: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n- Cuối bài mẫu ghi dòng **[Số từ: ~XXX từ]**.\n- Sau bài mẫu, phân tích ngắn theo **4 tiêu chí IELTS (${crit()}, CC, LR, GRA)**: chỉ ra các câu/cụm đắt giá trong bài đã giúp đạt Band ${BAND} để học sinh học theo.`],
+ para:['🔁','Luyện paraphrase mở bài','4 phiên bản theo từng band (6.0 → 8.0) + bài tập',()=>`${T1s()}.\nĐề: ${promptRef()}\nViết **4 câu mở bài (Introduction)** theo 4 mức độ tăng dần: **Band 6.0**, **Band 6.5**, **Band 7.0**, và **Band 8.0** (${S.m=='1'?'mỗi bản paraphrase lại đề bài rõ ràng, đúng đơn vị & thời gian':'mỗi bản gồm cả câu Paraphrase đề + câu Thesis nêu lập trường rõ ràng'}).\nVới mỗi phiên bản, giải thích ngắn kỹ thuật đã dùng (từ đồng nghĩa chính xác, đổi từ loại, đảo cấu trúc, danh từ hóa) và vì sao xứng đáng với band đó. Cuối cùng cho 1 câu luyện tập nhỏ để học sinh tự paraphrase.`],
+ rewrite:['⬆️','Nâng cấp bài viết','Viết lại đủ chữ chuẩn Band mục tiêu + bảng đối chiếu',()=>{const tb=upBand();return `${T1s()}.\nĐề: ${promptRef()}\nBài gốc của học sinh (${wordsN(S.e)} từ):\n"""${S.e}"""\nHãy viết lại thành một **BÀI HOÀN CHỈNH ĐẠT CHUẨN BAND ${tb}** giữ tối đa ý tưởng cốt lõi của học sinh:\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'170–210 từ (tuyệt đối ≥ 150 từ)':'270–310 từ (tuyệt đối ≥ 250 từ)'}. Nếu bài gốc thiếu ý, thiếu Overview/Conclusion hoặc chưa đủ chữ, hãy phát triển bổ sung tự nhiên để đáp ứng trọn vẹn tiêu chí IELTS.\n- **Chuẩn Band ${tb} bắt buộc đạt**: ${BAND_SPEC[tb]||BAND_SPEC['7.0']}\n- Ghi **[Số từ: ~XXX từ]** ở cuối bài viết lại.\n- Sau đó liệt kê **6–8 nâng cấp quan trọng nhất** dạng: Câu gốc → Câu nâng cấp → Lý do & thuộc tiêu chí IELTS nào (${crit()} / CC / LR / GRA).`}],
+ next:['🧩','Gợi ý câu tiếp theo','3 hướng viết tiếp đạt chuẩn band mục tiêu',()=>`${T1s()}.\nĐề: ${promptRef()}\nBài đang viết dở (${wordsN(S.e)} từ):\n"""${S.e}"""\nKHÔNG viết hộ cả bài. Hãy:\n1) Chỉ ra đoạn đang viết dở còn thiếu yếu tố nào theo tiêu chí IELTS Band ${BAND} (${S.m=='1'?'Overview / so sánh số liệu nổi bật / nhóm thông tin / độ chính xác thì':'Point / giải thích sâu Explain / ví dụ cụ thể Example / câu chốt Link / độ dài'}).\n2) Gợi ý **3 cách viết câu tiếp theo** bằng tiếng Anh vừa tầm **Band ${BAND}** (mỗi cách ghi rõ mục đích: ví dụ giải thích, dẫn chứng, hay so sánh tương phản).`],
+ grade:['✅','Chấm bài theo chuẩn IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250;return `${T1s()}.\nĐề: ${promptRef()}\nBài làm của học sinh (đã đếm chính xác: **${wc} từ**, tối thiểu yêu cầu ${min} từ):\n"""${S.e}"""\nHãy chấm bài **nghiêm túc và trung thực như giám khảo IELTS thật** (KHÔNG chấm nới tay), bám sát IELTS Band Descriptors chính thức:\n- Kiểm tra kỹ: đủ số từ chưa (${wc}/${min} — nếu thiếu từ phải trừ điểm ${crit()}), đã trả lời HẾT mọi phần/câu hỏi của đề chưa${S.m=='1'?', có Overview rõ không (nếu Academic) hay đủ 3 ý đúng tone không (nếu GT), có bịa số liệu hay đưa ý kiến cá nhân sai quy định không':', lập trường có nhất quán từ mở đến kết không, ý có bị chung chung hay lặp ý không'}.\n- Tính điểm **OVERALL** đúng quy tắc làm tròn IELTS: `(TR + CC + LR + GRA) / 4` làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên band kế tiếp).\n\nQUAN TRỌNG: dòng ĐẦU TIÊN của câu trả lời PHẢI đúng định dạng sau, không thêm bất kỳ chữ nào trước nó (mỗi số là bội của 0.5):\nSCORES: TR=6.0; CC=6.0; LR=6.0; GRA=6.0; OVERALL=6.0\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày bằng markdown gồm 4 mục rõ ràng:\n## 1. Nhận xét tổng quan & Yêu cầu độ dài\n- Đánh giá ngắn 2–3 câu về mức hiện tại so với mục tiêu **Band ${BAND}** (còn cách bao nhiêu band).\n## 2. Chấm chi tiết 4 tiêu chí IELTS (Band Descriptors)\n- **${crit()}**: nêu rõ điểm mạnh, lỗi theo Band Descriptor, và **cần đạt thêm yêu cầu gì của Band ${BAND}**.\n- **Coherence & Cohesion (CC)**: chia đoạn, mạch logic, từ nối & tham chiếu.\n- **Lexical Resource (LR)**: vốn từ chủ đề, collocation, độ chính xác & văn phong học thuật.\n- **Grammatical Range & Accuracy (GRA)**: độ đa dạng câu phức, tỷ lệ câu không lỗi, thì & dấu câu.\n## 3. Lỗi cụ thể cần sửa (tối đa 8 lỗi quan trọng nhất)\n- Mỗi lỗi ghi rõ: **Câu gốc** → **Sửa chuẩn Band ${BAND}** → **Giải thích ngắn (thuộc tiêu chí nào)**.\n## 4. 3 việc ưu tiên nhất để lên +0.5 và chạm Band ${BAND}`}]
 };
-function parseScores(t){const m=t.match(/SCORES:\s*(.+)/i);if(!m)return null;const g=k=>{const x=m[1].match(new RegExp('\\b'+k+'\\s*=\\s*([0-9](?:\\.[0-9])?)','i'));return x?+x[1]:null};const s={tr:g('TR'),cc:g('CC'),lr:g('LR'),gra:g('GRA'),overall:g('OVERALL')};return s.overall==null?null:s}
+
+function parseScores(t){const m=t.match(/SCORES:\s*(.+)/i);if(!m)return null;const g=k=>{const x=m[1].match(new RegExp('\\b'+k+'\\s*=\\s*([0-9](?:\\.[0-9])?)','i'));return x?+x[1]:null};const s={tr:g('TR'),cc:g('CC'),lr:g('LR'),gra:g('GRA'),overall:g('OVERALL')};
+ if(s.tr!=null&&s.cc!=null&&s.lr!=null&&s.gra!=null){const avg=(s.tr+s.cc+s.lr+s.gra)/4;s.overall=Math.round(avg*2)/2}
+ return s.overall==null?null:s}
 function scoreHTML(s){if(!s)return'';const o=s.overall,gap=+BAND-o;return `<div class="scores">${scTile(S.m=='1'?'Task Achievement':'Task Response',s.tr)}${scTile('Coherence',s.cc)}${scTile('Lexical',s.lr)}${scTile('Grammar',s.gra)}${scTile('TỔNG',o,'tot')}</div><div class="kv" style="margin-bottom:12px">🎯 Mục tiêu <b>Band ${BAND}</b> — ${gap<=0?'<b class="ok">bạn đã đạt mục tiêu! 🎉</b>':'còn cách <b>'+gap.toFixed(1)+'</b> band.'}</div>`}
 const stripScores=t=>t.replace(/^\s*SCORES:.*$/im,'').trim();
 
-function needInput(k){if(!S.p.trim()&&!IMG){toast('Hãy nhập đề bài hoặc thêm ảnh đề.');W_LT='prompt';W_EDIT=true;drawLeft();const p=$('#wp');p&&p.focus();return true}
+function needInput(k){if(!S.p.trim()&&!hasImg()){toast('Hãy nhập đề bài hoặc dán ảnh đề (Ctrl+V).');W_LT='prompt';W_EDIT=true;drawLeft();const p=$('#wp');p&&p.focus();return true}
  if((k=='grade'||k=='rewrite'||k=='next')&&wordsN(S.e)<15){toast('Hãy viết ít nhất vài câu trước đã.');return true}return false}
-H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];$('#oc').classList.remove('hide');$('#oct').textContent=a[0]+' '+a[1];const el=$('#wo');$('#oc').scrollIntoView({behavior:'smooth',block:'start'});
+H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];$('#oc').classList.remove('hide');$('#oct').textContent=a[0]+' '+(k=='rewrite'?'Nâng cấp lên Band '+upBand():a[1]);const el=$('#wo');$('#oc').scrollIntoView({behavior:'smooth',block:'start'});
  if(k!='grade')return aiOut(a[3](),el,b);
  const btn=$('#bg');btn&&(btn.disabled=true);try{const r=await aiT(a[3](),el);const sc=parseScores(r.t),body=stripScores(r.t);
   el.innerHTML=(r.errs.length?`<div class="mut sm">(đã chuyển sang ${nm(r.id)} vì: ${esc(r.errs.join(' | '))})</div>`:'')+scoreHTML(sc)+md(body);
@@ -873,25 +967,23 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
   el.innerHTML=`
    <div class="pbox-meta"><span>TASK ${S.m} · ${mins} PHÚT · ${min} TỪ</span>${S.p.trim()?`<button class="btn sm ghost" data-a="wedit" style="padding:2px 8px">${W_EDIT?'✓ Xong':'✏️ Sửa đề'}</button>`:''}</div>
    ${t1?`<select id="ws" class="inp mb"><option value="">Tự nhận diện dạng Task 1</option>${t1n.map(n=>`<option value="${esc(n)}" ${n==S.t?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
-   ${(W_EDIT||!S.p.trim())?`<textarea id="wp" class="inp" rows="5" placeholder="Dán đề bài vào đây (hoặc mô tả/số liệu biểu đồ nếu là Task 1)…">${esc(S.p)}</textarea>`:`<div class="pbox">${esc(S.p).replace(/\n/g,'<br>')}</div>`}
-   <div id="wimbox" class="${IMG?'':'hide'} mt"><img id="wimg" style="max-width:100%;max-height:240px;border-radius:12px;border:1px solid var(--bd)"><div class="mt"><button class="btn sm sec" data-a="rmimg">✕ Bỏ ảnh</button></div></div>
+   ${(W_EDIT||!S.p.trim())?`<textarea id="wp" class="inp" rows="4" placeholder="Dán đề bài dạng chữ vào đây, hoặc bấm Ctrl+V để dán thẳng ảnh chụp đề (${t1?'biểu đồ / bảng / bản đồ / process / thư':'đề Task 2'})…">${esc(S.p)}</textarea>`:`<div class="pbox">${esc(S.p).replace(/\n/g,'<br>')}</div>`}
+   ${imgDropHTML('wi',t1?'Hỗ trợ dán nhiều ảnh (biểu đồ kép, bản đồ before/after…) · Bấm vào ảnh để phóng to.':'Chụp màn hình đề Task 2 rồi bấm Ctrl+V trực tiếp vào đây (cần Gemini/Claude để AI đọc ảnh).')}
    ${S.p.trim()?`<button class="tr-btn" data-a="wtr">${W_TR?'▾':'▸'} Bản dịch tiếng Việt</button>
     <div id="trwrap" class="${W_TR?'':'hide'}"><div class="tr-box" id="trbox">${trTxt?esc(trTxt).replace(/\n/g,'<br>'):'<span class="mut">Chưa có bản dịch cho đề này.</span>'}<div class="row gap wrap mt"><button class="btn sm sec" data-a="aitr">🤖 AI dịch đề</button><button class="btn sm sec" data-a="edittr">✏️ Tự ghi chú</button></div></div></div>`:''}
    <div class="row wrap gap mt2" style="padding-top:12px;border-top:1px dashed var(--bd)">
-    <label class="btn sec sm">🖼️ Ảnh đề<input type="file" id="wi" accept="image/*" hidden></label>
     <button class="btn sec sm" data-a="rnd">🎲 Đề ngẫu nhiên</button>
     <a class="btn sec sm" href="#/practice">📚 Thư viện đề</a>
     <button class="btn sec sm" data-a="newp">🆕 Bài mới</button>
    </div>`;
-  if($('#wp'))$('#wp').oninput=e=>{S.p=e.target.value;saveS();const tt=$('#wrtt');if(tt)tt.textContent=S.p.trim()||'Chưa nhập đề bài';const d=detectTplIdx(S.p,S.m,S.t);if(!wordsN(S.e)&&d!=S.tplIdx){S.tplIdx=d;S.parts=null;drawRight()}};
+  if($('#wp'))$('#wp').oninput=e=>{S.p=e.target.value;saveS();const tt=$('#wrtt');if(tt)tt.textContent=S.p.trim()||(hasImg()?`Đề dạng ảnh (${IMGS.length} ảnh đính kèm)`:'Chưa nhập đề bài — dán chữ hoặc Ctrl+V ảnh đề');const d=detectTplIdx(S.p,S.m,S.t);if(!wordsN(S.e)&&d!=S.tplIdx){S.tplIdx=d;S.parts=null;drawRight()}};
   if($('#ws'))$('#ws').onchange=e=>{S.t=e.target.value;const d=detectTplIdx(S.p,S.m,S.t);if(!wordsN(S.e)){S.tplIdx=d;S.parts=null}saveS();drawRight()};
-  if($('#wi'))$('#wi').onchange=e=>{IMG=e.target.files[0]||null;showImg()};
-  showImg()}
+  bindImgDrop('wi');showImg()}
  else if(W_LT=='outline'){
   const autoK=findTopic(S.p);const k=W_ITOP||autoK||'Education';const [a,b,c,d,e]=(IDX[k]||'').split(' | ');
   const cols=(e||'').split('·').map(x=>x.trim()).filter(Boolean);
   el.innerHTML=`
-   <button class="btn full sm mb" data-a="ask" data-k="an">🤖 AI phân tích đề &amp; lập dàn ý riêng</button>
+   <button class="btn full sm mb" data-a="ask" data-k="an">🤖 AI phân tích đề &amp; lập dàn ý Band ${BAND}</button>
    ${S.m=='2'?`<div class="row between gap mb"><span class="sm b mut">KHO Ý TƯỞNG CHỦ ĐỀ</span><select class="inp" id="witop" style="width:auto;padding:5px 10px;font-size:13px">${Object.keys(IDX).map(x=>`<option value="${esc(x)}" ${x==k?'selected':''}>${tc(x)[0]} ${esc(x)}</option>`).join('')}</select></div>
    <div class="kv"><b>✅ Lợi ích / Nguyên nhân</b>${esc(a)}</div>
    <div class="kv"><b>⚠️ Bất lợi / Vấn đề / Hậu quả</b>${esc(b)}</div>
@@ -911,11 +1003,13 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
   ${a.rep.length?`<h4 class="mt sm">Từ lặp nhiều</h4><div class="chips mt">${a.rep.map(x=>`<span class="hot">${esc(x[0])} ×${x[1]}</span>`).join('')}</div>`:''}
   <p class="mut sm mt">⚡ Kiểm tra tức thì trên máy bạn (offline). Bấm <b>Nộp bài &amp; Chấm AI</b> ở thanh trên để chấm 4 tiêu chí IELTS.</p>`}
  else{
-  el.innerHTML=['an','idea','tpl','para','rewrite','next'].map(k=>`<button class="ai-btn" data-a="ask" data-k="${k}"><span class="e">${ASK[k][0]}</span><span>${ASK[k][1]}<small>${ASK[k][2]}</small></span></button>`).join('')
-  +`<button class="ai-btn" data-a="aiwords"><span class="e">🔤</span><span>Thêm 8 từ vựng cho đề này<small>AI lưu thẳng vào Sổ từ &amp; Giấy nhớ từ vựng</small></span></button>
+  const items=[['an',ASK.an[0],ASK.an[1],'Dạng bài, yêu cầu Band '+BAND+', dàn ý chi tiết'],['idea',ASK.idea[0],ASK.idea[1],ASK.idea[2]],['tpl',ASK.tpl[0],'Bài mẫu hoàn chỉnh Band '+BAND,'Đủ chữ ('+(S.m=='1'?'170–210':'270–310')+' từ) + phân tích 4 tiêu chí'],['para',ASK.para[0],ASK.para[1],ASK.para[2]],['rewrite',ASK.rewrite[0],'Nâng cấp bài lên Band '+upBand(),'Viết lại đủ chữ chuẩn IELTS + 6–8 nâng cấp'],['next',ASK.next[0],ASK.next[1],ASK.next[2]]];
+  el.innerHTML=`<div class="kv mb" style="font-size:12.5px"><b>🎯 Chuẩn Band ${BAND} đang áp dụng</b>${esc(BAND_SPEC[BAND]||BAND_SPEC['7.0'])}</div>`
+  +items.map(([k,ic,tt,sub])=>`<button class="ai-btn" data-a="ask" data-k="${k}"><span class="e">${ic}</span><span>${tt}<small>${sub}</small></span></button>`).join('')
+  +`<button class="ai-btn" data-a="aiwords"><span class="e">🔤</span><span>Thêm 8 từ vựng Band ${BAND} cho đề này<small>AI lưu thẳng vào Sổ từ &amp; Giấy nhớ từ vựng</small></span></button>
   <p class="mut sm">Cần API key (Cài đặt &amp; AI) hoặc mở trong claude.ai.</p>`}}
 
-/* ---- cột phải: Guided Paragraph Editor (như video IMate) / Free Editor ---- */
+/* ---- cột phải: Guided Paragraph Editor / Free Editor ---- */
 function drawRight(){const el=$('#strb');if(!el)return;
  const g=S.m=='1'?1:2,L=TT(g);const {tpl,secs}=ensureParts();const {extras}=getSections(tpl);
  const guided=(S.mode!='free');const showGuide=(S.guide!==false);
@@ -941,7 +1035,7 @@ function drawRight(){const el=$('#strb');if(!el)return;
   </div>`
   :`<textarea id="we" class="editor" placeholder="Viết toàn bộ bài làm của bạn ở đây… (Task 2 ≥ 250 từ, Task 1 ≥ 150 từ)">${esc(S.e)}</textarea>`}
   <div class="row between wrap" style="padding:10px 16px;border-top:1px solid var(--bd);background:var(--bg)">
-   <div class="row gap wrap"><button class="btn sm sec" data-a="ask" data-k="rewrite">⬆️ Viết lại band 7+</button><button class="btn sm sec" data-a="ask" data-k="next">🧩 Gợi ý câu tiếp</button><button class="btn sm sec" data-a="vdrawer">📝 Giấy nhớ từ vựng</button></div>
+   <div class="row gap wrap"><button class="btn sm sec" data-a="ask" data-k="rewrite">⬆️ Nâng cấp Band ${upBand()}</button><button class="btn sm sec" data-a="ask" data-k="next">🧩 Gợi ý câu tiếp</button><button class="btn sm sec" data-a="vdrawer">📝 Giấy nhớ từ vựng</button></div>
    <span class="mut sm" id="wsv">Tự động lưu nháp</span>
   </div>`;
  $('#wtpl').onchange=e=>{S.tplIdx=+e.target.value;if(S.m=='1')S.t=L[S.tplIdx].n;syncPartsToEssay();S.parts=null;ensureParts();saveS();drawRight()};
@@ -965,9 +1059,9 @@ H.wmode=d=>{if(d.v=='free'){syncPartsToEssay();S.mode='free'}else{syncEssayToPar
 H.wguide=()=>{S.guide=!(S.guide!==false);saveS();drawRight()};
 H.pinsert=d=>{const i=+d.i;const {secs}=ensureParts();if(!secs[i])return;const ta=$(`#psec_${i}`);if(!ta)return;
  ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+secs[i][1];ta.dispatchEvent(new Event('input'));ta.focus();toast('✓ Đã chèn khung câu mẫu')};
-H.pnext=async(d,b)=>{if(!S.p.trim()&&!IMG)return toast('Hãy nhập đề bài trước.');const i=+d.i;const {secs}=ensureParts();const secName=secs[i]?secs[i][0]:'đoạn này';const cur=S.parts[i]||'';
+H.pnext=async(d,b)=>{if(!S.p.trim()&&!hasImg())return toast('Hãy nhập đề bài hoặc dán ảnh đề trước.');const i=+d.i;const {secs}=ensureParts();const secName=secs[i]?secs[i][0]:'đoạn này';const cur=S.parts[i]||'';
  $('#oc').classList.remove('hide');$('#oct').textContent='✨ Gợi ý cho '+secName;$('#oc').scrollIntoView({behavior:'smooth',block:'start'});
- aiOut(`${T1s()}. Đề: "${S.p}"\nNgười học đang viết phần "${secName}".\nNội dung đang có ở phần này: """${cur||'(chưa viết câu nào)'}"""\nToàn bài hiện tại: """${S.e||'(trống)'}"""\nHãy gợi ý 3 câu tiếng Anh hay (vừa tầm band ${BAND}) để viết ${cur?'tiếp ngay sau câu cuối của':'mở đầu cho'} phần "${secName}", kèm giải thích ngắn bằng tiếng Việt tại sao hay.`,$('#wo'),b)};
+ aiOut(`${T1s()}.\nĐề: ${promptRef()}\nNgười học đang viết phần "${secName}" (mục tiêu Band ${BAND}).\nNội dung đang có ở phần này: """${cur||'(chưa viết câu nào)'}"""\nToàn bài hiện tại (${wordsN(S.e)} từ): """${S.e||'(trống)'}"""\n1) Nêu ngắn phần "${secName}" còn thiếu gì để đạt chuẩn Band ${BAND} (theo 4 tiêu chí IELTS).\n2) Gợi ý **3 câu tiếng Anh hay chuẩn Band ${BAND}** để viết ${cur?'tiếp ngay sau câu cuối của':'mở đầu cho'} phần "${secName}", kèm giải thích ngắn bằng tiếng Việt (từ vựng/cấu trúc nào ăn điểm).`,$('#wo'),b)};
 H.insw=d=>{insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')};
 H.cpessay=()=>copyText(S.e,()=>toast(S.e.trim()?'✓ Đã copy toàn bộ bài viết':'Bài viết đang trống'));
 H.wm=d=>{S.m=d.v;S.t='';S.tplIdx=detectTplIdx(S.p,S.m,'');S.parts=null;TM.left=tmTotal();saveS();pgWrite()};
@@ -976,14 +1070,12 @@ H.newp=()=>{if(S.e.trim()&&!confirm('Bắt đầu bài mới? Bài hiện tại 
 H.focus=()=>document.body.classList.toggle('focus');
 H.savehist=()=>{if(!S.e.trim())return toast('Chưa có nội dung để lưu.');saveEntry();toast('💾 Đã lưu vào Lịch sử');updTop()};
 H.copyout=()=>copyText($('#wo').innerText,()=>toast('✓ Đã copy'));
-H.aiwords=async(d,b)=>{if(needInput('x'))return;b.disabled=true;try{const r=await aiJ(`Đề IELTS Writing: "${S.p}". Mục tiêu band ${BAND}. Trả về CHỈ JSON mảng 8 phần tử {"word":"","ipa":"","pos":"","vi":"","example":"","example_vi":"","synonyms":[],"collocations":[]}: từ/collocation hữu ích để viết đề này.`);let n=0;r.forEach(x=>{if(x&&x.word&&!hasW(x.word)){x.box=0;x.due=0;V.unshift(x);n++}});saveV();toast('✓ Đã thêm '+n+' từ vào sổ từ vựng');drawNav('write')}catch(e){toast('Lỗi: '+em(e).slice(0,80))}b.disabled=false};
-H.rmimg=()=>{IMG=null;if($('#wi'))$('#wi').value='';showImg()};
-function showImg(){const b=$('#wimbox');if(!b)return;if(IMG){$('#wimg').src=URL.createObjectURL(IMG);b.classList.remove('hide')}else b.classList.add('hide')}
+H.aiwords=async(d,b)=>{if(needInput('x'))return;b.disabled=true;try{const r=await aiJ(`Đề IELTS Writing: ${promptRef()}. Mục tiêu band ${BAND}. Trả về CHỈ JSON mảng 8 phần tử {"word":"","ipa":"","pos":"","vi":"","example":"","example_vi":"","synonyms":[],"collocations":[]}: từ/collocation học thuật chuẩn IELTS Band ${BAND} hữu ích để viết đề này.`);let n=0;r.forEach(x=>{if(x&&x.word&&!hasW(x.word)){x.box=0;x.due=0;V.unshift(x);n++}});saveV();toast('✓ Đã thêm '+n+' từ vào sổ từ vựng');drawNav('write')}catch(e){toast('Lỗi: '+em(e).slice(0,80))}b.disabled=false};
 
 function pgWrite(){const t1=S.m=='1';if(!S.p.trim())W_EDIT=true;W_ITOP=null;
  $('#m').innerHTML=`
  <div class="wr-bar">
-  <div class="row gap" style="min-width:0"><span class="wr-badge">T${S.m}</span><div class="wr-meta"><div class="sub">WRITING TASK ${S.m} · PRACTICE</div><div class="tt" id="wrtt">${esc(S.p.trim()||'Chưa nhập đề bài — dán đề hoặc chọn ngẫu nhiên')}</div></div></div>
+  <div class="row gap" style="min-width:0"><span class="wr-badge">T${S.m}</span><div class="wr-meta"><div class="sub">WRITING TASK ${S.m} · PRACTICE</div><div class="tt" id="wrtt">${esc(S.p.trim()||(hasImg()?`Đề dạng ảnh (${IMGS.length} ảnh đính kèm)`:'Chưa nhập đề bài — dán chữ hoặc Ctrl+V ảnh đề'))}</div></div></div>
   <div class="row gap wrap">
    <div class="seg"><button data-a="wm" data-v="2" class="${!t1?'on':''}">Task 2</button><button data-a="wm" data-v="1" class="${t1?'on':''}">Task 1</button></div>
    <div class="timer" id="tmw"><span id="tm">40:00</span><button class="iconbtn" style="height:30px;min-width:30px;padding:0 6px" id="tmgo" data-a="tmt" title="Bắt đầu / tạm dừng">▶</button><button class="iconbtn" style="height:30px;min-width:30px;padding:0 6px" data-a="tmr" title="Đặt lại">↺</button></div>
@@ -1022,13 +1114,257 @@ function pgTemplates(){const L=TT(TG);if(TI>=L.length)TI=0;const t=L[TI];
  <div class="col"><div class="card pad"><div class="row between wrap"><h3 style="font-size:20px;margin:0">${esc(t.n)}</h3><div class="row gap wrap"><button class="btn sm" data-a="usetpl">✍️ Luyện theo mẫu này</button><button class="btn sm sec" data-a="cpall">📋 Copy cả bài</button></div></div><div class="mut sm mt">Nhận diện: ${esc(t.k)}</div><div class="kv mt"><b>💡 Chiến lược</b>${esc(t.s)}</div>
   ${t.t.map((x,j)=>`<div class="tplb big"><b class="h">${esc(x[0])}</b>${tplHL(x[1])}<div class="ac"><button class="btn sm sec" data-a="cpb" data-j="${j}">Copy</button></div></div>`).join('')}</div>
   ${TG==1?T1BANK:`<div class="card pad"><h3>Công thức P-E-E-L (mỗi thân bài)</h3><div class="grid g4" style="gap:8px"><div class="kv"><b>P · Point</b>Ý chính</div><div class="kv"><b>E · Explain</b>Giải thích</div><div class="kv"><b>E · Example</b>Ví dụ cụ thể</div><div class="kv"><b>L · Link</b>Nối lại đề</div></div><p class="mut sm" style="margin:0">Body ≈ 5 câu / 85–95 từ; mở bài 2 câu; kết bài 1–2 câu. Thay cả cụm trong [ ].</p></div>`}
-  <div class="card pad"><h3>🤖 AI điền template theo đề của bạn</h3><div class="row gap wrap"><input class="inp grow" id="tq" placeholder="Dán đề bài vào đây…" style="min-width:220px"><button class="btn" id="tb">Điền template</button></div><div class="out mt" id="to"></div></div></div></div>`;
- $('#tb').onclick=e=>{const q=$('#tq').value.trim();if(!q)return toast('Hãy dán đề bài.');aiOut(`Đề: "${q}"\nDùng dạng bài "${t.n}" (nếu đề thuộc dạng khác, nói rõ và dùng dạng đúng). Điền các ô [ ] của template sau thành bài hoàn chỉnh ${TG==1?'~170 từ':'~260 từ'} cho đề này, mỗi đoạn có nhãn. Sau đó giải thích ngắn tại sao chọn cách viết này.\nTemplate:\n`+t.t.map(x=>x[0]+': '+x[1]).join('\n'),$('#to'),e.target)}}
+  <div class="card pad"><h3>🤖 AI điền template chuẩn Band ${BAND} (${TG==1?'170–210':'270–310'} từ)</h3><div class="row gap wrap"><input class="inp grow" id="tq" placeholder="Dán đề bài dạng chữ vào đây (hoặc bấm Ctrl+V dán ảnh đề)…" style="min-width:220px"><button class="btn" id="tb">Điền template</button></div>
+   <div class="imgdrop" id="imgdrop"><div class="imgdrop-bar"><span>🖼️ Dán ảnh đề (<kbd>Ctrl+V</kbd>) hoặc kéo thả vào đây</span><label class="btn sec sm" style="padding:4px 10px">📁 Chọn ảnh<input type="file" id="tiimg" accept="image/*" multiple hidden></label></div><div id="wimbox">${imgGridHTML()}</div></div>
+   <div class="out mt" id="to"></div></div></div></div>`;
+ bindImgDrop('tiimg');
+ $('#tb').onclick=e=>{const q=$('#tq').value.trim();if(!q&&!hasImg())return toast('Hãy dán đề bài hoặc dán ảnh đề (Ctrl+V).');
+  const len=TG==1?'170–210 từ (tuyệt đối ≥ 150 từ)':'270–310 từ (tuyệt đối ≥ 250 từ)';
+  aiOut(`IELTS Writing Task ${TG}. Đề: ${q?`"${q}"`:'(xem đề/biểu đồ trong ảnh đính kèm)'}\nDùng dạng bài "${t.n}" (nếu đề thuộc dạng khác, nêu rõ và dùng đúng dạng chuẩn IELTS).\nYÊU CẦU BẮT BUỘC:\n1) Điền đầy đủ template sau thành một **BÀI HOÀN CHỈNH ĐẠT CHUẨN BAND ${BAND}** có độ dài **${len}**, chia đoạn rõ ràng, KHÔNG để lại dấu [...], KHÔNG viết rút gọn.\n2) Đảm bảo đáp ứng tiêu chí IELTS Band ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n3) Ghi dòng **[Số từ: ~XXX từ]** ở cuối bài.\n4) Sau bài mẫu, giải thích ngắn bài đã đáp ứng 4 tiêu chí IELTS (${TG==1?'TA':'TR'}, CC, LR, GRA) ở Band ${BAND} như thế nào.\nTemplate tham khảo:\n`+t.t.map(x=>x[0]+': '+x[1]).join('\n'),$('#to'),e.target)}}
 H.tg=d=>{TG=+d.v;TI=0;pgTemplates()};H.ti=d=>{TI=+d.i;pgTemplates()};
 H.cpb=(d,b)=>copyText(TT(TG)[TI].t[+d.j][1],()=>{b.textContent='✓';setTimeout(()=>b.textContent='Copy',1200)});
 H.cpall=()=>copyText(TT(TG)[TI].t.map(x=>x[0]+'\n'+x[1]).join('\n\n'),()=>toast('✓ Đã copy toàn bộ template'));
-H.usetpl=()=>{const t=TT(TG)[TI];archiveDraft();S={id:uid(),p:'',e:'',m:String(TG),t:TG==1?t.n:'',secs:0,mode:'guided',guide:true,tplIdx:TI,parts:null};IMG=null;W_EDIT=true;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write');toast('Đã mở phòng viết với khung “'+t.n+'”')};
+H.usetpl=()=>{const t=TT(TG)[TI];archiveDraft();S={id:uid(),p:'',e:'',m:String(TG),t:TG==1?t.n:'',secs:0,mode:'guided',guide:true,tplIdx:TI,parts:null};clearImgs();W_EDIT=true;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write');toast('Đã mở phòng viết với khung “'+t.n+'”')};
 ROUTES.templates=pgTemplates;
+
+
+/* ====================================================================
+   TÀI KHOẢN: ĐĂNG NHẬP, ĐĂNG KÝ, HỒ SƠ, ĐỔI MẬT KHẨU & ĐỒNG BỘ
+   ==================================================================== */
+const SUPA_URL=(window.__SUPABASE_URL__||'').trim().replace(/\/+$/,'');
+const SUPA_ANON_KEY=(window.__SUPABASE_ANON_KEY__||'').trim();
+
+const AVATARS=['🎓','🦊','🐱','🐼','🦁','🦉','🚀','🌟','📘','✍️','🎯','🔥'];
+const G_ICON=`<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+
+const hasSupa=()=>!!(SUPA_URL&&SUPA_ANON_KEY);
+let SB=null,USER=null,PROF=null,AUTH_TAB='login',SYNC_ST='idle',LAST_SYNC=null,SYNC_TM=null,SYNC_LOCK=false,RECOVERY=false,AUTH_READY=!hasSupa();
+
+function ensureSupaSDK(){
+ if(window.supabase&&window.supabase.createClient)return Promise.resolve(window.supabase);
+ return new Promise((res,rej)=>{
+  let el=document.getElementById('supa-sdk');
+  if(!el){el=document.createElement('script');el.id='supa-sdk';el.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';document.head.appendChild(el)}
+  const t=setTimeout(()=>rej(new Error('Không kết nối được máy chủ đăng nhập (kiểm tra mạng).')),12000);
+  el.addEventListener('load',()=>{clearTimeout(t);window.supabase?res(window.supabase):rej(new Error('Không thể khởi tạo đăng nhập.'))},{once:true});
+  el.addEventListener('error',()=>{clearTimeout(t);rej(new Error('Không tải được dịch vụ đăng nhập (kiểm tra kết nối mạng).'))},{once:true})})}
+
+async function getSB(){
+ if(!hasSupa())return null;
+ if(SB)return SB;
+ const sdk=await ensureSupaSDK();
+ SB=sdk.createClient(SUPA_URL,SUPA_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+ SB.auth.onAuthStateChange(async(ev,sess)=>{
+  const prev=USER&&USER.id;USER=sess&&sess.user||null;AUTH_READY=true;
+  if(ev=='PASSWORD_RECOVERY'){RECOVERY=true;updUserPill();nav('account');toast('🔐 Hãy đặt mật khẩu mới bên dưới');return}
+  if(USER&&USER.id!=prev){await loadCloudAndMerge(false);updUserPill();if((location.hash.replace(/^#\/?/,'').split('/')[0])=='account'&&!RECOVERY)nav('home');else route()}
+  else if(!USER){PROF=null;SYNC_ST='idle';updUserPill();route()}
+  else updUserPill()});
+ return SB}
+
+function updUserPill(){
+ const b=$('#upill');if(!b)return;
+ if(!USER){b.innerHTML=`<span class="av">👤</span><span class="un">Đăng nhập</span>`;b.title='Đăng nhập / Tạo tài khoản';return}
+ const av=(PROF&&PROF.avatar_emoji)||'🎓';
+ const nm1=(PROF&&PROF.full_name)||(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'Học viên';
+ const dotCls=SYNC_ST=='syncing'?'dot sync':SYNC_ST=='err'?'dot err':'dot';
+ const stTxt=SYNC_ST=='syncing'?'Đang đồng bộ…':SYNC_ST=='err'?'Lỗi đồng bộ':'Đã đồng bộ';
+ b.innerHTML=`<span class="av">${esc(av)}</span><span class="un">${esc(nm1)}</span><span class="${dotCls}" title="${stTxt}"></span>`;
+ b.title=nm1+' ('+(USER.email||'')+') · '+stTxt}
+
+/* ---- đồng bộ đám mây (smart merge) ---- */
+function mergeHist(a,b){const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(!x||!x.id)return;const p=m.get(x.id);if(!p||(x.ts||0)>(p.ts||0))m.set(x.id,x)});return[...m.values()].sort((x,y)=>(y.ts||0)-(x.ts||0))}
+function mergeVocab(a,b){const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(!x||!x.word)return;const k=String(x.word).toLowerCase();const p=m.get(k);if(!p||(x.box||0)>(p.box||0))m.set(k,{box:0,due:0,...x})});return[...m.values()]}
+function mergeActv(a,b){const out={...(a||{})};Object.entries(b||{}).forEach(([d,o])=>{const p=out[d]||{};out[d]={words:Math.max(p.words||0,o.words||0),essays:Math.max(p.essays||0,o.essays||0),vocab:Math.max(p.vocab||0,o.vocab||0),secs:Math.max(p.secs||0,o.secs||0)}});return out}
+
+async function loadCloudAndMerge(showToast){
+ if(!SB||!USER)return;
+ SYNC_ST='syncing';updUserPill();
+ try{
+  const [{data:pr,error:pe},{data:ud,error:ue}]=await Promise.all([
+   SB.from('profiles').select('*').eq('id',USER.id).maybeSingle(),
+   SB.from('user_data').select('*').eq('user_id',USER.id).maybeSingle()]);
+  if(pe&&!/does not exist/i.test(pe.message))throw pe;
+  if(ue)throw ue;
+  const defName=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'';
+  if(pr){PROF=pr;
+   if(pr.target_band){BAND=String(pr.target_band);store.set('band',BAND);if($('#gb'))$('#gb').value=BAND}
+   if(pr.daily_goal){GOAL=+pr.daily_goal||250;store.set('goal',GOAL)}}
+  else{PROF={id:USER.id,full_name:defName,avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL};
+   await SB.from('profiles').upsert(PROF)}
+  if(ud){
+   SYNC_LOCK=true;
+   HIST=mergeHist(HIST,ud.hist);store.set('hist',HIST);
+   V=mergeVocab(V,ud.vocab);store.set('vocab',V);
+   ACTV=mergeActv(ACTV,ud.activity);store.set('activity',ACTV);
+   TRANS={...(ud.trans||{}),...TRANS};store.set('trans',TRANS);
+   if(ud.draft&&!wordsN(S.e)&&wordsN(ud.draft.e)){S={...S,...ud.draft};store.set('draft',S)}
+   SYNC_LOCK=false}
+  await pushCloud(false);
+  LAST_SYNC=Date.now();SYNC_ST='ok';updTop();updUserPill();drawNav((location.hash.replace(/^#\/?/,'').split('/')[0])||'home');
+  if(showToast)toast('☁️ Đã đồng bộ dữ liệu thành công!')
+ }catch(e){
+  SYNC_LOCK=false;SYNC_ST='err';updUserPill();
+  if(showToast)toast('⚠️ Lỗi đồng bộ: '+String(e.message||e).slice(0,90))}}
+
+async function pushCloud(showToast){
+ if(!SB||!USER)return;
+ SYNC_ST='syncing';updUserPill();
+ try{
+  const {error}=await SB.from('user_data').upsert({user_id:USER.id,hist:HIST,vocab:V,activity:ACTV,trans:TRANS,draft:S,updated_at:new Date().toISOString()});
+  if(error)throw error;
+  LAST_SYNC=Date.now();SYNC_ST='ok';updUserPill();
+  if(showToast)toast('☁️ Đã đồng bộ lên tài khoản!')
+ }catch(e){
+  SYNC_ST='err';updUserPill();
+  if(showToast)toast('⚠️ Không đồng bộ được: '+String(e.message||e).slice(0,90))}}
+
+async function syncProfileToCloud(){
+ if(!SB||!USER)return;
+ const p={id:USER.id,full_name:(PROF&&PROF.full_name)||'',avatar_emoji:(PROF&&PROF.avatar_emoji)||'🎓',target_band:BAND,daily_goal:GOAL,updated_at:new Date().toISOString()};
+ PROF=p;try{await SB.from('profiles').upsert(p)}catch(e){}updUserPill()}
+
+function scheduleSync(){
+ if(!USER||!SB||SYNC_LOCK)return;
+ clearTimeout(SYNC_TM);
+ SYNC_TM=setTimeout(()=>pushCloud(false),2500)}
+
+async function initAuth(){
+ updUserPill();
+ if(!hasSupa()){AUTH_READY=true;route();return}
+ try{const sb=await getSB();if(!sb){AUTH_READY=true;route();return}
+  const {data}=await sb.auth.getSession();USER=data&&data.session&&data.session.user||null;AUTH_READY=true;
+  if(USER)await loadCloudAndMerge(false);
+  updUserPill();route()}
+ catch(e){AUTH_READY=true;updUserPill();route()}}
+
+/* ---- giao diện Tài khoản ---- */
+function pgAccount(){
+ if(!USER){
+  const dark=store.get('theme','light')=='dark';
+  $('#m').innerHTML=`<button class="iconbtn gate-thm" onclick="toggleTheme();pgAccount()" title="Đổi giao diện sáng/tối">${dark?'☀️':'🌙'}</button>
+  <div class="auth-wrap">
+   <div class="card pad" style="padding:26px 24px">
+    <div style="text-align:center;margin-bottom:14px"><div style="font-size:42px">🎓</div><h2 style="margin-top:4px">${AUTH_TAB=='signup'?'Tạo tài khoản mới':AUTH_TAB=='forgot'?'Khôi phục mật khẩu':'Đăng nhập'}</h2><div class="mut sm">Lưu trữ và đồng bộ bài viết, điểm band, sổ từ vựng của bạn</div></div>
+    <div class="tabs mb"><button data-a="authtab" data-v="login" class="${AUTH_TAB=='login'?'on':''}">Đăng nhập</button><button data-a="authtab" data-v="signup" class="${AUTH_TAB=='signup'?'on':''}">Đăng ký</button><button data-a="authtab" data-v="forgot" class="${AUTH_TAB=='forgot'?'on':''}">Quên MK</button></div>
+    ${AUTH_TAB!='forgot'?`<button class="gbtn" id="gbtn" data-a="glogin">${G_ICON} Tiếp tục với Google</button><div class="orline">hoặc dùng Email</div>`:''}
+    ${AUTH_TAB=='signup'?`<label class="l">Họ và tên</label><input class="inp" id="a_name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name">`:''}
+    <label class="l">Email</label><input class="inp" type="email" id="a_email" placeholder="you@example.com" autocomplete="email">
+    ${AUTH_TAB!='forgot'?`<label class="l">Mật khẩu</label><input class="inp" type="password" id="a_pass" placeholder="Nhập mật khẩu" autocomplete="${AUTH_TAB=='signup'?'new-password':'current-password'}">`:''}
+    ${AUTH_TAB=='signup'?`<label class="l">Nhập lại mật khẩu</label><input class="inp" type="password" id="a_pass2" placeholder="Nhập lại mật khẩu" autocomplete="new-password">`:''}
+    <div id="a_msg" class="sm mt"></div>
+    <button class="btn full mt" id="abtn" data-a="authsub">${AUTH_TAB=='signup'?'Tạo tài khoản':AUTH_TAB=='forgot'?'Gửi email đặt lại mật khẩu':'Đăng nhập'}</button>
+   </div>
+  </div>`;
+  ['#a_email','#a_pass','#a_pass2'].forEach(s=>{const el=$(s);if(el)el.onkeydown=e=>{if(e.key=='Enter')H.authsub()}});
+  return}
+
+ const av=(PROF&&PROF.avatar_emoji)||'🎓';
+ const fname=(PROF&&PROF.full_name)||(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'';
+ const stLabel=SYNC_ST=='syncing'?'⏳ Đang đồng bộ…':SYNC_ST=='err'?'⚠️ Lỗi đồng bộ (bấm Đồng bộ ngay để thử lại)':'☁️ Đã đồng bộ'+(LAST_SYNC?' lúc '+new Date(LAST_SYNC).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'');
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Hồ sơ cá nhân</h1><div class="mut">${esc(USER.email||'')} · ${stLabel}</div></div>
+  <div class="row gap wrap"><button class="btn sm sec" data-a="syncnow">☁️ Đồng bộ ngay</button><button class="btn sm" style="background:#6b7280;box-shadow:0 3px 0 #4b5563" data-a="logout">🚪 Đăng xuất</button></div></div>
+ ${RECOVERY?'<div class="card pad mb" style="border-color:var(--pr);background:var(--prl)"><b>🔐 Bạn vừa mở liên kết đặt lại mật khẩu.</b> Hãy nhập mật khẩu mới ở mục <b>Đổi mật khẩu</b> bên dưới.</div>':''}
+ <div class="grid g2" style="align-items:start">
+  <div class="card pad"><h3>👤 Thông tin hồ sơ</h3>
+   <label class="l">Ảnh đại diện</label>
+   <div class="avpick">${AVATARS.map(e=>`<button type="button" class="${e==av?'on':''}" data-a="pickav" data-v="${e}">${e}</button>`).join('')}</div>
+   <label class="l">Họ và tên</label><input class="inp" id="p_name" value="${esc(fname)}" placeholder="Tên hiển thị của bạn">
+   <label class="l">Email tài khoản</label><input class="inp" value="${esc(USER.email||'')}" disabled style="opacity:.7">
+   <div class="grid g2" style="gap:10px">
+    <div><label class="l">Band mục tiêu</label><select class="inp" id="p_band"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option></select></div>
+    <div><label class="l">Mục tiêu từ / ngày</label><input class="inp" type="number" id="p_goal" min="50" step="50" value="${GOAL}"></div>
+   </div>
+   <button class="btn mt2" id="psave" data-a="saveprof">💾 Lưu hồ sơ</button>
+  </div>
+  <div class="col">
+   <div class="card pad"><h3>🔐 Đổi mật khẩu</h3>
+    <label class="l">Mật khẩu mới</label><input class="inp" type="password" id="np1" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password">
+    <label class="l">Nhập lại mật khẩu mới</label><input class="inp" type="password" id="np2" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+    <div id="np_msg" class="sm mt"></div>
+    <button class="btn sec mt" id="npbtn" data-a="chpass">🔑 Cập nhật mật khẩu</button>
+   </div>
+   <div class="card pad"><h3>☁️ Đồng bộ tài khoản</h3>
+    <div class="mini"><div><b>${HIST.length}</b>bài viết</div><div><b>${V.length}</b>từ vựng</div></div>
+    <p class="mut sm" style="margin:0 0 10px">Bài viết, điểm chấm, sổ từ vựng và tiến độ tự động lưu theo tài khoản của bạn.</p>
+    <button class="btn sm sec" data-a="syncnow">☁️ Đồng bộ ngay</button>
+   </div>
+  </div>
+ </div>`;
+ $('#p_band').value=BAND}
+
+/* ---- handlers ---- */
+H.goacc=()=>nav('account');
+H.authtab=d=>{AUTH_TAB=d.v;pgAccount()};
+
+H.glogin=async(d,b)=>{
+ const m=$('#a_msg');
+ if(!hasSupa()){if(m)m.innerHTML='<span class="err">Hệ thống đăng nhập chưa được cấu hình Project URL &amp; Anon Key trong mã nguồn.</span>';return}
+ b&&(b.disabled=true);
+ try{const sb=await getSB();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}
+ catch(e){if(m)m.innerHTML='<span class="err">'+esc(e.message)+'</span>';b&&(b.disabled=false)}};
+
+H.authsub=async()=>{
+ const msg=$('#a_msg'),btn=$('#abtn'),email=($('#a_email').value||'').trim(),pass=($('#a_pass')?$('#a_pass').value:'');
+ if(!email||!email.includes('@')){msg.innerHTML='<span class="err">Vui lòng nhập email hợp lệ.</span>';return}
+ if(AUTH_TAB!='forgot'&&pass.length<6){msg.innerHTML='<span class="err">Mật khẩu cần tối thiểu 6 ký tự.</span>';return}
+ if(AUTH_TAB=='signup'&&pass!=($('#a_pass2').value||'')){msg.innerHTML='<span class="err">Mật khẩu nhập lại không khớp.</span>';return}
+ if(!hasSupa()){msg.innerHTML='<span class="err">Chưa điền SUPA_URL và SUPA_ANON_KEY trong mã nguồn.</span>';return}
+ btn.disabled=true;msg.innerHTML='<span class="mut">Đang xử lý…</span>';
+ try{
+  const sb=await getSB();
+  if(AUTH_TAB=='login'){
+   const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+   if(error)throw error;
+   USER=data.user;await loadCloudAndMerge(false);toast('✓ Đăng nhập thành công!');nav('home')}
+  else if(AUTH_TAB=='signup'){
+   const full_name=($('#a_name').value||'').trim()||email.split('@')[0];
+   const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name}}});
+   if(error)throw error;
+   if(data.session){USER=data.user;await loadCloudAndMerge(false);toast('🎉 Tạo tài khoản & đăng nhập thành công!');nav('home')}
+   else{msg.innerHTML='<span class="ok">✓ Đăng ký thành công! Kiểm tra hộp thư <b>'+esc(email)+'</b> để xác nhận tài khoản rồi đăng nhập.</span>'}}
+  else{
+   const opts=location.protocol=='file:'?{}:{redirectTo:location.origin+location.pathname};
+   const {error}=await sb.auth.resetPasswordForEmail(email,opts);
+   if(error)throw error;
+   msg.innerHTML='<span class="ok">✓ Đã gửi email đặt lại mật khẩu đến <b>'+esc(email)+'</b>.</span>'}
+ }catch(e){
+  const t=String(e.message||e);
+  const vi=/Invalid login/i.test(t)?'Sai email hoặc mật khẩu.':/Email not confirmed/i.test(t)?'Email chưa được xác nhận — hãy kiểm tra hộp thư.':/already registered/i.test(t)?'Email này đã được đăng ký.':t;
+  msg.innerHTML='<span class="err">'+esc(vi)+'</span>'}
+ btn.disabled=false};
+
+H.pickav=d=>{if(!PROF)PROF={id:USER.id};PROF.avatar_emoji=d.v;$$('.avpick button').forEach(b=>b.classList.toggle('on',b.dataset.v==d.v))};
+H.saveprof=async(d,b)=>{
+ b&&(b.disabled=true);
+ try{
+  const fn=$('#p_name').value.trim(),bd=$('#p_band').value,gl=Math.max(50,+$('#p_goal').value||250);
+  BAND=bd;GOAL=gl;store.set('band',BAND);store.set('goal',GOAL);if($('#gb'))$('#gb').value=BAND;
+  PROF={...(PROF||{}),id:USER.id,full_name:fn,avatar_emoji:(PROF&&PROF.avatar_emoji)||'🎓',target_band:BAND,daily_goal:GOAL};
+  const sb=await getSB();
+  const {error}=await sb.from('profiles').upsert({...PROF,updated_at:new Date().toISOString()});
+  if(error)throw error;
+  await sb.auth.updateUser({data:{full_name:fn}}).catch(()=>{});
+  updTop();updUserPill();toast('✓ Đã lưu hồ sơ cá nhân!')}
+ catch(e){toast('Lỗi lưu hồ sơ: '+String(e.message||e).slice(0,90))}
+ b&&(b.disabled=false)};
+
+H.chpass=async(d,b)=>{
+ const p1=$('#np1').value,p2=$('#np2').value,m=$('#np_msg');
+ if(p1.length<6){m.innerHTML='<span class="err">Mật khẩu mới cần tối thiểu 6 ký tự.</span>';return}
+ if(p1!=p2){m.innerHTML='<span class="err">Mật khẩu nhập lại không khớp.</span>';return}
+ b.disabled=true;m.innerHTML='<span class="mut">Đang cập nhật…</span>';
+ try{const sb=await getSB();const {error}=await sb.auth.updateUser({password:p1});if(error)throw error;
+  $('#np1').value='';$('#np2').value='';RECOVERY=false;m.innerHTML='<span class="ok">✓ Đã đổi mật khẩu thành công!</span>';toast('✓ Đã đổi mật khẩu')}
+ catch(e){m.innerHTML='<span class="err">'+esc(e.message||e)+'</span>'}
+ b.disabled=false};
+
+H.syncnow=()=>loadCloudAndMerge(true);
+H.logout=async()=>{if(!confirm('Đăng xuất khỏi tài khoản này?'))return;
+ try{const sb=await getSB();if(sb)await sb.auth.signOut()}catch(e){}
+ USER=null;PROF=null;SYNC_ST='idle';RECOVERY=false;updUserPill();toast('Đã đăng xuất');route()};
+
+ROUTES.account=pgAccount;
 
 
 /* ====================================================================
@@ -1087,52 +1423,6 @@ H.qn=()=>{QZ.i++;QZ.a=null;drawQuiz($('#vb'))};
 ROUTES.vocab=pgVocab;
 
 /* ====================================================================
-   VIDEO BÀI GIẢNG
-   ==================================================================== */
-const VFILES={};let VCUR=null,YTP=null,vtick=null;
-const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u.trim())?u.trim():null};
-const ytq=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
-const mmss=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const parseT=t=>{const p=String(t).trim().split(':').map(Number);if(p.some(isNaN))return 0;return p.reduce((a,b)=>a*60+b,0)};
-const SUGG=[['📝','Cấu trúc bài Task 2','IELTS Writing Task 2 essay structure band 7'],['📈','Line graph Task 1','IELTS Writing Task 1 line graph band 8 lesson'],['📊','Bar chart & Pie chart','IELTS Writing Task 1 bar chart pie chart lesson'],['🗺️','Map & Process','IELTS Writing Task 1 map process diagram lesson'],['✉️','Thư General Training','IELTS General Training letter writing formal informal'],['🔁','Paraphrase mở bài','IELTS paraphrase introduction writing task 2'],['🔗','Từ nối & Coherence','IELTS coherence cohesion linking words writing'],['📚','Từ vựng band 7+','IELTS writing vocabulary band 7 topic collocations'],['✅','Sửa bài mẫu','IELTS writing task 2 essay correction feedback band 6.5'],['🇻🇳','Học bằng tiếng Việt','hướng dẫn viết IELTS Writing Task 2 tiếng Việt']];
-const CHAN=['IELTS Liz','IELTS Simon','E2 IELTS','IELTS Advantage','IELTS Ielts Fighter','DOL English'];
-function pgVideo(){
- $('#m').innerHTML=`<div class="page-h"><div><h1>Video bài giảng</h1><div class="mut">Dán link YouTube hoặc mở video trên máy · ghi chú theo từng phút · lưu từ mới vào sổ</div></div></div>
- <div class="vid"><div class="col"><div class="player" id="pl"><div style="text-align:center;padding:20px"><div style="font-size:48px">🎬</div>Chọn hoặc thêm video để bắt đầu học</div></div><div id="vinfo"></div></div>
- <div class="col"><div class="card pad"><h3>➕ Thêm video</h3><input class="inp" id="vu" placeholder="Dán link YouTube (youtube.com/watch?v=…)"><input class="inp mt" id="vtt" placeholder="Tên bài (không bắt buộc)"><div class="row gap wrap mt"><button class="btn sm" id="vadd">Thêm link</button><label class="btn sm sec">📁 Mở video trên máy<input type="file" id="vf2" accept="video/*,audio/*" hidden></label></div></div>
- <div class="card pad"><h3>📚 Thư viện của bạn (${VIDS.length})</h3><div id="vlib"></div></div></div></div>
- <h3 class="mt2 mb">🔎 Gợi ý chủ đề cần học — mở kết quả trên YouTube</h3><div class="grid cards">${SUGG.map(s=>`<a class="card kw" href="${ytq(s[2])}" target="_blank" rel="noopener"><span class="e">${s[0]}</span><div><b>${s[1]}</b><div class="mut sm">Tìm trên YouTube ↗</div></div></a>`).join('')}</div>
- <div class="card pad mt2"><h3>📺 Kênh được nhiều người học IELTS theo dõi</h3><div class="chips">${CHAN.map(c=>`<a href="${ytq(c+' writing')}" target="_blank" rel="noopener" class="pill" style="text-decoration:none;color:inherit">${c} ↗</a>`).join('')}</div><p class="mut sm" style="margin:10px 0 0">Mẹo: xem 1 video → dừng ở mỗi ý hay → bấm “Ghi chú tại thời điểm này” → áp dụng ngay vào bài viết ở Phòng viết.</p></div>`;
- $('#vadd').onclick=()=>{const u=$('#vu').value.trim(),id=ytId(u);if(!id)return toast('Link YouTube chưa hợp lệ.');if(VIDS.find(v=>v.yt==id)){toast('Video đã có trong thư viện');return playVid(VIDS.find(v=>v.yt==id).id)}
-  const v={id:uid(),type:'yt',yt:id,title:$('#vtt').value.trim()||'Video YouTube '+id,notes:[],done:false};VIDS.unshift(v);saveVid();$('#vu').value='';$('#vtt').value='';drawVLib();playVid(v.id)};
- $('#vf2').onchange=e=>{const f=e.target.files[0];if(!f)return;const v=VIDS.find(x=>x.type=='file'&&x.name==f.name&&x.size==f.size)||{id:uid(),type:'file',name:f.name,size:f.size,title:f.name.replace(/\.[^.]+$/,''),notes:[],done:false};if(!VIDS.includes(v)){VIDS.unshift(v);saveVid()}VFILES[v.id]=URL.createObjectURL(f);drawVLib();playVid(v.id)};
- CLEAN=()=>{clearInterval(vtick);YTP=null;VCUR=null};
- drawVLib();if(VIDS.length)playVid(VCUR||VIDS[0].id)}
-function drawVLib(){const el=$('#vlib');if(!el)return;el.innerHTML=VIDS.length?VIDS.map(v=>`<div class="vl ${v.id==VCUR?'on':''}" data-a="vplay" data-id="${v.id}"><div class="th" style="${v.type=='yt'?`background-image:url(https://i.ytimg.com/vi/${v.yt}/default.jpg)`:'display:grid;place-items:center;font-size:22px'}">${v.type=='yt'?'':'🎞️'}</div><div class="grow" style="min-width:0"><div class="b sm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(v.title)}</div><div class="mut sm">${v.notes.length} ghi chú ${v.done?'· ✓ đã xem':''}</div></div></div>`).join(''):'<p class="mut sm">Chưa có video. Dán link YouTube hoặc mở file video trên máy.</p>'}
-H.vplay=d=>playVid(d.id);
-function loadYT(cb){if(window.YT&&YT.Player)return cb();window._ytcb=false;window.onYouTubeIframeAPIReady=()=>cb();if(!document.getElementById('ytapi')){const s=document.createElement('script');s.id='ytapi';s.src='https://www.youtube.com/iframe_api';s.onerror=()=>cb(true);document.head.appendChild(s)}}
-function playVid(id){const v=VIDS.find(x=>x.id==id);if(!v)return;VCUR=id;YTP=null;clearInterval(vtick);drawVLib();const pl=$('#pl');
- if(v.type=='yt'){pl.innerHTML='<div id="ytbox"></div>';let ok=false;const fallback=()=>{if(ok||VCUR!=id)return;ok=true;pl.innerHTML=`<iframe src="https://www.youtube.com/embed/${v.yt}?rel=0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`};
-  loadYT(err=>{if(err)return fallback();if(VCUR!=id)return;try{YTP=new YT.Player('ytbox',{videoId:v.yt,width:'100%',height:'100%',playerVars:{rel:0,modestbranding:1},events:{onReady:()=>{ok=true},onError:()=>{}}})}catch(e){fallback()}});setTimeout(()=>{if(!ok&&!YTP)fallback()},4500)}
- else{if(VFILES[id])pl.innerHTML=`<video id="lv" controls src="${VFILES[id]}"></video>`;else pl.innerHTML=`<div style="text-align:center;padding:20px"><div style="font-size:42px">🎞️</div><p>File “${esc(v.name)}” cần được mở lại sau khi tải lại trang.</p><label class="btn">📁 Chọn lại file<input type="file" accept="video/*,audio/*" hidden onchange="relink('${id}',this)"></label></div>`}
- drawVInfo();vtick=setInterval(()=>{const t=$('#vnt');if(t&&document.activeElement!=t){const c=curTime();if(c!=null)t.value=mmss(c)}},1000)}
-window.relink=(id,inp)=>{const f=inp.files[0];if(f){VFILES[id]=URL.createObjectURL(f);playVid(id)}};
-function curTime(){try{if(YTP&&YTP.getCurrentTime)return YTP.getCurrentTime()}catch(e){}const l=$('#lv');return l?l.currentTime:null}
-function drawVInfo(){const v=VIDS.find(x=>x.id==VCUR),el=$('#vinfo');if(!v||!el)return;
- el.innerHTML=`<div class="card pad"><div class="row between wrap"><h3 style="margin:0">${esc(v.title)}</h3><div class="row gap wrap">${v.type=='yt'?`<a class="btn sm sec" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${v.yt}">Mở trên YouTube ↗</a>`:''}<button class="btn sm ${v.done?'ok':'sec'}" data-a="vdone">${v.done?'✓ Đã xem':'Đánh dấu đã xem'}</button><button class="btn sm sec" data-a="vrm">🗑</button></div></div>
- ${v.type=='yt'?'<p class="mut sm" style="margin:8px 0 0">Nếu video báo lỗi 153 / không phát: hãy mở trang này qua máy chủ web, hoặc bấm “Mở trên YouTube”.</p>':''}</div>
- <div class="card pad"><h3>📝 Ghi chú theo thời gian</h3><div class="row gap wrap"><input class="inp" id="vnt" style="width:90px" value="0:00" title="Thời điểm (phút:giây)"><input class="inp grow" id="vnx" placeholder="Ý hay / cấu trúc / từ vựng cần nhớ…" style="min-width:160px"><button class="btn sm" data-a="vnadd">＋ Ghi chú</button></div>
- <div id="vnotes" class="mt">${v.notes.length?[...v.notes].sort((a,b)=>a.t-b.t).map(n=>`<div class="note"><button class="ts" data-a="vseek" data-t="${n.t}">▶ ${mmss(n.t)}</button><div class="grow">${esc(n.x)}</div><button class="iconbtn" style="height:26px" data-a="vnrm" data-k="${n.k}">✕</button></div>`).join(''):'<p class="mut sm">Chưa có ghi chú. Tạm dừng video và ghi lại ý hay nhé.</p>'}</div></div>
- <div class="card pad"><h3>🔤 Lưu từ mới vào sổ</h3><div class="row gap wrap"><input class="inp" id="vww" placeholder="Từ / cụm" style="flex:1;min-width:120px"><input class="inp" id="vwm" placeholder="Nghĩa" style="flex:1;min-width:120px"><button class="btn sm" data-a="vwadd">＋ Lưu</button></div></div>`}
-H.vnadd=()=>{const v=VIDS.find(x=>x.id==VCUR),x=$('#vnx').value.trim();if(!x)return toast('Nhập nội dung ghi chú.');v.notes.push({k:uid(),t:parseT($('#vnt').value),x});saveVid();$('#vnx').value='';drawVInfo();drawVLib()};
-H.vnrm=d=>{const v=VIDS.find(x=>x.id==VCUR);v.notes=v.notes.filter(n=>n.k!=d.k);saveVid();drawVInfo();drawVLib()};
-H.vseek=d=>{const t=+d.t;try{if(YTP&&YTP.seekTo){YTP.seekTo(t,true);YTP.playVideo();return}}catch(e){}const l=$('#lv');if(l){l.currentTime=t;l.play()}else toast('Hãy bấm “Mở trên YouTube” rồi chuyển đến '+mmss(t))};
-H.vdone=()=>{const v=VIDS.find(x=>x.id==VCUR);v.done=!v.done;saveVid();if(v.done)act('videos',1);drawVInfo();drawVLib()};
-H.vrm=()=>{if(!confirm('Xóa video khỏi thư viện (kèm ghi chú)?'))return;VIDS=VIDS.filter(x=>x.id!=VCUR);saveVid();VCUR=null;pgVideo()};
-H.vwadd=()=>{const w=$('#vww').value.trim(),m=$('#vwm').value.trim();if(!w||!m)return toast('Nhập cả từ và nghĩa.');if(hasW(w))return toast('Từ này đã có trong sổ.');V.unshift({word:w,pos:'',ipa:'',vi:m,example:'',example_vi:'',synonyms:[],collocations:[],box:0,due:0});saveV();$('#vww').value='';$('#vwm').value='';toast('✓ Đã lưu "'+w+'" vào sổ từ vựng');drawNav('video')};
-ROUTES.video=pgVideo;
-
-/* ====================================================================
    LỊCH SỬ & TIẾN BỘ
    ==================================================================== */
 let HF='all';
@@ -1144,23 +1434,23 @@ function pgHistory(){const sc=HIST.filter(h=>h.scores&&h.scores.overall),words=H
  <div class="card pad"><h3>Bài viết</h3>${L.length?L.map(h=>`<div class="li"><span class="score ${bandCls(h.scores&&h.scores.overall)}">${h.scores&&h.scores.overall?h.scores.overall.toFixed(1):'–'}</span><div class="tx" style="cursor:pointer" data-a="hview" data-id="${h.id}"><div>${esc(h.prompt||'(đề dạng ảnh)')}</div><span class="mut sm">${fmtDate(h.ts)} · Task ${h.task}${h.type?' · '+esc(h.type.split(' (')[0]):''} · ${h.words} từ</span></div><button class="iconbtn" data-a="hopen" data-id="${h.id}" title="Mở lại">↻</button><button class="iconbtn" data-a="hdel" data-id="${h.id}" title="Xóa">🗑</button></div>`).join(''):empty('📭','Chưa có bài viết','Hãy viết bài đầu tiên của bạn!','<a class="btn" href="#/write">✍️ Viết ngay</a>')}</div>`}
 H.hf=d=>{HF=d.v;pgHistory()};
 H.hview=d=>{const h=HIST.find(x=>x.id==d.id);if(!h)return;const s=h.scores;modal(`<div class="row between"><h3 style="margin:0">Bài viết · Task ${h.task} · ${fmtDate(h.ts)}</h3><button class="iconbtn" data-a="close">✕</button></div><div class="kv mt"><b>Đề bài</b>${esc(h.prompt||'')}</div>${s?`<div class="scores">${scTile('Task',s.tr)}${scTile('Coherence',s.cc)}${scTile('Lexical',s.lr)}${scTile('Grammar',s.gra)}${scTile('TỔNG',s.overall,'tot')}</div>`:''}<h4 class="mt">Bài làm (${h.words} từ)</h4><div class="card pad" style="white-space:pre-wrap;font-size:16px;line-height:1.75">${esc(h.essay)}</div>${h.feedback?`<h4 class="mt2">Nhận xét của AI</h4><div class="out">${md(h.feedback)}</div>`:''}<div class="row gap mt2"><button class="btn" data-a="hopen" data-id="${h.id}">↻ Mở lại để sửa</button></div>`)};
-H.hopen=d=>{const h=HIST.find(x=>x.id==d.id);if(!h)return;closeModal();archiveDraft();const p=h.prompt=='(đề dạng ảnh)'?'':h.prompt;S={id:h.id,p,e:h.essay,m:h.task,t:h.type||'',secs:h.secs||0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx:detectTplIdx(p,h.task,h.type),parts:null};syncEssayToParts();IMG=null;W_EDIT=!p.trim();W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write')};
+H.hopen=d=>{const h=HIST.find(x=>x.id==d.id);if(!h)return;closeModal();archiveDraft();const p=h.prompt=='(đề dạng ảnh)'?'':h.prompt;S={id:h.id,p,e:h.essay,m:h.task,t:h.type||'',secs:h.secs||0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx:detectTplIdx(p,h.task,h.type),parts:null};syncEssayToParts();clearImgs();W_EDIT=!p.trim();W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write')};
 H.hdel=d=>{if(!confirm('Xóa bài viết này?'))return;HIST=HIST.filter(x=>x.id!=d.id);saveH();pgHistory()};
 ROUTES.history=pgHistory;
 
 /* ====================================================================
    CÀI ĐẶT & AI
    ==================================================================== */
-const KEYS=['cfg2','hist','vocab','videos','trans','activity','draft','band','goal','theme'];
+const KEYS=['cfg2','hist','vocab','trans','activity','draft','band','goal','theme'];
 function pgSettings(){const c=cf(),ks=c.keys,ids=Object.keys(PV);
  $('#m').innerHTML=`<div class="page-h"><div><h1>Cài đặt & AI</h1><div class="mut">Key chỉ được lưu trong trình duyệt của bạn.</div></div></div>
  <div class="grid g2" style="align-items:start"><div class="col">
   <div class="card pad"><h3>🎯 Mục tiêu học tập</h3><label class="l">Band mục tiêu</label><select class="inp" id="sb"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option></select><label class="l">Mục tiêu số từ mỗi ngày</label><input class="inp" type="number" id="sg" min="50" step="50" value="${GOAL}"></div>
   <div class="card pad"><h3>🤖 AI chính</h3><select id="sp" class="inp"><option value="claude">Claude (chỉ có khi mở trên claude.ai)</option>${ids.map(i=>`<option value="${i}">${PV[i].n}</option>`).join('')}</select><p class="mut sm" style="margin:8px 0 0">Khi AI chính lỗi / hết lượt / quá tải, web tự thử lần lượt các AI còn lại đã có key. Ảnh đề chỉ Claude và Gemini đọc được.</p></div>
-  <div class="card pad"><h3>💾 Sao lưu dữ liệu</h3><p class="mut sm" style="margin:0 0 10px">Xuất toàn bộ bài viết, từ vựng, video, tiến độ ra file để chuyển sang máy khác.</p><div class="row gap wrap"><button class="btn sec sm" data-a="bk">⬇ Xuất file sao lưu</button><label class="btn sec sm">⬆ Nhập sao lưu<input type="file" accept=".json" hidden id="bki"></label><button class="btn sm" style="background:#6b7280;box-shadow:0 3px 0 #4b5563" data-a="reset">Xóa mọi dữ liệu</button></div></div></div>
+  <div class="card pad"><h3>💾 Sao lưu dữ liệu</h3><p class="mut sm" style="margin:0 0 10px">Xuất toàn bộ bài viết, từ vựng, tiến độ ra file để chuyển sang máy khác.</p><div class="row gap wrap"><button class="btn sec sm" data-a="bk">⬇ Xuất file sao lưu</button><label class="btn sec sm">⬆ Nhập sao lưu<input type="file" accept=".json" hidden id="bki"></label><button class="btn sm" style="background:#6b7280;box-shadow:0 3px 0 #4b5563" data-a="reset">Xóa mọi dữ liệu</button></div></div></div>
  <div class="col">${ids.map(i=>`<div class="card pad"><h3>${PV[i].n}</h3><input type="password" autocomplete="off" class="inp" id="k_${i}" placeholder="API key" value="${esc((ks[i]||{}).key||'')}"><input type="text" class="inp mt" id="m_${i}" value="${esc(mdl(i,ks[i]||{}))}"><div class="mut sm mt">Lấy key miễn phí: <a href="${PV[i].link}" target="_blank" rel="noopener">${PV[i].link.replace('https://','')}</a> · tên model sửa được nếu hãng đổi tên.</div><div class="row gap mt"><button class="btn sm sec" id="t_${i}">Lưu & thử</button></div><div class="out sm mt" id="o_${i}"></div></div>`).join('')}
   <div class="card pad"><h3>⚠️ Lưu ý</h3><p class="mut sm" style="margin:0">Gemini và Groq chỉ gọi được khi bạn <b>tải file HTML về và mở trên máy</b> (trang claude.ai chặn gọi ra ngoài).</p></div></div></div>`;
- $('#sb').value=BAND;$('#sb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);$('#gb').value=BAND;updTop()};$('#sg').onchange=e=>{GOAL=Math.max(50,+e.target.value||250);store.set('goal',GOAL);updTop()};
+ $('#sb').value=BAND;$('#sb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);$('#gb').value=BAND;updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};$('#sg').onchange=e=>{GOAL=Math.max(50,+e.target.value||250);store.set('goal',GOAL);updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};
  const save=()=>{const keys={};ids.forEach(i=>{const k=$('#k_'+i).value.trim();if(k)keys[i]={key:k,model:$('#m_'+i).value.trim()||PV[i].m}});store.set('cfg2',{main:$('#sp').value,keys})};
  $('#sp').value=c.main||'claude';$('#sp').onchange=save;
  ids.forEach(i=>{$('#t_'+i).onclick=async()=>{save();const o=$('#o_'+i);if(!cf().keys[i]){o.textContent='Nhập key trước.';return}o.textContent='Đang thử…';try{const t=await run1(i,'Trả lời đúng 1 câu: xin chào!',0);o.innerHTML='<span class="ok">✓ OK: '+esc(t.slice(0,80))+'</span>'}catch(e){o.innerHTML='<span class="err">'+esc(em(e))+'</span>'}}});
@@ -1173,9 +1463,10 @@ ROUTES.settings=pgSettings;
    KHỞI ĐỘNG
    ==================================================================== */
 $('#logo').innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
-applyTheme();$('#gb').value=BAND;$('#gb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);updTop()};
+applyTheme();$('#gb').value=BAND;$('#gb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud();const rk=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';if(rk=='write'||rk=='templates'||rk=='home')route()};
 window.addEventListener('beforeunload',()=>{try{saveS()}catch(e){}});
 route();
+if(typeof initAuth=='function')initAuth();
 
 
 </script>
