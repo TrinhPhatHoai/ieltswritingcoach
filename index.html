@@ -369,17 +369,31 @@ let sample=null;try{typeof claude!='undefined'&&claude.use('sample').then(s=>{sa
 <script>
 /* ====== DỮ LIỆU + AI (giữ nguyên từ bản cũ) ====== */
 
-const SYS=`Bạn là giám khảo IELTS Writing chính thức (British Council / IDP) có nhiều năm kinh nghiệm giảng dạy học sinh Việt Nam.
+const RUBRIC_T1=`BẢNG TIÊU CHÍ CHẤM IELTS WRITING TASK 1 CHUẨN QUỐC TẾ (mỗi tiêu chí 25%):
+- Band 9.0: TA đáp ứng trọn vẹn mọi yêu cầu, key features đầy đủ/chính xác/có chiều sâu, không thừa/sai lệch; CC mạch lạc tự nhiên như người bản xứ, chia đoạn hoàn hảo, liên kết mượt không gượng; LR vốn từ rộng/linh hoạt/chính xác tuyệt đối, kiểm soát sắc thái học thuật & collocations, chỉ sơ suất cực nhỏ; GRA đa dạng câu phức tự nhiên chính xác hoàn toàn, dấu câu chuẩn, hầu như không lỗi.
+- Band 8.0: TA bao quát đầy đủ yêu cầu, nêu bật & minh họa rõ các đặc điểm chính bằng số liệu chính xác phù hợp; CC sắp xếp logic, tiến trình rõ, chia đoạn hợp lý, kiểm soát tốt liên kết & đoạn; LR vốn từ phong phú/linh hoạt/chính xác, có từ ít phổ biến & collocations tự nhiên, rất hiếm lỗi chọn từ/chính tả; GRA vận dụng linh hoạt nhiều cấu trúc phức tạp, phần lớn câu hoàn toàn không lỗi, lỗi ngữ pháp/dấu câu rất hiếm và không mang tính hệ thống.
+- Band 7.0: TA bao quát tốt yêu cầu, có Overview rõ ràng nêu bật xu hướng/đặc điểm chính, trình bày & làm nổi bật số liệu hợp lý dù đôi chỗ có thể mở rộng thêm; CC sắp xếp logic, tiến trình rõ từ đầu đến cuối, chia đoạn tốt, dùng đa dạng từ nối nhưng đôi lúc hơi lạm dụng hoặc thiếu tự nhiên; LR đủ rộng diễn đạt linh hoạt/chính xác, dùng từ học thuật ít phổ biến & nhận thức collocations, thỉnh thoảng mắc lỗi chọn từ/chính tả nhỏ; GRA đa dạng cấu trúc câu phức, thường xuyên tạo câu hoàn toàn không lỗi, kiểm soát tốt ngữ pháp/dấu câu dù còn vài lỗi nhỏ.
+- Band 6.0: TA giải quyết được yêu cầu chính, có Overview nhưng đôi lúc thiếu số liệu minh họa hoặc đưa chi tiết chưa thật liên quan/chính xác; CC mạch lạc tổng thể, dùng từ nối hiệu quả nhưng liên kết giữa các câu đôi lúc máy móc, chia đoạn chưa phải lúc nào cũng logic; LR đủ dùng để mô tả, cố dùng từ ít phổ biến nhưng đôi lúc chưa chính xác, có thể mắc lỗi chính tả/cấu tạo từ nhưng không gây khó hiểu; GRA kết hợp câu đơn & câu phức, mắc một số lỗi ngữ pháp/dấu câu nhưng hiếm khi cản trở truyền đạt.
+- Band 5.0: TA chỉ giải quyết một phần yêu cầu, thường thiếu Overview rõ ràng hoặc liệt kê số liệu máy móc không so sánh, thiếu chi tiết quan trọng; CC có tổ chức nhưng thiếu tiến triển rõ ràng, lạm dụng/dùng sai từ nối, thiếu quy chiếu dẫn đến lặp từ, chia đoạn chưa hợp lý; LR hạn chế ở mức tối thiểu, lặp từ nhiều, lỗi chính tả/word formation đáng kể gây khó khăn cho người đọc; GRA phạm vi cấu trúc hạn chế, cố viết câu phức nhưng thường sai hơn câu đơn, lỗi ngữ pháp/dấu câu thường xuyên gây khó hiểu nhẹ.`;
+
+const RUBRIC_T2=`BẢNG TIÊU CHÍ CHẤM IELTS WRITING TASK 2 CHUẨN QUỐC TẾ (mỗi tiêu chí 25%):
+- Band 9.0: TR trả lời trọn vẹn mọi khía cạnh của đề, quan điểm sắc bén nhất quán từ đầu đến cuối, luận điểm triển khai sâu sắc thuyết phục & ví dụ chuẩn xác; CC bố cục chặt chẽ tự nhiên, chia đoạn hoàn hảo (mỗi đoạn 1 ý chính rõ), liên kết câu/đoạn mượt không lộ dấu vết gượng ép; LR vốn từ rộng/tinh tế/chính xác hoàn toàn, collocations & từ học thuật tự nhiên, lỗi chính tả/dùng từ gần như bằng không; GRA đa dạng cấu trúc phức tạp linh hoạt/chính xác tuyệt đối, dấu câu chuẩn như văn bản xuất bản.
+- Band 8.0: TR giải quyết đầy đủ mọi phần của đề, đưa quan điểm rõ ràng có chiều sâu, luận điểm chính mở rộng & chứng minh tốt (đôi chỗ rất nhỏ có thể khái quát hơn); CC sắp xếp logic mạch lạc, chia đoạn hợp lý rõ ràng, sử dụng hiệu quả mọi phương tiện liên kết & quy chiếu; LR phong phú, diễn đạt tự nhiên chính xác, có từ ít phổ biến & collocations tốt, rất hiếm lỗi chọn từ/chính tả; GRA vận dụng linh hoạt nhiều cấu trúc phức tạp, đại đa số câu không mắc lỗi, lỗi ngữ pháp/dấu câu rất hiếm.
+- Band 7.0: TR trả lời đầy đủ các phần của đề, thể hiện quan điểm xuyên suốt bài viết, luận điểm chính rõ & phát triển hợp lý dù đôi lúc hơi khái quát; CC tổ chức logic có phát triển mạch lạc xuyên suốt, mỗi đoạn có chủ đề trung tâm rõ, dùng đa dạng từ nối nhưng đôi lúc hơi thừa hoặc máy móc; LR đủ rộng để bàn luận linh hoạt, dùng từ học thuật ít phổ biến & có ý thức văn phong/collocations, thỉnh thoảng mắc lỗi chọn từ/chính tả nhỏ; GRA đa dạng câu phức, thường xuyên viết được câu hoàn toàn chuẩn xác, kiểm soát tốt ngữ pháp/dấu câu dù còn vài lỗi nhỏ.
+- Band 6.0: TR giải quyết các phần của đề dù một số khía cạnh được phân tích kỹ hơn phần còn lại, có quan điểm rõ nhưng kết luận đôi lúc lặp lại hoặc chưa sắc nét, ý có triển khai nhưng chưa sâu; CC sắp xếp ý mạch lạc tổng thể, dùng từ nối khá hiệu quả nhưng liên kết nội bộ trong đoạn đôi khi còn gượng, chia đoạn có nhưng chưa phải lúc nào cũng logic; LR phù hợp chủ đề, cố dùng từ ít phổ biến nhưng đôi lúc chưa chính xác, có lỗi chính tả/cấu tạo từ nhưng người đọc vẫn hiểu rõ ý; GRA kết hợp câu đơn & câu phức, mắc lỗi ngữ pháp/dấu câu ở mức độ nhất định nhưng hiếm khi gây khó hiểu.
+- Band 5.0: TR chỉ giải quyết một cách chưa trọn vẹn, quan điểm đôi lúc chưa rõ hoặc thiếu nhất quán, luận điểm phát triển hạn chế, thiếu ví dụ minh họa hoặc lạc đề nhẹ; CC thiếu tính tiến triển rõ ràng, lạm dụng/dùng sai từ nối cơ bản, lặp từ do thiếu quy chiếu, chia đoạn thiếu hoặc không hợp lý; LR hạn chế ở mức tối thiểu, lặp từ nhiều, lỗi chính tả & word formation thường xuyên gây chút khó khăn cho người đọc; GRA chỉ dùng cấu trúc đơn giản, cố viết câu phức nhưng thường mắc lỗi, lỗi ngữ pháp/dấu câu thường xuyên gây khó hiểu nhẹ.`;
+
+const SYS=`Bạn là giám khảo IELTS Writing chuẩn quốc tế (British Council / IDP) giảng dạy cho học sinh Việt Nam.
 NGUYÊN TẮC BẮT BUỘC:
-1. Bám sát 4 tiêu chí chấm điểm IELTS chính thức (Band Descriptors):
-   - Task Achievement (Task 1) / Task Response (Task 2)
-   - Coherence & Cohesion (CC)
-   - Lexical Resource (LR)
-   - Grammatical Range & Accuracy (GRA)
+1. Cơ chế & trọng số chuẩn quốc tế: Task 1 chiếm 1/3 (33.3%), Task 2 chiếm 2/3 (66.7%). Mỗi bài chấm độc lập theo 4 tiêu chí trọng số bằng nhau (25% mỗi tiêu chí):
+   - Task Achievement (Task 1) / Task Response (Task 2) — 25%
+   - Coherence & Cohesion (CC) — 25%
+   - Lexical Resource (LR) — 25%
+   - Grammatical Range & Accuracy (GRA) — 25%
 2. Quy chuẩn độ dài IELTS (KHÔNG ĐƯỢC VIẾT THIẾU CHỮ):
-   - Task 1: TỐI THIỂU 150 từ. Khi viết bài mẫu / điền template / viết lại bài, BẮT BUỘC viết bài HOÀN CHỈNH dài 170–210 từ (4 đoạn rõ ràng: Introduction, Overview, Body 1, Body 2; Academic tuyệt đối KHÔNG nêu ý kiến cá nhân và BẮT BUỘC có Overview; thư GT phải trả lời đủ cả 3 gạch đầu dòng đúng sắc thái).
-   - Task 2: TỐI THIỂU 250 từ. Khi viết bài mẫu / điền template / viết lại bài, BẮT BUỘC viết bài HOÀN CHỈNH dài 270–310 từ (4 đoạn rõ ràng: Introduction, Body 1, Body 2, Conclusion; mỗi thân bài phát triển sâu theo P-E-E-L có giải thích & ví dụ cụ thể; KHÔNG để lại dấu ngoặc [...] hay viết rút gọn).
-3. Chấm điểm trung thực như giám khảo thật (KHÔNG nới tay, KHÔNG chấm cao ảo). Overall = trung bình cộng 4 tiêu chí làm tròn về bội 0.5 gần nhất (.25 → .5; .75 → làm tròn lên).
+   - Task 1: TỐI THIỂU 150 từ. Khi viết bài mẫu / điền template / viết lại bài, BẮT BUỘC viết bài HOÀN CHỈNH dài 170–210 từ (4 đoạn rõ ràng: Introduction, Overview, Body 1, Body 2; Academic TUYỆT ĐỐI không nêu ý kiến cá nhân và BẮT BUỘC có Overview; thư GT phải trả lời đủ 3 gạch đầu dòng đúng sắc thái).
+   - Task 2: TỐI THIỂU 250 từ. Khi viết bài mẫu / điền template / viết lại bài, BẮT BUỘC viết bài HOÀN CHỈNH dài 270–310 từ (4 đoạn rõ ràng: Introduction, Body 1, Body 2, Conclusion; mỗi thân bài phát triển sâu theo P-E-E-L có giải thích & ví dụ cụ thể; KHÔNG để lại dấu [...] hay viết rút gọn).
+3. Chấm điểm trung thực đúng chuẩn giám khảo thật (KHÔNG nới tay, KHÔNG chấm cao ảo). Overall bài = trung bình cộng 4 tiêu chí làm tròn về bội 0.5 gần nhất (.25 → .5; .75 → làm tròn lên).
 4. Giải thích bằng tiếng Việt ngắn gọn, rõ ràng; bài mẫu, ví dụ và câu sửa bằng tiếng Anh chuẩn học thuật. Dùng ## cho tiêu đề, **đậm** cho ý quan trọng, '- ' cho gạch đầu dòng.\n`;
 const BAND_SPEC={
  '6.0':'TR/TA: trả lời đủ các phần của đề, có lập trường/overview rõ dù một số ý phát triển chưa thật sâu. CC: chia đoạn hợp lý, dùng từ nối rõ ràng (đôi chỗ hơi máy móc). LR: từ vựng chủ đề đủ dùng, có thể lặp nhẹ hoặc sai nhỏ không gây hiểu nhầm. GRA: kết hợp câu đơn và câu phức, còn vài lỗi ngữ pháp/dấu câu nhưng người đọc vẫn hiểu.',
@@ -517,7 +531,7 @@ const hasImg=()=>IMGS.length>0;
 
 /* ===== AI: Claude · Gemini (AI Studio + Vertex AI Express) · Groq ===== */
 const PV={gemini:{n:'Gemini',m:'gemini-3.5-flash',fb:'gemini-3.5-flash-lite',link:'https://aistudio.google.com/apikey'},groq:{n:'Groq',u:'https://api.groq.com/openai/v1/chat/completions',m:'openai/gpt-oss-120b',link:'https://console.groq.com/keys'}};
-const nm=id=>id=='claude'?'Claude':PV[id].n;
+const nm=()=>'AI';
 const DEAD=['llama-3.3-70b-versatile'];
 const mdl=(id,k)=>(!k||!k.model||DEAD.includes(k.model))?PV[id].m:k.model;
 let SHARED_AI=null;
@@ -543,7 +557,7 @@ async function gem(p,c,json,useSearch){const parts=[{text:p}];if(hasImg()&&!json
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
   const cand=j.candidates&&j.candidates[0];
   const t=((cand&&cand.content&&cand.content.parts)||[]).map(x=>x.text||'').join('');
-  if(!t)throw new Error('Gemini trả về rỗng: '+JSON.stringify(j.promptFeedback||(cand&&cand.finishReason)||j).slice(0,200));
+  if(!t)throw new Error('AI trả về phản hồi rỗng. Hãy thử lại.');
   if(srch){const chunks=(cand&&cand.groundingMetadata&&cand.groundingMetadata.groundingChunks)||[];window._lastCite=chunks.map(x=>x.web).filter(x=>x&&x.uri).slice(0,5)}
   return t};
  const call=async(think,srch)=>{try{return await req('gl',think,srch)}catch(e){
@@ -555,7 +569,7 @@ async function gem(p,c,json,useSearch){const parts=[{text:p}];if(hasImg()&&!json
   throw e}}
 async function groq(p,k){const r=await fetch(PV.groq.u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({model:mdl('groq',k),messages:[{role:'user',content:p}]})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||JSON.stringify(j.error)))||('HTTP '+r.status));
- const t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';if(!t)throw new Error('Groq trả về rỗng');return t}
+ const t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';if(!t)throw new Error('AI trả về phản hồi rỗng. Hãy thử lại.');return t}
 async function cl2(p,el){if(!sample)throw new Error('Claude không khả dụng ở đây');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
 async function run1(id,full,json,el,useSearch){const k=(cf().keys||{})[id]||{};
  if(id=='claude'){if(!sample)throw new Error('Claude không khả dụng ở đây');if(json&&typeof sample.json=='function')return JSON.stringify(await sample.json(full,{cache:false}));return cl2(full,json?null:el)}
@@ -564,7 +578,7 @@ async function run1(id,full,json,el,useSearch){const k=(cf().keys||{})[id]||{};
  return groq(full,k)}
 function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(hasImg())o=o.filter(x=>x=='claude'||x=='gemini');return o}
 const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
-const NOAI_MSG=()=>(typeof isAdmin=='function'&&isAdmin())?'Chưa cấu hình AI dùng chung. Vào mục ⚙️ Cài đặt & AI để nhập API key Gemini hoặc Groq cho toàn hệ thống.':'Hệ thống AI đang tạm bảo trì hoặc chưa được kích hoạt. Vui lòng thử lại sau hoặc báo cho quản trị viên.';
+const NOAI_MSG=()=>(typeof isAdmin=='function'&&isAdmin())?'Chưa cấu hình AI dùng chung. Vào mục ⚙️ Cài đặt & AI để nhập API key cho hệ thống.':'Hệ thống AI đang tạm bảo trì hoặc chưa được kích hoạt. Vui lòng thử lại sau hoặc báo cho quản trị viên.';
 async function aiJ(p,useSearch){window._lastCite=[];const ch=chain();if(!ch.length)throw new Error(NOAI_MSG());
  const ord=useSearch?[...ch.filter(x=>x=='gemini'),...ch.filter(x=>x!='gemini')]:ch;
  const errs=[];
@@ -661,11 +675,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
    ==================================================================== */
 const skel=n=>`<div class="mut sm">🤖 Đang hỏi ${esc(n)}… (có thể mất 10–30 giây)</div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:60%"></div>`;
 async function aiT(p,el){const ch=chain(),adm=typeof isAdmin=='function'&&isAdmin();
- if(!ch.length)throw new Error(hasImg()?(adm?'Chưa có AI đọc được ảnh (chỉ Gemini/Claude đọc ảnh). Nhập key Gemini trong Cài đặt & AI, hoặc dán đề dạng chữ.':'Hệ thống chưa hỗ trợ đọc ảnh đề lúc này. Bạn hãy dán đề dạng chữ hoặc báo quản trị viên nhé.'):NOAI_MSG());
- const full=PRE()+p,errs=[];for(const id of ch){if(el)el.innerHTML=skel(adm?nm(id):'trợ lý AI');try{const t=await run1(id,full,0,el);return{t,id,errs}}catch(e){errs.push(nm(id)+': '+em(e))}}
+ if(!ch.length)throw new Error(hasImg()?(adm?'Chưa có AI hỗ trợ đọc ảnh. Kiểm tra lại cấu hình trong Cài đặt & AI hoặc dán đề dạng chữ.':'Hệ thống chưa hỗ trợ đọc ảnh đề lúc này. Bạn hãy dán đề dạng chữ hoặc báo quản trị viên nhé.'):NOAI_MSG());
+ const full=PRE()+p,errs=[];for(const id of ch){if(el)el.innerHTML=skel('AI');try{const t=await run1(id,full,0,el);return{t,id,errs}}catch(e){errs.push('AI: '+em(e))}}
  throw new Error(adm?errs.join('\n'):'Hệ thống AI đang tạm bận hoặc gặp sự cố kết nối. Vui lòng thử lại sau ít phút.')}
 const aiErr=e=>`<div class="err">${esc(e.message)}</div>`+((typeof isAdmin=='function'&&isAdmin())?'<p><a href="#/settings">⚙️ Mở Cài đặt &amp; AI (Admin)</a></p>':'');
-async function aiOut(p,el,btn,cb){btn&&(btn.disabled=true);try{const r=await aiT(p,el);const adm=typeof isAdmin=='function'&&isAdmin();el.innerHTML=(adm&&r.errs.length?`<div class="mut sm">(đã chuyển sang ${nm(r.id)} vì: ${esc(r.errs.join(' | '))})</div>`:'')+md(r.t);cb&&cb(r.t)}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)}
+async function aiOut(p,el,btn,cb){btn&&(btn.disabled=true);try{const r=await aiT(p,el);el.innerHTML=md(r.t);cb&&cb(r.t)}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)}
 
 /* ====================================================================
    Phân loại đề + tiện ích chủ đề
@@ -978,7 +992,9 @@ function renderT1Vis(vis){
 const findRealT1=id=>REAL_T1.find(x=>x.id==id)||null;
 
 /* ---- Modal AI Tìm đề trên Google & Kho đề Cambridge ---- */
-let WB_TAB='ai',AIF={task:'1',type:'all',kw:'',loading:false,err:'',res:null,cites:[]};
+let WB_TAB='ai',AIF={task:'1',type:'all',kw:'',loading:false,err:'',stacks:{'1':{hist:[],pos:-1},'2':{hist:[],pos:-1}},seen:[]};
+const curStack=()=>AIF.stacks[AIF.task]||(AIF.stacks[AIF.task]={hist:[],pos:-1});
+const curEntry=()=>{const st=curStack();return st.pos>=0&&st.pos<st.hist.length?st.hist[st.pos]:null};
 function openWebBank(defaultTab){
  WB_TAB=defaultTab||'ai';AIF.task=S.m=='1'?'1':'2';
  drawWebBank()}
@@ -988,14 +1004,22 @@ const gWebUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
 function drawWebBank(){
  let body='';
  if(WB_TAB=='ai'){
-  const tList=T.filter(x=>x.g==+AIF.task);
+  const tList=T.filter(x=>x.g==+AIF.task),st=curStack(),ent=curEntry();
   const gq=(AIF.task=='1'?'IELTS Writing Task 1 '+(AIF.type=='all'?'academic chart map process':AIF.type.split(' (')[0]):'IELTS Writing Task 2 '+(AIF.type=='all'?'actual test':AIF.type.split(' (')[0]))+(AIF.kw?' '+AIF.kw:'');
   let resHTML='';
-  if(AIF.loading){resHTML=`<div class="card pad mt"><div class="mut sm">🔎 AI đang tìm đề IELTS thật trên Google &amp; dựng biểu đồ… (10–25 giây)</div><div class="skel"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:60%"></div></div>`}
-  else if(AIF.err){const adm=typeof isAdmin=='function'&&isAdmin();resHTML=`<div class="card pad mt"><div class="err sm">${esc(adm?AIF.err:'Hệ thống AI đang tạm bận hoặc chưa sẵn sàng. Bạn hãy thử lại sau hoặc chọn đề ở tab Task 1 / Task 2 bên trên.')}</div>${adm?'<p class="mut sm mt">Admin: kiểm tra lại API key trong <a href="#/settings" onclick="closeModal()">⚙️ Cài đặt &amp; AI</a>.</p>':''}</div>`}
-  else if(AIF.res){
-   const items=Array.isArray(AIF.res)?AIF.res:[AIF.res];
-   resHTML=`<div class="col mt">${items.map((it,idx)=>{const is1=AIF.task=='1';const visHTML=is1&&it.vis?`<div class="visbox" style="cursor:default">${renderT1Vis(it.vis)}</div>`:'';const imgQ=it.imageQuery||('IELTS Writing Task 1 '+(it.type||'')+' '+(it.prompt||'').slice(0,70));
+  if(AIF.loading){resHTML=`<div class="card pad mt"><div class="mut sm">🔎 AI đang tìm đề IELTS mới (không trùng) &amp; dựng biểu đồ… (10–25 giây)</div><div class="skel"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:60%"></div></div>`}
+  else if(AIF.err){const adm=typeof isAdmin=='function'&&isAdmin();resHTML=`<div class="card pad mt"><div class="err sm">${esc(adm?AIF.err:'Hệ thống AI đang tạm bận hoặc chưa sẵn sàng. Bạn hãy thử lại sau hoặc chọn đề ở tab Task 1 / Task 2 bên trên.')}</div>${adm?'<p class="mut sm mt">Admin: kiểm tra lại cấu hình trong <a href="#/settings" onclick="closeModal()">⚙️ Cài đặt &amp; AI</a>.</p>':''}</div>`}
+  else if(ent){
+   const items=Array.isArray(ent.res)?ent.res:[ent.res];
+   const navBar=`<div class="row between wrap gap mt mb" style="padding:8px 12px;background:var(--bg);border-radius:12px">
+    <div class="row gap">
+     <button class="btn sm sec" data-a="aifprev" ${st.pos<=0?'disabled':''}>◀ Đề trước</button>
+     <span class="tag n">Lần tìm ${st.pos+1} / ${st.hist.length}</span>
+     <button class="btn sm sec" data-a="aifnext" ${st.pos>=st.hist.length-1?'disabled':''}>Đề sau ▶</button>
+    </div>
+    <button class="btn sm" data-a="aifind">🔄 Tìm đề khác (không trùng)</button>
+   </div>`;
+   resHTML=navBar+`<div class="col">${items.map((it,idx)=>{const is1=AIF.task=='1';const visHTML=is1&&it.vis?`<div class="visbox" style="cursor:default">${renderT1Vis(it.vis)}</div>`:'';const imgQ=it.imageQuery||('IELTS Writing Task 1 '+(it.type||'')+' '+(it.prompt||'').slice(0,70));
     return `<div class="card pad"><div class="row between wrap gap"><span class="tag r">🌐 ${esc(it.source||'Đề IELTS từ Google')}</span><span class="tag n">${esc(it.type||(is1?'Task 1':'Task 2'))}</span></div>
      <div class="b mt" style="font-size:15px;line-height:1.6">${esc(it.prompt||'')}</div>
      ${visHTML}
@@ -1003,7 +1027,7 @@ function drawWebBank(){
       <button class="btn sm" data-a="useaiq" data-i="${idx}">✅ Chọn đề này vào Phòng viết</button>
       ${is1?`<a class="btn sm sec" href="${gImgUrl(imgQ)}" target="_blank" rel="noopener">🖼️ Xem ảnh gốc trên Google</a>`:''}
      </div></div>`}).join('')}
-    ${AIF.cites.length?`<div class="kv" style="margin:0"><b>🔗 Nguồn Google AI đã tra cứu</b><div class="row wrap gap mt">${AIF.cites.map(c=>`<a href="${esc(c.uri)}" target="_blank" rel="noopener" class="tag" style="text-decoration:none">${esc(c.title||c.uri)} ↗</a>`).join('')}</div></div>`:''}
+    ${(ent.cites||[]).length?`<div class="kv" style="margin:0"><b>🔗 Nguồn Google AI đã tra cứu</b><div class="row wrap gap mt">${ent.cites.map(c=>`<a href="${esc(c.uri)}" target="_blank" rel="noopener" class="tag" style="text-decoration:none">${esc(c.title||c.uri)} ↗</a>`).join('')}</div></div>`:''}
    </div>`}
   body=`<div class="card pad" style="background:var(--bg)">
    <div class="grid g2" style="gap:10px">
@@ -1013,10 +1037,10 @@ function drawWebBank(){
    <label class="l">3. Chủ đề / Năm / Bộ đề muốn tìm (tùy chọn)</label>
    <input class="inp" id="aifkw" placeholder="${AIF.task=='1'?'VD: Cambridge 18, population, energy, town map, coffee process…':'VD: Cambridge 19, education, AI, environment, 2025…'}" value="${esc(AIF.kw)}">
    <div class="row wrap gap mt">
-    <button class="btn" id="aifgo" data-a="aifind" ${AIF.loading?'disabled':''}>🔎 AI Tìm đề &amp; ảnh trên Google</button>
+    <button class="btn" id="aifgo" data-a="aifind" ${AIF.loading?'disabled':''}>${ent?'🔄 Tìm đề khác (không trùng)':'🔎 AI Tìm đề & ảnh trên Google'}</button>
     <a class="btn sec" href="${AIF.task=='1'?gImgUrl(gq):gWebUrl(gq)}" target="_blank" rel="noopener">${AIF.task=='1'?'🖼️ Mở Google Images':'🌐 Mở Google Search'} ↗</a>
    </div>
-   <div class="mut" style="font-size:12px;margin-top:6px">💡 AI sẽ tìm đề thi IELTS thật trên mạng và tự vẽ biểu đồ / bản đồ / quy trình cho Task 1. Bạn cũng có thể mở Google Images để lấy ảnh gốc rồi <code>Ctrl+V</code> vào đề.</div>
+   <div class="mut" style="font-size:12px;margin-top:6px">💡 AI sẽ tìm đề thi IELTS thật trên mạng và tự vẽ biểu đồ / bản đồ / quy trình cho Task 1. Bấm <b>Tìm đề khác</b> để lấy đề mới không trùng, và dùng <b>◀ Đề trước / Đề sau ▶</b> để xem lại đề cũ.</div>
   </div>${resHTML}`}
  else if(WB_TAB=='t1'){
   body=`<p class="mut sm" style="margin:0 0 10px">Mỗi đề Task 1 Academic đều kèm sẵn <b>hình ảnh biểu đồ / bảng / bản đồ / quy trình</b> chuẩn Cambridge + số liệu chính xác cho AI chấm bài.</p>
@@ -1041,15 +1065,19 @@ function drawWebBank(){
  if($('#aiftype'))$('#aiftype').onchange=e=>{AIF.type=e.target.value;drawWebBank()};
  if($('#aifkw')){$('#aifkw').oninput=e=>{AIF.kw=e.target.value};$('#aifkw').onkeydown=e=>{if(e.key=='Enter')H.aifind()}}}
 
-H.aiftask=d=>{AIF.task=d.v;AIF.type='all';AIF.res=null;AIF.err='';drawWebBank()};
+H.aiftask=d=>{AIF.task=d.v;AIF.type='all';AIF.err='';drawWebBank()};
+H.aifprev=()=>{const st=curStack();if(st.pos>0){st.pos--;drawWebBank()}};
+H.aifnext=()=>{const st=curStack();if(st.pos<st.hist.length-1){st.pos++;drawWebBank()}};
 H.aifind=async()=>{
- AIF.loading=true;AIF.err='';AIF.res=null;AIF.cites=[];drawWebBank();
+ AIF.loading=true;AIF.err='';drawWebBank();
  const is1=AIF.task=='1',tp=AIF.type=='all'?(is1?'một dạng IELTS Task 1 Academic bất kỳ (Line graph / Bar chart / Pie chart / Table / Mixed charts / Map / Process)':'một dạng IELTS Task 2 bất kỳ'):AIF.type;
  const kw=AIF.kw.trim()?`Chủ đề / từ khóa ưu tiên: "${AIF.kw.trim()}". `:'';
+ const avoidList=[...AIF.seen.slice(-25),...(S.p.trim()?[S.p.trim().slice(0,110)]:[])];
+ const avoid=avoidList.length?`\nTUYỆT ĐỐI KHÔNG ĐƯỢC TRÙNG chủ đề, ngữ cảnh hay số liệu với các đề đã xem sau đây (hãy chọn 1 đề HOÀN TOÀN KHÁC):\n- ${avoidList.join('\n- ')}\n`:'';
  const isLetter=is1&&/Thư|letter/i.test(tp);
  let q='';
  if(is1&&!isLetter){
-  q=`Hãy tìm trên Google 1 đề thi IELTS Writing Task 1 THẬT uy tín (từ Cambridge IELTS, British Council, IDP, IELTS Liz hoặc Actual Tests 2023–2026) thuộc đúng dạng "${tp}". ${kw}
+  q=`Hãy tìm trên Google 1 đề thi IELTS Writing Task 1 THẬT uy tín (từ Cambridge IELTS, British Council, IDP, IELTS Liz hoặc Actual Tests 2023–2026) thuộc đúng dạng "${tp}". ${kw}${avoid}
 Trả về CHỈ JSON hợp lệ theo đúng cấu trúc:
 {
   "source": "Tên nguồn & năm (vd: Cambridge IELTS 18 · Test 2 hoặc Actual Test 2025)",
@@ -1068,18 +1096,23 @@ Mẫu cho "vis" (CHỌN ĐÚNG 1 MẪU khớp dạng đề):
 - Map: {"kind":"map","title":"Tên khu vực","beforeTitle":"Năm cũ","afterTitle":"Hiện tại","before":[{"pos":"NW","label":"Tên","type":"green"},{"pos":"N","label":"Tên","type":"road"},{"pos":"NE","label":"Tên","type":"building"},{"pos":"W","label":"Tên","type":"house"},{"pos":"C","label":"Tên","type":"civic"},{"pos":"E","label":"Tên","type":"green"},{"pos":"SW","label":"Tên","type":"water"},{"pos":"S","label":"Tên","type":"road"},{"pos":"SE","label":"Tên","type":"house"}],"after":[...]} (pos thuộc NW,N,NE,W,C,E,SW,S,SE; type thuộc green,water,road,house,building,civic,new)
 - Process: {"kind":"process","title":"Tên quy trình","steps":[["1","Tên bước","Mô tả ngắn 4-8 từ"],["2","Tên bước","Mô tả ngắn"],["3","...","..."],["4","...","..."],["5","...","..."],["6","...","..."]]}`;
  }else if(is1&&isLetter){
-  q=`Hãy tìm trên Google 2 đề thi IELTS General Training Writing Task 1 THẬT thuộc dạng "${tp}". ${kw}Trả về CHỈ JSON mảng 2 phần tử: [{"source":"Nguồn","type":"${tp}","prompt":"Nguyên văn đề thư tiếng Anh có đủ 3 gạch đầu dòng","aiData":""}]`;
+  q=`Hãy tìm trên Google 2 đề thi IELTS General Training Writing Task 1 THẬT thuộc dạng "${tp}". ${kw}${avoid}Trả về CHỈ JSON mảng 2 phần tử: [{"source":"Nguồn","type":"${tp}","prompt":"Nguyên văn đề thư tiếng Anh có đủ 3 gạch đầu dòng","aiData":""}]`;
  }else{
-  q=`Hãy tìm trên Google 3 đề thi IELTS Writing Task 2 THẬT uy tín (từ Cambridge IELTS 15–19, British Council, IDP, IELTS Liz hoặc Actual Tests 2024–2026) thuộc đúng dạng "${tp}". ${kw}Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn & năm","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ"}]`;
+  q=`Hãy tìm trên Google 3 đề thi IELTS Writing Task 2 THẬT uy tín (từ Cambridge IELTS 15–19, British Council, IDP, IELTS Liz hoặc Actual Tests 2024–2026) thuộc đúng dạng "${tp}". ${kw}${avoid}Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn & năm","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ"}]`;
  }
  try{
   const r=await aiJ(q,true);
-  AIF.res=r;AIF.cites=window._lastCite||[];
+  const items=Array.isArray(r)?r:[r];
+  items.forEach(it=>{if(it&&it.prompt){const s=String(it.prompt).trim().slice(0,110);if(!AIF.seen.includes(s))AIF.seen.push(s)}});
+  const st=curStack();
+  st.hist.push({res:r,cites:window._lastCite||[],type:AIF.type,kw:AIF.kw});
+  st.pos=st.hist.length-1;
  }catch(e){AIF.err=String(e.message||e)}
  AIF.loading=false;drawWebBank()};
 
 H.useaiq=d=>{
- const items=Array.isArray(AIF.res)?AIF.res:[AIF.res];const it=items[+d.i];if(!it)return;
+ const ent=curEntry();if(!ent)return;
+ const items=Array.isArray(ent.res)?ent.res:[ent.res];const it=items[+d.i];if(!it)return;
  closeModal();
  const is1=AIF.task=='1';
  setPrompt(it.prompt||'',{m:AIF.task,t:is1?(it.type||''):'',customVis:is1&&it.vis?it.vis:null,aiData:it.aiData||'',src:it.source||'AI · Google',imgQuery:it.imageQuery||''})};
@@ -1355,7 +1388,7 @@ const ASK={
  para:['🔁','Luyện paraphrase mở bài','4 phiên bản theo từng band (6.0 → 8.0) + bài tập',()=>`${T1s()}.\nĐề: ${promptRef()}\nViết **4 câu mở bài (Introduction)** theo 4 mức độ tăng dần: **Band 6.0**, **Band 6.5**, **Band 7.0**, và **Band 8.0** (${S.m=='1'?'mỗi bản paraphrase lại đề bài rõ ràng, đúng đơn vị & thời gian':'mỗi bản gồm cả câu Paraphrase đề + câu Thesis nêu lập trường rõ ràng'}).\nVới mỗi phiên bản, giải thích ngắn kỹ thuật đã dùng (từ đồng nghĩa chính xác, đổi từ loại, đảo cấu trúc, danh từ hóa) và vì sao xứng đáng với band đó. Cuối cùng cho 1 câu luyện tập nhỏ để học sinh tự paraphrase.`],
  rewrite:['⬆️','Nâng cấp bài viết','Viết lại đủ chữ chuẩn Band mục tiêu + bảng đối chiếu',()=>{const tb=upBand();return `${T1s()}.\nĐề: ${promptRef()}\nBài gốc của học sinh (${wordsN(S.e)} từ):\n"""${S.e}"""\nHãy viết lại thành một **BÀI HOÀN CHỈNH ĐẠT CHUẨN BAND ${tb}** giữ tối đa ý tưởng cốt lõi của học sinh:\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'170–210 từ (tuyệt đối ≥ 150 từ)':'270–310 từ (tuyệt đối ≥ 250 từ)'}. Nếu bài gốc thiếu ý, thiếu Overview/Conclusion hoặc chưa đủ chữ, hãy phát triển bổ sung tự nhiên để đáp ứng trọn vẹn tiêu chí IELTS.\n- **Chuẩn Band ${tb} bắt buộc đạt**: ${BAND_SPEC[tb]||BAND_SPEC['7.0']}\n- Ghi **[Số từ: ~XXX từ]** ở cuối bài viết lại.\n- Sau đó liệt kê **6–8 nâng cấp quan trọng nhất** dạng: Câu gốc → Câu nâng cấp → Lý do & thuộc tiêu chí IELTS nào (${crit()} / CC / LR / GRA).`}],
  next:['🧩','Gợi ý câu tiếp theo','3 hướng viết tiếp đạt chuẩn band mục tiêu',()=>`${T1s()}.\nĐề: ${promptRef()}\nBài đang viết dở (${wordsN(S.e)} từ):\n"""${S.e}"""\nKHÔNG viết hộ cả bài. Hãy:\n1) Chỉ ra đoạn đang viết dở còn thiếu yếu tố nào theo tiêu chí IELTS Band ${BAND} (${S.m=='1'?'Overview / so sánh số liệu nổi bật / nhóm thông tin / độ chính xác thì':'Point / giải thích sâu Explain / ví dụ cụ thể Example / câu chốt Link / độ dài'}).\n2) Gợi ý **3 cách viết câu tiếp theo** bằng tiếng Anh vừa tầm **Band ${BAND}** (mỗi cách ghi rõ mục đích: ví dụ giải thích, dẫn chứng, hay so sánh tương phản).`],
- grade:['✅','Chấm bài theo chuẩn IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250;return `${T1s()}.\nĐề: ${promptRef()}\nBài làm của học sinh (đã đếm chính xác: **${wc} từ**, tối thiểu yêu cầu ${min} từ):\n"""${S.e}"""\nHãy chấm bài **nghiêm túc và trung thực như giám khảo IELTS thật** (KHÔNG chấm nới tay), bám sát IELTS Band Descriptors chính thức:\n- Kiểm tra kỹ: đủ số từ chưa (${wc}/${min} — nếu thiếu từ phải trừ điểm ${crit()}), đã trả lời HẾT mọi phần/câu hỏi của đề chưa${S.m=='1'?', có Overview rõ không (nếu Academic) hay đủ 3 ý đúng tone không (nếu GT), có bịa số liệu hay đưa ý kiến cá nhân sai quy định không':', lập trường có nhất quán từ mở đến kết không, ý có bị chung chung hay lặp ý không'}.\n- Tính điểm **OVERALL** đúng quy tắc làm tròn IELTS: (TR + CC + LR + GRA) / 4 làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên band kế tiếp).\n\nQUAN TRỌNG: dòng ĐẦU TIÊN của câu trả lời PHẢI đúng định dạng sau, không thêm bất kỳ chữ nào trước nó (mỗi số là bội của 0.5):\nSCORES: TR=6.0; CC=6.0; LR=6.0; GRA=6.0; OVERALL=6.0\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày bằng markdown gồm 4 mục rõ ràng:\n## 1. Nhận xét tổng quan & Yêu cầu độ dài\n- Đánh giá ngắn 2–3 câu về mức hiện tại so với mục tiêu **Band ${BAND}** (còn cách bao nhiêu band).\n## 2. Chấm chi tiết 4 tiêu chí IELTS (Band Descriptors)\n- **${crit()}**: nêu rõ điểm mạnh, lỗi theo Band Descriptor, và **cần đạt thêm yêu cầu gì của Band ${BAND}**.\n- **Coherence & Cohesion (CC)**: chia đoạn, mạch logic, từ nối & tham chiếu.\n- **Lexical Resource (LR)**: vốn từ chủ đề, collocation, độ chính xác & văn phong học thuật.\n- **Grammatical Range & Accuracy (GRA)**: độ đa dạng câu phức, tỷ lệ câu không lỗi, thì & dấu câu.\n## 3. Lỗi cụ thể cần sửa (tối đa 8 lỗi quan trọng nhất)\n- Mỗi lỗi ghi rõ: **Câu gốc** → **Sửa chuẩn Band ${BAND}** → **Giải thích ngắn (thuộc tiêu chí nào)**.\n## 4. 3 việc ưu tiên nhất để lên +0.5 và chạm Band ${BAND}`}]
+ grade:['✅','Chấm bài theo chuẩn IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250,rb=S.m=='1'?RUBRIC_T1:RUBRIC_T2;return `${T1s()}.\n${rb}\n\nĐề: ${promptRef()}\nBài làm của học sinh (đã đếm chính xác: **${wc} từ**, tối thiểu yêu cầu ${min} từ):\n"""${S.e}"""\nHãy chấm bài **nghiêm túc và trung thực đúng theo Bảng Tiêu Chí Band 5.0–9.0 ở trên** (KHÔNG chấm nới tay):\n- Kiểm tra kỹ: đủ số từ chưa (${wc}/${min} — nếu thiếu từ phải trừ điểm ${crit()}), đã trả lời HẾT mọi phần/câu hỏi của đề chưa${S.m=='1'?', có Overview rõ không (nếu Academic) hay đủ 3 ý đúng tone không (nếu GT), có bịa số liệu hay đưa ý kiến cá nhân sai quy định không':', quan điểm có nhất quán từ đầu đến cuối không, luận điểm có phát triển sâu kèm ví dụ cụ thể không'}.\n- Tính điểm **OVERALL** đúng quy tắc làm tròn IELTS: (TR + CC + LR + GRA) / 4 làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên band kế tiếp).\n\nQUAN TRỌNG: dòng ĐẦU TIÊN của câu trả lời PHẢI đúng định dạng sau, không thêm bất kỳ chữ nào trước nó (mỗi số là bội của 0.5):\nSCORES: TR=6.0; CC=6.0; LR=6.0; GRA=6.0; OVERALL=6.0\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày bằng markdown gồm 4 mục chuẩn Phiếu Chấm Điểm IELTS:\n## 1. Phiếu Chấm Điểm 4 Tiêu Chí (25% mỗi tiêu chí)\nLập bảng markdown 4 cột: \`| Tiêu chí | Trọng số | Band | Nhận xét & Lỗi cần khắc phục |\` gồm đủ 4 hàng:\n- 1. ${crit()} (25%): đánh giá ${S.m=='1'?'Overview, mức độ bao quát & độ chính xác số liệu/key features':'Luận điểm, lập trường xuyên suốt & mức độ trả lời đủ câu hỏi'}\n- 2. Coherence & Cohesion (25%): Chia đoạn, từ nối, quy chiếu & mạch logic\n- 3. Lexical Resource (25%): Paraphrase, từ học thuật, collocations & chính tả\n- 4. Grammatical Range & Accuracy (25%): Câu phức, chia thì, mạo từ & dấu câu\n## 2. Đánh giá tổng quan & Khoảng cách tới Band ${BAND}\n- So sánh mức hiện tại với Band mục tiêu **${BAND}** (chỉ rõ tiêu chí nào đang kéo điểm xuống và còn thiếu đúng điều kiện gì của Band ${BAND} trong bảng mô tả).\n## 3. Lỗi cụ thể cần sửa (tối đa 8 lỗi quan trọng nhất)\n- Mỗi lỗi ghi rõ: **Câu gốc** → **Sửa chuẩn Band ${BAND}** → **Giải thích ngắn (thuộc tiêu chí nào)**.\n## 4. 3 việc ưu tiên nhất để tăng +0.5 và chạm Band ${BAND}`}]
 };
 
 function parseScores(t){const m=t.match(/SCORES:\s*(.+)/i);if(!m)return null;const g=k=>{const x=m[1].match(new RegExp('\\b'+k+'\\s*=\\s*([0-9](?:\\.[0-9])?)','i'));return x?+x[1]:null};const s={tr:g('TR'),cc:g('CC'),lr:g('LR'),gra:g('GRA'),overall:g('OVERALL')};
@@ -1369,7 +1402,7 @@ function needInput(k){if(!S.p.trim()&&!hasImg()){toast('Hãy nhập đề bài h
 H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];$('#oc').classList.remove('hide');$('#oct').textContent=a[0]+' '+(k=='rewrite'?'Nâng cấp lên Band '+upBand():a[1]);const el=$('#wo');$('#oc').scrollIntoView({behavior:'smooth',block:'start'});
  if(k!='grade')return aiOut(a[3](),el,b);
  const btn=$('#bg');btn&&(btn.disabled=true);try{const r=await aiT(a[3](),el);const sc=parseScores(r.t),body=stripScores(r.t);
-  el.innerHTML=(r.errs.length?`<div class="mut sm">(đã chuyển sang ${nm(r.id)} vì: ${esc(r.errs.join(' | '))})</div>`:'')+scoreHTML(sc)+md(body);
+  el.innerHTML=scoreHTML(sc)+md(body);
   saveEntry({scores:sc,feedback:body});toast(sc?'✓ Đã chấm: Band '+sc.overall.toFixed(1)+' · đã lưu vào lịch sử':'✓ Đã chấm · đã lưu vào lịch sử');updTop()}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)};
 
 /* ---- trạng thái phòng viết ---- */
