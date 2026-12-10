@@ -520,8 +520,14 @@ const PV={gemini:{n:'Gemini',m:'gemini-2.5-flash',fb:'gemini-2.5-flash-lite',lin
 const nm=id=>id=='claude'?'Claude':PV[id].n;
 const DEAD=['llama-3.3-70b-versatile'];
 const mdl=(id,k)=>(!k||!k.model||DEAD.includes(k.model))?PV[id].m:k.model;
-const cf=()=>{let o=store.get('cfg2',null);if(!o){const old=store.get('cfg',null);o={main:old&&old.p||(typeof claude!='undefined'?'claude':'gemini'),keys:old&&old.key?{gemini:{key:old.key,model:old.model}}:{}}}
- o.keys=o.keys||{};if(o.main!='claude'&&!PV[o.main])o.main='claude';return o};
+let SHARED_AI=null;
+const cf=()=>{const adm=typeof isAdmin=='function'&&isAdmin();
+ if(!adm&&SHARED_AI&&SHARED_AI.keys&&Object.keys(SHARED_AI.keys).length){
+  const m=SHARED_AI.main||'gemini';return{main:(m!='claude'&&!PV[m])?'gemini':m,keys:SHARED_AI.keys||{}}}
+ let o=store.get('cfg2',null);
+ if(!o&&SHARED_AI&&SHARED_AI.keys&&Object.keys(SHARED_AI.keys).length)o=SHARED_AI;
+ if(!o){const old=store.get('cfg',null);o={main:old&&old.p||(typeof claude!='undefined'?'claude':'gemini'),keys:old&&old.key?{gemini:{key:old.key,model:old.model}}:{}}}
+ o.keys=o.keys||{};if(o.main!='claude'&&!PV[o.main])o.main='gemini';return o};
 const em=e=>e&&(e.name=='TimeoutError'||e.name=='AbortError')?'quá thời gian chờ':e&&e.name=='TypeError'?'không kết nối được (mạng/VPN, tiện ích chặn, hoặc đang mở trong claude.ai nên bị chặn gọi ra ngoài)':String((e&&(e.message||e.code))||e).slice(0,200);
 const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 const parseJ=t=>{t=String(t).replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/),e=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(a,e+1))};
@@ -553,8 +559,8 @@ async function run1(id,full,json,el,useSearch){const k=(cf().keys||{})[id]||{};
  return groq(full,k)}
 function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(hasImg())o=o.filter(x=>x=='claude'||x=='gemini');return o}
 const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
-const NOAI='Chưa có AI nào dùng được. Vào tab ⚙️ AI để nhập API key Gemini hoặc Groq (hoặc mở file này trong claude.ai để dùng Claude).';
-async function aiJ(p,useSearch){window._lastCite=[];const ch=chain();if(!ch.length)throw new Error(NOAI);
+const NOAI_MSG=()=>(typeof isAdmin=='function'&&isAdmin())?'Chưa cấu hình AI dùng chung. Vào mục ⚙️ Cài đặt & AI để nhập API key Gemini hoặc Groq cho toàn hệ thống.':'Hệ thống AI đang tạm bảo trì hoặc chưa được kích hoạt. Vui lòng thử lại sau hoặc báo cho quản trị viên.';
+async function aiJ(p,useSearch){window._lastCite=[];const ch=chain();if(!ch.length)throw new Error(NOAI_MSG());
  const ord=useSearch?[...ch.filter(x=>x=='gemini'),...ch.filter(x=>x!='gemini')]:ch;
  const errs=[];
  for(const id of ord){
@@ -623,9 +629,9 @@ H.vdadd=()=>{const w=$('#vdw').value.trim(),m=$('#vdm').value.trim();if(!w||!m)r
 H.vdseed=()=>{let n=0;Object.values(VB).forEach(arr=>{const s=arr[0].split('|');if(!hasW(s[0])){V.unshift({word:s[0],pos:s[1],ipa:'',vi:s[2],example:s[3],example_vi:'',synonyms:[],collocations:[],box:0,due:0});n++}});saveV();toast('✓ Đã thêm '+n+' từ IELTS cốt lõi');drawVDrawer();drawNav(location.hash.replace(/^#\/?/,'').split('/')[0]||'home')};
 H.vdins=d=>{if(typeof insertAtWrite=='function'){insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')}else copyText(d.w,()=>toast('✓ Đã copy "'+d.w+'"'))};
 function updTop(){updVTab();const s=streak();const e=$('#topstreak');if(e)e.textContent='🔥 '+s+' ngày';const f=$('#sfoot');if(f){const w=(ACTV[dayKey()]||{}).words||0,p=Math.min(100,Math.round(w/GOAL*100));f.innerHTML=`<div class="row between sm"><b>🎯 Mục tiêu hôm nay</b><span class="mut">${w}/${GOAL} từ</span></div><div class="bar mt" style="margin-top:8px"><i style="width:${p}%"></i></div><div class="mut sm" style="margin-top:8px">Band mục tiêu: <b>${BAND}</b> · 🔥 ${s} ngày</div>`}}
-const NAV=[['Học',[['home','🏠','Trang chủ'],['practice','📚','Luyện đề'],['write','✍️','Phòng viết'],['templates','🧩','Template'],['vocab','🔤','Từ vựng']]],['Theo dõi',[['history','📈','Lịch sử & tiến bộ'],['account','👤','Tài khoản & Đồng bộ'],['settings','⚙️','Cài đặt & AI']]]];
-const TITLES={home:'Trang chủ',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Template',vocab:'Từ vựng',history:'Lịch sử & tiến bộ',account:'Tài khoản & Đồng bộ',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt & AI'};
-function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin();$('#snav').innerHTML=NAV.map(([t,l])=>{const items=(t=='Theo dõi'&&adm)?[['admin','👑','Quản lý (Admin)'],...l]:l;return `<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}</a>`).join('')}).join('')}
+const NAV=[['Học',[['home','🏠','Trang chủ'],['practice','📚','Luyện đề'],['write','✍️','Phòng viết'],['templates','🧩','Template'],['vocab','🔤','Từ vựng']]],['Theo dõi',[['history','📈','Lịch sử & tiến bộ'],['account','👤','Tài khoản & Đồng bộ'],['settings','⚙️','Cài đặt']]]];
+const TITLES={home:'Trang chủ',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Template',vocab:'Từ vựng',history:'Lịch sử & tiến bộ',account:'Tài khoản & Đồng bộ',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt'};
+function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin();$('#snav').innerHTML=NAV.map(([t,l])=>{let items=l.map(([k,i,n])=>[k,i,k=='settings'&&adm?'Cài đặt & AI':n]);if(t=='Theo dõi'&&adm)items=[['admin','👑','Quản lý (Admin)'],...items];return `<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}</a>`).join('')}).join('')}
 function nav(p,a){const h='#/'+p+(a!=null?'/'+encodeURIComponent(a):'');if(location.hash==h)route();else location.hash=h}
 let CLEAN=null;
 const ROUTES={};
@@ -649,11 +655,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
    AI (bọc lại các hàm có sẵn)
    ==================================================================== */
 const skel=n=>`<div class="mut sm">🤖 Đang hỏi ${esc(n)}… (có thể mất 10–30 giây)</div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:60%"></div>`;
-async function aiT(p,el){const ch=chain();if(!ch.length)throw new Error(hasImg()?'Chưa có AI đọc được ảnh (chỉ Claude/Gemini đọc ảnh). Nhập key Gemini trong Cài đặt, hoặc bỏ ảnh và dán đề dạng chữ.':NOAI);
- const full=PRE()+p,errs=[];for(const id of ch){if(el)el.innerHTML=skel(nm(id));try{const t=await run1(id,full,0,el);return{t,id,errs}}catch(e){errs.push(nm(id)+': '+em(e))}}
- throw new Error(errs.join('\n'))}
-const aiErr=e=>`<div class="err">${esc(e.message)}</div><p><a href="#/settings">⚙️ Mở Cài đặt AI để nhập API key</a></p>`;
-async function aiOut(p,el,btn,cb){btn&&(btn.disabled=true);try{const r=await aiT(p,el);el.innerHTML=(r.errs.length?`<div class="mut sm">(đã chuyển sang ${nm(r.id)} vì: ${esc(r.errs.join(' | '))})</div>`:'')+md(r.t);cb&&cb(r.t)}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)}
+async function aiT(p,el){const ch=chain(),adm=typeof isAdmin=='function'&&isAdmin();
+ if(!ch.length)throw new Error(hasImg()?(adm?'Chưa có AI đọc được ảnh (chỉ Gemini/Claude đọc ảnh). Nhập key Gemini trong Cài đặt & AI, hoặc dán đề dạng chữ.':'Hệ thống chưa hỗ trợ đọc ảnh đề lúc này. Bạn hãy dán đề dạng chữ hoặc báo quản trị viên nhé.'):NOAI_MSG());
+ const full=PRE()+p,errs=[];for(const id of ch){if(el)el.innerHTML=skel(adm?nm(id):'trợ lý AI');try{const t=await run1(id,full,0,el);return{t,id,errs}}catch(e){errs.push(nm(id)+': '+em(e))}}
+ throw new Error(adm?errs.join('\n'):'Hệ thống AI đang tạm bận hoặc gặp sự cố kết nối. Vui lòng thử lại sau ít phút.')}
+const aiErr=e=>`<div class="err">${esc(e.message)}</div>`+((typeof isAdmin=='function'&&isAdmin())?'<p><a href="#/settings">⚙️ Mở Cài đặt &amp; AI (Admin)</a></p>':'');
+async function aiOut(p,el,btn,cb){btn&&(btn.disabled=true);try{const r=await aiT(p,el);const adm=typeof isAdmin=='function'&&isAdmin();el.innerHTML=(adm&&r.errs.length?`<div class="mut sm">(đã chuyển sang ${nm(r.id)} vì: ${esc(r.errs.join(' | '))})</div>`:'')+md(r.t);cb&&cb(r.t)}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)}
 
 /* ====================================================================
    Phân loại đề + tiện ích chủ đề
@@ -980,7 +987,7 @@ function drawWebBank(){
   const gq=(AIF.task=='1'?'IELTS Writing Task 1 '+(AIF.type=='all'?'academic chart map process':AIF.type.split(' (')[0]):'IELTS Writing Task 2 '+(AIF.type=='all'?'actual test':AIF.type.split(' (')[0]))+(AIF.kw?' '+AIF.kw:'');
   let resHTML='';
   if(AIF.loading){resHTML=`<div class="card pad mt"><div class="mut sm">🔎 AI đang tìm đề IELTS thật trên Google &amp; dựng biểu đồ… (10–25 giây)</div><div class="skel"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:60%"></div></div>`}
-  else if(AIF.err){resHTML=`<div class="card pad mt"><div class="err sm">${esc(AIF.err)}</div><p class="mut sm mt">Bạn cần nhập API key Gemini (ưu tiên — có tìm kiếm Google thật) hoặc Groq trong <a href="#/settings" onclick="closeModal()">⚙️ Cài đặt &amp; AI</a>.</p></div>`}
+  else if(AIF.err){const adm=typeof isAdmin=='function'&&isAdmin();resHTML=`<div class="card pad mt"><div class="err sm">${esc(adm?AIF.err:'Hệ thống AI đang tạm bận hoặc chưa sẵn sàng. Bạn hãy thử lại sau hoặc chọn đề ở tab Task 1 / Task 2 bên trên.')}</div>${adm?'<p class="mut sm mt">Admin: kiểm tra lại API key trong <a href="#/settings" onclick="closeModal()">⚙️ Cài đặt &amp; AI</a>.</p>':''}</div>`}
   else if(AIF.res){
    const items=Array.isArray(AIF.res)?AIF.res:[AIF.res];
    resHTML=`<div class="col mt">${items.map((it,idx)=>{const is1=AIF.task=='1';const visHTML=is1&&it.vis?`<div class="visbox" style="cursor:default">${renderT1Vis(it.vis)}</div>`:'';const imgQ=it.imageQuery||('IELTS Writing Task 1 '+(it.type||'')+' '+(it.prompt||'').slice(0,70));
@@ -1004,7 +1011,7 @@ function drawWebBank(){
     <button class="btn" id="aifgo" data-a="aifind" ${AIF.loading?'disabled':''}>🔎 AI Tìm đề &amp; ảnh trên Google</button>
     <a class="btn sec" href="${AIF.task=='1'?gImgUrl(gq):gWebUrl(gq)}" target="_blank" rel="noopener">${AIF.task=='1'?'🖼️ Mở Google Images':'🌐 Mở Google Search'} ↗</a>
    </div>
-   <div class="mut" style="font-size:12px;margin-top:6px">💡 Dùng <b>Gemini</b> (có Google Search) để AI tìm đề thi thật trên mạng và tự vẽ biểu đồ/bản đồ/quy trình chuẩn cho Task 1. Bạn cũng có thể bấm nút bên cạnh để lấy ảnh gốc trên Google rồi <code>Ctrl+V</code> vào đề.</div>
+   <div class="mut" style="font-size:12px;margin-top:6px">💡 AI sẽ tìm đề thi IELTS thật trên mạng và tự vẽ biểu đồ / bản đồ / quy trình cho Task 1. Bạn cũng có thể mở Google Images để lấy ảnh gốc rồi <code>Ctrl+V</code> vào đề.</div>
   </div>${resHTML}`}
  else if(WB_TAB=='t1'){
   body=`<p class="mut sm" style="margin:0 0 10px">Mỗi đề Task 1 Academic đều kèm sẵn <b>hình ảnh biểu đồ / bảng / bản đồ / quy trình</b> chuẩn Cambridge + số liệu chính xác cho AI chấm bài.</p>
@@ -1398,7 +1405,7 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
    ${(W_EDIT||!S.p.trim())?`<textarea id="wp" class="inp" rows="4" placeholder="Dán đề bài dạng chữ vào đây, hoặc bấm Ctrl+V để dán thẳng ảnh chụp đề (${t1?'biểu đồ / bảng / bản đồ / process / thư':'đề Task 2'})…">${esc(S.p)}</textarea>`:`<div class="pbox">${esc(S.p).replace(/\n/g,'<br>')}</div>`}
    ${visData?`<div class="visbox" data-a="zoomvis" title="Bấm để phóng to biểu đồ">${renderT1Vis(visData)}<button class="vzoom" data-a="zoomvis">🔍 Phóng to</button></div>`:''}
    ${t1&&S.p.trim()?`<div class="mt"><a class="btn sm sec" href="${typeof gImgUrl=='function'?gImgUrl(gq1):'#'}" target="_blank" rel="noopener">🖼️ Tìm ảnh gốc của đề này trên Google Images ↗</a></div>`:''}
-   ${imgDropHTML('wi',t1?'Hỗ trợ dán nhiều ảnh (biểu đồ kép, bản đồ before/after…) · Bấm vào ảnh để phóng to.':'Chụp màn hình đề Task 2 rồi bấm Ctrl+V trực tiếp vào đây (cần Gemini/Claude để AI đọc ảnh).')}
+   ${imgDropHTML('wi',t1?'Hỗ trợ dán nhiều ảnh (biểu đồ kép, bản đồ before/after…) · Bấm vào ảnh để phóng to.':'Chụp màn hình đề Task 2 rồi bấm Ctrl+V trực tiếp vào đây để đính kèm.')}
    ${S.p.trim()?`<button class="tr-btn" data-a="wtr">${W_TR?'▾':'▸'} Bản dịch tiếng Việt</button>
     <div id="trwrap" class="${W_TR?'':'hide'}"><div class="tr-box" id="trbox">${trTxt?esc(trTxt).replace(/\n/g,'<br>'):'<span class="mut">Chưa có bản dịch cho đề này.</span>'}<div class="row gap wrap mt"><button class="btn sm sec" data-a="aitr">🤖 AI dịch đề</button><button class="btn sm sec" data-a="edittr">✏️ Tự ghi chú</button></div></div></div>`:''}
    <div class="row wrap gap mt2" style="padding-top:12px;border-top:1px dashed var(--bd)">
@@ -1437,8 +1444,7 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
   const items=[['an',ASK.an[0],ASK.an[1],'Dạng bài, yêu cầu Band '+BAND+', dàn ý chi tiết'],['idea',ASK.idea[0],ASK.idea[1],ASK.idea[2]],['tpl',ASK.tpl[0],'Bài mẫu hoàn chỉnh Band '+BAND,'Đủ chữ ('+(S.m=='1'?'170–210':'270–310')+' từ) + phân tích 4 tiêu chí'],['para',ASK.para[0],ASK.para[1],ASK.para[2]],['rewrite',ASK.rewrite[0],'Nâng cấp bài lên Band '+upBand(),'Viết lại đủ chữ chuẩn IELTS + 6–8 nâng cấp'],['next',ASK.next[0],ASK.next[1],ASK.next[2]]];
   el.innerHTML=`<div class="kv mb" style="font-size:12.5px"><b>🎯 Chuẩn Band ${BAND} đang áp dụng</b>${esc(BAND_SPEC[BAND]||BAND_SPEC['7.0'])}</div>`
   +items.map(([k,ic,tt,sub])=>`<button class="ai-btn" data-a="ask" data-k="${k}"><span class="e">${ic}</span><span>${tt}<small>${sub}</small></span></button>`).join('')
-  +`<button class="ai-btn" data-a="aiwords"><span class="e">🔤</span><span>Thêm 8 từ vựng Band ${BAND} cho đề này<small>AI lưu thẳng vào Sổ từ &amp; Giấy nhớ từ vựng</small></span></button>
-  <p class="mut sm">Cần API key (Cài đặt &amp; AI) hoặc mở trong claude.ai.</p>`}}
+  +`<button class="ai-btn" data-a="aiwords"><span class="e">🔤</span><span>Thêm 8 từ vựng Band ${BAND} cho đề này<small>AI lưu thẳng vào Sổ từ &amp; Giấy nhớ từ vựng</small></span></button>`}}
 
 /* ---- cột phải: Guided Paragraph Editor / Free Editor ---- */
 function drawRight(){const el=$('#strb');if(!el)return;
@@ -1613,11 +1619,13 @@ async function loadCloudAndMerge(showToast){
  if(!SB||!USER)return;
  SYNC_ST='syncing';updUserPill();
  try{
-  const [{data:pr,error:pe},{data:ud,error:ue}]=await Promise.all([
+  const [{data:pr,error:pe},{data:ud,error:ue},{data:acfg}]=await Promise.all([
    SB.from('profiles').select('*').eq('id',USER.id).maybeSingle(),
-   SB.from('user_data').select('*').eq('user_id',USER.id).maybeSingle()]);
+   SB.from('user_data').select('*').eq('user_id',USER.id).maybeSingle(),
+   SB.from('app_config').select('ai_cfg').eq('id','global').maybeSingle().catch(()=>({data:null}))]);
   if(pe&&!/does not exist/i.test(pe.message))throw pe;
   if(ue)throw ue;
+  if(acfg&&acfg.ai_cfg&&acfg.ai_cfg.keys&&Object.keys(acfg.ai_cfg.keys).length){SHARED_AI=acfg.ai_cfg}
   const defName=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'';
   if(pr){PROF=pr;
    if(pr.locked&&pr.role!='admin'){
@@ -1659,6 +1667,12 @@ async function syncProfileToCloud(){
  if(!SB||!USER)return;
  const p={id:USER.id,full_name:(PROF&&PROF.full_name)||'',email:USER.email||(PROF&&PROF.email)||'',avatar_emoji:(PROF&&PROF.avatar_emoji)||'🎓',target_band:BAND,daily_goal:GOAL,updated_at:new Date().toISOString()};
  PROF={...(PROF||{}),...p};try{await SB.from('profiles').upsert(p)}catch(e){}updUserPill()}
+
+async function saveSharedAI(cfgObj){
+ if(!SB||!USER||!isAdmin())return false;
+ const {error}=await SB.from('app_config').upsert({id:'global',ai_cfg:cfgObj,updated_at:new Date().toISOString()});
+ if(error)throw error;
+ SHARED_AI=cfgObj;return true}
 
 function scheduleSync(){
  if(!USER||!SB||SYNC_LOCK)return;
@@ -1798,7 +1812,7 @@ H.chpass=async(d,b)=>{
 H.syncnow=()=>loadCloudAndMerge(true);
 H.logout=async()=>{if(!confirm('Đăng xuất khỏi tài khoản này?'))return;
  try{const sb=await getSB();if(sb)await sb.auth.signOut()}catch(e){}
- USER=null;PROF=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;updUserPill();toast('Đã đăng xuất');route()};
+ USER=null;PROF=null;SHARED_AI=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;updUserPill();toast('Đã đăng xuất');route()};
 
 ROUTES.account=pgAccount;
 
@@ -2028,18 +2042,43 @@ ROUTES.history=pgHistory;
    CÀI ĐẶT & AI
    ==================================================================== */
 const KEYS=['cfg2','hist','vocab','trans','activity','draft','band','goal','theme'];
-function pgSettings(){const c=cf(),ks=c.keys,ids=Object.keys(PV);
- $('#m').innerHTML=`<div class="page-h"><div><h1>Cài đặt & AI</h1><div class="mut">Key chỉ được lưu trong trình duyệt của bạn.</div></div></div>
+function pgSettings(){const adm=typeof isAdmin=='function'&&isAdmin();
+ if(!adm){
+  $('#m').innerHTML=`<div class="page-h"><div><h1>Cài đặt</h1><div class="mut">Tùy chỉnh mục tiêu học tập và sao lưu dữ liệu cá nhân.</div></div></div>
+  <div class="grid g2" style="align-items:start">
+   <div class="card pad"><h3>🎯 Mục tiêu học tập</h3><label class="l">Band mục tiêu</label><select class="inp" id="sb"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option></select><label class="l">Mục tiêu số từ mỗi ngày</label><input class="inp" type="number" id="sg" min="50" step="50" value="${GOAL}"></div>
+   <div class="card pad"><h3>💾 Sao lưu dữ liệu</h3><p class="mut sm" style="margin:0 0 10px">Xuất toàn bộ bài viết, từ vựng, tiến độ ra file dự phòng hoặc khôi phục lại.</p><div class="row gap wrap"><button class="btn sec sm" data-a="bk">⬇ Xuất file sao lưu</button><label class="btn sec sm">⬆ Nhập sao lưu<input type="file" accept=".json" hidden id="bki"></label><button class="btn sm" style="background:#6b7280;box-shadow:0 3px 0 #4b5563" data-a="reset">Xóa dữ liệu cục bộ</button></div></div>
+  </div>`;
+  $('#sb').value=BAND;$('#sb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);$('#gb').value=BAND;updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};
+  $('#sg').onchange=e=>{GOAL=Math.max(50,+e.target.value||250);store.set('goal',GOAL);updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};
+  $('#bki').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);KEYS.forEach(k=>{if(k!='cfg2'&&o[k]!==undefined)store.set(k,o[k])});toast('✓ Đã nhập sao lưu, đang tải lại…');setTimeout(()=>location.reload(),700)}catch(x){toast('File không hợp lệ')}};r.readAsText(f)};
+  return}
+ const c=cf(),ks=c.keys,ids=Object.keys(PV),hasSh=!!(SHARED_AI&&SHARED_AI.keys&&Object.keys(SHARED_AI.keys).length);
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Cài đặt &amp; AI (Admin)</h1><div class="mut">Cấu hình AI bạn lưu ở đây sẽ tự động dùng chung cho tất cả tài khoản học viên.</div></div></div>
  <div class="grid g2" style="align-items:start"><div class="col">
   <div class="card pad"><h3>🎯 Mục tiêu học tập</h3><label class="l">Band mục tiêu</label><select class="inp" id="sb"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option></select><label class="l">Mục tiêu số từ mỗi ngày</label><input class="inp" type="number" id="sg" min="50" step="50" value="${GOAL}"></div>
-  <div class="card pad"><h3>🤖 AI chính</h3><select id="sp" class="inp"><option value="claude">Claude (chỉ có khi mở trên claude.ai)</option>${ids.map(i=>`<option value="${i}">${PV[i].n}</option>`).join('')}</select><p class="mut sm" style="margin:8px 0 0">Khi AI chính lỗi / hết lượt / quá tải, web tự thử lần lượt các AI còn lại đã có key. Ảnh đề chỉ Claude và Gemini đọc được.</p></div>
+  <div class="card pad" style="border-color:rgba(214,52,43,.3)"><h3>👑 AI dùng chung toàn hệ thống</h3>
+   <div class="mut sm mb">${hasSh?'<span class="ok">✓ Đang đồng bộ AI dùng chung cho học viên</span>':'<span class="wr">Chưa lưu AI lên hệ thống — nhập key rồi bấm Lưu cho toàn hệ thống bên dưới.</span>'}</div>
+   <label class="l" style="margin-top:4px">AI chính</label>
+   <select id="sp" class="inp">${ids.map(i=>`<option value="${i}">${PV[i].n}</option>`).join('')}</select>
+   <p class="mut sm" style="margin:8px 0 10px">Khi AI chính lỗi / quá tải, hệ thống tự chuyển sang AI dự phòng còn lại. Học viên không thấy mục nhập key này.</p>
+   <button class="btn full" id="pubai">☁️ Lưu &amp; Áp dụng cho toàn bộ học viên</button>
+   <div class="sm mt" id="pubo"></div>
+  </div>
   <div class="card pad"><h3>💾 Sao lưu dữ liệu</h3><p class="mut sm" style="margin:0 0 10px">Xuất toàn bộ bài viết, từ vựng, tiến độ ra file để chuyển sang máy khác.</p><div class="row gap wrap"><button class="btn sec sm" data-a="bk">⬇ Xuất file sao lưu</button><label class="btn sec sm">⬆ Nhập sao lưu<input type="file" accept=".json" hidden id="bki"></label><button class="btn sm" style="background:#6b7280;box-shadow:0 3px 0 #4b5563" data-a="reset">Xóa mọi dữ liệu</button></div></div></div>
- <div class="col">${ids.map(i=>`<div class="card pad"><h3>${PV[i].n}</h3><input type="password" autocomplete="off" class="inp" id="k_${i}" placeholder="API key" value="${esc((ks[i]||{}).key||'')}"><input type="text" class="inp mt" id="m_${i}" value="${esc(mdl(i,ks[i]||{}))}"><div class="mut sm mt">Lấy key miễn phí: <a href="${PV[i].link}" target="_blank" rel="noopener">${PV[i].link.replace('https://','')}</a> · tên model sửa được nếu hãng đổi tên.</div><div class="row gap mt"><button class="btn sm sec" id="t_${i}">Lưu & thử</button></div><div class="out sm mt" id="o_${i}"></div></div>`).join('')}
-  <div class="card pad"><h3>⚠️ Lưu ý</h3><p class="mut sm" style="margin:0">Gemini và Groq chỉ gọi được khi bạn <b>tải file HTML về và mở trên máy</b> (trang claude.ai chặn gọi ra ngoài).</p></div></div></div>`;
+ <div class="col">${ids.map(i=>`<div class="card pad"><h3>${PV[i].n}</h3><input type="password" autocomplete="off" class="inp" id="k_${i}" placeholder="API key" value="${esc((ks[i]||{}).key||'')}"><input type="text" class="inp mt" id="m_${i}" value="${esc(mdl(i,ks[i]||{}))}"><div class="mut sm mt">Lấy key: <a href="${PV[i].link}" target="_blank" rel="noopener">${PV[i].link.replace('https://','')}</a> · tên model sửa được nếu đổi tên.</div><div class="row gap mt"><button class="btn sm sec" id="t_${i}">Lưu &amp; thử</button></div><div class="out sm mt" id="o_${i}"></div></div>`).join('')}
+  </div></div>`;
  $('#sb').value=BAND;$('#sb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);$('#gb').value=BAND;updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};$('#sg').onchange=e=>{GOAL=Math.max(50,+e.target.value||250);store.set('goal',GOAL);updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};
- const save=()=>{const keys={};ids.forEach(i=>{const k=$('#k_'+i).value.replace(/\s+/g,'');if(k)keys[i]={key:k,model:$('#m_'+i).value.trim()||PV[i].m}});store.set('cfg2',{main:$('#sp').value,keys})};
- $('#sp').value=c.main||'claude';$('#sp').onchange=save;
+ const buildCfg=()=>{const keys={};ids.forEach(i=>{const k=$('#k_'+i).value.replace(/\s+/g,'');if(k)keys[i]={key:k,model:$('#m_'+i).value.trim()||PV[i].m}});return{main:$('#sp').value,keys}};
+ const save=()=>{store.set('cfg2',buildCfg())};
+ $('#sp').value=PV[c.main]?c.main:'gemini';$('#sp').onchange=save;
  ids.forEach(i=>{$('#k_'+i).oninput=$('#m_'+i).oninput=save;$('#t_'+i).onclick=async()=>{save();const o=$('#o_'+i);if(!cf().keys[i]){o.textContent='Nhập key trước.';return}o.textContent='Đang thử…';try{const t=await run1(i,'Trả lời đúng 1 câu: xin chào!',0);o.innerHTML='<span class="ok">✓ OK: '+esc(t.slice(0,80))+'</span>'}catch(e){o.innerHTML='<span class="err">'+esc(em(e))+'</span>'}}});
+ $('#pubai').onclick=async e=>{const b=e.target,o=$('#pubo'),cfg=buildCfg();store.set('cfg2',cfg);
+  if(!Object.keys(cfg.keys).length){o.innerHTML='<span class="err">Hãy nhập ít nhất 1 API key (Gemini hoặc Groq) trước.</span>';return}
+  b.disabled=true;o.innerHTML='<span class="mut">Đang lưu lên Supabase…</span>';
+  try{await saveSharedAI(cfg);o.innerHTML='<span class="ok">✓ Đã lưu! Tất cả tài khoản học viên sẽ tự dùng cấu hình AI này ngay khi đăng nhập.</span>';toast('☁️ Đã bật AI dùng chung cho toàn hệ thống!')}
+  catch(er){o.innerHTML='<span class="err">Lỗi: '+esc(er.message||er)+' (hãy chắc chắn đã chạy lại supabase_admin.sql)</span>'}
+  b.disabled=false};
  $('#bki').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);KEYS.forEach(k=>{if(o[k]!==undefined)store.set(k,o[k])});toast('✓ Đã nhập sao lưu, đang tải lại…');setTimeout(()=>location.reload(),700)}catch(x){toast('File không hợp lệ')}};r.readAsText(f)}}
 H.bk=()=>{const o={};KEYS.forEach(k=>{if(k!='cfg2')o[k]=store.get(k,null)});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='ielts-coach-backup-'+dayKey()+'.json';a.click()};
 H.reset=()=>{if(confirm('Xóa TOÀN BỘ bài viết, từ vựng, tiến độ? (không xóa API key)')&&confirm('Chắc chắn chứ? Không thể hoàn tác.')){KEYS.filter(k=>k!='cfg2').forEach(k=>localStorage.removeItem(k));location.reload()}};
