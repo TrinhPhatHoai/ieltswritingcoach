@@ -516,7 +516,7 @@ let BAND=store.get('band','6.5'),IMGS=[],DRAFT=null;
 const hasImg=()=>IMGS.length>0;
 
 /* ===== AI: Claude · Gemini (AI Studio + Vertex AI Express) · Groq ===== */
-const PV={gemini:{n:'Gemini',m:'gemini-2.5-flash',fb:'gemini-2.5-flash-lite',link:'https://aistudio.google.com/apikey'},groq:{n:'Groq',u:'https://api.groq.com/openai/v1/chat/completions',m:'openai/gpt-oss-120b',link:'https://console.groq.com/keys'}};
+const PV={gemini:{n:'Gemini',m:'gemini-3.5-flash',fb:'gemini-3.5-flash-lite',link:'https://aistudio.google.com/apikey'},groq:{n:'Groq',u:'https://api.groq.com/openai/v1/chat/completions',m:'openai/gpt-oss-120b',link:'https://console.groq.com/keys'}};
 const nm=id=>id=='claude'?'Claude':PV[id].n;
 const DEAD=['llama-3.3-70b-versatile'];
 const mdl=(id,k)=>(!k||!k.model||DEAD.includes(k.model))?PV[id].m:k.model;
@@ -532,21 +532,26 @@ const em=e=>e&&(e.name=='TimeoutError'||e.name=='AbortError')?'quá thời gian 
 const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 const parseJ=t=>{t=String(t).replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/),e=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(a,e+1))};
 async function gem(p,c,json,useSearch){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inlineData:{mimeType:f.type||'image/png',data:await b64(f)}})}
- const isVtx=String(c.key||'').startsWith('AQ.');
- const base=isVtx?'https://aiplatform.googleapis.com/v1/publishers/google/models/':'https://generativelanguage.googleapis.com/v1beta/models/';
- const call=async(think,srch)=>{const gc={...(think&&!isVtx?{thinkingConfig:{thinkingLevel:'low'}}:{}),...(json&&!srch?{responseMimeType:'application/json'}:{})};
-  const body={contents:[{role:'user',parts}],...(Object.keys(gc).length?{generationConfig:gc}:{}),...(srch?{tools:[{googleSearch:{}}]}:{})};
-  const url=base+encodeURIComponent(c.model)+':generateContent?key='+encodeURIComponent(c.key);
-  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},signal:AbortSignal.timeout(60000),body:JSON.stringify(body)});
+ const req=async(endpoint,think,srch)=>{
+  const isVtx=endpoint=='vtx';
+  const base=isVtx?'https://aiplatform.googleapis.com/v1/publishers/google/models/':'https://generativelanguage.googleapis.com/v1beta/models/';
+  const gc={...(think&&!isVtx?{thinkingConfig:{thinkingLevel:'low'}}:{}),...(json&&!srch?{responseMimeType:'application/json'}:{})};
+  const body={contents:[{role:'user',parts}],...(Object.keys(gc).length?{generationConfig:gc}:{}),...(srch?{tools:[{google_search:{}}]}:{})};
+  const url=isVtx?(base+encodeURIComponent(c.model)+':generateContent?key='+encodeURIComponent(c.key)):(base+encodeURIComponent(c.model)+':generateContent');
+  const headers=isVtx?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':c.key};
+  const r=await fetch(url,{method:'POST',headers,signal:AbortSignal.timeout(60000),body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
   const cand=j.candidates&&j.candidates[0];
   const t=((cand&&cand.content&&cand.content.parts)||[]).map(x=>x.text||'').join('');
   if(!t)throw new Error('Gemini trả về rỗng: '+JSON.stringify(j.promptFeedback||(cand&&cand.finishReason)||j).slice(0,200));
   if(srch){const chunks=(cand&&cand.groundingMetadata&&cand.groundingMetadata.groundingChunks)||[];window._lastCite=chunks.map(x=>x.web).filter(x=>x&&x.uri).slice(0,5)}
   return t};
- try{return await call(!isVtx,!!useSearch)}catch(e){
+ const call=async(think,srch)=>{try{return await req('gl',think,srch)}catch(e){
+  if(String(c.key||'').startsWith('AQ.')&&/api key|invalid|not valid|401|403/i.test(e.message)){try{return await req('vtx',false,srch)}catch(e2){throw e}}
+  throw e}};
+ try{return await call(true,!!useSearch)}catch(e){
   if(/think/i.test(e.message)){try{return await call(false,!!useSearch)}catch(e2){if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e2.message))return call(false,false);throw e2}}
-  if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e.message))return call(false,false);
+  if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e.message))return call(true,false);
   throw e}}
 async function groq(p,k){const r=await fetch(PV.groq.u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({model:mdl('groq',k),messages:[{role:'user',content:p}]})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||JSON.stringify(j.error)))||('HTTP '+r.status));
@@ -554,7 +559,7 @@ async function groq(p,k){const r=await fetch(PV.groq.u,{method:'POST',headers:{'
 async function cl2(p,el){if(!sample)throw new Error('Claude không khả dụng ở đây');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
 async function run1(id,full,json,el,useSearch){const k=(cf().keys||{})[id]||{};
  if(id=='claude'){if(!sample)throw new Error('Claude không khả dụng ở đây');if(json&&typeof sample.json=='function')return JSON.stringify(await sample.json(full,{cache:false}));return cl2(full,json?null:el)}
- if(id=='gemini'){const m=mdl('gemini',k);const cands=[m,'gemini-2.5-flash','gemini-2.5-flash-lite','gemini-3.5-flash','gemini-3.5-flash-lite','gemini-2.0-flash'].filter((x,i,a)=>x&&a.indexOf(x)==i);let last;
+ if(id=='gemini'){const m=mdl('gemini',k);const cands=[m,'gemini-3.5-flash','gemini-3.5-flash-lite','gemini-2.5-flash','gemini-2.0-flash'].filter((x,i,a)=>x&&a.indexOf(x)==i);let last;
   for(const cm of cands){try{return await gem(full,{key:k.key,model:cm},json,useSearch)}catch(e){last=e;if(!/demand|overload|unavailable|503|404|no longer|not found|not exist|not supported|time ?out|abort/i.test(String(e.name+' '+e.message)))throw e}}throw last}
  return groq(full,k)}
 function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(hasImg())o=o.filter(x=>x=='claude'||x=='gemini');return o}
