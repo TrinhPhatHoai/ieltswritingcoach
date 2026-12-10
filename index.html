@@ -545,11 +545,11 @@ const cf=()=>{const adm=typeof isAdmin=='function'&&isAdmin();
 const em=e=>e&&(e.name=='TimeoutError'||e.name=='AbortError')?'quá thời gian chờ':e&&e.name=='TypeError'?'không kết nối được (mạng/VPN, tiện ích chặn, hoặc đang mở trong claude.ai nên bị chặn gọi ra ngoài)':String((e&&(e.message||e.code))||e).slice(0,200);
 const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 const parseJ=t=>{t=String(t).replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/),e=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(a,e+1))};
-async function gem(p,c,json,useSearch){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inlineData:{mimeType:f.type||'image/png',data:await b64(f)}})}
+async function gem(p,c,json,useSearch,temp){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inlineData:{mimeType:f.type||'image/png',data:await b64(f)}})}
  const req=async(endpoint,think,srch)=>{
   const isVtx=endpoint=='vtx';
   const base=isVtx?'https://aiplatform.googleapis.com/v1/publishers/google/models/':'https://generativelanguage.googleapis.com/v1beta/models/';
-  const gc={...(think&&!isVtx?{thinkingConfig:{thinkingLevel:'low'}}:{}),...(json&&!srch?{responseMimeType:'application/json'}:{})};
+  const gc={...(think&&!isVtx?{thinkingConfig:{thinkingLevel:'low'}}:{}),...(json&&!srch?{responseMimeType:'application/json'}:{}),...(temp!=null?{temperature:temp}:{})};
   const body={contents:[{role:'user',parts}],...(Object.keys(gc).length?{generationConfig:gc}:{}),...(srch?{tools:[{google_search:{}}]}:{})};
   const url=isVtx?(base+encodeURIComponent(c.model)+':generateContent?key='+encodeURIComponent(c.key)):(base+encodeURIComponent(c.model)+':generateContent');
   const headers=isVtx?{'Content-Type':'application/json'}:{'Content-Type':'application/json','x-goog-api-key':c.key};
@@ -567,26 +567,26 @@ async function gem(p,c,json,useSearch){const parts=[{text:p}];if(hasImg()&&!json
   if(/think/i.test(e.message)){try{return await call(false,!!useSearch)}catch(e2){if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e2.message))return call(false,false);throw e2}}
   if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e.message))return call(true,false);
   throw e}}
-async function groq(p,k){const r=await fetch(PV.groq.u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({model:mdl('groq',k),messages:[{role:'user',content:p}]})});
+async function groq(p,k,temp){const r=await fetch(PV.groq.u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({model:mdl('groq',k),...(temp!=null?{temperature:temp}:{}),messages:[{role:'user',content:p}]})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||JSON.stringify(j.error)))||('HTTP '+r.status));
  const t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';if(!t)throw new Error('AI trả về phản hồi rỗng. Hãy thử lại.');return t}
 async function cl2(p,el){if(!sample)throw new Error('Claude không khả dụng ở đây');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
-async function run1(id,full,json,el,useSearch){const k=(cf().keys||{})[id]||{};
+async function run1(id,full,json,el,useSearch,temp){const k=(cf().keys||{})[id]||{};
  if(id=='claude'){if(!sample)throw new Error('Claude không khả dụng ở đây');if(json&&typeof sample.json=='function')return JSON.stringify(await sample.json(full,{cache:false}));return cl2(full,json?null:el)}
  if(id=='gemini'){const m=mdl('gemini',k);const cands=[m,'gemini-3.5-flash','gemini-3.5-flash-lite','gemini-2.5-flash','gemini-2.0-flash'].filter((x,i,a)=>x&&a.indexOf(x)==i);let last;
-  for(const cm of cands){try{return await gem(full,{key:k.key,model:cm},json,useSearch)}catch(e){last=e;if(!/demand|overload|unavailable|503|404|no longer|not found|not exist|not supported|time ?out|abort/i.test(String(e.name+' '+e.message)))throw e}}throw last}
- return groq(full,k)}
+  for(const cm of cands){try{return await gem(full,{key:k.key,model:cm},json,useSearch,temp)}catch(e){last=e;if(!/demand|overload|unavailable|503|404|no longer|not found|not exist|not supported|time ?out|abort/i.test(String(e.name+' '+e.message)))throw e}}throw last}
+ return groq(full,k,temp)}
 function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(hasImg())o=o.filter(x=>x=='claude'||x=='gemini');return o}
 const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
 const NOAI_MSG=()=>(typeof isAdmin=='function'&&isAdmin())?'Chưa cấu hình AI dùng chung. Vào mục ⚙️ Cài đặt & AI để nhập API key cho hệ thống.':'Hệ thống AI đang tạm bảo trì hoặc chưa được kích hoạt. Vui lòng thử lại sau hoặc báo cho quản trị viên.';
-async function aiJ(p,useSearch){window._lastCite=[];const ch=chain();if(!ch.length)throw new Error(NOAI_MSG());
+async function aiJ(p,useSearch,temp){window._lastCite=[];const ch=chain();if(!ch.length)throw new Error(NOAI_MSG());
  const ord=useSearch?[...ch.filter(x=>x=='gemini'),...ch.filter(x=>x!='gemini')]:ch;
  const errs=[];
  for(const id of ord){
-  try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,useSearch))}
+  try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,useSearch,temp))}
   catch(e){
    if(id=='gemini'&&useSearch&&!/api key|permission|quota|429|401|403/i.test(String(e.message||e))){
-    try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,false))}catch(e2){errs.push(nm(id)+': '+em(e2));continue}}
+    try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,false,temp))}catch(e2){errs.push(nm(id)+': '+em(e2));continue}}
    errs.push(nm(id)+': '+em(e))}}
  throw new Error(errs.join('\n'))}
 
@@ -1065,19 +1065,51 @@ function drawWebBank(){
  if($('#aiftype'))$('#aiftype').onchange=e=>{AIF.type=e.target.value;drawWebBank()};
  if($('#aifkw')){$('#aifkw').oninput=e=>{AIF.kw=e.target.value};$('#aifkw').onkeydown=e=>{if(e.key=='Enter')H.aifind()}}}
 
+const SEED_MAP=['a university campus redevelopment','an airport terminal expansion','a public park / botanical garden renovation','a museum floor plan redesign','a tropical island turned tourist resort','a small harbour town redevelopment','a modern sports centre layout','a hospital complex expansion','a city shopping centre / pedestrian zone','a school campus change','an art gallery renovation','an industrial area converted to housing','a zoo layout redevelopment'];
+const SEED_LINE=['renewable energy consumption by country','mobile phone vs landline subscriptions','international tourism arrivals','urban vs rural population growth','car ownership per household','youth unemployment trends','recycling rates in four nations','coffee and tea exports','cinema attendance by age group','CO2 emissions per capita'];
+const SEED_BAR=['household spending across 5 countries','university graduates by faculty','male vs female employment by sector','leisure time activities by age','water usage across regions','daily commuting modes','fast food consumption by income','student accommodation preferences','book sales by genre','average hours worked per week'];
+const SEED_PIE=['government budget allocation','electricity generation sources','nutritional intake in diets','reasons for studying abroad','household waste categories','online shopping spending share','water usage by industry','student time spent on study activities'];
+const SEED_TBL=['underground railway systems','poverty rates by household type','consumer spending on food/clothing/leisure','university satisfaction scores','fairtrade coffee and banana sales','average salaries by occupation','municipal waste per capita','daily time spent on activities'];
+const SEED_PROC=['brick manufacturing','cement and concrete production','chocolate production from cocoa beans','instant coffee manufacturing','glass bottle recycling','hydroelectric power generation','geothermal power plant','life cycle of a frog or butterfly','canned fruit production','water purification and desalination','olive oil production','sugar manufacturing from sugar cane'];
+const SEED_MIX=['international tourists + reasons for visiting','world population growth + regional distribution','water consumption + rainfall levels','energy production + carbon emissions share','adult education enrolments + cost sharing','library visits + types of books borrowed'];
+const SEED_T2=['Education & University tuition','AI, Automation & Future of Work','Climate Change & Environment','Public Health & Sedentary Lifestyle','Remote Work & Work-Life Balance','Urbanisation & Public Transport','Social Media & Advertising','Cultural Heritage & Globalisation','Crime, Punishment & Rehabilitation','Parenting, Youth & Screen Time','Mass Tourism & Local Culture','Government Spending Priorities','Housing Costs & Ageing Population'];
+let SEED_USED=new Set();
+function pickSeed(is1,tp){
+ const s=(tp||'').toLowerCase();
+ let pool=SEED_T2;
+ if(is1){
+  if(s.includes('map'))pool=SEED_MAP;
+  else if(s.includes('line'))pool=SEED_LINE;
+  else if(s.includes('bar'))pool=SEED_BAR;
+  else if(s.includes('pie'))pool=SEED_PIE;
+  else if(s.includes('table'))pool=SEED_TBL;
+  else if(s.includes('process'))pool=SEED_PROC;
+  else if(s.includes('mixed'))pool=SEED_MIX;
+  else pool=[...SEED_LINE,...SEED_BAR,...SEED_PIE,...SEED_MAP,...SEED_PROC,...SEED_TBL]}
+ let avail=pool.filter(x=>!SEED_USED.has(x));
+ if(!avail.length){pool.forEach(x=>SEED_USED.delete(x));avail=pool}
+ const chosen=avail[Math.floor(Math.random()*avail.length)];
+ SEED_USED.add(chosen);return chosen}
+function isDupPrompt(text){
+ const norm=s=>new Set((String(s||'').toLowerCase().match(/[a-z0-9]{4,}/g)||[]));
+ const a=norm(text);if(a.size<4)return false;
+ return AIF.seen.some(prev=>{const b=norm(prev);let hit=0;a.forEach(w=>{if(b.has(w))hit++});return hit/Math.max(1,Math.min(a.size,b.size))>=0.55})}
+
 H.aiftask=d=>{AIF.task=d.v;AIF.type='all';AIF.err='';drawWebBank()};
 H.aifprev=()=>{const st=curStack();if(st.pos>0){st.pos--;drawWebBank()}};
 H.aifnext=()=>{const st=curStack();if(st.pos<st.hist.length-1){st.pos++;drawWebBank()}};
 H.aifind=async()=>{
  AIF.loading=true;AIF.err='';drawWebBank();
  const is1=AIF.task=='1',tp=AIF.type=='all'?(is1?'một dạng IELTS Task 1 Academic bất kỳ (Line graph / Bar chart / Pie chart / Table / Mixed charts / Map / Process)':'một dạng IELTS Task 2 bất kỳ'):AIF.type;
- const kw=AIF.kw.trim()?`Chủ đề / từ khóa ưu tiên: "${AIF.kw.trim()}". `:'';
- const avoidList=[...AIF.seen.slice(-25),...(S.p.trim()?[S.p.trim().slice(0,110)]:[])];
- const avoid=avoidList.length?`\nTUYỆT ĐỐI KHÔNG ĐƯỢC TRÙNG chủ đề, ngữ cảnh hay số liệu với các đề đã xem sau đây (hãy chọn 1 đề HOÀN TOÀN KHÁC):\n- ${avoidList.join('\n- ')}\n`:'';
+ const userKw=AIF.kw.trim();
  const isLetter=is1&&/Thư|letter/i.test(tp);
- let q='';
- if(is1&&!isLetter){
-  q=`Hãy tìm trên Google 1 đề thi IELTS Writing Task 1 THẬT uy tín (từ Cambridge IELTS, British Council, IDP, IELTS Liz hoặc Actual Tests 2023–2026) thuộc đúng dạng "${tp}". ${kw}${avoid}
+ const buildQ=(seed,extraWarn)=>{
+  const kwLine=userKw?`Chủ đề / từ khóa người dùng yêu cầu: "${userKw}" (khía cạnh cụ thể lần này: "${seed}"). `:`Chủ đề / bối cảnh BẮT BUỘC cho lần này: "${seed}". `;
+  const avoidList=[...AIF.seen.slice(-30),...(S.p.trim()?[S.p.trim().slice(0,110)]:[])];
+  const avoid=avoidList.length?`\nCẤM TUYỆT ĐỐI KHÔNG ĐƯỢC LẶP LẠI bất kỳ đề, địa danh, năm hay chủ đề nào sau đây (phải chọn một đề HOÀN TOÀN MỚI KHÁC BIỆT):\n- ${avoidList.join('\n- ')}\n`:'';
+  const nonce=`[Lần tìm #${Date.now()%100000}-${Math.floor(Math.random()*999)}] `;
+  if(is1&&!isLetter){
+   return `${nonce}Hãy tìm 1 đề thi IELTS Writing Task 1 THẬT uy tín (từ Cambridge IELTS 7–19, British Council, IDP, IELTS Liz hoặc Actual Tests 2022–2026) thuộc đúng dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}
 Trả về CHỈ JSON hợp lệ theo đúng cấu trúc:
 {
   "source": "Tên nguồn & năm (vd: Cambridge IELTS 18 · Test 2 hoặc Actual Test 2025)",
@@ -1095,15 +1127,18 @@ Mẫu cho "vis" (CHỌN ĐÚNG 1 MẪU khớp dạng đề):
 - Mixed charts: {"kind":"mixed","bar":{"title":"Biểu đồ 1","unit":"","cats":["2010","2015","2020"],"series":[{"n":"Số liệu","v":[10,20,30]}]},"pie":{"title":"Biểu đồ 2 (%)","legend":[["A","#dc2626"],["B","#2563eb"],["C","#16a34a"]],"v":[50,30,20]}}
 - Map: {"kind":"map","title":"Tên khu vực","beforeTitle":"Năm cũ","afterTitle":"Hiện tại","before":[{"pos":"NW","label":"Tên","type":"green"},{"pos":"N","label":"Tên","type":"road"},{"pos":"NE","label":"Tên","type":"building"},{"pos":"W","label":"Tên","type":"house"},{"pos":"C","label":"Tên","type":"civic"},{"pos":"E","label":"Tên","type":"green"},{"pos":"SW","label":"Tên","type":"water"},{"pos":"S","label":"Tên","type":"road"},{"pos":"SE","label":"Tên","type":"house"}],"after":[...]} (pos thuộc NW,N,NE,W,C,E,SW,S,SE; type thuộc green,water,road,house,building,civic,new)
 - Process: {"kind":"process","title":"Tên quy trình","steps":[["1","Tên bước","Mô tả ngắn 4-8 từ"],["2","Tên bước","Mô tả ngắn"],["3","...","..."],["4","...","..."],["5","...","..."],["6","...","..."]]}`;
- }else if(is1&&isLetter){
-  q=`Hãy tìm trên Google 2 đề thi IELTS General Training Writing Task 1 THẬT thuộc dạng "${tp}". ${kw}${avoid}Trả về CHỈ JSON mảng 2 phần tử: [{"source":"Nguồn","type":"${tp}","prompt":"Nguyên văn đề thư tiếng Anh có đủ 3 gạch đầu dòng","aiData":""}]`;
- }else{
-  q=`Hãy tìm trên Google 3 đề thi IELTS Writing Task 2 THẬT uy tín (từ Cambridge IELTS 15–19, British Council, IDP, IELTS Liz hoặc Actual Tests 2024–2026) thuộc đúng dạng "${tp}". ${kw}${avoid}Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn & năm","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ"}]`;
- }
+  }
+  if(is1&&isLetter)return `${nonce}Hãy tìm 2 đề thi IELTS General Training Writing Task 1 THẬT thuộc dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}Trả về CHỈ JSON mảng 2 phần tử: [{"source":"Nguồn","type":"${tp}","prompt":"Nguyên văn đề thư tiếng Anh có đủ 3 gạch đầu dòng","aiData":""}]`;
+  return `${nonce}Hãy tìm 3 đề thi IELTS Writing Task 2 THẬT uy tín (từ Cambridge IELTS 13–19, British Council, IDP, IELTS Liz hoặc Actual Tests 2024–2026) thuộc đúng dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn & năm","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ"}]`};
  try{
-  const r=await aiJ(q,true);
-  const items=Array.isArray(r)?r:[r];
-  items.forEach(it=>{if(it&&it.prompt){const s=String(it.prompt).trim().slice(0,110);if(!AIF.seen.includes(s))AIF.seen.push(s)}});
+  const seed1=pickSeed(is1,tp);
+  let r=await aiJ(buildQ(seed1,''),true,0.95);
+  let items=Array.isArray(r)?r:[r];
+  if(items.length&&items.every(it=>it&&isDupPrompt((it.prompt||'')+' '+(it.vis&&it.vis.title||'')))){
+   const seed2=pickSeed(is1,tp);
+   r=await aiJ(buildQ(seed2,`LẦN TRƯỚC BẠN TRẢ ĐỀ TRÙNG! Lần này BẮT BUỘC đổi sang chủ đề hoàn toàn khác: "${seed2}". `),true,1.0);
+   items=Array.isArray(r)?r:[r]}
+  items.forEach(it=>{if(it&&it.prompt){const s=(String(it.prompt).trim().slice(0,110)+(it.vis&&it.vis.title?' ('+it.vis.title+')':''));if(!AIF.seen.includes(s))AIF.seen.push(s)}});
   const st=curStack();
   st.hist.push({res:r,cites:window._lastCite||[],type:AIF.type,kw:AIF.kw});
   st.pos=st.hist.length-1;
