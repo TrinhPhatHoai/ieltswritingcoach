@@ -525,25 +525,34 @@ const cf=()=>{let o=store.get('cfg2',null);if(!o){const old=store.get('cfg',null
 const em=e=>e&&(e.name=='TimeoutError'||e.name=='AbortError')?'quá thời gian chờ':e&&e.name=='TypeError'?'không kết nối được (mạng/VPN, tiện ích chặn, hoặc đang mở trong claude.ai nên bị chặn gọi ra ngoài)':String((e&&(e.message||e.code))||e).slice(0,200);
 const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 const parseJ=t=>{t=String(t).replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/),e=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(a,e+1))};
-async function gem(p,c,json){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inline_data:{mime_type:f.type||'image/png',data:await b64(f)}})}
- const call=async think=>{const gc={...(think?{thinkingConfig:{thinkingLevel:'low'}}:{}),...(json?{responseMimeType:'application/json'}:{})};
-  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+c.model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({contents:[{parts}],generationConfig:gc})});
+async function gem(p,c,json,useSearch){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inline_data:{mime_type:f.type||'image/png',data:await b64(f)}})}
+ const call=async(think,srch)=>{const gc={...(think?{thinkingConfig:{thinkingLevel:'low'}}:{}),...(json&&!srch?{responseMimeType:'application/json'}:{})};
+  const body={contents:[{parts}],generationConfig:gc,...(srch?{tools:[{google_search:{}}]}:{})};
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+c.model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':c.key},signal:AbortSignal.timeout(60000),body:JSON.stringify(body)});
   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&j.error.message)||('HTTP '+r.status));
-  const t=((j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts)||[]).map(x=>x.text||'').join('');
-  if(!t)throw new Error('Gemini trả về rỗng: '+JSON.stringify(j.promptFeedback||(j.candidates&&j.candidates[0]&&j.candidates[0].finishReason)||j).slice(0,200));return t};
- try{return await call(true)}catch(e){if(/think/i.test(e.message))return call(false);throw e}}
+  const cand=j.candidates&&j.candidates[0];
+  const t=((cand&&cand.content&&cand.content.parts)||[]).map(x=>x.text||'').join('');
+  if(!t)throw new Error('Gemini trả về rỗng: '+JSON.stringify(j.promptFeedback||(cand&&cand.finishReason)||j).slice(0,200));
+  if(srch){const chunks=(cand&&cand.groundingMetadata&&cand.groundingMetadata.groundingChunks)||[];window._lastCite=chunks.map(x=>x.web).filter(x=>x&&x.uri).slice(0,5)}
+  return t};
+ try{return await call(true,!!useSearch)}catch(e){
+  if(useSearch&&/tool|search|ground/i.test(e.message)){try{return await call(true,false)}catch(e2){if(/think/i.test(e2.message))return call(false,false);throw e2}}
+  if(/think/i.test(e.message))return call(false,!!useSearch);
+  throw e}}
 async function groq(p,k){const r=await fetch(PV.groq.u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({model:mdl('groq',k),messages:[{role:'user',content:p}]})});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||JSON.stringify(j.error)))||('HTTP '+r.status));
  const t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';if(!t)throw new Error('Groq trả về rỗng');return t}
 async function cl2(p,el){if(!sample)throw new Error('Claude không khả dụng ở đây');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
-async function run1(id,full,json,el){const k=(cf().keys||{})[id]||{};
+async function run1(id,full,json,el,useSearch){const k=(cf().keys||{})[id]||{};
  if(id=='claude'){if(!sample)throw new Error('Claude không khả dụng ở đây');if(json&&typeof sample.json=='function')return JSON.stringify(await sample.json(full,{cache:false}));return cl2(full,json?null:el)}
- if(id=='gemini'){const m=mdl('gemini',k);try{return await gem(full,{key:k.key,model:m},json)}catch(e){if(/demand|overload|unavailable|503|no longer|not found|not exist|time ?out|abort/i.test(String(e.name+' '+e.message))&&m!=PV.gemini.fb)return gem(full,{key:k.key,model:PV.gemini.fb},json);throw e}}
+ if(id=='gemini'){const m=mdl('gemini',k);try{return await gem(full,{key:k.key,model:m},json,useSearch)}catch(e){if(/demand|overload|unavailable|503|no longer|not found|not exist|time ?out|abort/i.test(String(e.name+' '+e.message))&&m!=PV.gemini.fb)return gem(full,{key:k.key,model:PV.gemini.fb},json,useSearch);throw e}}
  return groq(full,k)}
 function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(hasImg())o=o.filter(x=>x=='claude'||x=='gemini');return o}
 const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
 const NOAI='Chưa có AI nào dùng được. Vào tab ⚙️ AI để nhập API key Gemini hoặc Groq (hoặc mở file này trong claude.ai để dùng Claude).';
-async function aiJ(p){const ch=chain();if(!ch.length)throw new Error(NOAI);let last;for(const id of ch){try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1))}catch(e){last=new Error(nm(id)+': '+em(e))}}throw last}
+async function aiJ(p,useSearch){window._lastCite=[];const ch=chain();if(!ch.length)throw new Error(NOAI);
+ const ord=useSearch?[...ch.filter(x=>x=='gemini'),...ch.filter(x=>x!='gemini')]:ch;
+ let last;for(const id of ord){try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,useSearch))}catch(e){last=new Error(nm(id)+': '+em(e))}}throw last}
 
 
 </script>
@@ -787,33 +796,40 @@ const WEB_SRCS=[
 ];
 
 /* ---- Bộ vẽ SVG chuẩn Cambridge cho mọi dạng Task 1 ---- */
+const PAL=['#dc2626','#2563eb','#16a34a','#d97706','#7c3aed','#0ea5e9','#ec4899','#475569'];
 function svgLine(v){
- const W=560,H=275,pl=48,pr=20,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length,mx=v.max||100;
+ if(!v||!Array.isArray(v.labels)||!Array.isArray(v.series)||!v.series.length)return'';
+ const W=560,H=275,pl=50,pr=20,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length;
+ const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
+ const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
  const X=i=>pl+(n==1?pw/2:i*pw/(n-1)),Y=val=>pt+ph-(val/mx)*ph;
  let g='';
- for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=Y(val);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${val}${v.unit||''}</text>`}
- v.labels.forEach((lb,i)=>{g+=`<text x="${X(i)}" y="${pt+ph+18}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">${esc(lb)}</text>`});
- const lines=v.series.map(s=>{
-  const d=s.v.map((val,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(val).toFixed(1)).join(' ');
-  const pts=s.v.map((val,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(val).toFixed(1)}" r="4" fill="${s.c}" stroke="#fff" stroke-width="1.5"/><text x="${X(i).toFixed(1)}" y="${(Y(val)-8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${s.c}">${val}</text>`).join('');
-  return `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2.6" stroke-linejoin="round"/>${pts}`}).join('');
- const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*140},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c}"/><text x="17" y="0" font-size="11.5" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>${g}${lines}${leg}</svg>`}
+ for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=Y(val);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${val}${esc(v.unit||'')}</text>`}
+ v.labels.forEach((lb,i)=>{g+=`<text x="${X(i)}" y="${pt+ph+18}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(lb)}</text>`});
+ const lines=v.series.map((s,si)=>{const col=s.c||PAL[si%PAL.length],vals=(s.v||[]).map(Number);
+  const d=vals.map((val,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(val).toFixed(1)).join(' ');
+  const pts=vals.map((val,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(val).toFixed(1)}" r="4" fill="${col}" stroke="#fff" stroke-width="1.5"/><text x="${X(i).toFixed(1)}" y="${(Y(val)-8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${val}</text>`).join('');
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round"/>${pts}`}).join('');
+ const leg=v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length];return `<g transform="translate(${pl+i*135},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${col}"/><text x="17" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`}).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${lines}${leg}</svg>`}
 
 function svgBar(v){
- const W=560,H=275,pl=48,pr=18,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,nc=v.cats.length,ns=v.series.length,mx=v.max||100;
+ if(!v||!Array.isArray(v.cats)||!Array.isArray(v.series)||!v.series.length)return'';
+ const W=560,H=275,pl=50,pr=18,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,nc=v.cats.length,ns=v.series.length;
+ const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
+ const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
  const gw=pw/nc,bw=Math.min(30,(gw-14)/ns);
  let g='';
- for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${v.unit=='$'?('$'+val):val+(v.unit||'')}</text>`}
+ for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${v.unit=='$'?('$'+val):val+esc(v.unit||'')}</text>`}
  let bars='';
  v.cats.forEach((cat,ci)=>{
   const gx=pl+ci*gw+(gw-bw*ns)/2;
-  v.series.forEach((s,si)=>{
-   const val=s.v[ci],bh=(val/mx)*ph,x=gx+si*bw,y=pt+ph-bh;
-   bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${s.c}"/><text x="${(x+bw/2-1).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${val}</text>`});
-  bars+=`<text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(cat)}</text>`});
- const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*120},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c}"/><text x="17" y="0" font-size="11.5" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>${g}${bars}${leg}</svg>`}
+  v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length];
+   const val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,x=gx+si*bw,y=pt+ph-bh;
+   bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-2).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="3" fill="${col}"/><text x="${(x+bw/2-1).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${val}</text>`});
+  bars+=`<text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">${esc(cat)}</text>`});
+ const leg=v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length];return `<g transform="translate(${pl+i*120},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${col}"/><text x="17" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`}).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${bars}${leg}</svg>`}
 
 function pieSlices(vals,colors,cx,cy,r){
  let ang=-Math.PI/2,out='';const tot=vals.reduce((a,b)=>a+b,0)||100;
@@ -826,10 +842,15 @@ function pieSlices(vals,colors,cx,cy,r){
  return out}
 
 function svgPies(v){
- const W=560,H=260,cols=v.legend.map(x=>x[1]);
- const c1=pieSlices(v.charts[0].v,cols,155,132,74),c2=pieSlices(v.charts[1].v,cols,405,132,74);
- const leg=v.legend.map((x,i)=>`<g transform="translate(${24+i*106},${H-14})"><rect width="11" height="11" rx="3" y="-9" fill="${x[1]}"/><text x="15" y="0" font-size="11" font-weight="600" fill="#334155">${esc(x[0])}</text></g>`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text><text x="155" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">${esc(v.charts[0].t)}</text><text x="405" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">${esc(v.charts[1].t)}</text>${c1}${c2}${leg}</svg>`}
+ if(!v||!Array.isArray(v.legend)||!Array.isArray(v.charts)||!v.charts.length)return'';
+ const W=560,H=260,cols=v.legend.map((x,i)=>Array.isArray(x)?x[1]:PAL[i%PAL.length]);
+ const names=v.legend.map(x=>Array.isArray(x)?x[0]:String(x));
+ const one=v.charts.length==1;
+ const c1=pieSlices(v.charts[0].v.map(Number),cols,one?280:155,132,74);
+ const c2=one?'':pieSlices(v.charts[1].v.map(Number),cols,405,132,74);
+ const step=Math.min(110,Math.floor((W-32)/Math.max(1,names.length)));
+ const leg=names.map((nm,i)=>`<g transform="translate(${20+i*step},${H-14})"><rect width="11" height="11" rx="3" y="-9" fill="${cols[i]}"/><text x="15" y="0" font-size="10.5" font-weight="600" fill="#334155">${esc(nm)}</text></g>`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text><text x="${one?280:155}" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">${esc(v.charts[0].t||'')}</text>${one?'':`<text x="405" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">${esc(v.charts[1].t||'')}</text>`}${c1}${c2}${leg}</svg>`}
 
 function svgMixed(v){
  const bar=svgBar(v.bar).replace('<svg ','<svg style="width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid #e2e8f0" ');
@@ -840,7 +861,14 @@ function svgMixed(v){
 function svgTable(v){
  return `<div style="background:#fff;color:#0f172a;border-radius:10px;padding:12px;border:1px solid #e2e8f0"><div style="font-weight:800;font-size:13.5px;text-align:center;margin-bottom:8px">${esc(v.title)}</div><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>${v.head.map(h=>`<th style="background:#f1f5f9;border:1px solid #cbd5e1;padding:6px 8px;text-align:left;font-weight:700">${esc(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r=>`<tr>${r.map((c,i)=>`<td style="border:1px solid #cbd5e1;padding:6px 8px;${i==0?'font-weight:700':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 
+function svgDynamicMap(v){
+ const SLOTS={NW:[8,8],N:[92,8],NE:[176,8],W:[8,76],C:[92,76],E:[176,76],SW:[8,144],S:[92,144],SE:[176,144]};
+ const COLS={green:['#bbf7d0','#16a34a','#14532d'],water:['#bae6fd','#0284c7','#0369a1'],road:['#cbd5e1','#475569','#1e293b'],house:['#ffedd5','#f97316','#9a3412'],building:['#dbeafe','#2563eb','#1e3a8a'],civic:['#ede9fe','#7c3aed','#4c1d95'],new:['#fee2e2','#dc2626','#991b1b']};
+ const panel=(items,tx)=>`<g transform="translate(${tx},48)"><rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>${(items||[]).map((it,i)=>{const p=SLOTS[(it.pos||'').toUpperCase()]||Object.values(SLOTS)[i%9];const c=COLS[it.type]||COLS.building;return `<rect x="${p[0]}" y="${p[1]}" width="80" height="62" rx="6" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.4"/><foreignObject x="${p[0]+4}" y="${p[1]+6}" width="72" height="50"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:700 10px/1.25 Segoe UI,sans-serif;color:${c[2]}">${esc(it.label||'')}</div></foreignObject>`}).join('')}<text x="248" y="18" font-size="9" font-weight="800" fill="#475569">N↑</text></g>`;
+ return `<svg viewBox="0 0 600 278" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'Map Comparison')}</text><text x="150" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${esc(v.beforeTitle||'BEFORE')}</text><text x="450" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">${esc(v.afterTitle||'AFTER')}</text>${panel(v.before,18)}${panel(v.after,318)}</svg>`}
+
 function svgMap(v){
+ if(v&&Array.isArray(v.before)&&Array.isArray(v.after))return svgDynamicMap(v);
  if(v.variant=='library'){
   return `<svg viewBox="0 0 600 280" style="width:100%;height:auto;background:#fff;border-radius:10px">
    <text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>
@@ -926,14 +954,48 @@ function renderT1Vis(vis){
 
 const findRealT1=id=>REAL_T1.find(x=>x.id==id)||null;
 
-/* ---- Modal Tìm đề trên mạng & Bộ đề thi thật có ảnh ---- */
-let WB_TAB='t1';
+/* ---- Modal AI Tìm đề trên Google & Kho đề Cambridge ---- */
+let WB_TAB='ai',AIF={task:'1',type:'all',kw:'',loading:false,err:'',res:null,cites:[]};
 function openWebBank(defaultTab){
- WB_TAB=defaultTab||(S.m=='1'?'t1':'t2');
+ WB_TAB=defaultTab||'ai';AIF.task=S.m=='1'?'1':'2';
  drawWebBank()}
+const gImgUrl=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
+const gWebUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
+
 function drawWebBank(){
  let body='';
- if(WB_TAB=='t1'){
+ if(WB_TAB=='ai'){
+  const tList=T.filter(x=>x.g==+AIF.task);
+  const gq=(AIF.task=='1'?'IELTS Writing Task 1 '+(AIF.type=='all'?'academic chart map process':AIF.type.split(' (')[0]):'IELTS Writing Task 2 '+(AIF.type=='all'?'actual test':AIF.type.split(' (')[0]))+(AIF.kw?' '+AIF.kw:'');
+  let resHTML='';
+  if(AIF.loading){resHTML=`<div class="card pad mt"><div class="mut sm">🔎 AI đang tìm đề IELTS thật trên Google &amp; dựng biểu đồ… (10–25 giây)</div><div class="skel"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:60%"></div></div>`}
+  else if(AIF.err){resHTML=`<div class="card pad mt"><div class="err sm">${esc(AIF.err)}</div><p class="mut sm mt">Bạn cần nhập API key Gemini (ưu tiên — có tìm kiếm Google thật) hoặc Groq trong <a href="#/settings" onclick="closeModal()">⚙️ Cài đặt &amp; AI</a>.</p></div>`}
+  else if(AIF.res){
+   const items=Array.isArray(AIF.res)?AIF.res:[AIF.res];
+   resHTML=`<div class="col mt">${items.map((it,idx)=>{const is1=AIF.task=='1';const visHTML=is1&&it.vis?`<div class="visbox" style="cursor:default">${renderT1Vis(it.vis)}</div>`:'';const imgQ=it.imageQuery||('IELTS Writing Task 1 '+(it.type||'')+' '+(it.prompt||'').slice(0,70));
+    return `<div class="card pad"><div class="row between wrap gap"><span class="tag r">🌐 ${esc(it.source||'Đề IELTS từ Google')}</span><span class="tag n">${esc(it.type||(is1?'Task 1':'Task 2'))}</span></div>
+     <div class="b mt" style="font-size:15px;line-height:1.6">${esc(it.prompt||'')}</div>
+     ${visHTML}
+     <div class="row wrap gap mt">
+      <button class="btn sm" data-a="useaiq" data-i="${idx}">✅ Chọn đề này vào Phòng viết</button>
+      ${is1?`<a class="btn sm sec" href="${gImgUrl(imgQ)}" target="_blank" rel="noopener">🖼️ Xem ảnh gốc trên Google</a>`:''}
+     </div></div>`}).join('')}
+    ${AIF.cites.length?`<div class="kv" style="margin:0"><b>🔗 Nguồn Google AI đã tra cứu</b><div class="row wrap gap mt">${AIF.cites.map(c=>`<a href="${esc(c.uri)}" target="_blank" rel="noopener" class="tag" style="text-decoration:none">${esc(c.title||c.uri)} ↗</a>`).join('')}</div></div>`:''}
+   </div>`}
+  body=`<div class="card pad" style="background:var(--bg)">
+   <div class="grid g2" style="gap:10px">
+    <div><label class="l" style="margin-top:0">1. Chọn Task</label><div class="tabs"><button data-a="aiftask" data-v="1" class="${AIF.task=='1'?'on':''}">📊 Task 1 (có ảnh)</button><button data-a="aiftask" data-v="2" class="${AIF.task=='2'?'on':''}">📝 Task 2 (Essay)</button></div></div>
+    <div><label class="l" style="margin-top:0">2. Chọn dạng đề</label><select class="inp" id="aiftype"><option value="all">Tất cả dạng Task ${AIF.task}</option>${tList.map(x=>`<option value="${esc(x.n)}" ${x.n==AIF.type?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div>
+   </div>
+   <label class="l">3. Chủ đề / Năm / Bộ đề muốn tìm (tùy chọn)</label>
+   <input class="inp" id="aifkw" placeholder="${AIF.task=='1'?'VD: Cambridge 18, population, energy, town map, coffee process…':'VD: Cambridge 19, education, AI, environment, 2025…'}" value="${esc(AIF.kw)}">
+   <div class="row wrap gap mt">
+    <button class="btn" id="aifgo" data-a="aifind" ${AIF.loading?'disabled':''}>🔎 AI Tìm đề &amp; ảnh trên Google</button>
+    <a class="btn sec" href="${AIF.task=='1'?gImgUrl(gq):gWebUrl(gq)}" target="_blank" rel="noopener">${AIF.task=='1'?'🖼️ Mở Google Images':'🌐 Mở Google Search'} ↗</a>
+   </div>
+   <div class="mut" style="font-size:12px;margin-top:6px">💡 Dùng <b>Gemini</b> (có Google Search) để AI tìm đề thi thật trên mạng và tự vẽ biểu đồ/bản đồ/quy trình chuẩn cho Task 1. Bạn cũng có thể bấm nút bên cạnh để lấy ảnh gốc trên Google rồi <code>Ctrl+V</code> vào đề.</div>
+  </div>${resHTML}`}
+ else if(WB_TAB=='t1'){
   body=`<p class="mut sm" style="margin:0 0 10px">Mỗi đề Task 1 Academic đều kèm sẵn <b>hình ảnh biểu đồ / bảng / bản đồ / quy trình</b> chuẩn Cambridge + số liệu chính xác cho AI chấm bài.</p>
   <div class="grid g2" style="gap:10px">${REAL_T1.map(x=>`<div class="card pad" style="display:flex;flex-direction:column;gap:6px">
    <div class="row between gap"><span class="tag r">${esc(x.src)}</span><span class="tag n">${x.vis?'🖼️ Có ảnh biểu đồ':'✉️ Thư GT'}</span></div>
@@ -950,15 +1012,60 @@ function drawWebBank(){
   <div class="card pad mt" style="background:var(--bg)"><b>🔗 Hoặc dán link ảnh biểu đồ (URL) trực tiếp từ Google / web</b>
    <div class="row gap mt"><input class="inp grow" id="webimgurl" placeholder="https://...png hoặc .jpg (chuột phải vào ảnh trên Google → Copy image address)"><button class="btn sm" data-a="addimgurl">Thêm ảnh</button></div>
   </div>`}
- modal(`<div class="row between wrap gap mb"><h3 style="margin:0">🌐 Đề thi thật &amp; Tìm đề trên mạng</h3><button class="iconbtn" data-a="close">✕</button></div>
-  <div class="tabs mb"><button data-a="wbtab" data-v="t1" class="${WB_TAB=='t1'?'on':''}">📊 Task 1 (có ảnh · ${REAL_T1.length})</button><button data-a="wbtab" data-v="t2" class="${WB_TAB=='t2'?'on':''}">📝 Task 2 Cambridge (${REAL_T2.length})</button><button data-a="wbtab" data-v="web" class="${WB_TAB=='web'?'on':''}">🔎 Google &amp; Web uy tín</button></div>
-  ${body}`)}
+ modal(`<div class="row between wrap gap mb"><h3 style="margin:0">🌐 Tìm đề Writing &amp; Kho Cambridge</h3><button class="iconbtn" data-a="close">✕</button></div>
+  <div class="tabs mb"><button data-a="wbtab" data-v="ai" class="${WB_TAB=='ai'?'on':''}">🤖 AI Tìm trên Google</button><button data-a="wbtab" data-v="t1" class="${WB_TAB=='t1'?'on':''}">📊 Task 1 (${REAL_T1.length})</button><button data-a="wbtab" data-v="t2" class="${WB_TAB=='t2'?'on':''}">📝 Task 2 (${REAL_T2.length})</button><button data-a="wbtab" data-v="web" class="${WB_TAB=='web'?'on':''}">🔗 Web uy tín</button></div>
+  ${body}`);
+ if($('#aiftype'))$('#aiftype').onchange=e=>{AIF.type=e.target.value;drawWebBank()};
+ if($('#aifkw')){$('#aifkw').oninput=e=>{AIF.kw=e.target.value};$('#aifkw').onkeydown=e=>{if(e.key=='Enter')H.aifind()}}}
+
+H.aiftask=d=>{AIF.task=d.v;AIF.type='all';AIF.res=null;AIF.err='';drawWebBank()};
+H.aifind=async()=>{
+ AIF.loading=true;AIF.err='';AIF.res=null;AIF.cites=[];drawWebBank();
+ const is1=AIF.task=='1',tp=AIF.type=='all'?(is1?'một dạng IELTS Task 1 Academic bất kỳ (Line graph / Bar chart / Pie chart / Table / Mixed charts / Map / Process)':'một dạng IELTS Task 2 bất kỳ'):AIF.type;
+ const kw=AIF.kw.trim()?`Chủ đề / từ khóa ưu tiên: "${AIF.kw.trim()}". `:'';
+ const isLetter=is1&&/Thư|letter/i.test(tp);
+ let q='';
+ if(is1&&!isLetter){
+  q=`Hãy tìm trên Google 1 đề thi IELTS Writing Task 1 THẬT uy tín (từ Cambridge IELTS, British Council, IDP, IELTS Liz hoặc Actual Tests 2023–2026) thuộc đúng dạng "${tp}". ${kw}
+Trả về CHỈ JSON hợp lệ theo đúng cấu trúc:
+{
+  "source": "Tên nguồn & năm (vd: Cambridge IELTS 18 · Test 2 hoặc Actual Test 2025)",
+  "type": "${tp}",
+  "prompt": "Nguyên văn đề bài tiếng Anh đầy đủ kèm câu Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "imageQuery": "từ khóa tiếng Anh ngắn để tìm đúng ảnh biểu đồ này trên Google Images",
+  "aiData": "Tóm tắt chính xác toàn bộ số liệu / mốc thời gian / đặc điểm của biểu đồ hoặc bản đồ hoặc các bước quy trình để AI chấm bài không bịa số",
+  "vis": <ĐỐI TƯỢNG VẼ HÌNH PHÙ HỢP DẠNG ĐỀ - CHỌN ĐÚNG 1 TRONG CÁC MẪU SAU>
+}
+Mẫu cho "vis" (CHỌN ĐÚNG 1 MẪU khớp dạng đề):
+- Line graph: {"kind":"line","title":"Tiêu đề","unit":"%","labels":["2000","2005","2010","2015"],"series":[{"n":"Nhóm 1","v":[10,25,40,60]},{"n":"Nhóm 2","v":[50,45,35,20]}]}
+- Bar chart: {"kind":"bar","title":"Tiêu đề","unit":"%","cats":["Cat 1","Cat 2","Cat 3","Cat 4"],"series":[{"n":"2010","v":[20,35,50,15]},{"n":"2020","v":[30,40,45,25]}]}
+- Pie chart: {"kind":"pies","title":"Tiêu đề","legend":["Mục A","Mục B","Mục C","Mục D"],"charts":[{"t":"1990","v":[40,30,20,10]},{"t":"2020","v":[25,35,25,15]}]}
+- Table: {"kind":"table","title":"Tiêu đề","head":["Cột 1","Cột 2","Cột 3","Cột 4"],"rows":[["Hàng 1","10%","20%","30%"],["Hàng 2","15%","25%","35%"]]}
+- Mixed charts: {"kind":"mixed","bar":{"title":"Biểu đồ 1","unit":"","cats":["2010","2015","2020"],"series":[{"n":"Số liệu","v":[10,20,30]}]},"pie":{"title":"Biểu đồ 2 (%)","legend":[["A","#dc2626"],["B","#2563eb"],["C","#16a34a"]],"v":[50,30,20]}}
+- Map: {"kind":"map","title":"Tên khu vực","beforeTitle":"Năm cũ","afterTitle":"Hiện tại","before":[{"pos":"NW","label":"Tên","type":"green"},{"pos":"N","label":"Tên","type":"road"},{"pos":"NE","label":"Tên","type":"building"},{"pos":"W","label":"Tên","type":"house"},{"pos":"C","label":"Tên","type":"civic"},{"pos":"E","label":"Tên","type":"green"},{"pos":"SW","label":"Tên","type":"water"},{"pos":"S","label":"Tên","type":"road"},{"pos":"SE","label":"Tên","type":"house"}],"after":[...]} (pos thuộc NW,N,NE,W,C,E,SW,S,SE; type thuộc green,water,road,house,building,civic,new)
+- Process: {"kind":"process","title":"Tên quy trình","steps":[["1","Tên bước","Mô tả ngắn 4-8 từ"],["2","Tên bước","Mô tả ngắn"],["3","...","..."],["4","...","..."],["5","...","..."],["6","...","..."]]}`;
+ }else if(is1&&isLetter){
+  q=`Hãy tìm trên Google 2 đề thi IELTS General Training Writing Task 1 THẬT thuộc dạng "${tp}". ${kw}Trả về CHỈ JSON mảng 2 phần tử: [{"source":"Nguồn","type":"${tp}","prompt":"Nguyên văn đề thư tiếng Anh có đủ 3 gạch đầu dòng","aiData":""}]`;
+ }else{
+  q=`Hãy tìm trên Google 3 đề thi IELTS Writing Task 2 THẬT uy tín (từ Cambridge IELTS 15–19, British Council, IDP, IELTS Liz hoặc Actual Tests 2024–2026) thuộc đúng dạng "${tp}". ${kw}Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn & năm","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ"}]`;
+ }
+ try{
+  const r=await aiJ(q,true);
+  AIF.res=r;AIF.cites=window._lastCite||[];
+ }catch(e){AIF.err=String(e.message||e)}
+ AIF.loading=false;drawWebBank()};
+
+H.useaiq=d=>{
+ const items=Array.isArray(AIF.res)?AIF.res:[AIF.res];const it=items[+d.i];if(!it)return;
+ closeModal();
+ const is1=AIF.task=='1';
+ setPrompt(it.prompt||'',{m:AIF.task,t:is1?(it.type||''):'',customVis:is1&&it.vis?it.vis:null,aiData:it.aiData||'',src:it.source||'AI · Google',imgQuery:it.imageQuery||''})};
 
 H.webbank=()=>openWebBank();
 H.wbtab=d=>{WB_TAB=d.v;drawWebBank()};
 H.pickt1=d=>{const x=findRealT1(d.id);if(!x)return;closeModal();setPrompt(x.q,{m:'1',t:x.t,visId:x.id,aiData:x.aiData,src:x.src})};
 H.pickt2=d=>{const x=REAL_T2[+d.i];if(!x)return;closeModal();setPrompt(x.q,{m:'2',src:x.src})};
-H.zoomvis=()=>{const x=S.visId?findRealT1(S.visId):null;if(!x||!x.vis)return;modal(`<div class="row between mb"><h3 style="margin:0">📊 ${esc(x.vis.title||x.t)}</h3><button class="iconbtn" data-a="close">✕</button></div><div style="background:#fff;border-radius:12px;padding:8px">${renderT1Vis(x.vis)}</div>`)};
+H.zoomvis=()=>{const vis=S.customVis||(S.visId&&findRealT1(S.visId)&&findRealT1(S.visId).vis);if(!vis)return;modal(`<div class="row between mb"><h3 style="margin:0">📊 ${esc(vis.title||S.t||'Biểu đồ Task 1')}</h3><button class="iconbtn" data-a="close">✕</button></div><div style="background:#fff;border-radius:12px;padding:8px">${renderT1Vis(vis)}</div>`)};
 H.addimgurl=()=>{const u=($('#webimgurl').value||'').trim();if(!/^https?:\/\//.test(u))return toast('Link ảnh phải bắt đầu bằng http:// hoặc https://');
  S.imgUrls=[...(S.imgUrls||[]),u];saveS();closeModal();if((location.hash.replace(/^#\/?/,'').split('/')[0])!='write')nav('write');else drawLeft();toast('🖼️ Đã gắn ảnh từ link web!')};
 H.rmurlimg=d=>{S.imgUrls=(S.imgUrls||[]).filter((_,i)=>i!=+d.i);saveS();drawLeft()};
@@ -1017,7 +1124,7 @@ function histRow(h){const o=h.scores&&h.scores.overall;return `<div class="li" s
    ==================================================================== */
 const PS={t:2,q:'',f:'all',y:'all'};let PL=[];
 function pgPractice(){
- $('#m').innerHTML=`<div class="page-h"><div><h1>Luyện đề Writing</h1><div class="mut">${ALLP.length+(typeof REAL_T2!='undefined'?REAL_T2.length:0)} đề Task 2 · ${(typeof REAL_T1!='undefined'?REAL_T1.length:T1P.length)} đề Task 1 (có ảnh biểu đồ / bản đồ / process)</div></div><div class="row gap wrap"><button class="btn sm sec" data-a="webbank">🌐 Đề Cambridge &amp; Web</button><div class="tabs" style="min-width:300px"><button data-a="pt" data-v="2" class="${PS.t==2?'on':''}">Task 2 · Essay</button><button data-a="pt" data-v="1" class="${PS.t==1?'on':''}">Task 1 · Biểu đồ / Thư</button></div></div></div>
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Luyện đề Writing</h1><div class="mut">${ALLP.length+(typeof REAL_T2!='undefined'?REAL_T2.length:0)} đề Task 2 · ${(typeof REAL_T1!='undefined'?REAL_T1.length:T1P.length)} đề Task 1 (có ảnh biểu đồ / bản đồ / process)</div></div><div class="row gap wrap"><button class="btn sm" data-a="webbank">🤖 AI Tìm đề Google</button><div class="tabs" style="min-width:300px"><button data-a="pt" data-v="2" class="${PS.t==2?'on':''}">Task 2 · Essay</button><button data-a="pt" data-v="1" class="${PS.t==1?'on':''}">Task 1 · Biểu đồ / Thư</button></div></div></div>
  <div class="card pad mb row wrap gap"><input id="pq" class="inp grow" style="min-width:200px" placeholder="🔍 Tìm đề theo từ khóa, vd: technology, tourism, tax…" value="${esc(PS.q)}"><select id="pf" class="inp" style="width:auto"><option value="all">Tất cả</option><option value="todo">Chưa làm</option><option value="done">Đã làm</option></select>${PS.t==2?`<select id="py" class="inp" style="width:auto"><option value="all">Mọi dạng đề</option>${PTYPES.map(x=>`<option>${x}</option>`).join('')}</select>`:''}</div>
  <div id="pb"></div>`;
  $('#pf').value=PS.f;if($('#py'))$('#py').value=PS.y;
@@ -1172,7 +1279,7 @@ document.addEventListener('paste',e=>{
 
 function setPrompt(p,o={}){archiveDraft();const m=o.m||'2',t=o.t||'';
  const tplIdx=detectTplIdx(p,m,t);
- S={id:uid(),p,e:o.e||'',m,t,secs:0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx,parts:null,visId:o.visId||null,aiData:o.aiData||'',src:o.src||'',imgUrls:o.imgUrls||[]};
+ S={id:uid(),p,e:o.e||'',m,t,secs:0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx,parts:null,visId:o.visId||null,customVis:o.customVis||null,aiData:o.aiData||'',src:o.src||'',imgQuery:o.imgQuery||'',imgUrls:o.imgUrls||[]};
  if(o.e)syncEssayToParts();
  clearImgs();W_EDIT=!p.trim();W_TR=false;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write')}
 function archiveDraft(){if(wordsN(S.e)>=30&&!HIST.find(h=>h.id==S.id))saveEntry()}
@@ -1272,17 +1379,19 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
  if(W_LT=='prompt'){
   const t1n=T.filter(x=>x.g==1).map(x=>x.n);
   const trTxt=TRANS[S.p.trim()]||'';
-  const visObj=S.visId&&typeof findRealT1=='function'?findRealT1(S.visId):null;
+  const visData=S.customVis||(S.visId&&typeof findRealT1=='function'&&findRealT1(S.visId)&&findRealT1(S.visId).vis)||null;
+  const gq1=S.imgQuery||('IELTS Writing Task 1 '+(S.t||'').split(' (')[0]+' '+S.p.trim().slice(0,70));
   el.innerHTML=`
    <div class="pbox-meta"><span>TASK ${S.m} · ${mins} PHÚT · ${min} TỪ${S.src?' · '+esc(S.src):''}</span>${S.p.trim()?`<button class="btn sm ghost" data-a="wedit" style="padding:2px 8px">${W_EDIT?'✓ Xong':'✏️ Sửa đề'}</button>`:''}</div>
    ${t1?`<select id="ws" class="inp mb"><option value="">Tự nhận diện dạng Task 1</option>${t1n.map(n=>`<option value="${esc(n)}" ${n==S.t?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
    ${(W_EDIT||!S.p.trim())?`<textarea id="wp" class="inp" rows="4" placeholder="Dán đề bài dạng chữ vào đây, hoặc bấm Ctrl+V để dán thẳng ảnh chụp đề (${t1?'biểu đồ / bảng / bản đồ / process / thư':'đề Task 2'})…">${esc(S.p)}</textarea>`:`<div class="pbox">${esc(S.p).replace(/\n/g,'<br>')}</div>`}
-   ${visObj&&visObj.vis?`<div class="visbox" data-a="zoomvis" title="Bấm để phóng to biểu đồ">${renderT1Vis(visObj.vis)}<button class="vzoom" data-a="zoomvis">🔍 Phóng to</button></div>`:''}
+   ${visData?`<div class="visbox" data-a="zoomvis" title="Bấm để phóng to biểu đồ">${renderT1Vis(visData)}<button class="vzoom" data-a="zoomvis">🔍 Phóng to</button></div>`:''}
+   ${t1&&S.p.trim()?`<div class="mt"><a class="btn sm sec" href="${typeof gImgUrl=='function'?gImgUrl(gq1):'#'}" target="_blank" rel="noopener">🖼️ Tìm ảnh gốc của đề này trên Google Images ↗</a></div>`:''}
    ${imgDropHTML('wi',t1?'Hỗ trợ dán nhiều ảnh (biểu đồ kép, bản đồ before/after…) · Bấm vào ảnh để phóng to.':'Chụp màn hình đề Task 2 rồi bấm Ctrl+V trực tiếp vào đây (cần Gemini/Claude để AI đọc ảnh).')}
    ${S.p.trim()?`<button class="tr-btn" data-a="wtr">${W_TR?'▾':'▸'} Bản dịch tiếng Việt</button>
     <div id="trwrap" class="${W_TR?'':'hide'}"><div class="tr-box" id="trbox">${trTxt?esc(trTxt).replace(/\n/g,'<br>'):'<span class="mut">Chưa có bản dịch cho đề này.</span>'}<div class="row gap wrap mt"><button class="btn sm sec" data-a="aitr">🤖 AI dịch đề</button><button class="btn sm sec" data-a="edittr">✏️ Tự ghi chú</button></div></div></div>`:''}
    <div class="row wrap gap mt2" style="padding-top:12px;border-top:1px dashed var(--bd)">
-    <button class="btn sm" data-a="webbank">🌐 Đề Cambridge &amp; Web</button>
+    <button class="btn sm" data-a="webbank">🤖 AI Tìm đề Google</button>
     <button class="btn sec sm" data-a="rnd">🎲 Đề ngẫu nhiên</button>
     <a class="btn sec sm" href="#/practice">📚 Thư viện đề</a>
     <button class="btn sec sm" data-a="newp">🆕 Bài mới</button>
