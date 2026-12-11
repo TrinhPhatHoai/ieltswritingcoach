@@ -699,7 +699,37 @@ html[data-theme=dark] .spk-cue{background:linear-gradient(180deg,#2b2214,#231c10
 .spk-ipa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
 .spk-ipa{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
 .spk-qcard{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-top:10px}
-@media(max-width:600px){.g2,.g3,.g4,.spk-crit-grid{grid-template-columns:1fr}.scores,.spk-tel{grid-template-columns:repeat(2,1fr)}.cards,.im-grid,.spk-mock-grid{grid-template-columns:1fr}.spk-parts{gap:6px}.spk-parts button{padding:10px 6px;font-size:13.5px}.spk-helpfab{bottom:70px;right:12px}.home-cta{display:none}}
+/* ===== IELTS Reading Studio (CD-IELTS Split-Screen + Highlighter + Importer) ===== */
+.rd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.rd-card{background:var(--card);border:1.5px solid var(--bd);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:var(--sh);transition:.15s}
+.rd-card:hover{border-color:var(--info);transform:translateY(-2px)}
+.rd-split{display:grid;grid-template-columns:1.05fr 0.95fr;gap:14px;align-items:start}
+.rd-pane{background:var(--card);border:1.5px solid var(--bd);border-radius:16px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column;max-height:calc(100vh - 185px)}
+.rd-phead{padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rd-pbody{padding:18px 20px;overflow-y:auto;line-height:1.82;flex:1}
+.rd-pbody p{margin:0 0 13px}
+.rd-para-lbl{display:inline-block;background:var(--infol);color:var(--info);font-weight:900;font-size:12px;padding:1px 7px;border-radius:6px;margin-right:6px}
+.rd-hl{background:#fef08a;color:#422006;border-radius:3px;padding:0 2px}
+.rd-qblk{border:1.5px solid var(--bd);border-radius:13px;padding:13px 15px;margin-bottom:12px;background:var(--card)}
+.rd-qblk.ok{border-color:var(--ok);background:var(--okl)}
+.rd-qblk.bad{border-color:var(--pr);background:var(--prl)}
+.rd-qnum{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--infol);color:var(--info);font:800 12px/1 inherit;margin-right:7px;flex-shrink:0}
+.rd-opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.rd-opt{border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);padding:6px 12px;border-radius:9px;font:700 13px/1.2 inherit;cursor:pointer;transition:.12s}
+.rd-opt:hover{border-color:var(--info)}
+.rd-opt.sel{border-color:var(--info);background:var(--infol);color:var(--info)}
+.rd-opt.right{border-color:var(--ok);background:var(--ok);color:#fff}
+.rd-opt.wrong{border-color:var(--pr);background:var(--pr);color:#fff}
+.rd-gap{display:inline-block;min-width:140px;padding:6px 10px;border:1.5px solid var(--bd);border-bottom:2.5px solid var(--info);border-radius:8px;background:var(--bg);color:var(--tx);font:700 14px/1.2 inherit;outline:none;margin-top:7px}
+.rd-gap:focus{border-color:var(--info);background:var(--card)}
+.rd-nav{position:sticky;bottom:10px;z-index:28;background:var(--card);border:1.5px solid var(--bd);border-radius:14px;padding:10px 14px;margin-top:12px;box-shadow:0 8px 24px rgba(15,23,42,.14);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rd-pills{display:flex;gap:5px;flex-wrap:wrap}
+.rd-pill{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--bd);background:var(--bg);color:var(--mut);font:800 12px/1 inherit;cursor:pointer;display:grid;place-items:center}
+.rd-pill.ans{border-color:var(--info);background:var(--infol);color:var(--info)}
+.rd-pill.ok{border-color:var(--ok);background:var(--ok);color:#fff}
+.rd-pill.bad{border-color:var(--pr);background:var(--pr);color:#fff}
+@media(max-width:960px){.rd-split{grid-template-columns:1fr}.rd-pane{max-height:none}}
+@media(max-width:600px){.g2,.g3,.g4,.spk-crit-grid{grid-template-columns:1fr}.scores,.spk-tel{grid-template-columns:repeat(2,1fr)}.cards,.im-grid,.spk-mock-grid,.rd-grid{grid-template-columns:1fr}.spk-parts{gap:6px}.spk-parts button{padding:10px 6px;font-size:13.5px}.spk-helpfab{bottom:70px;right:12px}.home-cta{display:none}}
 </style>
 </head>
 <body class="gated">
@@ -1905,8 +1935,8 @@ function updTop(){updVTab();const s=streak();const e=$('#topstreak');if(e)e.text
    <div class="bar ${pct==100?'g':''}" style="height:5px"><i style="width:${pct}%"></i></div>
   </a>`}
  f.innerHTML=`${nextHtml}<div class="row between gap" style="gap:6px"><button class="btn sm grow" data-a="cdopen" style="padding:7px 8px;font-size:12px">🖥️ Thi thật 60p</button><a class="iconbtn" href="#/settings" title="Cài đặt &amp; Sao lưu" style="text-decoration:none;font-size:14px">⚙️</a></div>`}}
-const NAV=[['Học tập',[['home','🏠','Trang chủ'],['roadmap','🗺️','Lộ trình học'],['write','✍️','Phòng viết'],['practice','📚','Luyện đề'],['speaking','🎙️','Luyện Speaking'],['vocab','🔤','Từ vựng & Game']]],['Tiện ích',[['templates','🧩','Kho Template'],['history','📈','Lịch sử & Tiến bộ']]]];
-const TITLES={home:'Trang chủ',roadmap:'Lộ trình học',practice:'Luyện đề',speaking:'Luyện Speaking',topic:'Chủ đề',write:'Phòng viết',templates:'Kho Template',vocab:'Từ vựng & Game',history:'Lịch sử & Tiến bộ',account:'Tài khoản cá nhân',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt'};
+const NAV=[['Học tập',[['home','🏠','Trang chủ'],['roadmap','🗺️','Lộ trình học'],['write','✍️','Phòng viết'],['practice','📚','Luyện đề'],['reading','📖','Luyện Reading'],['speaking','🎙️','Luyện Speaking'],['vocab','🔤','Từ vựng & Game']]],['Tiện ích',[['templates','🧩','Kho Template'],['history','📈','Lịch sử & Tiến bộ']]]];
+const TITLES={home:'Trang chủ',roadmap:'Lộ trình học',practice:'Luyện đề',reading:'Luyện Reading',speaking:'Luyện Speaking',topic:'Chủ đề',write:'Phòng viết',templates:'Kho Template',vocab:'Từ vựng & Game',history:'Lịch sử & Tiến bộ',account:'Tài khoản cá nhân',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt'};
 function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin(),onN=typeof onlineCount=='function'?onlineCount():0;const groups=adm?[...NAV,['Quản trị',[['admin','👑','Quản lý (Admin)'],['settings','⚙️','Cài đặt & AI']]]]:NAV;$('#snav').innerHTML=groups.map(([t,items])=>`<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}${k=='admin'&&onN?`<span class="bdg" style="background:var(--ok)" title="${onN} người đang online">${onN}</span>`:''}</a>`).join('')).join('');
  const bn=$('#bnav');if(bn){const bi=[['home','🏠','Trang chủ'],['write','✍️','Viết'],['practice','📚','Đề Writing'],['speaking','🎙️','Speaking'],['vocab','🔤','Từ vựng']];bn.innerHTML=bi.map(([k,i,n])=>`<a href="#/${k}" class="${k==cur||(k=='practice'&&cur=='topic')?'on':''}"><span class="bic">${i}</span><span>${n}</span>${k=='vocab'&&d?`<span class="bbdg">${d}</span>`:''}</a>`).join('')}}
 function nav(p,a){const h='#/'+p+(a!=null?'/'+encodeURIComponent(a):'');if(location.hash==h)route();else location.hash=h}
@@ -1917,6 +1947,7 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=RO
  hideWPop();
  if(typeof stopVGame=='function')stopVGame();
  if(typeof stopSpeakingSession=='function'&&k!='speaking')stopSpeakingSession();
+ if(typeof stopReadingTimer=='function'&&k!='reading')stopReadingTimer();
  document.body.classList.remove('nav');document.body.classList.toggle('in-write',k=='write');if(k!='write')document.body.classList.remove('focus');
  if(typeof USER!='undefined'&&!USER){
   document.body.classList.add('gated');
@@ -6623,6 +6654,7 @@ function resetLocalUserData(){
  S={id:uid(),p:'',e:'',m:'2',t:'',secs:0,mode:'guided',guide:true,tplIdx:0,parts:null};
  if(typeof RM!='undefined'){RM={cur:'5.5',tgt:'6.5',days:30,track:'academic',done:{},aiDays:{},started:dayKey()};store.set('roadmap',RM)}
  if(typeof SPK_HIST!='undefined'){SPK_HIST=[];store.set('spk_hist_v1',[])}
+ if(typeof RD_HIST!='undefined'){RD_HIST=[];store.set('rd_hist_v1',[])}
  if(typeof SPK_AI_TOPICS!='undefined'){SPK_AI_TOPICS=[];store.set('spk_ai_v1',[])}
  if(typeof AI_GALLERY!='undefined'){AI_GALLERY=[];store.set('iel_ai_gallery_v1',[])}
  if(typeof AI_DAILY!='undefined'){AI_DAILY=null;store.set('ai_daily',null)}
@@ -6669,7 +6701,9 @@ async function loadCloudAndMerge(showToast){
      store.set('roadmap',RM)}
     if(Array.isArray(ud.draft._spk)&&typeof SPK_HIST!='undefined'){
      SPK_HIST=isDiffUser?ud.draft._spk:mergeHist(SPK_HIST,ud.draft._spk);store.set('spk_hist_v1',SPK_HIST)}
-    if(isDiffUser||(!wordsN(S.e)&&wordsN(ud.draft.e))){const d2={...ud.draft};delete d2._rm;delete d2._spk;S={...S,...d2};store.set('draft',S)}}
+    if(Array.isArray(ud.draft._rd)&&typeof RD_HIST!='undefined'){
+     RD_HIST=isDiffUser?ud.draft._rd:mergeHist(RD_HIST,ud.draft._rd);store.set('rd_hist_v1',RD_HIST)}
+    if(isDiffUser||(!wordsN(S.e)&&wordsN(ud.draft.e))){const d2={...ud.draft};delete d2._rm;delete d2._spk;delete d2._rd;S={...S,...d2};store.set('draft',S)}}
    SYNC_LOCK=false}
   store.set('uid_owner',USER.id);
   await pushCloud(false);
@@ -6684,7 +6718,7 @@ async function pushCloud(showToast){
  if(!SB||!USER)return;
  SYNC_ST='syncing';updUserPill();
  try{
-  const draftPayload={...S,_rm:typeof RM!='undefined'?RM:null,_spk:typeof SPK_HIST!='undefined'?SPK_HIST.slice(0,60):[]};
+  const draftPayload={...S,_rm:typeof RM!='undefined'?RM:null,_spk:typeof SPK_HIST!='undefined'?SPK_HIST.slice(0,60):[],_rd:typeof RD_HIST!='undefined'?RD_HIST.slice(0,60):[]};
   const {error}=await SB.from('user_data').upsert({user_id:USER.id,hist:HIST,vocab:V,activity:ACTV,trans:TRANS,draft:draftPayload,updated_at:new Date().toISOString()});
   if(error)throw error;
   LAST_SYNC=Date.now();SYNC_ST='ok';updUserPill();
@@ -9255,6 +9289,866 @@ H.spkaigen=async d=>{
  SPK.aiBusy=false;drawSpeaking()};
 
 ROUTES.speaking=pgSpeaking;
+
+/* ====================================================================
+   KHO BÀI ĐỌC IELTS ACADEMIC READING GỐC (6 PASSAGES · 78 CÂU HỎI)
+   Passage 1 · Passage 2 · Passage 3 — Đầy đủ TFNG, YNNG, MCQ, Match, Gap
+   ==================================================================== */
+const RD_BANK=[
+{
+ id:'rd_p1_vertical',level:1,topic:'Environment & Agriculture',time:20,
+ title:'Vertical Farming and the Architecture of Urban Food',
+ subtitle:'How controlled-environment towers are reshaping the supply chain of fresh produce in modern cities.',
+ paras:[
+  ['A','For more than ten thousand years, human agriculture has expanded horizontally, clearing forests and grasslands to expose soil to sunlight and rain. By the middle of the twenty-first century, however, demographic projections suggest that nearly seventy percent of the global population will reside in metropolitan centres. Transporting perishable greens across thousands of kilometres not only generates substantial carbon emissions from refrigerated haulage, but also results in up to thirty percent of harvested vegetables spoiling before they ever reach a supermarket shelf.'],
+  ['B','Vertical farming offers a radical spatial alternative. Rather than spreading crops across vast fields, engineers stack growing trays inside climate-controlled warehouses, disused shipping containers, or purpose-built glass towers. Inside these facilities, plants are rarely grown in soil. Instead, most commercial operators rely on hydroponics—suspending roots in nutrient-rich water—or aeroponics, a technique in which a fine mineral mist is sprayed onto exposed roots at precisely timed intervals. According to agricultural engineer Dr. Hannah Lindqvist, aeroponic systems can cut water consumption by up to ninety-five percent compared with conventional open-field irrigation, because excess vapour is condensed and recirculated continuously.'],
+  ['C','Equally transformative is the ability to fine-tune light spectra. Natural sunlight contains wavelengths that plants scarcely absorb, whereas modern light-emitting diodes (LEDs) can be calibrated to emit specific ratios of red and blue photons. Adjusting these wavelengths alters not only growth speed but also flavour chemistry: leafy basil cultivated under slightly elevated blue light develops a noticeably sharper aroma, while lettuce exposed to tailored red light produces crisper leaves. Because these indoor environments are sealed off from wind-borne insects and fungal spores, chemical pesticides become virtually unnecessary.'],
+  ['D','Despite these ecological credentials, vertical farming faces formidable economic hurdles. Artificial illumination and continuous climate regulation demand immense quantities of electricity. In northern Europe, where winter grid prices spiked sharply in 2022, several high-profile indoor farming startups were forced to scale back operations or file for bankruptcy. Energy analysts point out that unless a vertical farm is paired with affordable renewable electricity—such as rooftop solar arrays or waste heat captured from neighbouring data centres—its operating costs remain significantly higher than those of traditional greenhouses.'],
+  ['E','Crop diversity poses a second practical limitation. Fast-growing, high-margin herbs, microgreens, and leafy salads thrive in stacked trays and can be harvested up to fifteen times per year. Staple calorie crops such as wheat, rice, and maize, by contrast, require far more vertical clearance and intense light energy per kilogram of edible grain. Professor Kenji Sato of Kyoto University estimates that replacing even ten percent of a nation’s wheat harvest with indoor vertical towers would require more electricity than its entire domestic lighting sector currently consumes.'],
+  ['F','Consequently, most urban planners now view vertical farming not as a wholesale replacement for rural agriculture, but as a strategic complement. By situating compact modular farms beneath railway arches, inside supermarket basements, or alongside municipal compost facilities, cities can guarantee a year-round supply of pesticide-free greens even during extreme droughts or floods. Meanwhile, open-field farmland can be reserved for staple grains, orchards, and regenerative soil restoration—creating a resilient hybrid food network suited to an unpredictable climate.']
+ ],
+ qs:[
+  {type:'tfng',grp:'Questions 1–5 · TRUE / FALSE / NOT GIVEN',q:'Refrigerated long-distance transport eliminates vegetable spoilage before produce reaches supermarkets.',ans:'FALSE',ev:'results in up to thirty percent of harvested vegetables spoiling before they ever reach a supermarket shelf',exp:'Đoạn A nêu rõ dù dùng xe tải lạnh, vẫn có tới 30% rau quả bị hỏng trước khi lên kệ siêu thị → trái ngược với đề bài (FALSE).'},
+  {type:'tfng',q:'Aeroponic systems recycle condensed moisture to achieve dramatic water savings.',ans:'TRUE',ev:'aeroponic systems can cut water consumption by up to ninety-five percent... because excess vapour is condensed and recirculated continuously',exp:'Đoạn B khẳng định hệ thống khí canh (aeroponics) ngưng tụ và tái tuần hoàn hơi nước dư thừa, tiết kiệm tới 95% nước → TRUE.'},
+  {type:'tfng',q:'Changing LED colour ratios can influence the taste and texture of indoor crops.',ans:'TRUE',ev:'Adjusting these wavelengths alters not only growth speed but also flavour chemistry: leafy basil... sharper aroma, while lettuce... crisper leaves',exp:'Đoạn C chứng minh việc chỉnh tỷ lệ ánh sáng xanh/đỏ làm thay đổi hương vị của húng quế và độ giòn của xà lách → TRUE.'},
+  {type:'tfng',q:'Consumers in northern Europe are generally willing to pay twice as much for vertically farmed herbs.',ans:'NOT GIVEN',ev:'In northern Europe, where winter grid prices spiked sharply in 2022...',exp:'Đoạn D chỉ nhắc đến giá điện tăng vọt ở Bắc Âu khiến nhiều startup phá sản, hoàn toàn không đề cập mức giá người tiêu dùng sẵn lòng trả → NOT GIVEN.'},
+  {type:'tfng',q:'Vertical farms can currently grow wheat more cheaply than open-field farms.',ans:'FALSE',ev:'replacing even ten percent of a nation’s wheat harvest with indoor vertical towers would require more electricity than its entire domestic lighting sector',exp:'Đoạn E chỉ ra lúa mì cần không gian và điện năng cực lớn nên hoàn toàn không kinh tế khi trồng trong tháp đứng → FALSE.'},
+  {type:'gap',grp:'Questions 6–9 · Complete the notes (ONE WORD ONLY)',q:'In aeroponics, roots hang in the air and receive a nutrient-rich ________ at set intervals.',ans:'mist',ev:'a technique in which a fine mineral mist is sprayed onto exposed roots at precisely timed intervals',exp:'Đoạn B: "a fine mineral mist is sprayed onto exposed roots" → điền 1 từ: mist.'},
+  {type:'gap',q:'Because indoor farms are sealed against insects and spores, they rarely need chemical ________.',ans:'pesticides',ev:'sealed off from wind-borne insects and fungal spores, chemical pesticides become virtually unnecessary',exp:'Đoạn C: môi trường kín cách ly sâu bọ và bào tử nấm nên gần như không cần thuốc trừ sâu (pesticides).'},
+  {type:'gap',q:'Vertical farms can lower energy bills by capturing waste ________ from nearby data centres.',ans:'heat',ev:'waste heat captured from neighbouring data centres',exp:'Đoạn D gợi ý tận dụng nhiệt thải (waste heat) từ các trung tâm dữ liệu kế cận.'},
+  {type:'gap',q:'Planners envision a ________ food system that combines urban towers with rural grain fields.',ans:'hybrid',ev:'creating a resilient hybrid food network suited to an unpredictable climate',exp:'Đoạn F dùng cụm "a resilient hybrid food network" → đáp án: hybrid.'},
+  {type:'mcq',grp:'Questions 10–13 · Multiple Choice (Choose A, B, C or D)',q:'What was the primary reason several European vertical-farming startups struggled in 2022?',opts:['A. A shortage of LED lighting components','B. Sudden increases in winter electricity prices','C. Contamination from fungal spores','D. Strict municipal zoning regulations'],ans:'B',ev:'where winter grid prices spiked sharply in 2022, several high-profile indoor farming startups were forced to scale back operations',exp:'Đoạn D chỉ rõ nguyên nhân chính là giá điện lưới mùa đông tăng vọt năm 2022 → chọn B.'},
+  {type:'mcq',q:'Why does the writer mention Professor Kenji Sato in Paragraph E?',opts:['A. To highlight Japan’s leadership in solar-powered farms','B. To argue that staple grains are unsuitable for vertical farming','C. To prove that indoor lettuce yields fifteen harvests annually','D. To propose a new lighting standard for residential buildings'],ans:'B',ev:'replacing even ten percent of a nation’s wheat harvest with indoor vertical towers would require more electricity than its entire domestic lighting sector',exp:'Ước tính của GS Sato được dẫn để minh họa sự bất khả thi về điện năng khi trồng cây lương thực chính (wheat) trong nhà → chọn B.'},
+  {type:'mcq',q:'Which location is mentioned in Paragraph F as a practical site for modular urban farms?',opts:['A. Abandoned coastal oil rigs','B. Spaces underneath railway arches','C. High-altitude mountain tunnels','D. Public school playgrounds'],ans:'B',ev:'situating compact modular farms beneath railway arches, inside supermarket basements, or alongside municipal compost facilities',exp:'Đoạn F liệt kê rõ: dưới các vòm cầu đường sắt (beneath railway arches), tầng hầm siêu thị... → chọn B.'},
+  {type:'mcq',q:'What is the writer’s overall conclusion about the future of vertical farming?',opts:['A. It will completely replace rural farmland within thirty years.','B. It is too expensive to survive anywhere outside Japan.','C. It works best alongside conventional farming rather than replacing it.','D. It should focus exclusively on genetically modified wheat.'],ans:'C',ev:'view vertical farming not as a wholesale replacement for rural agriculture, but as a strategic complement',exp:'Đoạn F kết luận vertical farming là sự bổ sung chiến lược song hành cùng nông nghiệp truyền thống → chọn C.'}
+ ]
+},
+{
+ id:'rd_p1_clock',level:1,topic:'History & Science',time:20,
+ title:'From Sundials to Atomic Resonance: The Quest for Precision Timekeeping',
+ subtitle:'How the pursuit of ever more accurate clocks drove navigation, commerce, and modern satellite networks.',
+ paras:[
+  ['A','Early civilisations measured the passage of daylight using the predictable arc of the Sun. Egyptian obelisks and Babylonian shadow clocks divided sunlit hours into manageable segments, yet they shared an obvious flaw: they became useless after sunset or beneath heavy cloud cover. To keep track of nocturnal ceremonies and legal speeches, ancient Greek engineers perfected the clepsydra, or water clock, which gauged elapsed time through the steady outflow of water from a stone vessel. Even so, seasonal shifts in water temperature altered viscosity and caused drift of several minutes each day.'],
+  ['B','A decisive breakthrough arrived in medieval Europe during the late thirteenth century with the invention of the verge-and-foliot escapement. Instead of relying on flowing liquid, mechanical turret clocks used a descending iron weight whose fall was interrupted rhythmically by toothed gears. Mounted high in cathedral towers, these early instruments had no minute hands and rarely kept accuracy within fifteen minutes a day, yet they transformed urban life by striking the hours audibly for merchants, artisans, and market traders alike.'],
+  ['C','True scientific precision began in 1656 when the Dutch physicist Christiaan Huygens built the first working pendulum clock, inspired by Galileo Galilei’s earlier observation that a swinging weight completes each arc in a nearly constant duration. Huygens reduced daily error from fifteen minutes to less than fifteen seconds. Nevertheless, pendulum mechanisms proved useless aboard rolling ocean vessels, where pitching decks threw the swinging rod off rhythm and left sailors unable to determine their east-west longitude reliably.'],
+  ['D','After a catastrophic 1707 shipwreck off the Isles of Scilly claimed nearly two thousand British sailors, Parliament passed the Longitude Act of 1714, offering a prize of twenty thousand pounds for a dependable marine timekeeper. Rather than an academic astronomer, the eventual pioneer was John Harrison, a self-taught Yorkshire carpenter. Over four decades, Harrison designed increasingly compact marine chronometers—culminating in his watch-sized H4—which used a temperature-compensated balance wheel and bimetallic strips to keep time accurately across tropical heat and North Atlantic storms.'],
+  ['E','The twentieth century shifted timekeeping from brass gears to crystal physics. In 1927, Warren Marrison and J. W. Horton at Bell Laboratories discovered that a sliver of quartz crystal vibrates at an extraordinarily stable frequency when stimulated by an electric current. Miniaturised in the late 1960s, quartz wristwatches made sub-second accuracy affordable for billions of people. Yet for global navigation satellites and high-frequency telecommunications, even quartz proved insufficiently stable over long periods.'],
+  ['F','Today, the international standard of time rests on atomic clocks, first demonstrated in 1955 using caesium-133 atoms. Because electrons inside caesium atoms jump between energy states at precisely 9,192,631,770 cycles per second, an atomic clock loses less than one second in over one hundred million years. Without this extraordinary stability aboard orbiting satellites, the Global Positioning System (GPS) would accumulate positioning errors of more than ten kilometres every single day.']
+ ],
+ qs:[
+  {type:'tfng',grp:'Questions 1–5 · TRUE / FALSE / NOT GIVEN',q:'Ancient Greek water clocks remained completely unaffected by changes in weather or temperature.',ans:'FALSE',ev:'seasonal shifts in water temperature altered viscosity and caused drift of several minutes each day',exp:'Đoạn A cho thấy nhiệt độ nước thay đổi theo mùa làm biến đổi độ nhớt và gây sai số vài phút mỗi ngày → FALSE.'},
+  {type:'tfng',q:'Medieval tower clocks in Europe originally included both hour hands and minute hands.',ans:'FALSE',ev:'these early instruments had no minute hands and rarely kept accuracy within fifteen minutes a day',exp:'Đoạn B nói rõ những chiếc đồng hồ tháp đầu tiên không có kim phút (had no minute hands) → FALSE.'},
+  {type:'tfng',q:'Christiaan Huygens drew inspiration from an earlier discovery made by Galileo.',ans:'TRUE',ev:'Christiaan Huygens built the first working pendulum clock, inspired by Galileo Galilei’s earlier observation',exp:'Đoạn C xác nhận Huygens lấy cảm hứng từ quan sát trước đó của Galileo → TRUE.'},
+  {type:'tfng',q:'John Harrison received the full twenty-thousand-pound prize immediately after presenting his H4 chronometer.',ans:'NOT GIVEN',ev:'offering a prize of twenty thousand pounds... culminating in his watch-sized H4',exp:'Đoạn D nhắc đến giải thưởng 20.000 bảng và thành tựu H4, nhưng không hề nói ông có được trao đủ tiền ngay lập tức hay không → NOT GIVEN.'},
+  {type:'tfng',q:'Modern GPS satellites rely on atomic clocks to prevent massive daily location errors.',ans:'TRUE',ev:'Without this extraordinary stability aboard orbiting satellites, the Global Positioning System (GPS) would accumulate positioning errors of more than ten kilometres every single day',exp:'Đoạn F xác nhận GPS cần độ chính xác của đồng hồ nguyên tử nếu không sẽ lệch hơn 10 km mỗi ngày → TRUE.'},
+  {type:'match',grp:'Questions 6–9 · Matching Information (Which Paragraph A–F contains the following?)',q:'A naval disaster that prompted a government-backed competition for a sea clock',opts:['A','B','C','D','E','F'],ans:'D',ev:'After a catastrophic 1707 shipwreck off the Isles of Scilly... Parliament passed the Longitude Act of 1714',exp:'Đoạn D kể vụ đắm tàu năm 1707 dẫn đến Đạo luật Kinh độ và giải thưởng 20.000 bảng.'},
+  {type:'match',q:'An explanation of how electric currents cause a mineral to oscillate steadily',opts:['A','B','C','D','E','F'],ans:'E',ev:'a sliver of quartz crystal vibrates at an extraordinarily stable frequency when stimulated by an electric current',exp:'Đoạn E giải thích cách tinh thể thạch anh (quartz) dao động ổn định khi có dòng điện.'},
+  {type:'match',q:'Why swaying ships rendered pendulum-based clocks impractical for sailors',opts:['A','B','C','D','E','F'],ans:'C',ev:'pendulum mechanisms proved useless aboard rolling ocean vessels, where pitching decks threw the swinging rod off rhythm',exp:'Đoạn C giải thích sàn tàu chao đảo làm hỏng nhịp dao động con lắc.'},
+  {type:'match',q:'The specific frequency at which electrons inside caesium atoms oscillate',opts:['A','B','C','D','E','F'],ans:'F',ev:'electrons inside caesium atoms jump between energy states at precisely 9,192,631,770 cycles per second',exp:'Đoạn F nêu con số chính xác 9,192,631,770 chu kỳ/giây.'},
+  {type:'gap',grp:'Questions 10–13 · Summary Completion (ONE WORD ONLY)',q:'Early cathedral clocks relied on a falling iron ________ regulated by toothed gears.',ans:'weight',ev:'used a descending iron weight whose fall was interrupted rhythmically by toothed gears',exp:'Đoạn B: "a descending iron weight" → đáp án: weight.'},
+  {type:'gap',q:'Before becoming a master clockmaker, John Harrison trained himself as a ________ in Yorkshire.',ans:'carpenter',ev:'John Harrison, a self-taught Yorkshire carpenter',exp:'Đoạn D: John Harrison là một thợ mộc (carpenter) tự học ở Yorkshire.'},
+  {type:'gap',q:'Harrison’s H4 used bimetallic strips so that temperature shifts in the tropics and Atlantic ________ would not ruin its accuracy.',ans:'storms',ev:'across tropical heat and North Atlantic storms',exp:'Đoạn D: "North Atlantic storms" → đáp án: storms.'},
+  {type:'gap',q:'In the late 1960s, shrinking ________ technology made accurate wristwatches cheap for the public.',ans:'quartz',ev:'Miniaturised in the late 1960s, quartz wristwatches made sub-second accuracy affordable',exp:'Đoạn E: công nghệ thạch anh (quartz) được thu nhỏ giúp đồng hồ đeo tay chính xác trở nên phổ cập.'}
+ ]
+},
+{
+ id:'rd_p2_sleep',level:2,topic:'Neuroscience & Health',time:20,
+ title:'The Architecture of Sleep and Memory Consolidation',
+ subtitle:'Why losing even two hours of rest disrupts far more than next-day alertness.',
+ paras:[
+  ['A','For centuries, physicians regarded sleep as a passive suspension of consciousness—a nightly shutdown during which the brain simply rested like an idle engine. High-density electroencephalography (EEG) and functional brain imaging have overturned that assumption completely. Far from falling silent, the sleeping brain cycles methodically through distinct electrical landscapes every ninety minutes, orchestrating biochemical housekeeping and complex memory reorganisation that cannot occur while we are awake.'],
+  ['B','A healthy night of sleep alternates between non-rapid eye movement (NREM) sleep and rapid eye movement (REM) sleep. During early-night deep NREM—often termed slow-wave sleep—billions of cortical neurons fire in synchronised, sweeping waves. Neuroscientists have discovered that these slow oscillations act like a biological courier service, transferring fragile, newly acquired facts from a temporary storage hub called the hippocampus to long-term archives scattered across the neocortex.'],
+  ['C','In the second half of the night, the balance shifts decisively toward REM sleep, the phase most strongly associated with vivid dreaming. While voluntary skeletal muscles are temporarily paralysed to prevent sleepers from physically acting out dreams, emotional and associative circuits surge with activity. Experiments led by Professor Matthew Walker and colleagues demonstrate that REM sleep strips away the raw emotional charge from distressing memories while integrating newly learned concepts with older knowledge—often sparking creative insights the next morning.'],
+  ['D','Sleep also performs a vital physical cleansing function. In 2013, Maiken Nedergaard’s team at the University of Rochester identified the glymphatic system, a network of microscopic channels that expands by roughly sixty percent during deep NREM sleep. Cerebrospinal fluid flushes rapidly through these widened spaces, sweeping away metabolic waste products such as beta-amyloid proteins, whose long-term accumulation is closely linked to neurodegenerative disorders like Alzheimer’s disease.'],
+  ['E','Modern artificial lighting and round-the-clock digital connectivity have quietly dismantled this evolutionary architecture. Exposure to short-wavelength light from smartphones shortly before bedtime suppresses melatonin, the pineal hormone that signals nightfall to the internal circadian clock. Even a modest curtailment—sleeping six hours instead of eight—disproportionately amputates the final REM-rich cycles that occur near dawn, impairing emotional regulation, impulse control, and complex problem-solving long before individuals consciously feel drowsy.'],
+  ['F','Public-health researchers are now translating these findings into policy proposals. Several American school districts that delayed high-school start times by just forty-five minutes reported measurable gains in attendance, standardised test scores, and road-safety statistics among teenage drivers, whose biological clocks naturally shift later during adolescence. As neuroscientist Dr. Claire Dawson observes, treating sleep as an optional luxury rather than a physiological pillar carries hidden costs for education, workplace safety, and long-term public health.']
+ ],
+ qs:[
+  {type:'match',grp:'Questions 1–5 · Matching Headings (Choose the best heading i–vii for Paragraphs A–E)',q:'Paragraph A',opts:['i. A nocturnal waste-clearance system in the brain','ii. Reversing an outdated view of the resting brain','iii. Evidence supporting later school schedules','iv. How dreams aid emotional processing and creativity','v. How evening screens disrupt late-night sleep cycles','vi. Moving short-term facts into permanent storage','vii. Dietary habits that extend deep sleep'],ans:'ii',ev:'regarded sleep as a passive suspension... overturned that assumption completely',exp:'Đoạn A phản bác quan niệm cũ coi giấc ngủ là trạng thái tắt máy thụ động → chọn ii.'},
+  {type:'match',q:'Paragraph B',opts:['i. A nocturnal waste-clearance system in the brain','ii. Reversing an outdated view of the resting brain','iii. Evidence supporting later school schedules','iv. How dreams aid emotional processing and creativity','v. How evening screens disrupt late-night sleep cycles','vi. Moving short-term facts into permanent storage','vii. Dietary habits that extend deep sleep'],ans:'vi',ev:'transferring fragile, newly acquired facts from a temporary storage hub called the hippocampus to long-term archives',exp:'Đoạn B mô tả NREM chuyển ký ức tạm thời từ hải mã sang kho lưu trữ dài hạn → chọn vi.'},
+  {type:'match',q:'Paragraph C',opts:['i. A nocturnal waste-clearance system in the brain','ii. Reversing an outdated view of the resting brain','iii. Evidence supporting later school schedules','iv. How dreams aid emotional processing and creativity','v. How evening screens disrupt late-night sleep cycles','vi. Moving short-term facts into permanent storage','vii. Dietary habits that extend deep sleep'],ans:'iv',ev:'strips away the raw emotional charge from distressing memories... sparking creative insights',exp:'Đoạn C nói về giấc ngủ REM giúp xoa dịu cảm xúc tiêu cực và tạo đột phá sáng tạo → chọn iv.'},
+  {type:'match',q:'Paragraph D',opts:['i. A nocturnal waste-clearance system in the brain','ii. Reversing an outdated view of the resting brain','iii. Evidence supporting later school schedules','iv. How dreams aid emotional processing and creativity','v. How evening screens disrupt late-night sleep cycles','vi. Moving short-term facts into permanent storage','vii. Dietary habits that extend deep sleep'],ans:'i',ev:'identified the glymphatic system... sweeping away metabolic waste products',exp:'Đoạn D nói về hệ glymphatic dọn dẹp chất thải chuyển hóa trong não ban đêm → chọn i.'},
+  {type:'match',q:'Paragraph E',opts:['i. A nocturnal waste-clearance system in the brain','ii. Reversing an outdated view of the resting brain','iii. Evidence supporting later school schedules','iv. How dreams aid emotional processing and creativity','v. How evening screens disrupt late-night sleep cycles','vi. Moving short-term facts into permanent storage','vii. Dietary habits that extend deep sleep'],ans:'v',ev:'Exposure to short-wavelength light from smartphones... disproportionately amputates the final REM-rich cycles',exp:'Đoạn E phân tích tác hại của ánh sáng màn hình buổi tối và việc ngủ thiếu giờ cắt mất chu kỳ REM → chọn v.'},
+  {type:'mcq',grp:'Questions 6–9 · Multiple Choice (Choose A, B, C or D)',q:'Why are voluntary skeletal muscles temporarily paralysed during REM sleep?',opts:['A. To conserve glucose for the hippocampus','B. To stop sleepers from physically moving during vivid dreams','C. To allow cerebrospinal fluid to widen brain channels','D. To increase the release of melatonin near dawn'],ans:'B',ev:'voluntary skeletal muscles are temporarily paralysed to prevent sleepers from physically acting out dreams',exp:'Đoạn C: cơ xương bị tê liệt tạm thời để ngăn người ngủ hành động theo giấc mơ → chọn B.'},
+  {type:'mcq',q:'What happens inside the brain during deep NREM sleep according to Nedergaard’s 2013 study?',opts:['A. The hippocampus shrinks by sixty percent.','B. Microscopic channels widen to help flush out toxic proteins.','C. Melatonin directly destroys beta-amyloid plaques.','D. Brainwaves cease completely for ninety minutes.'],ans:'B',ev:'a network of microscopic channels that expands by roughly sixty percent during deep NREM sleep. Cerebrospinal fluid flushes rapidly... sweeping away metabolic waste products',exp:'Đoạn D: các kênh vi mô giãn rộng 60% để dịch não tủy rửa trôi protein thải như beta-amyloid → chọn B.'},
+  {type:'mcq',q:'According to Paragraph E, cutting sleep from eight hours to six hours mainly sacrifices:',opts:['A. The very first slow-wave cycle','B. Deep muscle recovery in the evening','C. The REM-heavy sleep cycles near morning','D. The body’s ability to dream in colour'],ans:'C',ev:'sleeping six hours instead of eight—disproportionately amputates the final REM-rich cycles that occur near dawn',exp:'Đoạn E nêu ngủ 6 tiếng thay vì 8 tiếng sẽ cắt bỏ phần lớn các chu kỳ giàu REM gần sáng → chọn C.'},
+  {type:'mcq',q:'Why did delaying high-school start times produce benefits for teenagers?',opts:['A. Teenagers require far less NREM sleep than adults.','B. Adolescent biological clocks naturally shift toward later hours.','C. Students stopped using smartphones after school hours.','D. Teachers shortened homework assignments by forty-five minutes.'],ans:'B',ev:'among teenage drivers, whose biological clocks naturally shift later during adolescence',exp:'Đoạn F giải thích đồng hồ sinh học tuổi vị thành niên tự nhiên dịch chuyển muộn hơn → chọn B.'},
+  {type:'gap',grp:'Questions 10–13 · Sentence Completion (ONE WORD ONLY)',q:'During deep NREM sleep, synchronised slow waves transfer new facts from the ________ to long-term cortical storage.',ans:'hippocampus',ev:'transferring fragile, newly acquired facts from a temporary storage hub called the hippocampus',exp:'Đoạn B: kho lưu trữ tạm thời tên là hippocampus.'},
+  {type:'gap',q:'Long-term build-up of beta-amyloid proteins is linked to ________ disease.',ans:'Alzheimer’s|Alzheimers|Alzheimer',ev:'neurodegenerative disorders like Alzheimer’s disease',exp:'Đoạn D: bệnh Alzheimer (Alzheimer’s).'},
+  {type:'gap',q:'Short-wavelength smartphone light suppresses ________, the hormone that cues nightfall.',ans:'melatonin',ev:'suppresses melatonin, the pineal hormone that signals nightfall',exp:'Đoạn E: hormone melatonin.'},
+  {type:'gap',q:'School districts that started forty-five minutes later saw improvements in attendance, test results, and ________ safety.',ans:'road',ev:'measurable gains in attendance, standardised test scores, and road-safety statistics',exp:'Đoạn F: "road-safety statistics" → đáp án: road.'}
+ ]
+},
+{
+ id:'rd_p2_coral',level:2,topic:'Marine Biology & Climate',time:20,
+ title:'Assisted Evolution: Can Science Save the World’s Coral Reefs?',
+ subtitle:'Marine biologists are testing bold interventions to help reef ecosystems survive warming oceans.',
+ paras:[
+  ['A','Although tropical coral reefs cover less than one percent of the ocean floor, they shelter roughly a quarter of all known marine species and safeguard coastal towns from destructive storm surges. Coral colonies thrive through a delicate partnership: tiny reef-building animals called polyps house microscopic algae known as zooxanthellae inside their tissues. The algae convert sunlight into sugars that feed the coral, while the coral offers shelter and carbon dioxide in return.'],
+  ['B','This symbiosis breaks down rapidly when ocean heatwaves push sea temperatures just one or two degrees Celsius above seasonal norms. Under thermal stress, the symbiotic algae begin producing reactive oxygen molecules that become toxic to their hosts. In self-defence, corals expel the algae, turning stark white in a phenomenon known as coral bleaching. If waters cool quickly, polyps can reabsorb fresh algae and recover; if extreme heat persists for weeks, the starved colony dies.'],
+  ['C','Historically, reef conservation focused on passive protection—establishing marine sanctuaries, banning destructive fishing gear, and curbing agricultural runoff. While these measures remain indispensable, climate models indicate that even under optimistic emissions pathways, recurrent marine heatwaves will outpace natural coral adaptation. In response, a growing network of researchers in Australia, Hawaii, and Florida is investigating "assisted evolution": accelerating naturally occurring resilience traits in laboratories before outplanting hardy corals back onto degraded reefs.'],
+  ['D','One promising technique involves selective breeding. Marine geneticist Dr. Madeleine van Oppen and her team collect gametes from heat-tolerant corals native to naturally warmer northern waters of the Great Barrier Reef and cross-breed them with southern colonies. Preliminary tank trials show that hybrid offspring survive temperatures up to 1.5 degrees higher than purebred southern larvae. Parallel experiments expose symbiotic algae to gradually rising temperatures over hundreds of generations in incubators, selecting strains that remain productive under heat stress before reintroducing them to juvenile corals.'],
+  ['E','Other scientists are exploring microbial therapy. Just as human gut bacteria influence immunity, healthy corals are coated in a protective mucus layer teeming with beneficial microbes. By inoculating stressed corals with curated "probiotic" cocktails of native bacteria, teams in Brazil and Saudi Arabia have reduced bleaching mortality in laboratory aquaria by nearly forty percent. Meanwhile, acoustic engineers have discovered that broadcasting recordings of bustling healthy reefs through underwater speakers lures drifting coral larvae and young fish back to barren, degraded rubble.'],
+  ['F','Sceptics, however, urge caution. Critics worry that breeding heat-hardy hybrids might inadvertently reduce overall genetic diversity or introduce unintended ecological trade-offs, such as slower skeletal growth or heightened vulnerability to disease. Almost every researcher involved agrees on one sobering point: assisted evolution can buy precious decades for threatened reefs, but it cannot substitute for rapid global cuts in greenhouse gas emissions.']
+ ],
+ qs:[
+  {type:'tfng',grp:'Questions 1–5 · TRUE / FALSE / NOT GIVEN',q:'Tropical coral reefs occupy over a quarter of the Earth’s ocean floor.',ans:'FALSE',ev:'cover less than one percent of the ocean floor, they shelter roughly a quarter of all known marine species',exp:'Đoạn A: san hô chỉ chiếm dưới 1% đáy đại dương, còn 1/4 là tỷ lệ loài sinh vật biển sinh sống ở đó → FALSE.'},
+  {type:'tfng',q:'Coral bleaching always results in the immediate death of the coral colony.',ans:'FALSE',ev:'If waters cool quickly, polyps can reabsorb fresh algae and recover; if extreme heat persists for weeks, the starved colony dies',exp:'Đoạn B: nếu nước nguội nhanh san hô vẫn hồi phục được, chỉ chết khi nắng nóng kéo dài nhiều tuần → FALSE.'},
+  {type:'tfng',q:'Traditional marine sanctuaries alone are now considered insufficient to keep up with ocean heatwaves.',ans:'TRUE',ev:'While these measures remain indispensable, climate models indicate that... recurrent marine heatwaves will outpace natural coral adaptation',exp:'Đoạn C xác nhận bảo tồn thụ động vẫn cần thiết nhưng không đủ theo kịp sóng nhiệt biển → TRUE.'},
+  {type:'tfng',q:'Acoustic reef restoration has already restored more than half of the Great Barrier Reef.',ans:'NOT GIVEN',ev:'broadcasting recordings of bustling healthy reefs through underwater speakers lures drifting coral larvae and young fish back',exp:'Đoạn E chỉ mô tả phương pháp loa dưới nước thu hút ấu trùng, không hề nói nó đã phục hồi hơn một nửa Rạn san hô Great Barrier → NOT GIVEN.'},
+  {type:'tfng',q:'Scientists researching assisted evolution believe it removes the need to lower global carbon emissions.',ans:'FALSE',ev:'assisted evolution can buy precious decades for threatened reefs, but it cannot substitute for rapid global cuts in greenhouse gas emissions',exp:'Đoạn F khẳng định tiến hóa hỗ trợ chỉ câu thêm thời gian, không thể thay thế việc cắt giảm khí nhà kính → FALSE.'},
+  {type:'match',grp:'Questions 6–9 · Matching Interventions to Methods (Paragraphs D & E)',q:'Using underwater loudspeakers to attract young fish and larvae to damaged sites',opts:['A. Selective cross-breeding','B. Incubator algae conditioning','C. Probiotic bacterial cocktails','D. Acoustic enrichment'],ans:'D',ev:'broadcasting recordings of bustling healthy reefs through underwater speakers lures drifting coral larvae',exp:'Đoạn E: kỹ sư âm thanh phát bản thu rạn san hô khỏe mạnh → D (Acoustic enrichment).'},
+  {type:'match',q:'Pairing corals from warmer northern regions with those from cooler southern waters',opts:['A. Selective cross-breeding','B. Incubator algae conditioning','C. Probiotic bacterial cocktails','D. Acoustic enrichment'],ans:'A',ev:'collect gametes from heat-tolerant corals native to naturally warmer northern waters... cross-breed them with southern colonies',exp:'Đoạn D: lai tạo có chọn lọc giữa san hô phía bắc và phía nam → A.'},
+  {type:'match',q:'Applying native beneficial microbes to lower bleaching deaths in lab tanks',opts:['A. Selective cross-breeding','B. Incubator algae conditioning','C. Probiotic bacterial cocktails','D. Acoustic enrichment'],ans:'C',ev:'inoculating stressed corals with curated "probiotic" cocktails of native bacteria... reduced bleaching mortality... by nearly forty percent',exp:'Đoạn E: bổ sung lợi khuẩn probiotic bản địa → C.'},
+  {type:'match',q:'Raising symbiotic algae through hundreds of generations at gradually higher heat',opts:['A. Selective cross-breeding','B. Incubator algae conditioning','C. Probiotic bacterial cocktails','D. Acoustic enrichment'],ans:'B',ev:'expose symbiotic algae to gradually rising temperatures over hundreds of generations in incubators',exp:'Đoạn D: huấn luyện tảo cộng sinh trong tủ ấm qua hàng trăm thế hệ → B.'},
+  {type:'gap',grp:'Questions 10–13 · Summary Completion (ONE WORD ONLY)',q:'Microscopic algae called zooxanthellae turn sunlight into ________ to nourish coral polyps.',ans:'sugars',ev:'The algae convert sunlight into sugars that feed the coral',exp:'Đoạn A: "convert sunlight into sugars" → đáp án: sugars.'},
+  {type:'gap',q:'Under heat stress, algae produce toxic oxygen molecules, prompting corals to ________ them.',ans:'expel',ev:'In self-defence, corals expel the algae',exp:'Đoạn B: san hô đẩy tảo ra ngoài (expel).'},
+  {type:'gap',q:'Healthy corals are protected by a layer of ________ containing helpful bacteria.',ans:'mucus',ev:'coated in a protective mucus layer teeming with beneficial microbes',exp:'Đoạn E: lớp chất nhầy bảo vệ (mucus).'},
+  {type:'gap',q:'Critics warn that heat-resistant hybrids might grow slower skeletons or face higher risk of ________.',ans:'disease',ev:'slower skeletal growth or heightened vulnerability to disease',exp:'Đoạn F: dễ tổn thương hơn trước bệnh tật (disease).'}
+ ]
+},
+{
+ id:'rd_p3_ai_creativity',level:3,topic:'Technology & Philosophy',time:20,
+ title:'Algorithmic Muse: Rethinking Human Creativity in the Age of Generative AI',
+ subtitle:'When machines compose symphonies and paint portraits, what remains uniquely human about artistic originality?',
+ paras:[
+  ['A','When a computer-generated portrait won first prize at a state art competition in Colorado in 2022, the ensuing uproar exposed a deep philosophical fault line. Critics condemned the entry as little more than statistical theft, arguing that neural networks trained on millions of existing images merely remix human labour without experiencing joy, grief, or intent. Defenders countered that photography provoked identical outrage in the nineteenth century, when painters dismissed cameras as soulless mechanical contraptions—yet photography ultimately evolved into a celebrated artistic medium in its own right.'],
+  ['B','To assess whether generative models are truly creative, cognitive scientists frequently borrow Margaret Boden’s classic three-part taxonomy. "Combinational creativity" blends familiar ideas into novel juxtapositions; "exploratory creativity" pushes the boundaries within an established stylistic rulebook; and "transformational creativity" shatters the rulebook altogether to invent an unforeseen paradigm. Large language and diffusion models demonstrably excel at the first two categories, producing dazzling Baroque-style jazz fugues or surreal architectural mashups in seconds. Whether they can ever achieve transformational breakthroughs, however, remains fiercely contested.'],
+  ['C','Philosopher of technology Dr. Elena Morozova argues that genuine artistic transformation is inseparable from lived embodiment and social risk. When Igor Stravinsky unveiled The Rite of Spring in 1913, its jagged rhythms nearly triggered a riot in Paris because he deliberately challenged the bourgeois conventions of his era. A generative algorithm, Morozova contends, has no personal stake in subverting cultural norms; left unsupervised, its statistical optimisation nudges outputs toward the plausible centre of its training distribution rather than toward provocative, unpopular frontiers.'],
+  ['D','Empirical studies of creative workflows paint a more nuanced picture. In a 2024 controlled trial involving three hundred professional designers and writers, researchers at MIT found that participants assisted by generative AI produced significantly more varied initial concepts and raised average quality scores among less experienced practitioners. Yet the study also uncovered an intriguing paradox: while individual pieces scored higher, the collective pool of AI-assisted work across all participants grew noticeably more homogeneous than essays and sketches drafted independently.'],
+  ['E','This "diversity collapse" raises pragmatic concerns for cultural industries. If filmmakers, advertisers, and novelists converge on the same narrow set of algorithmic defaults, mainstream culture could gradually flatten into an endless echo chamber of polished clichés. Even more subtly, junior artists who rely heavily on instant automated drafts may bypass the frustrating, iterative trial-and-error through which personal artistic voice is traditionally forged.'],
+  ['F','Rather than framing the debate as a binary contest between human genius and silicon imitation, cultural theorists increasingly advocate a "centaur" model of co-creation—a term borrowed from freestyle chess, where human-computer partnerships routinely outperform either player alone. Under this paradigm, generative tools serve as tireless brainstorming partners that widen an artist’s visual or linguistic horizon, while human judgment supplies ethical accountability, emotional resonance, and the courage to reject the statistically obvious.']
+ ],
+ qs:[
+  {type:'ynng',grp:'Questions 1–5 · YES / NO / NOT GIVEN (Do the statements agree with the claims of the writer?)',q:'Nineteenth-century painters immediately welcomed photography as a legitimate art form.',ans:'NO',ev:'photography provoked identical outrage in the nineteenth century, when painters dismissed cameras as soulless mechanical contraptions',exp:'Đoạn A khẳng định các họa sĩ thế kỷ 19 phẫn nộ và chê máy ảnh là cỗ máy vô hồn → trái ngược hoàn toàn (NO).'},
+  {type:'ynng',q:'Current generative AI systems are clearly capable of combinational and exploratory creativity.',ans:'YES',ev:'Large language and diffusion models demonstrably excel at the first two categories',exp:'Đoạn B khẳng định các mô hình AI hiện nay rõ ràng vượt trội ở 2 nhóm đầu (combinational và exploratory) → YES.'},
+  {type:'ynng',q:'Dr. Elena Morozova believes AI algorithms naturally seek to rebel against mainstream cultural expectations.',ans:'NO',ev:'has no personal stake in subverting cultural norms... nudges outputs toward the plausible centre of its training distribution',exp:'Đoạn C: Morozova cho rằng AI không có động cơ phá vỡ chuẩn mực, mà thường hướng về vùng trung bình hợp lý của dữ liệu huấn luyện → NO.'},
+  {type:'ynng',q:'Most museum curators today refuse to exhibit artwork created with AI assistance.',ans:'NOT GIVEN',ev:'When a computer-generated portrait won first prize at a state art competition',exp:'Bài đọc không hề đề cập thái độ hay tỷ lệ các giám tuyển bảo tàng hiện nay đối với tranh AI → NOT GIVEN.'},
+  {type:'ynng',q:'Over-reliance on automated drafts could hinder young artists from developing a distinctive personal style.',ans:'YES',ev:'junior artists who rely heavily on instant automated drafts may bypass the frustrating, iterative trial-and-error through which personal artistic voice is traditionally forged',exp:'Đoạn E nhấn mạnh nghệ sĩ trẻ phụ thuộc bản nháp tự động sẽ bỏ lỡ quá trình thử-sai giúp rèn giũa chất riêng → YES.'},
+  {type:'mcq',grp:'Questions 6–9 · Multiple Choice (Choose A, B, C or D)',q:'Why does the writer cite Stravinsky’s The Rite of Spring in Paragraph C?',opts:['A. To show that classical music is easy for AI to imitate','B. To illustrate that paradigm-shifting art stems from conscious defiance of social norms','C. To prove that Parisian audiences disliked experimental jazz','D. To argue that musical riots were common before digital recording'],ans:'B',ev:'deliberately challenged the bourgeois conventions of his era. A generative algorithm... has no personal stake in subverting cultural norms',exp:'Stravinsky được nêu để minh họa sáng tạo đột phá (transformational) đòi hỏi sự chủ động thách thức chuẩn mực xã hội → chọn B.'},
+  {type:'mcq',q:'What unexpected finding emerged from the 2024 MIT study?',opts:['A. Senior writers lost all originality when using AI tools.','B. AI assistance improved individual ratings but reduced overall variety across the group.','C. Participants using AI took twice as long to brainstorm initial ideas.','D. Readers could always identify AI-assisted essays with complete accuracy.'],ans:'B',ev:'while individual pieces scored higher, the collective pool of AI-assisted work across all participants grew noticeably more homogeneous',exp:'Đoạn D nêu nghịch lý: từng bài lẻ điểm cao hơn nhưng cả tập hợp tác phẩm lại trở nên đồng nhất (ít đa dạng hơn) → chọn B.'},
+  {type:'mcq',q:'Where does the term "centaur" model in Paragraph F originate?',opts:['A. Ancient Greek art criticism','B. Early nineteenth-century photography guilds','C. Freestyle chess competitions pairing humans and computers','D. Margaret Boden’s psychology textbook'],ans:'C',ev:'a term borrowed from freestyle chess, where human-computer partnerships routinely outperform either player alone',exp:'Đoạn F ghi rõ thuật ngữ mượn từ cờ vua tự do (freestyle chess) → chọn C.'},
+  {type:'mcq',q:'According to the final paragraph, what is the human artist’s essential role in co-creation?',opts:['A. Replacing statistical algorithms with hand-coded rules','B. Generating millions of rapid variations per second','C. Providing ethical responsibility, emotion, and bold non-obvious choices','D. Preventing computer programs from accessing historical art'],ans:'C',ev:'human judgment supplies ethical accountability, emotional resonance, and the courage to reject the statistically obvious',exp:'Đoạn F chỉ rõ vai trò cốt lõi của con người là trách nhiệm đạo đức, chiều sâu cảm xúc và bản lĩnh từ chối phương án quá hiển nhiên → chọn C.'},
+  {type:'gap',grp:'Questions 10–13 · Summary Completion (ONE WORD ONLY)',q:'Margaret Boden’s highest level, ________ creativity, breaks existing rules to establish an entirely new paradigm.',ans:'transformational',ev:'"transformational creativity" shatters the rulebook altogether to invent an unforeseen paradigm',exp:'Đoạn B: transformational creativity.'},
+  {type:'gap',q:'In the MIT experiment, AI assistance lifted quality scores particularly among less ________ practitioners.',ans:'experienced',ev:'raised average quality scores among less experienced practitioners',exp:'Đoạn D: "less experienced practitioners" → đáp án: experienced.'},
+  {type:'gap',q:'Widespread reliance on similar algorithmic defaults risks turning mainstream culture into a polished ________ chamber.',ans:'echo',ev:'flatten into an endless echo chamber of polished clichés',exp:'Đoạn E: "echo chamber" → điền 1 từ: echo.'},
+  {type:'gap',q:'In the centaur approach, AI functions as a tireless ________ partner that expands creative possibilities.',ans:'brainstorming',ev:'serve as tireless brainstorming partners that widen an artist’s visual or linguistic horizon',exp:'Đoạn F: "brainstorming partners" → đáp án: brainstorming.'}
+ ]
+},
+{
+ id:'rd_p3_urban_sound',level:3,topic:'Urban Planning & Psychology',time:20,
+ title:'Acoustic Ecology: Designing Cities for the Human Ear',
+ subtitle:'Why urban planners are shifting from merely blocking noise to actively sculpting healthier soundscapes.',
+ paras:[
+  ['A','Architects and municipal planners have historically designed cities almost exclusively for the eye—celebrating skyline silhouettes, sunlit plazas, and symmetrical boulevards while treating sound as an unfortunate by-product to be suppressed. Yet auditory biology never sleeps: unlike eyelids, human ears remain open twenty-four hours a day. The World Health Organization estimates that chronic exposure to road, rail, and aircraft noise in Western Europe alone costs more than one million healthy life-years annually through sleep disturbance, cardiovascular hypertension, and impaired childhood reading comprehension.'],
+  ['B','Conventional noise abatement relies on blunt quantitative thresholds measured in decibels (dB). Planners erect concrete sound barriers along motorways, mandate double-glazed windows, and enforce nocturnal curfews on delivery lorries. While lowering raw acoustic energy undeniably protects hearing, psychoacoustic research reveals a striking limitation: decibel meters cannot distinguish between sounds people find soothing and sounds they find intolerable. A cascading plaza fountain and an idling diesel bus may register an identical sixty-eight decibels, yet the former lowers blood pressure while the latter triggers cortisol spikes.'],
+  ['C','This insight gave birth to the discipline of acoustic ecology, pioneered in the late 1960s by Canadian composer R. Murray Schafer. Rather than viewing urban sound solely as pollution to be erased, Schafer urged planners to compose cities as deliberate "soundscapes". Today, acoustic engineers collaborate with landscape architects to introduce biophilic sounds—such as rustling poplar leaves, trickling stone runnels, and bird-attracting native shrubs—that acoustically mask the low-frequency drone of distant traffic without forcing residents into eerie, sterile silence.'],
+  ['D','Material choices across building facades and street surfaces play an equally pivotal role. Smooth glass curtain walls and asphalt roadways act as acoustic mirrors, bouncing tyre roar back and forth between tower blocks in an amplifying canyon effect. By contrast, porous rubberised asphalt absorbs high-frequency tyre hiss at source, while textured timber cladding and vertical plant walls scatter reflected waves. In Copenhagen, resurfacing arterial avenues with sound-absorbing asphalt reduced perceived traffic loudness by nearly half—an outcome equivalent to removing every second car from the road.'],
+  ['E','The transition to electric vehicles (EVs) was widely expected to deliver quiet metropolitan streets automatically, yet real-world measurements have proved more complicated. Electric motors eliminate low-speed engine rumble, making residential side streets noticeably calmer below thirty kilometres per hour. Above fifty kilometres per hour, however, tyre-to-road friction and aerodynamic wind rush dominate vehicle noise regardless of powertrain. Moreover, silent electric cars have raised unexpected pedestrian-safety dilemmas, prompting regulators to require artificial acoustic alerts at low speeds.'],
+  ['F','Ultimately, equitable urban design must treat acoustic comfort as a matter of environmental justice rather than a luxury reserved for leafy suburbs. Lower-income neighbourhoods are disproportionately situated beside elevated expressways, freight hubs, and flight paths. Integrating noise-absorbent streetscapes, pedestrianised pocket parks, and community sound-mapping apps into public infrastructure budgets offers a realistic blueprint for cities that restore human calm rather than silently eroding it.']
+ ],
+ qs:[
+  {type:'match',grp:'Questions 1–4 · Matching Information (Which Paragraph A–F contains the following?)',q:'A real-world European road project whose quietness matched halving traffic volume',opts:['A','B','C','D','E','F'],ans:'D',ev:'In Copenhagen, resurfacing arterial avenues with sound-absorbing asphalt reduced perceived traffic loudness by nearly half—an outcome equivalent to removing every second car',exp:'Đoạn D nêu ví dụ tại Copenhagen rải nhựa đường hút âm giúp độ ồn cảm nhận giảm gần một nửa.'},
+  {type:'match',q:'Why two sounds with the exact same decibel reading can produce opposite physiological reactions',opts:['A','B','C','D','E','F'],ans:'B',ev:'A cascading plaza fountain and an idling diesel bus may register an identical sixty-eight decibels, yet the former lowers blood pressure while the latter triggers cortisol spikes',exp:'Đoạn B so sánh đài phun nước và xe buýt nổ máy đều 68 dB nhưng gây tác động sinh lý trái ngược.'},
+  {type:'match',q:'The speed threshold above which electric cars lose their noise advantage over petrol cars',opts:['A','B','C','D','E','F'],ans:'E',ev:'Above fifty kilometres per hour, however, tyre-to-road friction and aerodynamic wind rush dominate vehicle noise regardless of powertrain',exp:'Đoạn E chỉ ra trên 50 km/h thì tiếng ma sát lốp và gió chiếm ưu thế bất kể động cơ gì.'},
+  {type:'match',q:'Evidence that chronic urban noise harms both cardiovascular health and children’s literacy',opts:['A','B','C','D','E','F'],ans:'A',ev:'cardiovascular hypertension, and impaired childhood reading comprehension',exp:'Đoạn A trích WHO về tăng huyết áp tim mạch và suy giảm khả năng đọc hiểu ở trẻ em.'},
+  {type:'ynng',grp:'Questions 5–9 · YES / NO / NOT GIVEN (Do the statements agree with the claims of the writer?)',q:'Historically, urban architects paid roughly equal attention to visual design and auditory experience.',ans:'NO',ev:'designed cities almost exclusively for the eye... while treating sound as an unfortunate by-product',exp:'Đoạn A nói kiến trúc sư xưa chỉ thiết kế cho thị giác và coi âm thanh là sản phẩm phụ → NO.'},
+  {type:'ynng',q:'R. Murray Schafer wanted cities to eliminate every outdoor sound to create total silence.',ans:'NO',ev:'urged planners to compose cities as deliberate "soundscapes"... without forcing residents into eerie, sterile silence',exp:'Đoạn C khẳng định Schafer và kỹ sư âm học muốn tạo cảnh quan âm thanh dễ chịu chứ không ép cư dân sống trong im lặng lạnh lẽo → NO.'},
+  {type:'ynng',q:'Glass skyscrapers and smooth tarmac can intensify street noise by reflecting sound repeatedly.',ans:'YES',ev:'Smooth glass curtain walls and asphalt roadways act as acoustic mirrors, bouncing tyre roar back and forth... in an amplifying canyon effect',exp:'Đoạn D mô tả tường kính trơn và nhựa đường phản xạ âm thanh qua lại tạo hiệu ứng hẻm núi khuếch đại tiếng ồn → YES.'},
+  {type:'ynng',q:'Electric car manufacturers have opposed laws requiring low-speed warning sounds.',ans:'NOT GIVEN',ev:'silent electric cars have raised unexpected pedestrian-safety dilemmas, prompting regulators to require artificial acoustic alerts at low speeds',exp:'Đoạn E chỉ nói cơ quan quản lý yêu cầu lắp âm thanh cảnh báo, không hề đề cập các hãng xe có phản đối hay không → NOT GIVEN.'},
+  {type:'ynng',q:'Residents in poorer urban districts tend to suffer disproportionately from transport noise.',ans:'YES',ev:'Lower-income neighbourhoods are disproportionately situated beside elevated expressways, freight hubs, and flight paths',exp:'Đoạn F xác nhận các khu thu nhập thấp thường nằm cạnh đường cao tốc trên cao, ga hàng hóa và đường bay → YES.'},
+  {type:'gap',grp:'Questions 10–13 · Summary Completion (ONE WORD ONLY)',q:'While a fountain lowers blood pressure, an idling diesel bus triggers surges of ________.',ans:'cortisol',ev:'while the latter triggers cortisol spikes',exp:'Đoạn B: hormone căng thẳng cortisol.'},
+  {type:'gap',q:'Porous rubberised asphalt absorbs high-frequency ________ hiss directly at the source.',ans:'tyre|tire',ev:'porous rubberised asphalt absorbs high-frequency tyre hiss at source',exp:'Đoạn D: "tyre hiss" → đáp án: tyre (chấp nhận cả tire).'},
+  {type:'gap',q:'Because quiet EVs pose risks to pedestrians, authorities mandate artificial acoustic ________ at low speeds.',ans:'alerts',ev:'prompting regulators to require artificial acoustic alerts at low speeds',exp:'Đoạn E: "artificial acoustic alerts" → đáp án: alerts.'},
+  {type:'gap',q:'The writer argues that quiet city design is an issue of environmental ________, not just a suburban perk.',ans:'justice',ev:'treat acoustic comfort as a matter of environmental justice rather than a luxury reserved for leafy suburbs',exp:'Đoạn F: "environmental justice" → đáp án: justice.'}
+ ]
+}
+];
+
+/* ====================================================================
+   PHÒNG LUYỆN IELTS READING (CD-IELTS SPLIT-SCREEN + NHẬP FILE VOL + AI)
+   ==================================================================== */
+let RD_CUSTOM=store.get('rd_custom_v1',[]);
+let RD_HIST=store.get('rd_hist_v1',[]);
+const RD_ST={
+ view:'gallery',tab:'all',q:'',cur:null,ans:{},sub:false,
+ font:15.5,secs:1200,dur:1200,running:false,tm:null,
+ evQuote:'',aiExp:{},aiBusy:false,
+ impTitle:'',impLvl:1,impTopic:'General Academic',impTime:20,impRaw:'',impBusy:false
+};
+
+function stopReadingTimer(){
+ if(RD_ST.tm){clearInterval(RD_ST.tm);RD_ST.tm=null}
+ RD_ST.running=false}
+
+function rdAllPassages(){return[...(RD_CUSTOM||[]),...(typeof RD_BANK!='undefined'?RD_BANK:[])]}
+const rdFmtT=s=>String(Math.floor((s||0)/60)).padStart(2,'0')+':'+String(Math.floor((s||0)%60)).padStart(2,'0');
+
+function rdCalcBand(ok,tot){
+ const t=Math.max(1,tot||1),r=Math.round((ok/t)*40);
+ if(r>=39)return 9.0;if(r>=37)return 8.5;if(r>=35)return 8.0;if(r>=33)return 7.5;
+ if(r>=30)return 7.0;if(r>=27)return 6.5;if(r>=23)return 6.0;if(r>=19)return 5.5;
+ if(r>=15)return 5.0;if(r>=13)return 4.5;if(r>=10)return 4.0;if(r>=8)return 3.5;
+ if(r>=6)return 3.0;if(r>=4)return 2.5;if(r>=1)return 2.0;return 1.0}
+
+function rdNorm(s){
+ return String(s||'').trim().toLowerCase()
+  .replace(/[’‘`]/g,"'").replace(/[“”"]/g,'').replace(/[.,;:!?()]/g,' ')
+  .replace(/\s+/g,' ').trim()}
+
+function rdOptKey(o){
+ const s=String(o||'').trim();
+ const m=s.match(/^([A-H]|i{1,3}|iv|vi{0,3}|ix|x)\s*[.):\-]/i);
+ return m?m[1]:s}
+
+function rdCheckAns(q,val){
+ if(val==null||String(val).trim()==='')return false;
+ const u=rdNorm(val);
+ const alts=String(q.ans||'').split(/[|/]/).map(x=>rdNorm(x)).filter(Boolean);
+ if(q.type=='mcq'||q.type=='match'){
+  const uk=rdNorm(rdOptKey(val));
+  return alts.some(a=>a===u||a===uk||rdNorm(rdOptKey(a))===uk)}
+ const stripArt=x=>x.replace(/^(a|an|the)\s+/,'');
+ return alts.some(a=>a===u||stripArt(a)===stripArt(u))}
+
+function rdWordCount(p){
+ return (p.paras||[]).reduce((n,pr)=>n+String(pr[1]||'').trim().split(/\s+/).filter(Boolean).length,0)}
+
+function rdBestBand(pid){
+ const arr=(RD_HIST||[]).filter(h=>h.pid===pid);
+ if(!arr.length)return null;
+ return Math.max(...arr.map(h=>+h.band||0))}
+
+function rdTypesLabel(p){
+ const map={tfng:'T/F/NG',ynng:'Y/N/NG',mcq:'MCQ',match:'Matching',gap:'Điền từ'};
+ const s=new Set((p.qs||[]).map(q=>map[q.type]||q.type));
+ return[...s]}
+
+function rdStartPassage(id){
+ const p=rdAllPassages().find(x=>x.id===id);
+ if(!p)return toast('Không tìm thấy bài đọc này.');
+ stopReadingTimer();
+ RD_ST.cur=p;RD_ST.view='exam';RD_ST.ans={};RD_ST.sub=false;
+ RD_ST.dur=(p.time||20)*60;RD_ST.secs=RD_ST.dur;RD_ST.evQuote='';RD_ST.aiExp={};
+ rdStartTimer();
+ pgReading();
+ window.scrollTo({top:0,behavior:'smooth'})}
+
+function rdStartTimer(){
+ stopReadingTimer();
+ RD_ST.running=true;
+ RD_ST.tm=setInterval(()=>{
+  if(RD_ST.secs>0){
+   RD_ST.secs--;
+   const el=$('#rd-tmv');if(el)el.textContent=rdFmtT(RD_ST.secs);
+   const box=$('#rd-tmb');if(box)box.classList.toggle('low',RD_ST.secs<=180)
+  }else{stopReadingTimer();toast('⏰ Hết giờ làm bài Reading!')}},1000)}
+
+function rdToggleTimer(){
+ if(RD_ST.running){stopReadingTimer()}else{rdStartTimer()}
+ const b=$('#rd-tmtog');if(b)b.textContent=RD_ST.running?'⏸':'▶'}
+
+function rdSetDur(mins){
+ stopReadingTimer();
+ RD_ST.dur=mins*60;RD_ST.secs=RD_ST.dur;
+ const el=$('#rd-tmv');if(el)el.textContent=rdFmtT(RD_ST.secs);
+ rdStartTimer();
+ const b=$('#rd-tmtog');if(b)b.textContent='⏸';
+ toast('⏱ Đã đặt đồng hồ '+mins+' phút')}
+
+function rdHighlightSel(){
+ const pane=$('#rd-passage');if(!pane)return;
+ const sel=window.getSelection();
+ if(!sel||!sel.rangeCount||sel.isCollapsed)return toast('Hãy bôi đen đoạn chữ trong bài đọc trước khi bấm Bôi vàng.');
+ const rng=sel.getRangeAt(0);
+ if(!pane.contains(rng.commonAncestorContainer))return toast('Chỉ bôi vàng được nội dung bên khung bài đọc.');
+ try{
+  const mk=document.createElement('mark');mk.className='rd-hl';
+  mk.title='Bấm đúp để bỏ highlight';
+  mk.ondblclick=function(){const parent=this.parentNode;while(this.firstChild)parent.insertBefore(this.firstChild,this);parent.normalize()};
+  rng.surroundContents(mk);sel.removeAllRanges();
+ }catch(e){
+  const txt=sel.toString().trim();
+  if(!txt)return;
+  const mk=document.createElement('mark');mk.className='rd-hl';mk.textContent=txt;
+  rng.deleteContents();rng.insertNode(mk);sel.removeAllRanges()}}
+
+function rdClearHighlights(){
+ const pane=$('#rd-passage');if(!pane)return;
+ pane.querySelectorAll('mark.rd-hl').forEach(m=>{
+  const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.normalize()});
+ toast('🧹 Đã xóa toàn bộ highlight')}
+
+function rdLocateEvidence(qi){
+ const p=RD_ST.cur;if(!p||!p.qs[qi])return;
+ const ev=String(p.qs[qi].ev||'').trim();
+ if(!ev)return toast('Câu này chưa có trích dẫn dẫn chứng.');
+ RD_ST.evQuote=ev;
+ const pane=$('#rd-passage');if(!pane)return;
+ pane.innerHTML=rdRenderPassageHTML(p,ev);
+ const hit=pane.querySelector('mark.rd-ev');
+ if(hit){hit.scrollIntoView({behavior:'smooth',block:'center'});toast('📍 Đã soi vị trí dẫn chứng trong bài đọc!')}
+ else toast('📍 Dẫn chứng: "'+ev.slice(0,80)+'..."')}
+
+function rdRenderPassageHTML(p,evQuote){
+ const qclean=evQuote?evQuote.trim().replace(/\s+/g,' '):'';
+ const qshort=qclean.length>28?qclean.slice(0,48):qclean;
+ const hlEv=(txt)=>{
+  const safe=esc(txt);
+  if(!qclean)return safe;
+  const tryMatch=(needle)=>{
+   if(!needle||needle.length<8)return null;
+   const escN=esc(needle).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+');
+   const re=new RegExp('('+escN+')','i');
+   return re.test(safe)?safe.replace(re,'<mark class="rd-hl rd-ev" style="background:#bbf7d0;color:#14532d;outline:2px solid #16a34a;padding:1px 3px">$1</mark>'):null};
+  return tryMatch(qclean)||tryMatch(qshort)||safe};
+ return `<h2 style="margin:0 0 6px;font-size:20px;line-height:1.35">${esc(p.title)}</h2>`
+  +(p.subtitle?`<p class="mut" style="font-style:italic;margin:0 0 16px;font-size:14px">${esc(p.subtitle)}</p>`:'')
+  +(p.paras||[]).map(pr=>`<p><span class="rd-para-lbl">${esc(pr[0])}</span>${hlEv(pr[1])}</p>`).join('')}
+
+function rdSetAns(i,val){
+ if(RD_ST.sub)return;
+ RD_ST.ans[i]=val;
+ const pill=$('#rdp-'+i);
+ if(pill)pill.classList.toggle('ans',String(val||'').trim()!=='');
+ const cnt=Object.values(RD_ST.ans).filter(v=>String(v||'').trim()!=='').length;
+ const cEl=$('#rd-cnt');if(cEl)cEl.textContent=cnt+'/'+(RD_ST.cur.qs.length);
+ const blk=$('#rdq-'+i);
+ if(blk){
+  blk.querySelectorAll('.rd-opt').forEach(b=>b.classList.toggle('sel',b.dataset.v===val))}}
+
+function rdSubmit(){
+ const p=RD_ST.cur;if(!p)return;
+ const qs=p.qs||[];
+ const done=qs.filter((_,i)=>String(RD_ST.ans[i]||'').trim()!=='').length;
+ if(done<qs.length&&!confirm(`Bạn mới trả lời ${done}/${qs.length} câu. Vẫn nộp bài để chấm điểm ngay?`))return;
+ stopReadingTimer();
+ RD_ST.sub=true;
+ let ok=0;
+ qs.forEach((q,i)=>{if(rdCheckAns(q,RD_ST.ans[i]))ok++});
+ const band=rdCalcBand(ok,qs.length);
+ const spent=Math.max(1,RD_ST.dur-RD_ST.secs);
+ RD_HIST.unshift({id:uid(),ts:Date.now(),pid:p.id,title:p.title,level:p.level||1,correct:ok,total:qs.length,band,secs:spent});
+ if(RD_HIST.length>80)RD_HIST.length=80;
+ store.set('rd_hist_v1',RD_HIST);
+ if(typeof act=='function')act('secs',spent);
+ if(typeof scheduleSync=='function')scheduleSync();
+ toast(`🎯 Đạt ${ok}/${qs.length} câu · Band ${band.toFixed(1)}!`);
+ pgReading();
+ const rp=$('#rd-qpane');if(rp)rp.scrollTo({top:0,behavior:'smooth'})}
+
+async function rdAiExplain(qi){
+ const p=RD_ST.cur;if(!p||!p.qs[qi])return;
+ const q=p.qs[qi],u=RD_ST.ans[qi]||'(Bỏ trống)';
+ const box=$('#rd-aiexp-'+qi);
+ if(box)box.innerHTML='<div class="mut sm">🤖 AI đang phân tích bài đọc và giải thích chi tiết...</div>';
+ const ctx=(p.paras||[]).map(x=>`[${x[0]}] ${x[1]}`).join('\n');
+ const prompt=`Bạn là giám khảo IELTS Reading 9.0. Hãy giải thích ngắn gọn, cực kỳ dễ hiểu bằng tiếng Việt cho câu hỏi sau:
+BÀI ĐỌC:
+${ctx.slice(0,5500)}
+
+CÂU HỎI #${qi+1} (${q.type.toUpperCase()}): ${q.q}
+${q.opts?'Lựa chọn: '+q.opts.join(' | '):''}
+ĐÁP ÁN ĐÚNG: ${q.ans}
+HỌC VIÊN CHỌN: ${u}
+
+Hãy trình bày gọn theo 3 mục:
+1. **Dẫn chứng chính xác trong bài** (trích đoạn tiếng Anh + dịch nghĩa)
+2. **Paraphrase / Bẫy cần chú ý** (từ đồng nghĩa giữa câu hỏi và bài đọc)
+3. **Vì sao đáp án "${q.ans}" đúng**${u!==q.ans&&u!='(Bỏ trống)'?' và vì sao "'+u+'" sai':''}.`;
+ try{
+  const r=await aiT(prompt,null,'fast');
+  const res=r&&r.t||'';
+  RD_ST.aiExp[qi]=res;
+  if(box)box.innerHTML='<div class="out sm" style="margin-top:6px;padding:10px 12px;background:var(--card);border:1px solid var(--bd);border-radius:10px">'+md(res)+'</div>'
+ }catch(e){
+  if(box)box.innerHTML='<div class="mut sm" style="color:var(--pr)">⚠️ Không gọi được AI: '+esc(e.message||e)+'</div>'}}
+
+/* ---- AI TẠO ĐỀ READING MỚI ---- */
+function rdOpenGenModal(){
+ modal(`<h3 style="margin:0 0 8px">🤖 AI Tạo đề IELTS Reading mới</h3>
+  <p class="mut sm" style="margin:0 0 14px">AI sẽ viết một bài đọc IELTS Academic hoàn chỉnh kèm bộ câu hỏi tương tác (TFNG/YNNG, MCQ, Matching, Điền từ) và giải thích chi tiết.</p>
+  <div class="g2" style="gap:10px;margin-bottom:10px">
+   <div><label class="sm mut"><b>Độ khó</b></label>
+    <select class="inp" id="rdg-lvl"><option value="1">Passage 1 (Dễ · B2)</option><option value="2" selected>Passage 2 (Trung bình · C1)</option><option value="3">Passage 3 (Khó · C1–C2)</option></select>
+   </div>
+   <div><label class="sm mut"><b>Số câu hỏi</b></label>
+    <select class="inp" id="rdg-cnt"><option value="8">8 câu (Luyện nhanh)</option><option value="12" selected>12 câu (Chuẩn 1 Passage)</option></select>
+   </div>
+  </div>
+  <div style="margin-bottom:14px"><label class="sm mut"><b>Chủ đề mong muốn (để trống = ngẫu nhiên)</b></label>
+   <input class="inp" id="rdg-topic" placeholder="VD: Archaeology, Renewable Energy, Psychology, Space Exploration...">
+  </div>
+  <div class="row" style="justify-content:flex-end;gap:8px">
+   <button class="btn ghost" onclick="closeModal()">Hủy</button>
+   <button class="btn pri" id="rdg-go" onclick="rdRunAiGen()">✨ Tạo đề & Làm bài ngay</button>
+  </div>`)}
+
+async function rdRunAiGen(){
+ const lvl=+($('#rdg-lvl')||{}).value||2;
+ const cnt=+($('#rdg-cnt')||{}).value||12;
+ const topicRaw=(($('#rdg-topic')||{}).value||'').trim();
+ const topics=['Marine Ecology','Ancient Architecture','Behavioural Economics','Cognitive Science','Sustainable Transport','History of Medicine','Botany & Agriculture','Renewable Energy','Linguistics','Urban Design'];
+ const topic=topicRaw||topics[Math.floor(Math.random()*topics.length)];
+ const btn=$('#rdg-go');if(btn){btn.disabled=true;btn.textContent='⏳ AI đang biên soạn bài đọc...'}
+ const p=`Create an original IELTS Academic Reading Passage (Level: Passage ${lvl}, Topic: ${topic}) with EXACTLY 5 labeled paragraphs (A to E, ~480–600 words total, authentic academic prose) and EXACTLY ${cnt} IELTS questions mixing types: tfng (or ynng), gap (ONE WORD ONLY), and mcq (4 options A-D).
+Return ONLY valid JSON matching this schema:
+{
+ "title":"English passage title",
+ "subtitle":"1-sentence subtitle",
+ "topic":"${topic}",
+ "paras":[["A","paragraph A text..."],["B","..."],["C","..."],["D","..."],["E","..."]],
+ "qs":[
+  {"type":"tfng","grp":"Questions 1-4 · TRUE / FALSE / NOT GIVEN","q":"Statement...","ans":"TRUE","ev":"exact short quote from passage","exp":"Giải thích ngắn gọn bằng tiếng Việt"},
+  {"type":"gap","grp":"Questions 5-8 · Complete the notes (ONE WORD ONLY)","q":"Sentence with ________ blank.","ans":"singleword","ev":"exact quote","exp":"Giải thích tiếng Việt"},
+  {"type":"mcq","grp":"Questions 9-12 · Multiple Choice","q":"Question?","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":"B","ev":"exact quote","exp":"Giải thích tiếng Việt"}
+ ]
+}
+Rules: "grp" is only needed on the first question of each type group; for mcq "ans" is only the single letter "A","B","C", or "D"; "ev" must be a verbatim substring from paras; "exp" must be concise Vietnamese.`;
+ try{
+  const obj=await aiJ(p,false,0.7,'fast');
+  if(!obj||!Array.isArray(obj.paras)||!obj.paras.length||!Array.isArray(obj.qs)||!obj.qs.length)throw new Error('AI trả về định dạng chưa đủ bài đọc/câu hỏi.');
+  const item=rdSanitizeImported(obj,lvl,'ai',20);
+  RD_CUSTOM.unshift(item);store.set('rd_custom_v1',RD_CUSTOM);
+  closeModal();toast('✨ Đã tạo bài đọc mới: '+item.title);
+  rdStartPassage(item.id);
+ }catch(e){
+  if(btn){btn.disabled=false;btn.textContent='✨ Tạo đề & Làm bài ngay'}
+  toast('⚠️ Lỗi tạo đề AI: '+String(e.message||e).slice(0,95))}}
+
+/* ---- NHẬP ĐỀ TỪ FILE VOL / CÁ NHÂN ---- */
+function rdSanitizeImported(obj,defLvl,src,defTime){
+ const paras=(obj.paras||[]).map((x,i)=>Array.isArray(x)?[String(x[0]||String.fromCharCode(65+i)),String(x[1]||'')]:[String.fromCharCode(65+i),String(x||'')]).filter(x=>x[1].trim());
+ const qs=(obj.qs||[]).map(q=>{
+  let tp=String(q.type||'gap').toLowerCase();
+  if(!['tfng','ynng','mcq','match','gap'].includes(tp))tp=Array.isArray(q.opts)&&q.opts.length?'mcq':'gap';
+  return{
+   type:tp,
+   grp:q.grp?String(q.grp):'',
+   q:String(q.q||'').trim(),
+   opts:Array.isArray(q.opts)?q.opts.map(String):undefined,
+   ans:String(q.ans||'').trim(),
+   ev:String(q.ev||'').trim(),
+   exp:String(q.exp||'').trim()
+  }}).filter(q=>q.q);
+ return{
+  id:'rd_u_'+uid(),
+  source:src||'vol',
+  level:+obj.level||defLvl||1,
+  topic:String(obj.topic||'Bộ đề VOL / Cá nhân').trim(),
+  time:+obj.time||defTime||20,
+  title:String(obj.title||'Đề Reading tự nhập').trim(),
+  subtitle:String(obj.subtitle||'Nhập từ tài liệu cá nhân của bạn').trim(),
+  paras,qs}}
+
+function rdHandleFileUpload(inp){
+ const f=inp&&inp.files&&inp.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{
+  const txt=String(r.result||'');
+  if(/\.json$/i.test(f.name)){
+   try{
+    const parsed=JSON.parse(txt);
+    const arr=Array.isArray(parsed)?parsed:[parsed];
+    let added=0;
+    arr.forEach(o=>{if(o&&Array.isArray(o.paras)&&Array.isArray(o.qs)){RD_CUSTOM.unshift(rdSanitizeImported(o,o.level||1,'vol',o.time||20));added++}});
+    if(added){store.set('rd_custom_v1',RD_CUSTOM);toast(`📥 Đã nhập thành công ${added} đề Reading từ file JSON!`);RD_ST.view='gallery';RD_ST.tab='vol';pgReading();return}
+   }catch(e){toast('⚠️ File JSON không đúng định dạng đề Reading.')}}
+  // Strip HTML tags if .html/.htm
+  const clean=/\.html?$/i.test(f.name)?txt.replace(/<style[\s\S]*?<\/style>/gi,'').replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<br\s*\/?>/gi,'\n').replace(/<\/(p|div|h[1-6]|li)>/gi,'\n').replace(/<[^>]+>/g,' ').replace(/\n{3,}/g,'\n\n').trim():txt;
+  RD_ST.impRaw=clean;
+  if(!RD_ST.impTitle)RD_ST.impTitle=f.name.replace(/\.[^.]+$/,'');
+  const ta=$('#rdi-raw');if(ta)ta.value=clean;
+  const ti=$('#rdi-title');if(ti&&!ti.value)ti.value=RD_ST.impTitle;
+  toast('📄 Đã nạp nội dung từ file "'+f.name+'" ('+clean.length+' ký tự). Bấm AI tự tách để tạo đề!')};
+ r.readAsText(f,'utf-8')}
+
+async function rdImportWithAI(){
+ const raw=($('#rdi-raw')?$('#rdi-raw').value:RD_ST.impRaw).trim();
+ const title=($('#rdi-title')?$('#rdi-title').value:RD_ST.impTitle).trim();
+ const lvl=+($('#rdi-lvl')?$('#rdi-lvl').value:RD_ST.impLvl)||1;
+ const time=+($('#rdi-time')?$('#rdi-time').value:RD_ST.impTime)||20;
+ if(raw.length<120)return toast('Hãy dán toàn bộ đoạn văn bài đọc + câu hỏi từ file VOL của bạn (ít nhất ~120 ký tự).');
+ RD_ST.impRaw=raw;RD_ST.impTitle=title;RD_ST.impLvl=lvl;RD_ST.impTime=time;RD_ST.impBusy=true;
+ const b=$('#rdi-aibtn');if(b){b.disabled=true;b.textContent='⏳ AI đang tách đoạn văn, câu hỏi & đáp án...'}
+ const prompt=`Convert the user's pasted IELTS Reading test (passage + questions + optional answer key) into clean structured JSON for an interactive CD-IELTS test runner.
+Return ONLY valid JSON:
+{
+ "title":"${title?title.replace(/"/g,"'"):'Extracted passage title'}",
+ "subtitle":"Short 1-sentence summary",
+ "topic":"Detected topic in English (2-3 words)",
+ "paras":[["A","Full paragraph 1 text preserving original wording..."],["B","..."]],
+ "qs":[
+  {"type":"tfng|ynng|mcq|match|gap","grp":"Group instruction heading (only on first Q of each group)","q":"Question text","opts":["A. ...","B. ..."],"ans":"Correct answer","ev":"Exact quote from passage","exp":"Giải thích ngắn bằng tiếng Việt"}
+ ]
+}
+Rules:
+1. Keep the passage text FAITHFUL to what the user pasted (split into labeled paragraphs A, B, C... or preserve existing labels).
+2. Detect every question type accurately:
+   - "tfng" for TRUE/FALSE/NOT GIVEN (ans must be TRUE, FALSE, or NOT GIVEN)
+   - "ynng" for YES/NO/NOT GIVEN (ans must be YES, NO, or NOT GIVEN)
+   - "mcq" for multiple choice (include opts array, ans is single letter A/B/C/D)
+   - "match" for matching headings/paragraphs/names (include opts array, ans is the option letter/roman)
+   - "gap" for note/summary/table/sentence completion or short-answer (ans is the exact word/phrase; separate valid variants with |)
+3. If the user pasted an Answer Key at the bottom, USE their exact answers. If no answer key was pasted, solve each question accurately from the passage.
+4. For every question, include a short verbatim "ev" quote from the passage and concise Vietnamese "exp".
+
+USER PASTED TEXT:
+${raw.slice(0,14000)}`;
+ try{
+  const obj=await aiJ(prompt,false,0.2,'fast');
+  if(!obj||!Array.isArray(obj.paras)||!obj.paras.length||!Array.isArray(obj.qs)||!obj.qs.length)throw new Error('Không tách được đoạn văn hoặc câu hỏi. Hãy kiểm tra lại văn bản đã dán.');
+  if(title)obj.title=title;
+  const item=rdSanitizeImported(obj,lvl,'vol',time);
+  RD_CUSTOM.unshift(item);store.set('rd_custom_v1',RD_CUSTOM);
+  RD_ST.impRaw='';RD_ST.impTitle='';RD_ST.impBusy=false;
+  toast(`✅ Đã chuyển thành công "${item.title}" (${item.qs.length} câu hỏi)!`);
+  rdStartPassage(item.id);
+ }catch(e){
+  RD_ST.impBusy=false;
+  if(b){b.disabled=false;b.textContent='🤖 AI Tự tách thành đề thi CD-IELTS'}
+  toast('⚠️ Lỗi tách đề bằng AI: '+String(e.message||e).slice(0,100))}}
+
+function rdImportQuickLocal(){
+ const raw=($('#rdi-raw')?$('#rdi-raw').value:RD_ST.impRaw).trim();
+ const title=(($('#rdi-title')?$('#rdi-title').value:RD_ST.impTitle).trim())||'Đề Reading cá nhân';
+ const lvl=+($('#rdi-lvl')?$('#rdi-lvl').value:RD_ST.impLvl)||1;
+ const time=+($('#rdi-time')?$('#rdi-time').value:RD_ST.impTime)||20;
+ if(raw.length<80)return toast('Văn bản quá ngắn, hãy dán bài đọc + câu hỏi vào ô bên trên.');
+ // Split roughly into passage vs questions section
+ const qSplit=raw.search(/\n\s*(Questions?\s*\d|Q\s*1[.)]|1[.)]\s+)/i);
+ const pPart=qSplit>120?raw.slice(0,qSplit):raw;
+ const qPart=qSplit>120?raw.slice(qSplit):'';
+ const paras=pPart.split(/\n{2,}/).map(s=>s.trim()).filter(s=>s.length>25).map((t,i)=>{
+  const m=t.match(/^([A-H])[.):\s]+([\s\S]+)$/);
+  return m?[m[1],m[2].trim()]:[String.fromCharCode(65+i),t]});
+ if(!paras.length)paras.push(['A',pPart]);
+ // Parse optional Answer key block
+ const ansMap={};
+ const keyIdx=qPart.search(/\n\s*(Answers?|Answer\s*Key|Đáp\s*án)\s*[:\-]?\s*\n?/i);
+ const qBody=keyIdx>=0?qPart.slice(0,keyIdx):qPart;
+ const keyBody=keyIdx>=0?qPart.slice(keyIdx):'';
+ keyBody.split(/\n/).forEach(ln=>{
+  const m=ln.trim().match(/^(\d{1,2})\s*[.):\-]\s*(.+)$/);
+  if(m)ansMap[+m[1]]=m[2].trim()});
+ const qs=[];
+ qBody.split(/\n/).forEach(ln=>{
+  const m=ln.trim().match(/^(?:Q)?(\d{1,2})\s*[.)]\s+(.+)$/i);
+  if(!m)return;
+  const num=+m[1],txt=m[2].trim(),ans=ansMap[num]||'';
+  let type='gap';
+  if(/^(TRUE|FALSE|NOT GIVEN)$/i.test(ans))type='tfng';
+  else if(/^(YES|NO|NOT GIVEN)$/i.test(ans))type='ynng';
+  qs.push({type,grp:qs.length===0?'Questions (Nhập nhanh)':'',q:txt,ans:ans.toUpperCase()==='TRUE'||ans.toUpperCase()==='FALSE'||ans.toUpperCase()==='NOT GIVEN'||ans.toUpperCase()==='YES'||ans.toUpperCase()==='NO'?ans.toUpperCase():ans,ev:'',exp:'Nhập nhanh từ văn bản gốc.'})});
+ if(!qs.length)return toast('Không tự nhận diện được câu hỏi đánh số (1., 2., ...). Hãy bấm nút "🤖 AI Tự tách" để AI nhận diện tự động!');
+ const item=rdSanitizeImported({title,subtitle:'Nhập nhanh từ file cá nhân',topic:'Bộ đề VOL / Cá nhân',paras,qs},lvl,'vol',time);
+ RD_CUSTOM.unshift(item);store.set('rd_custom_v1',RD_CUSTOM);
+ RD_ST.impRaw='';RD_ST.impTitle='';
+ toast(`⚡ Đã lưu nhanh "${item.title}" (${item.qs.length} câu)!`);
+ rdStartPassage(item.id)}
+
+function rdDeleteCustom(id){
+ if(!confirm('Xóa bài đọc này khỏi bộ đề cá nhân của bạn?'))return;
+ RD_CUSTOM=RD_CUSTOM.filter(x=>x.id!==id);
+ store.set('rd_custom_v1',RD_CUSTOM);
+ toast('🗑️ Đã xóa bài đọc.');
+ pgReading()}
+
+function rdExportCustom(){
+ if(!RD_CUSTOM.length)return toast('Bạn chưa nhập hoặc tạo bài đọc nào để xuất.');
+ const blob=new Blob([JSON.stringify(RD_CUSTOM,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='ielts-reading-my-tests.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ toast('⬇ Đã xuất '+RD_CUSTOM.length+' đề Reading (.json)')}
+
+/* ---- RENDER CHÍNH ---- */
+function pgReading(){
+ if(RD_ST.view==='exam'&&RD_ST.cur)return rdRenderExam();
+ if(RD_ST.view==='import')return rdRenderImport();
+ if(RD_ST.view==='hist')return rdRenderHist();
+ rdRenderGallery()}
+
+function rdRenderGallery(){
+ stopReadingTimer();
+ const all=rdAllPassages();
+ const nVol=RD_CUSTOM.filter(x=>x.source!=='ai').length;
+ const nAi=RD_CUSTOM.filter(x=>x.source==='ai').length;
+ const q=RD_ST.q.trim().toLowerCase();
+ const list=all.filter(p=>{
+  if(RD_ST.tab==='1'&&p.level!=1)return false;
+  if(RD_ST.tab==='2'&&p.level!=2)return false;
+  if(RD_ST.tab==='3'&&p.level!=3)return false;
+  if(RD_ST.tab==='vol'&&!(p.source==='vol'))return false;
+  if(RD_ST.tab==='ai'&&!(p.source==='ai'))return false;
+  if(q&&!(p.title+' '+p.topic+' '+(p.subtitle||'')).toLowerCase().includes(q))return false;
+  return true});
+
+ const tabs=[
+  ['all',`Tất cả (${all.length})`],
+  ['1','Passage 1'],
+  ['2','Passage 2'],
+  ['3','Passage 3'],
+  ['vol',`📥 Đề VOL / Tôi nhập (${nVol})`],
+  ['ai',`✨ AI tạo (${nAi})`]
+ ];
+
+ $('#m').innerHTML=`
+  <div class="page-h">
+   <div>
+    <h1>📖 Luyện IELTS Reading</h1>
+    <p class="mut" style="margin:4px 0 0">Phòng thi chia đôi chuẩn CD-IELTS (bôi vàng, tra từ trực tiếp, chấm Band 1.0–9.0) · Hỗ trợ nhập file VOL của bạn thành đề tương tác.</p>
+   </div>
+   <div class="row" style="gap:8px;flex-wrap:wrap">
+    <button class="btn pri" onclick="RD_ST.view='import';pgReading()">📥 Nhập file VOL / Dán đề của bạn</button>
+    <button class="btn" onclick="rdOpenGenModal()">🤖 AI Tạo đề mới</button>
+    <button class="btn ghost" onclick="RD_ST.view='hist';pgReading()">📊 Lịch sử (${RD_HIST.length})</button>
+   </div>
+  </div>
+
+  <div class="im-toolbar">
+   <div class="im-top">
+    <div class="im-pills">${tabs.map(([k,lb])=>`<button class="im-pill${RD_ST.tab===k?' on':''}" onclick="RD_ST.tab='${k}';pgReading()">${lb}</button>`).join('')}</div>
+    <input class="im-search" id="rd-q" placeholder="🔍 Tìm theo tiêu đề, chủ đề..." value="${esc(RD_ST.q)}" oninput="RD_ST.q=this.value;pgReading();const q=$('#rd-q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}">
+   </div>
+  </div>
+
+  ${!list.length?`<div class="card pad" style="text-align:center;padding:34px 18px">
+    <div style="font-size:36px;margin-bottom:8px">📂</div>
+    <h3 style="margin:0 0 6px">${RD_ST.tab==='vol'?'Chưa có đề VOL nào được nhập':'Không tìm thấy bài đọc phù hợp'}</h3>
+    <p class="mut sm" style="max-width:460px;margin:0 auto 14px">Bạn có thể dán trực tiếp bài đọc & câu hỏi từ file VOL PDF/Word của mình hoặc tải file .txt/.json/.html — AI sẽ tự chuyển thành phòng thi tương tác chuẩn CD-IELTS.</p>
+    <button class="btn pri" onclick="RD_ST.view='import';pgReading()">📥 Nhập đề từ file VOL ngay</button>
+   </div>`:`<div class="rd-grid">${list.map(p=>{
+    const wc=rdWordCount(p),best=rdBestBand(p.id),tps=rdTypesLabel(p);
+    const isCustom=p.source==='vol'||p.source==='ai';
+    const srcTag=p.source==='vol'?'<span class="tag" style="background:var(--wrl);color:var(--wr)">📥 File của bạn</span>':p.source==='ai'?'<span class="tag" style="background:var(--infol);color:var(--info)">✨ AI tạo</span>':'<span class="tag">📚 Học thuật</span>';
+    return `<div class="rd-card">
+     <div>
+      <div class="row" style="justify-content:space-between;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+       <div class="row" style="gap:6px"><span class="tag" style="background:var(--prl);color:var(--pr)">Passage ${p.level||1}</span>${srcTag}</div>
+       ${best!=null?`<span class="tag" style="background:var(--okl);color:var(--ok)">🏆 Band ${best.toFixed(1)}</span>`:`<span class="mut sm">⏱ ${p.time||20} phút</span>`}
+      </div>
+      <h3 style="margin:0 0 6px;font-size:16px;line-height:1.4">${esc(p.title)}</h3>
+      <p class="mut sm" style="margin:0 0 10px;line-height:1.5">${esc(p.subtitle||p.topic)}</p>
+      <div class="chips" style="margin-bottom:4px">
+       <span>📄 ~${wc} từ</span>
+       <span>❓ ${(p.qs||[]).length} câu</span>
+       ${tps.map(t=>`<span>${esc(t)}</span>`).join('')}
+      </div>
+     </div>
+     <div class="row" style="gap:8px">
+      <button class="btn pri" style="flex:1" onclick="rdStartPassage('${esc(p.id)}')">▶ LÀM BÀI</button>
+      ${isCustom?`<button class="btn ghost sm" title="Xóa đề này" onclick="rdDeleteCustom('${esc(p.id)}')">🗑️</button>`:''}
+     </div>
+    </div>`}).join('')}</div>`}`}
+
+function rdRenderImport(){
+ stopReadingTimer();
+ $('#m').innerHTML=`
+  <div class="page-h">
+   <div>
+    <h1>📥 Nhập đề từ file VOL / Tài liệu của bạn</h1>
+    <p class="mut" style="margin:4px 0 0">Chuyển file VOL Reading bạn đang có (PDF, Word, TXT, HTML, JSON) thành đề thi tương tác CD-IELTS có chấm điểm tự động & giải thích từng câu.</p>
+   </div>
+   <div class="row" style="gap:8px">
+    ${RD_CUSTOM.length?`<button class="btn ghost" onclick="rdExportCustom()">⬇ Xuất bộ đề của tôi (${RD_CUSTOM.length})</button>`:''}
+    <button class="btn ghost" onclick="RD_ST.view='gallery';pgReading()">‹ Quay lại kho đề</button>
+   </div>
+  </div>
+
+  <div class="card pad" style="margin-bottom:14px">
+   <div class="row" style="justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:var(--infol);border-radius:12px;margin-bottom:14px">
+    <div style="font-size:13.5px;line-height:1.55">
+     <b>💡 Cách nhập file VOL cực nhanh (10 giây):</b><br>
+     • <b>Nếu là file PDF / Word (.docx)</b>: Mở file VOL của bạn → bấm <code>Ctrl+A</code> → <code>Ctrl+C</code> → dán <code>Ctrl+V</code> vào ô lớn bên dưới.<br>
+     • <b>Nếu là file .txt / .html / .md / .json</b>: Bấm chọn file trực tiếp bên phải. Có thể dán kèm <i>Answer Key</i> hoặc để AI tự giải & trích dẫn chứng!
+    </div>
+    <label class="btn pri" style="cursor:pointer;white-space:nowrap">📂 Chọn file (.txt, .html, .json)<input type="file" accept=".txt,.json,.md,.html,.htm" style="display:none" onchange="rdHandleFileUpload(this)"></label>
+   </div>
+
+   <div class="g3" style="gap:10px;margin-bottom:12px">
+    <div>
+     <label class="sm mut"><b>Tiêu đề bài đọc (để trống = AI tự lấy)</b></label>
+     <input class="inp" id="rdi-title" placeholder="VD: VOL 4 - Test 1 - Passage 1" value="${esc(RD_ST.impTitle)}" oninput="RD_ST.impTitle=this.value">
+    </div>
+    <div>
+     <label class="sm mut"><b>Mức độ</b></label>
+     <select class="inp" id="rdi-lvl" onchange="RD_ST.impLvl=+this.value">
+      <option value="1"${RD_ST.impLvl==1?' selected':''}>Passage 1</option>
+      <option value="2"${RD_ST.impLvl==2?' selected':''}>Passage 2</option>
+      <option value="3"${RD_ST.impLvl==3?' selected':''}>Passage 3</option>
+     </select>
+    </div>
+    <div>
+     <label class="sm mut"><b>Thời gian làm bài</b></label>
+     <select class="inp" id="rdi-time" onchange="RD_ST.impTime=+this.value">
+      <option value="20"${RD_ST.impTime==20?' selected':''}>20 phút (1 Passage)</option>
+      <option value="40"${RD_ST.impTime==40?' selected':''}>40 phút (2 Passages)</option>
+      <option value="60"${RD_ST.impTime==60?' selected':''}>60 phút (Full Test)</option>
+     </select>
+    </div>
+   </div>
+
+   <label class="sm mut"><b>Nội dung bài đọc + Câu hỏi (+ Đáp án nếu có)</b></label>
+   <textarea class="inp" id="rdi-raw" rows="12" style="font-family:inherit;line-height:1.6;margin-top:5px" placeholder="Dán toàn bộ đoạn văn Reading + các câu hỏi Questions 1-13 + Answer Key (nếu có) từ file VOL của bạn vào đây...">${esc(RD_ST.impRaw)}</textarea>
+
+   <div class="row" style="justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap">
+    <span class="mut sm">🔒 Đề bạn nhập chỉ lưu riêng trên máy/tài khoản của bạn.</span>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+     <button class="btn ghost" onclick="rdImportQuickLocal()">⚡ Tách nhanh không cần AI</button>
+     <button class="btn pri" id="rdi-aibtn" onclick="rdImportWithAI()">🤖 AI Tự tách thành đề thi CD-IELTS</button>
+    </div>
+   </div>
+  </div>`}
+
+function rdRenderHist(){
+ stopReadingTimer();
+ const n=RD_HIST.length;
+ const avgB=n?(RD_HIST.reduce((s,x)=>s+(+x.band||0),0)/n).toFixed(1):'—';
+ const bestB=n?Math.max(...RD_HIST.map(x=>+x.band||0)).toFixed(1):'—';
+ const avgAcc=n?Math.round(RD_HIST.reduce((s,x)=>s+(x.correct/Math.max(1,x.total))*100,0)/n)+'%':'—';
+ $('#m').innerHTML=`
+  <div class="page-h">
+   <div><h1>📊 Lịch sử luyện IELTS Reading</h1><p class="mut" style="margin:4px 0 0">Theo dõi tiến độ Band điểm và độ chính xác qua từng bài đọc.</p></div>
+   <button class="btn ghost" onclick="RD_ST.view='gallery';pgReading()">‹ Quay lại kho đề</button>
+  </div>
+  <div class="g4" style="margin-bottom:14px">
+   <div class="card pad"><div class="mut sm">Bài đã làm</div><b style="font-size:24px">${n}</b></div>
+   <div class="card pad"><div class="mut sm">Band trung bình</div><b style="font-size:24px;color:var(--info)">${avgB}</b></div>
+   <div class="card pad"><div class="mut sm">Band cao nhất</div><b style="font-size:24px;color:var(--ok)">${bestB}</b></div>
+   <div class="card pad"><div class="mut sm">Tỷ lệ đúng TB</div><b style="font-size:24px;color:var(--pr)">${avgAcc}</b></div>
+  </div>
+  ${!n?'<div class="card pad mut" style="text-align:center;padding:28px">Chưa có bài Reading nào hoàn thành. Hãy chọn một bài đọc và bấm <b>LÀM BÀI</b> nhé!</div>'
+   :`<div class="card pad">${RD_HIST.map(h=>`
+    <div class="row" style="justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px dashed var(--bd);flex-wrap:wrap">
+     <div>
+      <b>${esc(h.title)}</b>
+      <div class="mut sm">Passage ${h.level||1} · ${new Date(h.ts).toLocaleString('vi-VN')} · ⏱ ${rdFmtT(h.secs||0)}</div>
+     </div>
+     <div class="row" style="gap:8px;align-items:center">
+      <span class="tag">${h.correct}/${h.total} đúng</span>
+      <span class="tag" style="background:var(--okl);color:var(--ok);font-weight:800">Band ${(+h.band||0).toFixed(1)}</span>
+      <button class="btn ghost sm" onclick="rdStartPassage('${esc(h.pid)}')">▶ Làm lại</button>
+     </div>
+    </div>`).join('')}</div>`}`}
+
+function rdRenderExam(){
+ const p=RD_ST.cur,qs=p.qs||[],sub=RD_ST.sub;
+ const done=qs.filter((_,i)=>String(RD_ST.ans[i]||'').trim()!=='').length;
+ let okCnt=0;
+ if(sub)qs.forEach((q,i)=>{if(rdCheckAns(q,RD_ST.ans[i]))okCnt++});
+ const band=sub?rdCalcBand(okCnt,qs.length):0;
+
+ const qHtml=qs.map((q,i)=>{
+  const u=RD_ST.ans[i]||'',isOk=sub?rdCheckAns(q,u):false;
+  const cls=sub?(isOk?'rd-qblk ok':'rd-qblk bad'):'rd-qblk';
+  let ctrl='';
+  if(q.type==='tfng'||q.type==='ynng'){
+   const ch=q.type==='tfng'?['TRUE','FALSE','NOT GIVEN']:['YES','NO','NOT GIVEN'];
+   ctrl=`<div class="rd-opts">${ch.map(c=>{
+    let oc='rd-opt';
+    if(sub){if(rdCheckAns(q,c))oc+=' right';else if(u===c)oc+=' wrong'}
+    else if(u===c)oc+=' sel';
+    return `<button class="${oc}" data-v="${c}" ${sub?'disabled':''} onclick="rdSetAns(${i},'${c}')">${c}</button>`}).join('')}</div>`;
+  }else if(q.type==='mcq'||(q.type==='match'&&Array.isArray(q.opts)&&q.opts.length<=7&&q.opts.every(o=>o.length<38))){
+   ctrl=`<div class="rd-opts" style="${q.type==='mcq'?'flex-direction:column;align-items:stretch':''}">${(q.opts||[]).map(opt=>{
+    const key=rdOptKey(opt);
+    let oc='rd-opt';
+    if(sub){if(rdCheckAns(q,key))oc+=' right';else if(u===key)oc+=' wrong'}
+    else if(u===key)oc+=' sel';
+    return `<button class="${oc}" style="text-align:left" data-v="${esc(key)}" ${sub?'disabled':''} onclick="rdSetAns(${i},'${esc(key)}')">${esc(opt)}</button>`}).join('')}</div>`;
+  }else if(q.type==='match'){
+   ctrl=`<select class="inp" style="margin-top:8px" ${sub?'disabled':''} onchange="rdSetAns(${i},this.value)">
+    <option value="">-- Chọn đáp án phù hợp --</option>
+    ${(q.opts||[]).map(opt=>{const key=rdOptKey(opt);return `<option value="${esc(key)}"${u===key?' selected':''}>${esc(opt)}</option>`}).join('')}
+   </select>`;
+  }else{
+   ctrl=`<input class="rd-gap" placeholder="Nhập đáp án..." value="${esc(u)}" ${sub?'readonly':''} oninput="rdSetAns(${i},this.value)">`;
+  }
+
+  const fb=sub?`<div style="margin-top:9px;padding-top:8px;border-top:1px dashed var(--bd);font-size:13px;line-height:1.55">
+   <div class="row" style="justify-content:space-between;gap:6px;flex-wrap:wrap">
+    <b style="color:${isOk?'var(--ok)':'var(--pr)'}">${isOk?'✅ Chính xác!':'❌ Chưa đúng · Đáp án: '+esc(q.ans)}</b>
+    <div class="row" style="gap:6px">
+     ${q.ev?`<button class="btn ghost sm" style="padding:3px 8px;font-size:12px" onclick="rdLocateEvidence(${i})">📍 Soi dẫn chứng</button>`:''}
+     <button class="btn ghost sm" style="padding:3px 8px;font-size:12px" onclick="rdAiExplain(${i})">🤖 AI giải thích sâu</button>
+    </div>
+   </div>
+   ${q.exp?`<div class="mut" style="margin-top:4px">${esc(q.exp)}</div>`:''}
+   <div id="rd-aiexp-${i}">${RD_ST.aiExp[i]?'<div class="out sm" style="margin-top:6px;padding:10px 12px;background:var(--card);border:1px solid var(--bd);border-radius:10px">'+md(RD_ST.aiExp[i])+'</div>':''}</div>
+  </div>`:'';
+
+  return (q.grp?`<div style="font-size:12.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--info);margin:14px 0 8px;padding:6px 10px;background:var(--infol);border-radius:9px">${esc(q.grp)}</div>`:'')
+   +`<div class="${cls}" id="rdq-${i}">
+    <div style="display:flex;align-items:flex-start"><span class="rd-qnum">${i+1}</span><div style="flex:1;font-weight:600;line-height:1.5">${esc(q.q)}</div></div>
+    ${ctrl}${fb}
+   </div>`}).join('');
+
+ $('#m').innerHTML=`
+  <div class="wr-bar" style="margin-bottom:12px">
+   <div class="row" style="gap:8px;align-items:center">
+    <button class="btn ghost sm" onclick="stopReadingTimer();RD_ST.view='gallery';pgReading()">‹ Kho đề</button>
+    <span class="tag" style="background:var(--prl);color:var(--pr)">Passage ${p.level||1}</span>
+    <b style="font-size:14.5px;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.title)}</b>
+   </div>
+   <div class="row" style="gap:6px;flex-wrap:wrap">
+    <div class="timer${RD_ST.secs<=180?' low':''}" id="rd-tmb">
+     <span id="rd-tmv">${rdFmtT(RD_ST.secs)}</span>
+     <button class="iconbtn" id="rd-tmtog" style="height:28px;min-width:28px;padding:0 6px" onclick="rdToggleTimer()">${RD_ST.running?'⏸':'▶'}</button>
+     <button class="iconbtn" style="height:28px;padding:0 6px;font-size:11.5px" title="Đặt 20 phút" onclick="rdSetDur(20)">20p</button>
+     <button class="iconbtn" style="height:28px;padding:0 6px;font-size:11.5px" title="Đặt 60 phút" onclick="rdSetDur(60)">60p</button>
+    </div>
+    <button class="btn ghost sm" title="Giảm cỡ chữ" onclick="RD_ST.font=Math.max(13,RD_ST.font-1);const e=$('#rd-passage');if(e)e.style.fontSize=RD_ST.font+'px'">A-</button>
+    <button class="btn ghost sm" title="Tăng cỡ chữ" onclick="RD_ST.font=Math.min(21,RD_ST.font+1);const e=$('#rd-passage');if(e)e.style.fontSize=RD_ST.font+'px'">A+</button>
+    <button class="btn ghost sm" onclick="rdHighlightSel()" title="Bôi đen chữ trong bài rồi bấm để đánh dấu vàng">🖍️ Bôi vàng</button>
+    <button class="btn ghost sm" onclick="rdClearHighlights()" title="Xóa tất cả đánh dấu vàng">🧹</button>
+   </div>
+  </div>
+
+  <div class="rd-split">
+   <section class="rd-pane">
+    <div class="rd-phead">
+     <b>📄 Bài đọc (${rdWordCount(p)} từ)</b>
+     <span class="mut sm">💡 Bôi đen từ để tra từ điển & lưu vào Sổ từ vựng</span>
+    </div>
+    <div class="rd-pbody" id="rd-passage" data-lookup="1" style="font-size:${RD_ST.font}px">${rdRenderPassageHTML(p,RD_ST.evQuote)}</div>
+   </section>
+
+   <section class="rd-pane">
+    <div class="rd-phead">
+     <b>📝 Câu hỏi</b>
+     <span class="tag" id="rd-cnt">${sub?`Đúng ${okCnt}/${qs.length} · Band ${band.toFixed(1)}`:`${done}/${qs.length} câu`}</span>
+    </div>
+    <div class="rd-pbody" id="rd-qpane">
+     ${sub?`<div style="background:linear-gradient(135deg,var(--okl),var(--card));border:1.5px solid var(--ok);border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+       <div>
+        <div class="sm mut">KẾT QUẢ BÀI THI READING</div>
+        <div style="font-size:24px;font-weight:900;color:var(--ok);line-height:1.2">Band ${band.toFixed(1)} <span style="font-size:15px;font-weight:700;color:var(--tx)">(${okCnt}/${qs.length} câu đúng)</span></div>
+        <div class="mut sm" style="margin-top:2px">Bấm <b>📍 Soi dẫn chứng</b> ở từng câu để xem vị trí đáp án bên bài đọc!</div>
+       </div>
+       <div class="row" style="gap:8px">
+        <button class="btn pri sm" onclick="rdStartPassage('${esc(p.id)}')">🔄 Làm lại</button>
+        <button class="btn ghost sm" onclick="RD_ST.view='gallery';pgReading()">📚 Đề khác</button>
+       </div>
+      </div>`:''}
+     ${qHtml}
+    </div>
+   </section>
+  </div>
+
+  <div class="rd-nav">
+   <div class="rd-pills">${qs.map((q,i)=>{
+    let pc='rd-pill';
+    if(sub)pc+=rdCheckAns(q,RD_ST.ans[i])?' ok':' bad';
+    else if(String(RD_ST.ans[i]||'').trim()!=='')pc+=' ans';
+    return `<button class="${pc}" id="rdp-${i}" onclick="const el=$('#rdq-${i}');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})">${i+1}</button>`}).join('')}</div>
+   <div class="row" style="gap:8px">
+    ${sub?`<button class="btn pri" onclick="rdStartPassage('${esc(p.id)}')">🔄 Làm lại bài này</button>`
+         :`<button class="btn pri" onclick="rdSubmit()">✅ Nộp bài & Chấm Band</button>`}
+   </div>
+  </div>`}
+
+ROUTES.reading=pgReading;
 
 
 /* ====================================================================
