@@ -385,6 +385,49 @@ html[data-theme=dark] .cw-b1{background:#1e3a5f;color:#93c5fd}html[data-theme=da
 .crit-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .cbar{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px}
 .cbar .cv{font-size:22px;font-weight:800;line-height:1.15;margin:4px 0}
+/* ===== 100% Authentic CD-IELTS Computer-Delivered Exam Mode ===== */
+body.cd-exam{overflow:hidden!important}
+body.cd-exam .app,body.cd-exam .bnav,body.cd-exam .vtab{display:none!important}
+.cd-wrap{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;background:#f3f4f6;color:#111827;font-family:Arial,Helvetica,"Segoe UI",sans-serif}
+.cd-wrap[data-contrast="dark"]{background:#111;color:#f3f4f6}
+.cd-wrap[data-contrast="dark"] .cd-top,.cd-wrap[data-contrast="dark"] .cd-foot,.cd-wrap[data-contrast="dark"] .cd-pane,.cd-wrap[data-contrast="dark"] .cd-banner{background:#18181b;color:#f3f4f6;border-color:#3f3f46}
+.cd-wrap[data-contrast="dark"] .cd-ta{background:#09090b;color:#f4f4f5;border-color:#52525b}
+.cd-wrap[data-contrast="yellow"]{background:#000;color:#ffe600}
+.cd-wrap[data-contrast="yellow"] .cd-top,.cd-wrap[data-contrast="yellow"] .cd-foot,.cd-wrap[data-contrast="yellow"] .cd-pane,.cd-wrap[data-contrast="yellow"] .cd-banner{background:#0a0a0a;color:#ffe600;border-color:#ffe600}
+.cd-wrap[data-contrast="yellow"] .cd-ta{background:#000;color:#ffe600;border-color:#ffe600}
+.cd-wrap[data-contrast="yellow"] .cd-btn{border-color:#ffe600;color:#ffe600;background:#111}
+.cd-top{height:54px;flex:none;background:#fff;border-bottom:2px solid #d1d5db;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cd-logo{background:#e11d48;color:#fff;font-weight:900;font-size:17px;letter-spacing:1px;padding:4px 10px;border-radius:4px;font-family:Arial,sans-serif}
+.cd-timer{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;padding:5px 12px;border-radius:6px;background:#f1f5f9;color:#0f172a;cursor:pointer;font-variant-numeric:tabular-nums;border:1px solid #cbd5e1}
+.cd-timer.warn{background:#fef2f2;color:#dc2626;border-color:#fca5a5;animation:bl 1s infinite}
+.cd-btn{border:1px solid #cbd5e1;background:#fff;color:#111827;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.cd-btn:hover{background:#f1f5f9}
+.cd-btn.pri{background:#0f172a;color:#fff;border-color:#0f172a}
+.cd-btn.pri:hover{background:#1e293b}
+.cd-banner{flex:none;background:#e5e7eb;border-bottom:1px solid #cbd5e1;padding:9px 18px;font-size:14px}
+.cd-banner b{font-size:15px;margin-right:10px}
+.cd-split{flex:1;min-height:0;display:flex;overflow:hidden;position:relative}
+.cd-pane{overflow-y:auto;padding:20px 24px;background:#fff}
+.cd-left{width:48%;min-width:260px}
+.cd-right{flex:1;display:flex;flex-direction:column;min-width:280px;background:#f9fafb}
+.cd-div{width:10px;flex:none;background:#e5e7eb;border-left:1px solid #cbd5e1;border-right:1px solid #cbd5e1;cursor:col-resize;display:grid;place-items:center;user-select:none;font-size:11px;color:#64748b}
+.cd-div:hover{background:#cbd5e1}
+.cd-qbox{line-height:1.7;user-select:text}
+.cd-qbox mark{background:#fef08a;color:#111;padding:0 2px;border-radius:2px}
+.cd-ta{flex:1;width:100%;resize:none;border:1.5px solid #9ca3af;border-radius:4px;padding:14px 16px;background:#fff;color:#111827;font-family:Arial,Helvetica,sans-serif;line-height:1.7;outline:none}
+.cd-ta:focus{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.cd-wc{margin-top:8px;font-size:13.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.cd-foot{height:56px;flex:none;background:#fff;border-top:2px solid #d1d5db;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cd-ptabs{display:flex;gap:8px;align-items:center}
+.cd-ptab{border:1.5px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:6px;padding:7px 14px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.cd-ptab.on{border-color:#0f172a;background:#0f172a;color:#fff}
+.cd-ptab .okmk{color:#16a34a;font-weight:900}
+.cd-ptab.on .okmk{color:#4ade80}
+.cd-hlbar{position:fixed;z-index:350;background:#111827;color:#fff;padding:4px 6px;border-radius:8px;display:flex;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.cd-hlbar button{border:0;background:transparent;color:#fff;padding:4px 8px;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer}
+.cd-hlbar button:hover{background:rgba(255,255,255,.15)}
+.cd-lock{position:fixed;inset:0;z-index:360;background:rgba(15,23,42,.97);color:#fff;display:grid;place-items:center;text-align:center;padding:24px}
+@media(max-width:860px){.cd-split{flex-direction:column;overflow-y:auto}.cd-left{width:100%!important;min-width:0;max-height:42vh;border-bottom:2px solid #cbd5e1}.cd-div{display:none}.cd-right{min-height:50vh;min-width:0}.cd-pane{padding:14px}.cd-top{padding:0 10px;gap:6px}.cd-top .cd-cand{display:none}.cd-foot{padding:0 10px}}
 @media(max-width:768px){.cefr-dims{grid-template-columns:repeat(2,1fr)}.rub-grid{grid-template-columns:1fr}.crit-bars{grid-template-columns:repeat(2,1fr)}.rm-step{padding:12px}}
 
 /* ===== image paste / drop zone ===== */
@@ -557,7 +600,7 @@ body.gated .bnav,body.focus .bnav{display:none!important}
    <span class="sp"></span>
    <button class="iconbtn hide" id="toptm" onclick="nav('write')" title="Đồng hồ đang chạy">⏱ <span id="toptmv">00:00</span></button>
    <span class="sbadge hm" id="topstreak" title="Chuỗi ngày luyện tập liên tiếp"></span>
-   <select id="gb" title="Band mục tiêu" aria-label="Band mục tiêu"><option value="6.0">🎯 Band 6.0</option><option value="6.5">🎯 Band 6.5</option><option value="7.0">🎯 Band 7.0</option><option value="7.5">🎯 Band 7.5</option><option value="8.0">🎯 Band 8.0</option></select>
+   <select id="gb" title="Band mục tiêu" aria-label="Band mục tiêu"><option value="6.0">🎯 Band 6.0</option><option value="6.5">🎯 Band 6.5</option><option value="7.0">🎯 Band 7.0</option><option value="7.5">🎯 Band 7.5</option><option value="8.0">🎯 Band 8.0</option><option value="8.5">🎯 Band 8.5</option><option value="9.0">🎯 Band 9.0</option></select>
    <button class="iconbtn" id="thm" onclick="toggleTheme()" title="Đổi giao diện sáng/tối">🌙</button>
    <button class="upill" id="upill" data-a="goacc" title="Tài khoản & Đồng bộ"><span class="av">👤</span><span class="un">Đăng nhập</span></button>
   </header>
@@ -619,7 +662,7 @@ NGUYÊN TẮC BẮT BUỘC:
 2. Quy chuẩn độ dài IELTS (KHÔNG ĐƯỢC VIẾT THIẾU CHỮ):
    - Task 1: TỐI THIỂU 150 từ. Khi viết bài mẫu / điền template / viết lại bài, BẮT BUỘC viết bài HOÀN CHỈNH dài 170–210 từ (4 đoạn rõ ràng: Introduction, Overview, Body 1, Body 2; Academic TUYỆT ĐỐI không nêu ý kiến cá nhân và BẮT BUỘC có Overview; thư GT phải trả lời đủ 3 gạch đầu dòng đúng sắc thái).
    - Task 2: TỐI THIỂU 250 từ. Khi viết bài mẫu / điền template / viết lại bài, BẮT BUỘC viết bài HOÀN CHỈNH dài 270–310 từ (4 đoạn rõ ràng: Introduction, Body 1, Body 2, Conclusion; mỗi thân bài phát triển sâu theo P-E-E-L có giải thích & ví dụ cụ thể; KHÔNG để lại dấu [...] hay viết rút gọn).
-3. Chấm điểm trung thực đúng chuẩn giám khảo thật (KHÔNG nới tay, KHÔNG chấm cao ảo). Overall bài = trung bình cộng 4 tiêu chí làm tròn về bội 0.5 gần nhất (.25 → .5; .75 → làm tròn lên).
+3. Chấm điểm CHÍNH XÁC và CÔNG BẰNG đúng chuẩn giám khảo IELTS thật (British Council / IDP) trên trọn vẹn thang điểm 1.0–9.0 (dùng đầy đủ các mức 4.0, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0). Không chấm cao ảo cho bài yếu, nhưng TUYỆT ĐỐI KHÔNG dìm điểm hay ngại chấm 7.5 / 8.0 / 8.5 / 9.0 khi bài viết thực sự đạt chuẩn cao. Overall bài = trung bình cộng 4 tiêu chí làm tròn về bội 0.5 gần nhất (.25 → .5; .75 → làm tròn lên).
 4. Giải thích bằng tiếng Việt ngắn gọn, rõ ràng; bài mẫu, ví dụ và câu sửa bằng tiếng Anh chuẩn học thuật. Dùng ## cho tiêu đề, **đậm** cho ý quan trọng, '- ' cho gạch đầu dòng.\n`;
 const BAND_SPEC={
  '6.0':'TR/TA: trả lời đủ các phần của đề, có lập trường/overview rõ dù một số ý phát triển chưa thật sâu. CC: chia đoạn hợp lý, dùng từ nối rõ ràng (đôi chỗ hơi máy móc). LR: từ vựng chủ đề đủ dùng, có thể lặp nhẹ hoặc sai nhỏ không gây hiểu nhầm. GRA: kết hợp câu đơn và câu phức, còn vài lỗi ngữ pháp/dấu câu nhưng người đọc vẫn hiểu.',
@@ -861,7 +904,12 @@ function chain(role){
  return pref.filter((x,i)=>pref.indexOf(x)==i&&has(x))}
 
 const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
-const PRE_BLIND=()=>SYS+`CHẾ ĐỘ CHẤM MÙ KHÁCH QUAN (BLIND EXAMINER MODE): Bạn KHÔNG biết mục tiêu band của thí sinh. Hãy đánh giá 100% khách quan dựa trên đúng văn bản bài làm theo chuẩn thang điểm IELTS 0.0–9.0 chính thức (bài yếu chấm đúng 4.0–5.5, bài khá chấm 6.0–7.0, bài xuất sắc chấm đúng 7.5–9.0).\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi chấm. ':'');
+const PRE_BLIND=()=>SYS+`CHẾ ĐỘ CHẤM MÙ KHÁCH QUAN (BLIND EXAMINER MODE): Bạn KHÔNG biết mục tiêu band của thí sinh. Hãy chấm điểm chính xác 100% theo chất lượng thực tế của bài viết trên toàn bộ thang IELTS 1.0–9.0:
+- Bài viết đạt trình độ bản xứ / học thuật xuất sắc, lập luận sắc bén toàn diện, mạch lạc hoàn hảo, từ vựng C2 tinh tế & hầu như không lỗi → chấm **8.5 – 9.0**.
+- Bài viết rất tốt, giải quyết sâu sắc mọi khía cạnh, từ vựng C1–C2 phong phú tự nhiên, đa dạng câu phức & rất hiếm lỗi nhỏ → chấm **7.5 – 8.0**.
+- Bài viết tốt, trả lời đầy đủ rõ ràng, có collocation học thuật & câu phức khá đa dạng nhưng còn vài lỗi nhỏ hoặc ý chưa thật sâu → chấm **6.5 – 7.0**.
+- Bài viết trung bình, đủ ý cơ bản nhưng triển khai nông, từ nối máy móc hoặc còn nhiều lỗi ngữ pháp/từ vựng → chấm **5.5 – 6.0**.
+- Bài viết yếu, thiếu chữ nhiều, lạc đề, thiếu Overview (Task 1) hoặc lỗi ngữ pháp dày đặc → chấm **3.5 – 5.0**.\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi chấm. ':'');
 const NOAI_MSG=()=>(typeof isAdmin=='function'&&isAdmin())?'Chưa cấu hình AI dùng chung. Vào mục ⚙️ Cài đặt & AI để nhập API key Gemini hoặc Groq cho hệ thống.':'Hệ thống AI đang tạm bảo trì hoặc chưa được kích hoạt. Vui lòng thử lại sau hoặc báo cho quản trị viên.';
 
 async function aiJ(p,useSearch,temp,role,cacheKey){
@@ -1840,7 +1888,7 @@ function pgHome(){
    <h1>${hi}${uname?', '+esc(uname):''}! 👋</h1>
    <div class="mut">Mục tiêu <b>Band ${BAND}</b> · Hôm nay bạn đã viết <b>${w}/${GOAL} từ</b> (${pct}%)${d?` · Có <b class="err">${d}</b> từ đến hạn ôn`:''}</div>
   </div>
-  <div class="row gap home-cta"><a class="btn sec" href="#/roadmap">🗺️ Lộ trình học</a><a class="btn" href="#/write">✍️ Viết bài ngay</a></div>
+  <div class="row gap home-cta"><button class="btn sec" data-a="cdopen">🖥️ Thi IELTS thật</button><a class="btn sec" href="#/roadmap">🗺️ Lộ trình</a><a class="btn" href="#/write">✍️ Viết bài ngay</a></div>
  </div>
  <div class="qgrid">
   <a class="qcard" href="#/write"><span class="qic">✍️</span><div><b>Phòng viết IELTS</b><span>Viết từng đoạn có khung gợi ý &amp; AI chấm 4 tiêu chí</span></div></a>
@@ -2085,10 +2133,10 @@ const ASK={
  para:['🔁','Luyện paraphrase mở bài','4 phiên bản Band 6.0 → 8.0 + giải thích kỹ thuật + bài tập',()=>`${T1s()}.\nĐề: ${promptRef()}\nViết **4 câu mở bài (Introduction)** tăng dần: **Band 6.0**, **Band 6.5**, **Band 7.0**, và **Band 8.0** (${S.m=='1'?'paraphrase đề chuẩn đơn vị & thời gian':'gồm Paraphrase đề + Thesis nêu lập trường rõ ràng'}).\nMỗi phiên bản chỉ rõ kỹ thuật đã dùng (danh từ hóa, đảo bị động/chủ động, đổi từ loại, collocation chính xác) và vì sao hơn band dưới 0.5–1.0 điểm. Cuối cùng cho 1 câu luyện tập nhỏ.`],
  rewrite:['⬆️','Nâng cấp bài viết','Viết lại đủ chữ + bản dịch tiếng Việt + đối chiếu nâng cấp',()=>{const tb=upBand();return `${T1s()}.\nĐề: ${promptRef()}\nBài gốc của học sinh (${wordsN(S.e)} từ):\n"""${S.e}"""\nHãy viết lại thành **BÀI HOÀN CHỈNH ĐẠT CHUẨN BAND ${tb}** giữ tối đa ý chính của học sinh:\n## 1. Bài viết lại chuẩn Band ${tb}\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'175–210 từ (tuyệt đối ≥ 150 từ)':'275–310 từ (tuyệt đối ≥ 250 từ)'}. Nếu bài gốc thiếu Overview/Conclusion, thiếu ví dụ hoặc thiếu chữ, hãy bổ sung hợp lý để đạt trọn vẹn Band ${tb}.\n- **Chuẩn Band ${tb}**: ${BAND_SPEC[tb]||BAND_SPEC['7.0']}\n- Ghi **[Số từ: ~XXX từ]** ở cuối bài.\n## 2. Bản dịch tiếng Việt (phần bài viết lại)\n- Dịch tự nhiên theo từng đoạn để học sinh so sánh sắc thái diễn đạt.\n## 3. Bảng đối chiếu 6–8 nâng cấp đắt giá & gợi ý mở rộng ý\n- Lập bảng: \`| Câu gốc | Câu nâng cấp Band ${tb} | Tiêu chí & Lý do ăn điểm |\`.\n- Thêm 2 gợi ý ngắn để mở rộng thêm lập luận / dẫn chứng cho bài hay hơn nữa.`;}],
  next:['🧩','Gợi ý câu tiếp theo thông minh','3 hướng viết tiếp (giải thích / ví dụ / phản biện) chuẩn band',()=>`${T1s()}.\nĐề: ${promptRef()}\nBài đang viết dở (${wordsN(S.e)} từ):\n"""${S.e}"""\nKHÔNG viết hộ cả bài. Hãy:\n1) Chẩn đoán nhanh đoạn hiện tại đang thiếu mắt xích nào theo chuẩn IELTS Band ${BAND} (${S.m=='1'?'Overview / so sánh số liệu nổi bật / nhóm thông tin / độ chính xác thì':'giải thích sâu Explain / ví dụ cụ thể Example / phản biện / câu chốt Link'}).\n2) Gợi ý **3 câu tiếng Anh nối tiếp cực tự nhiên** chuẩn **Band ${BAND}** (1 câu phát triển sâu, 1 câu ví dụ/dẫn chứng, 1 câu đối lập/kết nối) kèm giải thích ngắn cụm từ ăn điểm.`],
- grade:['✅','Chấm bài theo chuẩn giám khảo IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250,rb=S.m=='1'?RUBRIC_T1:RUBRIC_T2;return `${T1s()}.\n${rb}\n\nNGUYÊN TẮC CHẤM ĐIỂM KHÁCH QUAN TUYỆT ĐỐI (THANG 0.0–9.0):\n- Chấm độc lập từng tiêu chí (25% mỗi tiêu chí) DỰA HOÀN TOÀN vào chất lượng thực tế của bài viết. KHÔNG áp đặt hay đoán mục tiêu điểm của thí sinh.\n- Đánh giá CÔNG BẰNG cả hai đầu thang điểm:\n  • Nếu bài viết thực sự xuất sắc (trả lời sâu sắc mọi khía cạnh, lập luận sắc nét, mạch lạc tự nhiên không gượng ép, từ vựng học thuật C1–C2 chính xác và collocation tự nhiên, cấu trúc câu phức đa dạng gần như không lỗi) → PHẢI chấm đúng thực lực **7.5, 8.0, 8.5 hoặc 9.0**! TUYỆT ĐỐI KHÔNG tự ý ép trần xuống 6.0–6.5!\n  • Nếu bài viết khá (đủ ý, rõ ràng, có từ vựng tốt và câu phức dù còn vài lỗi nhỏ) → chấm **6.5–7.0**.\n  • Nếu thiếu số từ (${wc} < ${min}), ${S.m=='1'?'thiếu Overview hoặc bịa số liệu/nêu ý kiến cá nhân':'bỏ sót một phần câu hỏi hoặc thiếu lập trường rõ'}, lạm dụng từ nối máy móc, dùng toàn từ cơ bản hoặc nhiều lỗi ngữ pháp cơ bản → trừ điểm tương ứng về **4.0–6.0**.\n- Mỗi tiêu chí có thể có band KHÁC NHAU (ví dụ TR cao hơn GRA hoặc ngược lại — KHÔNG cào bằng 4 tiêu chí cùng 1 con số nếu thực tế bài viết có độ lệch). Overall = (TR + CC + LR + GRA) / 4 làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên).\n\nĐề bài: ${promptRef()}\nBài làm của thí sinh (đã đếm chính xác: **${wc} từ**, chuẩn tối thiểu ${min} từ):\n"""${S.e}"""\n\nQUAN TRỌNG: Dòng ĐẦU TIÊN PHẢI đúng định dạng sau (thay [x.x] bằng điểm thực tế bội của 0.5 từ 1.0 đến 9.0, KHÔNG ghi chữ nào trước SCORES):\nSCORES: TR=[x.x]; CC=[x.x]; LR=[x.x]; GRA=[x.x]; OVERALL=[x.x]\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày markdown gồm 5 mục rõ ràng bằng tiếng Việt:\n## 1. Phiếu Chấm Điểm 4 Tiêu Chí (25% mỗi tiêu chí)\nLập bảng markdown 4 cột: \`| Tiêu chí | Trọng số | Band | Nhận xét cụ thể & Lý do điểm này |\` gồm đủ 4 hàng:\n- 1. ${crit()} (25%)\n- 2. Coherence & Cohesion (25%)\n- 3. Lexical Resource (25%)\n- 4. Grammatical Range & Accuracy (25%)\n## 2. Đánh giá tổng quan thực lực bài viết\n- Nêu rõ điểm mạnh nổi bật nhất và 1–2 yếu tố còn hạn chế (nếu bài đã đạt 8.0–9.0, chỉ rõ vì sao bài xuất sắc và điểm tinh chỉnh nhỏ nếu có).\n## 3. Sửa lỗi cụ thể (nếu có — tối đa 8 lỗi quan trọng nhất)\n- Nếu bài có lỗi ngữ pháp/từ vựng/diễn đạt: ghi **Câu gốc** → **Câu sửa** → **Giải thích ngắn**. Nếu bài gần như không lỗi, khen rõ các câu xuất sắc và chỉ gợi ý tinh chỉnh sắc thái nhỏ (nếu cần).\n## 4. Điểm sáng Từ vựng & Gợi ý nâng cấp\n- Trích dẫn **3–4 cụm từ/cấu trúc hay** đã dùng trong bài (nếu có) + gợi ý **3–4 nâng cấp** giúp bài tiến thêm +0.5 band so với mức hiện tại.\n## 5. Lộ trình 3 việc ưu tiên nhất để bật +0.5 band từ mức điểm hiện tại`}]
+ grade:['✅','Chấm bài theo chuẩn giám khảo IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250,rb=S.m=='1'?RUBRIC_T1:RUBRIC_T2;return `${T1s()}.\n${rb}\n\nQUY TẮC CHẤM ĐIỂM CHUẨN GIÁM KHẢO THẬT (DÙNG ĐỦ THANG 1.0 → 9.0, BAO GỒM 7.0, 7.5, 8.0, 8.5, 9.0):\n- Chấm độc lập từng tiêu chí (25% mỗi tiêu chí) DỰA HOÀN TOÀN vào bằng chứng thực tế trong văn bản bài làm.\n- Quy chuẩn phân tầng rõ ràng:\n  • **Band 9.0**: xuất sắc gần như tuyệt đối (lập luận sắc bén thấu đáo, mạch lạc tự nhiên hoàn toàn, từ vựng & collocation C2 chính xác tinh tế, câu phức đa dạng tự nhiên không lỗi).\n  • **Band 8.0 – 8.5**: rất xuất sắc (giải quyết đầy đủ sâu sắc, liên kết mượt không gượng, vốn từ học thuật C1–C2 phong phú tự nhiên, phần lớn câu phức không lỗi — chỉ sơ suất cực nhỏ không hệ thống).\n  • **Band 7.0 – 7.5**: tốt (trả lời đầy đủ mọi phần đề, quan điểm/overview rõ xuyên suốt, có từ học thuật & câu phức tốt dù đôi chỗ hơi khái quát hoặc vài lỗi nhỏ).\n  • **Band 6.0 – 6.5**: khá/trung bình (trả lời được đề nhưng ý chưa sâu, từ nối đôi lúc máy móc, còn lỗi ngữ pháp/chọn từ rải rác).\n  • **Band 4.0 – 5.5**: yếu (thiếu chữ ${wc} < ${min}, ${S.m=='1'?'thiếu Overview hoặc nêu ý kiến cá nhân / sai số liệu':'lạc đề / bỏ sót vế câu hỏi / không có lập trường'}, lặp từ nhiều hoặc lỗi ngữ pháp thường xuyên).\n- KHÔNG cào bằng 4 tiêu chí giống hệt nhau nếu bài có điểm mạnh/yếu lệch nhau (ví dụ LR=8.5, TR=8.0, GRA=7.5...). Overall = (TR + CC + LR + GRA) / 4 làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên).\n\nĐề bài: ${promptRef()}\nBài làm của thí sinh (đã đếm chính xác: **${wc} từ**, chuẩn tối thiểu ${min} từ):\n"""${S.e}"""\n\nQUAN TRỌNG: Dòng ĐẦU TIÊN PHẢI đúng định dạng sau (thay [x.x] bằng điểm thực tế bội 0.5 từ 1.0 đến 9.0, KHÔNG ghi chữ nào trước SCORES):\nSCORES: TR=[x.x]; CC=[x.x]; LR=[x.x]; GRA=[x.x]; OVERALL=[x.x]\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày markdown gồm 5 mục rõ ràng bằng tiếng Việt:\n## 1. Phiếu Chấm Điểm 4 Tiêu Chí (25% mỗi tiêu chí)\nLập bảng markdown 4 cột: \`| Tiêu chí | Trọng số | Band | Nhận xét cụ thể & Bằng chứng từ bài |\` gồm đủ 4 hàng:\n- 1. ${crit()} (25%)\n- 2. Coherence & Cohesion (25%)\n- 3. Lexical Resource (25%)\n- 4. Grammatical Range & Accuracy (25%)\n## 2. Đánh giá tổng quan thực lực bài viết\n- Nêu rõ điểm mạnh nổi bật nhất và 1–2 yếu tố còn hạn chế (nếu bài đạt 8.0–9.0, phân tích rõ vì sao đạt mức cao đó và điểm tinh chỉnh rất nhỏ để hoàn hảo hơn nếu có).\n## 3. Sửa lỗi cụ thể (nếu có — tối đa 8 lỗi quan trọng nhất)\n- Nếu bài có lỗi ngữ pháp/từ vựng/diễn đạt: ghi **Câu gốc** → **Câu sửa** → **Giải thích ngắn**. Nếu bài gần như không lỗi (8.0–9.0), khen rõ các câu xuất sắc và chỉ gợi ý tinh chỉnh sắc thái nhỏ (nếu cần).\n## 4. Điểm sáng Từ vựng & Gợi ý nâng cấp\n- Trích dẫn **3–4 cụm từ/cấu trúc xuất sắc** trong bài + gợi ý **3–4 nâng cấp** giúp bài tiến thêm +0.5 band (hoặc duy trì chuẩn 9.0).\n## 5. Lộ trình 3 việc ưu tiên nhất để bật +0.5 band từ mức điểm thực tế của bài`}]
 };
 
-function parseScores(t){const m=t.match(/SCORES:\s*(.+)/i);if(!m)return null;const g=k=>{const x=m[1].match(new RegExp('\\b'+k+'\\s*=\\s*([0-9](?:\\.[0-9])?)','i'));return x?+x[1]:null};const s={tr:g('TR'),cc:g('CC'),lr:g('LR'),gra:g('GRA'),overall:g('OVERALL')};
+function parseScores(t){const m=t.match(/SCORES:\s*(.+)/i);if(!m)return null;const g=k=>{const x=m[1].match(new RegExp('\\b'+k+'\\s*[=:]\\s*([0-9](?:\\.[0-9])?)','i'));return x?Math.min(9,Math.max(1,Math.round((+x[1])*2)/2)):null};const tr=g('TR')??g('TA'),cc=g('CC'),lr=g('LR'),gra=g('GRA');const s={tr,cc,lr,gra,overall:g('OVERALL')};
  if(s.tr!=null&&s.cc!=null&&s.lr!=null&&s.gra!=null){const avg=(s.tr+s.cc+s.lr+s.gra)/4;s.overall=Math.round(avg*2)/2}
  return s.overall==null?null:s}
 function scoreHTML(s){if(!s)return'';const o=s.overall,diff=+(o-+BAND).toFixed(1);const msg=diff>0?`<b class="ok">🎉 Vượt mục tiêu +${diff.toFixed(1)} band!</b>`:diff==0?'<b class="ok">🎉 Đạt đúng mục tiêu!</b>':`còn cách <b>${Math.abs(diff).toFixed(1)}</b> band.`;return `<div class="scores">${scTile(S.m=='1'?'Task Achievement':'Task Response',s.tr)}${scTile('Coherence',s.cc)}${scTile('Lexical',s.lr)}${scTile('Grammar',s.gra)}${scTile('TỔNG',o,'tot')}</div><div class="kv" style="margin-bottom:12px">🎯 So với mục tiêu cá nhân <b>Band ${BAND}</b>: ${msg} <span class="mut sm">(Điểm chấm hoàn toàn khách quan theo chuẩn IELTS 0–9, không phụ thuộc mục tiêu bạn chọn)</span></div>`}
@@ -2274,6 +2322,7 @@ function pgWrite(){const t1=S.m=='1';if(!S.p.trim())W_EDIT=true;W_ITOP=null;
    <div class="timer" id="tmw"><span id="tm">40:00</span><button class="iconbtn" style="height:28px;min-width:28px;padding:0 6px" id="tmgo" data-a="tmt" title="Bắt đầu / tạm dừng">▶</button><button class="iconbtn" style="height:28px;min-width:28px;padding:0 6px" data-a="tmr" title="Đặt lại">↺</button></div>
   </div>
   <div class="row gap wrap">
+   <button class="btn sec sm" data-a="cdopen" title="Chuyển sang giao diện thi máy tính IELTS thật 100%">🖥️ Thi thật</button>
    <button class="btn sec sm" data-a="savehist">💾 Lưu</button>
    <button class="btn sec sm mob-only" data-a="vdrawer">📝 Từ vựng</button>
    <button class="btn sm grow" id="bg" data-a="ask" data-k="grade">✅ Chấm bài AI</button>
@@ -2670,8 +2719,10 @@ H.ocressay=()=>{
    LỘ TRÌNH HỌC IELTS WRITING CÁ NHÂN HÓA (30 / 60 / 90 NGÀY)
    + MICRO-LESSONS + CHẨN ĐOÁN 4 TIÊU CHÍ + THI THỬ 60 PHÚT
    ==================================================================== */
-let RM=store.get('roadmap',{cur:'5.5',days:60,track:'academic',done:{}});
+let RM=store.get('roadmap',{cur:'5.5',days:60,track:'academic',mins:45,note:'',view:'std',aiPhases:null,done:{}});
 if(!RM.done)RM.done={};
+if(!RM.mins)RM.mins=45;
+if(!RM.view)RM.view=RM.aiPhases&&RM.aiPhases.length?'ai':'std';
 const saveRM=()=>{store.set('roadmap',RM);if(typeof scheduleSync=='function')scheduleSync()};
 
 function avgCriteria(){
@@ -2816,57 +2867,69 @@ function getRoadmapPhases(){
   ]}
  ]}
 
-let RM_AI_PLAN=store.get('rm_ai_plan',''),RM_AI_BUSY=false;
+let RM_AI_PLAN=store.get('rm_ai_plan',''),RM_AI_BUSY=false,RM_GEN_BUSY=false;
+function activeRoadmapPhases(){return(RM.view=='ai'&&Array.isArray(RM.aiPhases)&&RM.aiPhases.length)?RM.aiPhases:getRoadmapPhases()}
 function pgRoadmap(){
  const a=avgCriteria();
- const phases=getRoadmapPhases();
- const allSteps=phases.flatMap(p=>p.steps);
+ const hasAiRm=Array.isArray(RM.aiPhases)&&RM.aiPhases.length>0;
+ const phases=activeRoadmapPhases();
+ const allSteps=phases.flatMap(p=>p.steps||[]);
  const doneN=allSteps.filter(s=>RM.done[s.id]).length;
  const pct=Math.round(doneN/Math.max(1,allSteps.length)*100);
  const curBand=a?a.overall.toFixed(1):(RM.cur||'5.5');
  $('#m').innerHTML=`
  <div class="page-h">
-  <div><h1>🗺️ Lộ trình học IELTS Writing</h1><div class="mut">Lộ trình cá nhân hóa theo Band mục tiêu, bài học cô đọng &amp; bài luyện AI thực chiến (chuẩn Cathoven).</div></div>
-  <button class="btn" data-a="rmmock">⏱️ Thi thử 60 phút</button>
+  <div><h1>🗺️ Lộ trình học IELTS Writing</h1><div class="mut">Chọn mục tiêu bên dưới để AI thiết kế lộ trình học riêng từng chặng, kèm bài học &amp; phòng thi thật chuẩn CD-IELTS.</div></div>
+  <button class="btn" data-a="cdopen">🖥️ Thi thử giao diện IELTS thật</button>
  </div>
  <div class="rm-hero">
   <div class="grid g4" style="gap:10px;align-items:end">
-   <div><label class="l" style="margin-top:0">Trình độ hiện tại</label><select class="inp" id="rm_cur">${['4.5','5.0','5.5','6.0','6.5','7.0'].map(x=>`<option value="${x}" ${x==curBand?'selected':''}>Band ${x}${a&&x==curBand?' (từ bài chấm)':''}</option>`).join('')}</select></div>
-   <div><label class="l" style="margin-top:0">Band mục tiêu</label><select class="inp" id="rm_tgt">${['6.0','6.5','7.0','7.5','8.0'].map(x=>`<option value="${x}" ${x==BAND?'selected':''}>Band ${x}</option>`).join('')}</select></div>
-   <div><label class="l" style="margin-top:0">Thời gian ôn</label><select class="inp" id="rm_days"><option value="30" ${RM.days==30?'selected':''}>⚡ 30 ngày (Cấp tốc)</option><option value="60" ${RM.days==60?'selected':''}>🎯 60 ngày (Tiêu chuẩn)</option><option value="90" ${RM.days==90?'selected':''}>🏆 90 ngày (Vững chắc)</option></select></div>
+   <div><label class="l" style="margin-top:0">Trình độ hiện tại</label><select class="inp" id="rm_cur">${['4.5','5.0','5.5','6.0','6.5','7.0','7.5'].map(x=>`<option value="${x}" ${x==curBand?'selected':''}>Band ${x}${a&&x==curBand?' (từ bài chấm)':''}</option>`).join('')}</select></div>
+   <div><label class="l" style="margin-top:0">Band mục tiêu</label><select class="inp" id="rm_tgt">${['6.0','6.5','7.0','7.5','8.0','8.5','9.0'].map(x=>`<option value="${x}" ${x==BAND?'selected':''}>Band ${x}</option>`).join('')}</select></div>
+   <div><label class="l" style="margin-top:0">Thời gian ôn</label><select class="inp" id="rm_days"><option value="14" ${RM.days==14?'selected':''}>🔥 14 ngày (Nước rút)</option><option value="30" ${RM.days==30?'selected':''}>⚡ 30 ngày (Cấp tốc)</option><option value="60" ${RM.days==60?'selected':''}>🎯 60 ngày (Tiêu chuẩn)</option><option value="90" ${RM.days==90?'selected':''}>🏆 90 ngày (Vững chắc)</option></select></div>
    <div><label class="l" style="margin-top:0">Hệ thi</label><select class="inp" id="rm_tr"><option value="academic" ${RM.track!='gt'?'selected':''}>📊 Academic</option><option value="gt" ${RM.track=='gt'?'selected':''}>✉️ General Training</option></select></div>
   </div>
+  <div class="grid g2 mt" style="gap:10px;align-items:end">
+   <div><label class="l" style="margin-top:0">Thời gian học mỗi ngày</label><select class="inp" id="rm_mins"><option value="30" ${RM.mins==30?'selected':''}>30 phút / ngày</option><option value="45" ${RM.mins==45?'selected':''}>45 phút / ngày</option><option value="60" ${RM.mins==60?'selected':''}>60 phút / ngày</option><option value="90" ${RM.mins==90?'selected':''}>90 phút / ngày</option></select></div>
+   <div><label class="l" style="margin-top:0">Điểm yếu / Yêu cầu riêng (tùy chọn)</label><input class="inp" id="rm_note" value="${esc(RM.note||'')}" placeholder="VD: hay bí ý Task 2, yếu Map/Process, hay sai ngữ pháp thì..."></div>
+  </div>
   <div class="row between wrap gap mt">
-   <div class="grow" style="min-width:200px">
-    <div class="row between sm mb"><b>Tiến độ lộ trình: ${doneN}/${allSteps.length} chặng (${pct}%)</b><span class="mut">Band ${curBand} → <b>Band ${BAND}</b> · ${RM.days} ngày</span></div>
-    <div class="bar ${pct==100?'g':''}"><i style="width:${pct}%"></i></div>
+   <div class="row wrap gap">
+    <button class="btn" id="rm_genbtn" data-a="rmgen" ${RM_GEN_BUSY?'disabled':''}>${RM_GEN_BUSY?'⏳ AI đang thiết kế lộ trình riêng…':hasAiRm?'🔄 AI Thiết kế lại lộ trình riêng':'🤖 Lên lộ trình riêng bằng AI'}</button>
+    ${hasAiRm?`<div class="tabs"><button data-a="rmview" data-v="ai" class="${RM.view=='ai'?'on':''}">🤖 Lộ trình AI riêng</button><button data-a="rmview" data-v="std" class="${RM.view!='ai'?'on':''}">📚 Lộ trình chuẩn</button></div>`:''}
    </div>
-   <button class="btn sm sec" id="rm_aibtn" data-a="rmaiplan" ${RM_AI_BUSY?'disabled':''}>🤖 AI Lập kế hoạch 7 ngày theo điểm yếu</button>
+   <button class="btn sm sec" id="rm_aibtn" data-a="rmaiplan" ${RM_AI_BUSY?'disabled':''}>📅 Lịch chi tiết 7 ngày tới</button>
+  </div>
+  <div class="mt">
+   <div class="row between sm mb"><b>Tiến độ (${RM.view=='ai'&&hasAiRm?'Lộ trình AI riêng':'Lộ trình chuẩn'}): ${doneN}/${allSteps.length} chặng (${pct}%)</b><span class="mut">Band ${curBand} → <b>Band ${BAND}</b> · ${RM.days} ngày · ${RM.mins}p/ngày</span></div>
+   <div class="bar ${pct==100?'g':''}"><i style="width:${pct}%"></i></div>
   </div>
  </div>
+ ${RM_GEN_BUSY?`<div class="card pad mb"><div class="mut sm">🤖 AI đang thiết kế lộ trình <b>Band ${curBand} → ${BAND}</b> (${RM.days} ngày · ${RM.mins} phút/ngày · ${RM.track=='gt'?'General Training':'Academic'}) riêng cho bạn… (15–25 giây)</div><div class="skel"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:64%"></div></div>`:''}
  ${renderCriteriaAnalytics(false)}
  <div id="rm_aiout" class="card pad mb ${RM_AI_PLAN||RM_AI_BUSY?'':'hide'}">
-  <div class="row between wrap gap mb"><h3 style="margin:0">🤖 Kế hoạch 7 ngày cá nhân hóa từ AI</h3><button class="btn sm sec" data-a="rmaiplan" ${RM_AI_BUSY?'disabled':''}>🔄 Tạo lại</button></div>
+  <div class="row between wrap gap mb"><h3 style="margin:0">📅 Lịch học chi tiết 7 ngày tới (AI)</h3><button class="btn sm sec" data-a="rmaiplan" ${RM_AI_BUSY?'disabled':''}>🔄 Tạo lại</button></div>
   <div id="rm_aibody" class="out" data-lookup="1">${RM_AI_BUSY?'<div class="mut sm">🤖 AI đang phân tích 4 tiêu chí &amp; lập lịch học 7 ngày tối ưu riêng cho bạn…</div><div class="skel"></div><div class="skel" style="width:78%"></div>':md(RM_AI_PLAN)}</div>
  </div>
  ${phases.map(ph=>{
-  const pd=ph.steps.filter(s=>RM.done[s.id]).length;
+  const sts=ph.steps||[];const pd=sts.filter(s=>RM.done[s.id]).length;
   return `<div class="card rm-phase">
    <div class="rm-ph-h">
-    <div><span class="tag r">${ph.days}</span> <b style="font-size:15.5px;margin-left:6px">${ph.title}</b><div class="mut sm" style="margin-top:3px">${ph.desc}</div></div>
-    <span class="tag ${pd==ph.steps.length?'g':'n'}">${pd}/${ph.steps.length} xong</span>
+    <div><span class="tag r">${esc(ph.days||'')}</span> <b style="font-size:15.5px;margin-left:6px">${esc(ph.title||'')}</b><div class="mut sm" style="margin-top:3px">${esc(ph.desc||'')}</div></div>
+    <span class="tag ${pd==sts.length&&sts.length?'g':'n'}">${pd}/${sts.length} xong</span>
    </div>
-   ${ph.steps.map(s=>{
+   ${sts.map(s=>{
     const dn=!!RM.done[s.id];
+    const actLbl=(s.act&&s.act.lbl)||'✍️ Luyện bài này';
     return `<div class="rm-step ${dn?'done':''}">
-     <button class="rm-chk" data-a="rmchk" data-id="${s.id}" title="Đánh dấu hoàn thành">${dn?'✓':''}</button>
+     <button class="rm-chk" data-a="rmchk" data-id="${esc(s.id)}" title="Đánh dấu hoàn thành">${dn?'✓':''}</button>
      <div class="rbody">
-      <div class="row wrap gap" style="gap:6px;margin-bottom:3px"><span class="tag n">${s.day}</span><span class="tag">${s.tag}</span></div>
-      <div class="rtit">${s.tit}</div>
-      <div class="mut sm" style="margin:3px 0 8px">${s.sub}</div>
+      <div class="row wrap gap" style="gap:6px;margin-bottom:3px"><span class="tag n">${esc(s.day||'')}</span><span class="tag">${esc(s.tag||'Writing')}</span></div>
+      <div class="rtit">${esc(s.tit||'')}</div>
+      <div class="mut sm" style="margin:3px 0 8px">${esc(s.sub||'')}</div>
       <div class="row wrap gap">
-       <button class="btn sm sec" data-a="rmles" data-id="${s.id}">📖 Học nhanh 3 phút</button>
-       <button class="btn sm" data-a="rmgo" data-id="${s.id}">${s.act.lbl}</button>
+       ${s.lesson?`<button class="btn sm sec" data-a="rmles" data-id="${esc(s.id)}">📖 Học nhanh 3 phút</button>`:''}
+       <button class="btn sm" data-a="rmgo" data-id="${esc(s.id)}">${esc(actLbl)}</button>
       </div>
      </div>
     </div>`}).join('')}
@@ -2875,9 +2938,44 @@ function pgRoadmap(){
  $('#rm_tgt').onchange=e=>{BAND=e.target.value;store.set('band',BAND);if($('#gb'))$('#gb').value=BAND;updTop();if(typeof syncProfileToCloud=='function')syncProfileToCloud();pgRoadmap()};
  $('#rm_days').onchange=e=>{RM.days=+e.target.value;saveRM();pgRoadmap()};
  $('#rm_tr').onchange=e=>{RM.track=e.target.value;saveRM();pgRoadmap()};
+ $('#rm_mins').onchange=e=>{RM.mins=+e.target.value;saveRM()};
+ $('#rm_note').oninput=e=>{RM.note=e.target.value;saveRM()};
  drawNav('roadmap')}
 
-function findRmStep(id){for(const ph of getRoadmapPhases()){const s=ph.steps.find(x=>x.id==id);if(s)return s}return null}
+H.rmview=d=>{RM.view=d.v;saveRM();pgRoadmap()};
+H.rmgen=async()=>{
+ if(RM_GEN_BUSY)return;
+ RM_GEN_BUSY=true;pgRoadmap();
+ try{
+  const a=avgCriteria(),curBand=a?a.overall.toFixed(1):(RM.cur||'5.5');
+  const diag=a?`Điểm chấm AI thực tế (${a.n} bài): Overall ${a.overall}, TR/TA=${a.tr}, CC=${a.cc}, LR=${a.lr}, GRA=${a.gra}; yếu nhất: ${a.weak[1]} (${a.weak[2]}).`:`Chưa có bài chấm AI (tự chọn trình độ Band ${curBand}).`;
+  const q=`Bạn là chuyên gia thiết kế lộ trình IELTS Writing cá nhân hóa (chuẩn Cathoven Study Plan).
+Hồ sơ học viên:
+- Hệ thi: ${RM.track=='gt'?'General Training (Task 1 viết thư Formal/Semi-formal/Informal + Task 2 Essay)':'Academic (Task 1 biểu đồ Line/Bar/Pie/Table/Mixed/Map/Process + Task 2 Essay)'}
+- Trình độ hiện tại: Band ${curBand} → Mục tiêu: Band ${BAND}
+- Thời gian: ${RM.days} ngày · Học ${RM.mins} phút/ngày
+- Điểm yếu / yêu cầu riêng: ${RM.note||'Không có ghi chú thêm'}
+- Dữ liệu lịch sử: ${diag}
+
+Hãy thiết kế **LỘ TRÌNH CÁ NHÂN HÓA 4 GIAI ĐOẠN** (mỗi giai đoạn 3 chặng = tổng 12 chặng, phân bổ ngày phủ kín từ Ngày 1 đến Ngày ${RM.days}, tập trung khắc phục điểm yếu của học viên).
+Trả về CHỈ JSON hợp lệ theo đúng cấu trúc:
+{"phases":[
+ {"id":"ai_p1","days":"Ngày 1 – X","title":"Tên giai đoạn 1","desc":"Mô tả ngắn mục tiêu giai đoạn","steps":[
+  {"id":"ai_s1","day":"Ngày 1–Y","tag":"TR/TA | CC | LR | GRA | Mock","tit":"Tên chặng học ngắn gọn","sub":"Hướng dẫn cụ thể cần làm gì trong ${RM.mins} phút/ngày","lesson":{"goal":"Mục tiêu cốt lõi","points":["3 ý kiến thức quan trọng nhất bằng tiếng Việt"],"ex":"1 câu/đoạn ví dụ mẫu tiếng Anh chuẩn Band ${BAND}","trap":"1 bẫy hay mất điểm cần tránh"},"act":{"kind":"ai hoặc cefr hoặc nav hoặc mock","task":"1 hoặc 2","type":"Tên dạng bài (vd: Opinion, Discussion, Line graph, Map, Process...)","lbl":"Nhãn nút hành động ngắn gọn (vd: ✍️ Luyện dạng này)"}}
+ ]}
+]}
+Lưu ý: chặng cuối cùng nên có act.kind="mock" để thi thử giao diện IELTS thật 60 phút!`;
+  const r=await aiJ(q,false,0.6,'long');
+  const phs=Array.isArray(r)?r:(r&&Array.isArray(r.phases)?r.phases:[]);
+  if(!phs.length)throw new Error('AI chưa tạo được cấu trúc lộ trình hợp lệ, hãy thử lại.');
+  // Normalize IDs so checkboxes work reliably
+  phs.forEach((p,pi)=>{p.id='ai_p'+(pi+1);(p.steps||[]).forEach((s,si)=>{s.id='ai_s'+(pi+1)+'_'+(si+1);if(!s.act)s.act={kind:'ai',task:'2',type:'all',lbl:'✍️ Luyện bài này'}})});
+  RM.aiPhases=phs;RM.view='ai';saveRM();
+  toast('🎉 AI đã thiết kế xong lộ trình riêng '+RM.days+' ngày cho bạn!');
+ }catch(e){toast('⚠️ '+em(e).slice(0,95))}
+ RM_GEN_BUSY=false;pgRoadmap()};
+
+function findRmStep(id){for(const ph of activeRoadmapPhases()){const s=(ph.steps||[]).find(x=>x.id==id);if(s)return s}for(const ph of getRoadmapPhases()){const s=(ph.steps||[]).find(x=>x.id==id);if(s)return s}return null}
 H.rmchk=d=>{RM.done[d.id]=!RM.done[d.id];saveRM();if(RM.done[d.id])toast('🎉 Hoàn thành chặng học! Tiếp tục phát huy nhé!');pgRoadmap()};
 H.rmles=d=>{
  const s=findRmStep(d.id);if(!s||!s.lesson)return;
@@ -2894,7 +2992,7 @@ H.rmgo=async(d,b)=>{
  const act=s.act;
  if(act.kind=='nav'){VS.t=act.tab||'list';if(typeof VG!='undefined')VG.id=null;nav(act.to);return}
  if(act.kind=='cefr'){nav('write');setTimeout(()=>openCatStudio('cefr'),150);return}
- if(act.kind=='mock'){return H.rmmock()}
+ if(act.kind=='mock'){return typeof openCDExamSetup=='function'?openCDExamSetup():H.rmmock()}
  if(act.kind=='aiplan'){return H.rmaiplan()}
  if(act.kind=='ai'){
   if(b){b.disabled=true;b.textContent='⏳ AI đang tạo đề…'}
@@ -2947,6 +3045,282 @@ Hãy lập **KẾ HOẠCH 7 NGÀY TỚI CÁ NHÂN HÓA** cực kỳ cụ thể, 
  RM_AI_BUSY=false;pgRoadmap()};
 
 ROUTES.roadmap=pgRoadmap;
+
+/* ====================================================================
+   PHÒNG THI THẬT CD-IELTS 100% (COMPUTER-DELIVERED IELTS SIMULATOR)
+   - Giao diện giống bài thi máy thật IDP / British Council (Inspera)
+   - Chia đôi màn hình kéo thả độ rộng, Highlight vàng trên đề bài
+   - 3 chế độ tương phản chuẩn IELTS (Trắng/Đen · Đen/Trắng · Đen/Vàng)
+   - Cỡ chữ A-/A+, Tắt kiểm tra chính tả (spellcheck=false), Hide screen
+   - Chuyển đổi tự do Part 1 (20p) <-> Part 2 (40p), Tổng giờ 60 phút
+   - Nộp bài -> Chấm mù 1.0-9.0 cả 2 phần -> Phiếu điểm TRF trọng số chuẩn
+   ==================================================================== */
+let CD={
+ active:false,mode:'full',track:'academic',part:1,
+ secs:3600,exact:false,tm:null,font:16,contrast:'light',hidden:false,leftPct:48,
+ p1:{q:'',t:'',vis:null,aiData:'',src:'',e:'',hlHtml:''},
+ p2:{q:'',t:'',e:'',src:'',hlHtml:''},
+ candName:'',candId:'',grading:false
+};
+
+function openCDExamSetup(){
+ const hasCur=!!(S.p&&S.p.trim());
+ const nm=(typeof PROF!='undefined'&&PROF&&PROF.full_name)||(typeof USER!='undefined'&&USER&&USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'Candidate';
+ const cid='VN-'+String(Math.abs(((USER&&USER.id)||'2026').split('').reduce((a,c)=>a*31+c.charCodeAt(0),7))%900000+100000);
+ modal(`<div class="row between mb"><h3 style="margin:0;display:flex;align-items:center;gap:8px"><span class="cd-logo" style="font-size:13px;padding:2px 7px">IELTS</span> Thi thử giao diện máy tính thật (CD-IELTS)</h3><button class="iconbtn" data-a="close">✕</button></div>
+  <div class="kv mb" style="font-size:13px"><b>🖥️ Mô phỏng 100% phòng thi máy IDP / British Council</b>
+   • Toàn màn hình tập trung — <b>tắt gợi ý AI &amp; tắt gạch đỏ chính tả</b> như thi thật.<br>
+   • Thanh chia đôi kéo thả được · <b>Bôi đen đề để Highlight vàng</b> · Đổi cỡ chữ <code>A- / A+</code> &amp; 3 chế độ màu tương phản chuẩn IELTS.<br>
+   • Chuyển qua lại tự do <b>Part 1 ↔ Part 2</b> trong 60 phút · Nộp bài chấm điểm mù 1.0–9.0 theo trọng số chính thức <code>(T1 + 2×T2) / 3</code>.
+  </div>
+  <div class="grid g2" style="gap:10px">
+   <div><label class="l" style="margin-top:0">1. Chế độ thi</label>
+    <select class="inp" id="cd_mode">
+     <option value="full">🎯 Full Test 60 phút (Part 1 + Part 2)</option>
+     <option value="p2" ${hasCur&&S.m=='2'?'selected':''}>📝 Chỉ thi Part 2 (40 phút · ≥250 từ)</option>
+     <option value="p1" ${hasCur&&S.m=='1'?'selected':''}>📊 Chỉ thi Part 1 (20 phút · ≥150 từ)</option>
+    </select>
+   </div>
+   <div><label class="l" style="margin-top:0">2. Hệ thi IELTS</label>
+    <select class="inp" id="cd_track">
+     <option value="academic" ${(typeof RM=='undefined'||RM.track!='gt')?'selected':''}>📊 IELTS Academic</option>
+     <option value="gt" ${typeof RM!='undefined'&&RM.track=='gt'?'selected':''}>✉️ IELTS General Training</option>
+    </select>
+   </div>
+  </div>
+  <label class="l">3. Nguồn đề thi</label>
+  <select class="inp" id="cd_src">
+   <option value="ai">🤖 AI tự tạo bộ đề thi thật mới 100% (chuẩn Cambridge/IDP)</option>
+   ${hasCur?`<option value="cur">📋 Dùng đề đang mở trong Phòng viết (Task ${S.m})</option>`:''}
+  </select>
+  <div class="row between sm mut mt" style="padding:8px 12px;background:var(--bg);border-radius:10px">
+   <span>👤 Thí sinh: <b>${esc(nm)}</b></span><span>🪪 Candidate No: <b>${cid}</b></span>
+  </div>
+  <div id="cd_setup_msg" class="sm mt"></div>
+  <div class="row gap mt">
+   <button class="btn grow" id="cd_startbtn" data-a="cdstart">▶ Start IELTS Test</button>
+   <button class="btn sec" data-a="close">Hủy</button>
+  </div>`)}
+
+H.cdopen=()=>openCDExamSetup();
+
+H.cdstart=async(d,b)=>{
+ const mode=$('#cd_mode')?.value||'full';
+ const track=$('#cd_track')?.value||'academic';
+ const src=$('#cd_src')?.value||'ai';
+ const msg=$('#cd_setup_msg');
+ b&&(b.disabled=true);
+ CD.mode=mode;CD.track=track;
+ CD.part=mode=='p2'?2:1;
+ CD.secs=mode=='full'?3600:(mode=='p1'?1200:2400);
+ CD.exact=false;CD.hidden=false;CD.font=16;CD.contrast='light';CD.leftPct=48;
+ CD.candName=(typeof PROF!='undefined'&&PROF&&PROF.full_name)||(typeof USER!='undefined'&&USER&&USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'Candidate';
+ CD.candId='VN-'+String(Math.abs(((USER&&USER.id)||'2026').split('').reduce((a,c)=>a*31+c.charCodeAt(0),7))%900000+100000);
+ CD.p1={q:'',t:'',vis:null,aiData:'',src:'',e:'',hlHtml:''};
+ CD.p2={q:'',t:'',e:'',src:'',hlHtml:''};
+ try{
+  if(src=='cur'&&S.p.trim()){
+   const curVis=S.customVis||(S.visId&&typeof findRealT1=='function'&&findRealT1(S.visId)&&findRealT1(S.visId).vis)||null;
+   if(S.m=='1'){CD.p1={q:S.p,t:S.t||'',vis:curVis,aiData:S.aiData||'',src:S.src||'Đề phòng viết',e:'',hlHtml:''}}
+   else{CD.p2={q:S.p,t:S.t||'',e:'',src:S.src||'Đề phòng viết',hlHtml:''}}
+   if(mode=='full'){
+    if(msg)msg.innerHTML='<span class="mut">🤖 Đang tạo thêm phần còn lại cho bài thi đủ 60 phút…</span>';
+    if(!CD.p1.q){const r1=await aiGenOne('1',track=='gt'?'Thư trang trọng (GT Formal)':'all','');CD.p1={q:r1.prompt||'',t:r1.type||'',vis:r1.vis||null,aiData:r1.aiData||'',src:r1.source||'AI IELTS',e:'',hlHtml:''}}
+    if(!CD.p2.q){const r2=await aiGenOne('2','all','');CD.p2={q:r2.prompt||'',t:r2.type||'',src:r2.source||'AI IELTS',e:'',hlHtml:''}}
+   }else{CD.part=S.m=='1'?1:2;CD.mode=S.m=='1'?'p1':'p2';CD.secs=S.m=='1'?1200:2400}
+  }else{
+   if(msg)msg.innerHTML='<span class="mut">🤖 AI đang chuẩn bị đề thi chính thức chuẩn Cambridge/IDP… (10–20 giây)</span>';
+   const jobs=[];
+   if(mode=='full'||mode=='p1')jobs.push(aiGenOne('1',track=='gt'?'Thư trang trọng (GT Formal)':'all','').then(r=>{CD.p1={q:r.prompt||'',t:r.type||'',vis:r.vis||null,aiData:r.aiData||'',src:r.source||'IELTS Official Style',e:'',hlHtml:''}}));
+   if(mode=='full'||mode=='p2')jobs.push(aiGenOne('2','all','').then(r=>{CD.p2={q:r.prompt||'',t:r.type||'',src:r.source||'IELTS Official Style',e:'',hlHtml:''}}));
+   await Promise.all(jobs);
+  }
+  closeModal();
+  launchCDExam();
+ }catch(e){
+  if(msg)msg.innerHTML='<span class="err">⚠️ '+esc(em(e))+'</span>';
+  b&&(b.disabled=false)}};
+
+function fmtCDTime(){
+ if(CD.exact||CD.secs<120){
+  const m=String(Math.floor(CD.secs/60)).padStart(2,'0'),s=String(CD.secs%60).padStart(2,'0');
+  return m+':'+s+' left'}
+ const mins=Math.ceil(CD.secs/60);
+ return mins+(mins==1?' minute left':' minutes left')}
+
+function launchCDExam(){
+ CD.active=true;
+ document.body.classList.add('cd-exam');
+ let el=$('#cd_overlay');
+ if(!el){el=document.createElement('div');el.id='cd_overlay';document.body.appendChild(el)}
+ clearInterval(CD.tm);
+ CD.tm=setInterval(()=>{
+  if(!CD.active)return;
+  if(CD.secs>0){
+   CD.secs--;
+   const t=$('#cd_tm');
+   if(t){t.textContent='⏱ '+fmtCDTime();t.classList.toggle('warn',CD.secs<=600)}
+   if(CD.secs===600)toast('⏰ Còn 10 phút nữa hết giờ thi!');
+   if(CD.secs===300)toast('⏰ Còn 5 phút nữa — hãy rà lại bài!');
+  }else{
+   clearInterval(CD.tm);toast('⏰ Hết giờ thi! Đang tự động nộp bài…');submitCDExam(true)}
+ },1000);
+ renderCDExam()}
+
+function saveCDCurrentText(){
+ const ta=$('#cd_ta');if(!ta)return;
+ if(CD.part==1)CD.p1.e=ta.value;else CD.p2.e=ta.value}
+
+function renderCDExam(){
+ const wrap=$('#cd_overlay');if(!wrap||!CD.active)return;
+ const is1=CD.part==1,cur=is1?CD.p1:CD.p2,minW=is1?150:250,wc=wordsN(cur.e);
+ const w1=wordsN(CD.p1.e),w2=wordsN(CD.p2.e);
+ const banner=is1?`<b>Part 1</b> You should spend about 20 minutes on this task. Write at least 150 words.`:`<b>Part 2</b> You should spend about 40 minutes on this task. Write at least 250 words.`;
+ const qHtml=cur.hlHtml||(esc(cur.q||'').replace(/\n/g,'<br>'));
+ const visHtml=is1&&cur.vis?`<div style="margin-top:14px;background:#fff;padding:10px;border:1px solid #cbd5e1;border-radius:6px">${renderT1Vis(cur.vis)}</div>`:'';
+ const cLbl=CD.contrast=='light'?'☀️ Trắng/Đen':CD.contrast=='dark'?'🌙 Đen/Trắng':'🟡 Đen/Vàng';
+ wrap.innerHTML=`<div class="cd-wrap" data-contrast="${CD.contrast}" style="font-size:${CD.font}px">
+  <header class="cd-top">
+   <div class="row gap"><span class="cd-logo">IELTS</span><span class="cd-cand" style="font-size:13.5px"><b>${esc(CD.candName)}</b> <span style="opacity:.7">(${esc(CD.candId)}) · ${CD.track=='gt'?'General Training':'Academic'} Writing</span></span></div>
+   <button type="button" class="cd-timer ${CD.secs<=600?'warn':''}" id="cd_tm" data-a="cdtm" title="Bấm để xem giây chính xác">⏱ ${fmtCDTime()}</button>
+   <div class="row" style="gap:6px">
+    <button type="button" class="cd-btn" data-a="cdfont" data-d="-1" title="Giảm cỡ chữ">A-</button>
+    <button type="button" class="cd-btn" data-a="cdfont" data-d="1" title="Tăng cỡ chữ">A+</button>
+    <button type="button" class="cd-btn" data-a="cdcon" title="Đổi độ tương phản chuẩn IELTS">${cLbl}</button>
+    <button type="button" class="cd-btn" data-a="cdhide" title="Ẩn tạm màn hình">Hide</button>
+    <button type="button" class="cd-btn" data-a="cdhelp" title="Hướng dẫn thi">?</button>
+    <button type="button" class="cd-btn pri" data-a="cdsub">✓ Submit</button>
+   </div>
+  </header>
+  <div class="cd-banner">${banner}</div>
+  <div class="cd-split" id="cd_split">
+   <section class="cd-pane cd-left" id="cd_left" style="width:${CD.leftPct}%">
+    <div style="font-size:12px;opacity:.65;margin-bottom:8px">💡 Mẹo thi thật: bôi đen bất kỳ từ/cụm nào trong đề để <b>Highlight vàng</b> ghi chú từ khóa.</div>
+    <div class="cd-qbox" id="cd_qbox">${qHtml}</div>
+    ${visHtml}
+   </section>
+   <div class="cd-div" id="cd_div" title="Kéo sang trái/phải để chỉnh độ rộng">⋮</div>
+   <section class="cd-pane cd-right">
+    <textarea class="cd-ta" id="cd_ta" style="font-size:${CD.font}px" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Type your Part ${CD.part} response here...">${esc(cur.e)}</textarea>
+    <div class="cd-wc">
+     <span id="cd_wc">Words: ${wc}</span>
+     <span style="font-size:12.5px;opacity:.7">${wc>=minW?'✓ Reached minimum ('+minW+' words)':'Minimum: '+minW+' words'}</span>
+    </div>
+   </section>
+  </div>
+  <footer class="cd-foot">
+   <div class="cd-ptabs">
+    ${CD.mode!='p2'?`<button type="button" class="cd-ptab ${CD.part==1?'on':''}" data-a="cdpart" data-p="1"><span>Part 1</span><span style="font-size:12px;opacity:.8" id="cd_w1">${w1}w</span>${w1>=150?'<span class="okmk">✓</span>':''}</button>`:''}
+    ${CD.mode!='p1'?`<button type="button" class="cd-ptab ${CD.part==2?'on':''}" data-a="cdpart" data-p="2"><span>Part 2</span><span style="font-size:12px;opacity:.8" id="cd_w2">${w2}w</span>${w2>=250?'<span class="okmk">✓</span>':''}</button>`:''}
+   </div>
+   <div class="row" style="gap:6px">
+    ${CD.mode=='full'?`<button type="button" class="cd-btn" data-a="cdpart" data-p="${CD.part==1?2:1}">${CD.part==1?'Next: Part 2 ▶':'◀ Back: Part 1'}</button>`:''}
+    <button type="button" class="cd-btn" data-a="cdexit">Thoát</button>
+    <button type="button" class="cd-btn pri" data-a="cdsub">Finish &amp; Submit</button>
+   </div>
+  </footer>
+  ${CD.hidden?`<div class="cd-lock"><div><div class="cd-logo" style="display:inline-block;margin-bottom:14px">IELTS</div><h2>Screen Hidden</h2><p style="opacity:.8">The test timer is still running. Click below to resume your test.</p><button type="button" class="cd-btn" style="padding:10px 22px;font-size:15px" data-a="cdhide">Resume Test</button></div></div>`:''}
+ </div>`;
+ const ta=$('#cd_ta');
+ if(ta){
+  ta.oninput=()=>{
+   if(CD.part==1)CD.p1.e=ta.value;else CD.p2.e=ta.value;
+   const n=wordsN(ta.value);
+   const wcEl=$('#cd_wc');if(wcEl)wcEl.textContent='Words: '+n;
+   const bEl=$('#cd_w'+CD.part);if(bEl)bEl.textContent=n+'w'};
+  if(!CD.hidden)ta.focus()}
+ // Draggable split divider (100% CD-IELTS feel!)
+ const div=$('#cd_div'),split=$('#cd_split'),left=$('#cd_left');
+ if(div&&split&&left){
+  div.onpointerdown=e=>{
+   e.preventDefault();div.setPointerCapture&&div.setPointerCapture(e.pointerId);
+   const move=ev=>{const rc=split.getBoundingClientRect();const pct=Math.max(28,Math.min(72,(ev.clientX-rc.left)/rc.width*100));CD.leftPct=Math.round(pct);left.style.width=CD.leftPct+'%'};
+   const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up)};
+   window.addEventListener('pointermove',move);window.addEventListener('pointerup',up)}}
+ // Prompt Yellow Highlighter (official CD-IELTS feature!)
+ const qb=$('#cd_qbox');
+ if(qb){
+  qb.onmouseup=e=>{
+   setTimeout(()=>{
+    removeCDHlBar();
+    const sel=window.getSelection();
+    if(!sel||sel.isCollapsed||!qb.contains(sel.anchorNode)||!qb.contains(sel.focusNode))return;
+    const rng=sel.getRangeAt(0),rc=rng.getBoundingClientRect();if(!rc.width)return;
+    const bar=document.createElement('div');bar.id='cd_hlbar';bar.className='cd-hlbar';
+    bar.style.left=Math.max(10,Math.min(innerWidth-170,rc.left+rc.width/2-75))+'px';
+    bar.style.top=Math.max(58,rc.top-38)+'px';
+    bar.innerHTML=`<button type="button" id="cd_hlgo">🖍️ Highlight</button><button type="button" id="cd_hlclr">✕ Clear all</button>`;
+    document.body.appendChild(bar);
+    $('#cd_hlgo').onmousedown=ev=>{ev.preventDefault();try{const mk=document.createElement('mark');rng.surroundContents(mk);if(CD.part==1)CD.p1.hlHtml=qb.innerHTML;else CD.p2.hlHtml=qb.innerHTML}catch(x){toast('Hãy chọn gọn trong cùng một dòng để Highlight.')}sel.removeAllRanges();removeCDHlBar()};
+    $('#cd_hlclr').onmousedown=ev=>{ev.preventDefault();if(CD.part==1)CD.p1.hlHtml='';else CD.p2.hlHtml='';qb.innerHTML=esc(cur.q||'').replace(/\n/g,'<br>');removeCDHlBar()}
+   },10)}}}
+
+function removeCDHlBar(){const b=$('#cd_hlbar');if(b)b.remove()}
+function closeCDExam(){
+ CD.active=false;clearInterval(CD.tm);removeCDHlBar();
+ document.body.classList.remove('cd-exam');
+ const el=$('#cd_overlay');if(el)el.remove()}
+
+H.cdtm=()=>{CD.exact=!CD.exact;const t=$('#cd_tm');if(t)t.textContent='⏱ '+fmtCDTime()};
+H.cdfont=d=>{saveCDCurrentText();CD.font=Math.max(13,Math.min(22,CD.font+(+d.d)));renderCDExam()};
+H.cdcon=()=>{saveCDCurrentText();const ord=['light','dark','yellow'];CD.contrast=ord[(ord.indexOf(CD.contrast)+1)%3];renderCDExam()};
+H.cdhide=()=>{saveCDCurrentText();CD.hidden=!CD.hidden;renderCDExam()};
+H.cdpart=d=>{saveCDCurrentText();CD.part=+d.p;removeCDHlBar();renderCDExam()};
+H.cdhelp=()=>{alert('HƯỚNG DẪN PHÒNG THI CD-IELTS:\n• Kéo thanh chia dọc ở giữa để chỉnh kích thước khung đề / khung viết.\n• Bôi đen chữ trong đề bài để Highlight vàng từ khóa quan trọng.\n• Dùng A-/A+ để đổi cỡ chữ, nút tương phản để đổi nền Trắng/Đen/Vàng.\n• Bấm Part 1 / Part 2 ở thanh đáy để chuyển qua lại bất kỳ lúc nào.\n• Trọng số điểm chuẩn: Task 1 (1/3) + Task 2 (2/3).')};
+H.cdexit=()=>{if(confirm('Thoát phòng thi thật? Bài đang làm sẽ không được chấm nếu chưa bấm Submit.'))closeCDExam()};
+H.cdsub=()=>{
+ saveCDCurrentText();
+ const w1=wordsN(CD.p1.e),w2=wordsN(CD.p2.e);
+ const warn=(CD.mode!='p2'&&w1<150?`• Part 1 mới được ${w1}/150 từ.\n`:'')+(CD.mode!='p1'&&w2<250?`• Part 2 mới được ${w2}/250 từ.\n`:'');
+ if(!confirm((warn?'Lưu ý:\n'+warn+'\n':'')+'Bạn chắc chắn muốn nộp bài và nhận Phiếu điểm IELTS (TRF) ngay bây giờ?'))return;
+ submitCDExam(false)};
+
+async function gradeOneCDPart(taskNum,partObj){
+ const wc=wordsN(partObj.e),min=taskNum==1?150:250,rb=taskNum==1?RUBRIC_T1:RUBRIC_T2;
+ if(wc<15)return{sc:{tr:1,cc:1,lr:1,gra:1,overall:1},body:'Thí sinh chưa hoàn thành bài viết cho phần này ('+wc+' từ).'};
+ const tDesc=taskNum==1?'IELTS Writing Task 1 ('+(partObj.t||'Academic')+')':'IELTS Writing Task 2';
+ const pRef=`"${partObj.q}"`+(partObj.aiData?`\n[Dữ liệu chính xác của biểu đồ/bản đồ/quy trình: ${partObj.aiData}]`:'');
+ const q=`${tDesc}.\n${rb}\n\nQUY TẮC CHẤM MÙ KHÁCH QUAN (THANG 1.0 → 9.0, ĐỦ 7.0 / 7.5 / 8.0 / 8.5 / 9.0):\n- Chấm độc lập từng tiêu chí 25% hoàn toàn dựa trên chất lượng bài viết. KHÔNG dìm điểm bài xuất sắc (7.5–9.0), KHÔNG chấm cao ảo bài yếu/thiếu chữ (${wc} < ${min}).\n\nĐề bài: ${pRef}\nBài làm (${wc} từ):\n"""${partObj.e}"""\n\nDòng ĐẦU TIÊN PHẢI đúng định dạng:\nSCORES: TR=[x.x]; CC=[x.x]; LR=[x.x]; GRA=[x.x]; OVERALL=[x.x]\nSau đó viết nhận xét ngắn gọn, sắc bén bằng tiếng Việt (4 tiêu chí + lỗi chính + cách bật +0.5 band).`;
+ const r=await aiT(q,null,'grade');
+ const sc=parseScores(r.t),body=stripScores(r.t);
+ return{sc,body}}
+
+async function submitCDExam(auto){
+ saveCDCurrentText();
+ const mode=CD.mode,p1={...CD.p1},p2={...CD.p2},usedSecs=(mode=='full'?3600:(mode=='p1'?1200:2400))-CD.secs;
+ closeCDExam();
+ modal(`<div style="text-align:center;padding:24px 12px"><div class="cd-logo" style="display:inline-block;margin-bottom:12px">IELTS</div><h3>Đang chấm bài theo chuẩn giám khảo (Blind Examiner 1.0–9.0)…</h3><p class="mut sm">Đang phân tích ${mode=='full'?'cả Part 1 (1/3) & Part 2 (2/3)':mode=='p1'?'Part 1':'Part 2'} — vui lòng chờ 10–25 giây.</p><div class="skel"></div><div class="skel" style="width:75%;margin:8px auto"></div></div>`);
+ try{
+  let r1=null,r2=null;
+  const jobs=[];
+  if(mode=='full'||mode=='p1')jobs.push(gradeOneCDPart(1,p1).then(x=>{r1=x}));
+  if(mode=='full'||mode=='p2')jobs.push(gradeOneCDPart(2,p2).then(x=>{r2=x}));
+  await Promise.all(jobs);
+  let overall=null;
+  if(r1&&r1.sc&&r2&&r2.sc){overall=Math.round(((r1.sc.overall+2*r2.sc.overall)/3)*2)/2}
+  else if(r2&&r2.sc)overall=r2.sc.overall;
+  else if(r1&&r1.sc)overall=r1.sc.overall;
+  // Save completed essays into HIST
+  if(r1&&wordsN(p1.e)>=15){HIST.unshift({id:uid(),ts:Date.now(),task:'1',type:p1.t||'CD-IELTS Mock',prompt:'[CD-IELTS] '+p1.q,essay:p1.e,words:wordsN(p1.e),secs:mode=='full'?Math.round(usedSecs/3):usedSecs,scores:r1.sc,feedback:r1.body});act('essays',1);act('words',wordsN(p1.e))}
+  if(r2&&wordsN(p2.e)>=15){HIST.unshift({id:uid(),ts:Date.now()+1,task:'2',type:'CD-IELTS Mock',prompt:'[CD-IELTS] '+p2.q,essay:p2.e,words:wordsN(p2.e),secs:mode=='full'?Math.round(usedSecs*2/3):usedSecs,scores:r2.sc,feedback:r2.body});act('essays',1);act('words',wordsN(p2.e))}
+  saveH();updTop();
+
+  const renderPartRes=(num,po,res)=>!res?'':`<div class="card pad mt"><div class="row between wrap gap mb"><h4 style="margin:0">Part ${num} (${wordsN(po.e)} từ · trọng số ${mode=='full'?(num==1?'33.3%':'66.7%'):'100%'})</h4><span class="tag ${res.sc&&res.sc.overall>=+BAND?'g':'r'}" style="font-size:13.5px">Band ${res.sc?res.sc.overall.toFixed(1):'–'}</span></div>
+   ${res.sc?`<div class="scores" style="grid-template-columns:repeat(4,1fr)">${scTile(num==1?'TA':'TR',res.sc.tr)}${scTile('CC',res.sc.cc)}${scTile('LR',res.sc.lr)}${scTile('GRA',res.sc.gra)}</div>`:''}
+   <details class="mt"><summary class="sm b" style="cursor:pointer;color:var(--pr)">📄 Xem nhận xét chi tiết Part ${num} ▾</summary><div class="out mt" data-lookup="1">${md(res.body||'')}</div></details>
+  </div>`;
+
+  modal(`<div class="row between mb"><h3 style="margin:0;display:flex;align-items:center;gap:8px"><span class="cd-logo" style="font-size:13px;padding:2px 7px">IELTS</span> Test Report Form (TRF) · Writing</h3><button class="iconbtn" data-a="close">✕</button></div>
+   <div class="card pad" style="background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;text-align:center">
+    <div style="font-size:12px;letter-spacing:.1em;opacity:.75;text-transform:uppercase">Official Weighted Writing Band · ${esc(CD.candName)} (${esc(CD.candId)})</div>
+    <div style="font-size:52px;font-weight:900;line-height:1.15;margin:6px 0;color:#4ade80">${overall!=null?overall.toFixed(1):'–'}</div>
+    <div style="font-size:13px;opacity:.85">${mode=='full'?`Task 1 (${r1&&r1.sc?r1.sc.overall.toFixed(1):'–'}) × 1/3 + Task 2 (${r2&&r2.sc?r2.sc.overall.toFixed(1):'–'}) × 2/3 · Thời gian làm: ${Math.max(1,Math.round(usedSecs/60))} phút`:`Thời gian làm: ${Math.max(1,Math.round(usedSecs/60))} phút`}</div>
+   </div>
+   ${renderPartRes(1,p1,r1)}
+   ${renderPartRes(2,p2,r2)}
+   <div class="row gap wrap mt2"><button class="btn" data-a="cdopen">🔄 Thi thử đề mới</button><a class="btn sec" href="#/history" onclick="closeModal()">📈 Xem trong Lịch sử</a></div>`);
+ }catch(e){
+  modal(`<div class="row between mb"><h3 class="err" style="margin:0">Lỗi chấm bài thi thử</h3><button class="iconbtn" data-a="close">✕</button></div><p class="sm">${esc(em(e))}</p><button class="btn sm" data-a="close">Đóng</button>`)}}
 
 /* ====================================================================
    TÀI KHOẢN: ĐĂNG NHẬP, ĐĂNG KÝ, HỒ SƠ, ĐỔI MẬT KHẨU & ĐỒNG BỘ
@@ -3109,7 +3483,7 @@ function pgAccount(){
    <label class="l">Họ và tên</label><input class="inp" id="p_name" value="${esc(fname)}" placeholder="Tên hiển thị của bạn">
    <label class="l">Email tài khoản</label><input class="inp" value="${esc(USER.email||'')}" disabled style="opacity:.7">
    <div class="grid g2" style="gap:10px">
-    <div><label class="l">Band mục tiêu</label><select class="inp" id="p_band"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option></select></div>
+    <div><label class="l">Band mục tiêu</label><select class="inp" id="p_band"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option><option>9.0</option></select></div>
     <div><label class="l">Mục tiêu từ / ngày</label><input class="inp" type="number" id="p_goal" min="50" step="50" value="${GOAL}"></div>
    </div>
    <button class="btn mt2" id="psave" data-a="saveprof">💾 Lưu hồ sơ</button>
@@ -4255,7 +4629,7 @@ function pgSettings(){const adm=typeof isAdmin=='function'&&isAdmin();
  if(!adm){
   $('#m').innerHTML=`<div class="page-h"><div><h1>Cài đặt</h1><div class="mut">Tùy chỉnh mục tiêu học tập và sao lưu dữ liệu cá nhân.</div></div></div>
   <div class="grid g2" style="align-items:start">
-   <div class="card pad"><h3>🎯 Mục tiêu học tập</h3><label class="l">Band mục tiêu</label><select class="inp" id="sb"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option></select><label class="l">Mục tiêu số từ mỗi ngày</label><input class="inp" type="number" id="sg" min="50" step="50" value="${GOAL}"></div>
+   <div class="card pad"><h3>🎯 Mục tiêu học tập</h3><label class="l">Band mục tiêu</label><select class="inp" id="sb"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option><option>9.0</option></select><label class="l">Mục tiêu số từ mỗi ngày</label><input class="inp" type="number" id="sg" min="50" step="50" value="${GOAL}"></div>
    <div class="card pad"><h3>💾 Sao lưu dữ liệu</h3><p class="mut sm" style="margin:0 0 10px">Xuất toàn bộ bài viết, từ vựng, tiến độ ra file dự phòng hoặc khôi phục lại.</p><div class="row gap wrap"><button class="btn sec sm" data-a="bk">⬇ Xuất file sao lưu</button><label class="btn sec sm">⬆ Nhập sao lưu<input type="file" accept=".json" hidden id="bki"></label><button class="btn sm" style="background:#6b7280;box-shadow:0 3px 0 #4b5563" data-a="reset">Xóa dữ liệu cục bộ</button></div></div>
   </div>`;
   $('#sb').value=BAND;$('#sb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);$('#gb').value=BAND;updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};
