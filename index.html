@@ -689,7 +689,17 @@ html[data-theme=dark] .spk-cue{background:linear-gradient(180deg,#2b2214,#231c10
 .spk-dir{border:1.5px solid var(--bd);border-radius:12px;padding:10px 13px;background:var(--bg);margin-bottom:8px;cursor:pointer}
 .spk-dir summary{font-weight:800;font-size:13.5px;cursor:pointer;color:var(--tx)}
 .spk-dir ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--mut)}
-@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.scores{grid-template-columns:repeat(2,1fr)}.cards,.im-grid,.spk-mock-grid{grid-template-columns:1fr}.spk-parts{gap:6px}.spk-parts button{padding:10px 6px;font-size:13.5px}.spk-helpfab{bottom:70px;right:12px}.home-cta{display:none}}
+.spk-tel{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.spk-tel>div{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;text-align:center}
+.spk-tel b{display:block;font-size:17px;color:var(--tx);margin-bottom:2px}
+.spk-tel span{font-size:11.5px;color:var(--mut);font-weight:600}
+.spk-crit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.spk-crit{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:13px 15px}
+.spk-filler{background:#fef08a;color:#854d0e;padding:1px 5px;border-radius:5px;font-weight:800;font-size:.92em}
+.spk-ipa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.spk-ipa{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+.spk-qcard{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-top:10px}
+@media(max-width:600px){.g2,.g3,.g4,.spk-crit-grid{grid-template-columns:1fr}.scores,.spk-tel{grid-template-columns:repeat(2,1fr)}.cards,.im-grid,.spk-mock-grid{grid-template-columns:1fr}.spk-parts{gap:6px}.spk-parts button{padding:10px 6px;font-size:13.5px}.spk-helpfab{bottom:70px;right:12px}.home-cta{display:none}}
 </style>
 </head>
 <body class="gated">
@@ -970,7 +980,7 @@ const em=e=>e&&(e.name=='TimeoutError'||e.name=='AbortError')?'quá thời gian 
 const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 const parseJ=t=>{t=String(t).replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/),e=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(a,e+1))};
 
-async function gem1(p,c,json,useSearch,temp){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inlineData:{mimeType:f.type||'image/png',data:await b64(f)}})}
+async function gem1(p,c,json,useSearch,temp,extraParts){const parts=[{text:p}];if(Array.isArray(extraParts)&&extraParts.length){for(const ep of extraParts)parts.push(ep)}else if(hasImg()&&!json){for(const f of IMGS)parts.push({inlineData:{mimeType:f.type||'image/png',data:await b64(f)}})}
  const req=async(endpoint,think,srch)=>{
   const isVtx=endpoint=='vtx';
   const base=isVtx?'https://aiplatform.googleapis.com/v1/publishers/google/models/':'https://generativelanguage.googleapis.com/v1beta/models/';
@@ -1014,6 +1024,35 @@ async function oaiCompat(id,p,apiKey,model,json,temp){
  throw last}
 
 async function cl2(p,el){if(!sample)throw new Error('AI nội bộ không khả dụng');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
+
+/* Chấm Speaking đa phương thức: gửi trực tiếp file âm thanh ghi âm vào Gemini (xoay vòng nhiều key), tự fallback sang chấm bản chữ nếu chưa có audio/Gemini */
+async function aiAudioGrade(prompt,audioItems){
+ const items=(audioItems||[]).filter(x=>x&&x.blob&&x.blob.size>400);
+ const cfg=cf(),gConf=cfg.keys&&cfg.keys.gemini;
+ if(items.length&&gConf&&gConf.key){
+  const parts=[];
+  for(const it of items.slice(0,6)){
+   const rawMime=String(it.blob.type||'audio/webm').split(';')[0].trim()||'audio/webm';
+   parts.push({text:`[AUDIO RECORDING · ${it.label||'Answer'}]:`});
+   parts.push({inlineData:{mimeType:rawMime,data:await b64(it.blob)}})}
+  const allK=pickKeys('gemini',gConf.key);
+  const liveK=allK.filter(x=>!KEY_BAD.has(x));
+  const keys=liveK.length?liveK:allK;
+  const baseM=mdl('gemini',gConf);
+  const mList=[baseM,'gemini-2.5-flash','gemini-2.5-flash-lite','gemini-2.0-flash'].filter((x,i,a)=>x&&a.indexOf(x)==i);
+  for(const apiKey of keys){
+   for(const cm of mList){
+    try{
+     const full=(typeof PRE_BLIND=='function'?PRE_BLIND():PRE())+prompt;
+     const txt=await gem1(full,{key:apiKey,model:cm},0,false,0.1,parts);
+     KEY_BAD.delete(apiKey);
+     return {t:txt,mode:'audio',audioCount:items.length}
+    }catch(e){
+     const ms=String(e&&e.message||e);
+     if(/api key|invalid|not valid|401|403|permission|denied/i.test(ms)){KEY_BAD.add(apiKey);break}
+     if(/429|quota|rate|resource_exhausted/i.test(ms))break}}}}
+ const r=await aiT(prompt,null,'grade');
+ return {t:r.t,mode:'text',audioCount:0}}
 
 const maskKey=k=>{k=String(k||'').trim();if(k.length<=10)return k.slice(0,3)+'…';return k.slice(0,6)+'…'+k.slice(-4)};
 const KEY_BAD=new Set();
@@ -8527,6 +8566,10 @@ function spkStopTimers(){
  if(SPK._raf){cancelAnimationFrame(SPK._raf);SPK._raf=null}}
 
 function spkStopAudio(){
+ if(SPK.rec&&SPK.sess&&SPK._recStart){
+  const elap=Math.max(1,Math.round((Date.now()-SPK._recStart)/1000));
+  SPK.sess.speakSecs[SPK.sess.idx]=(SPK.sess.speakSecs[SPK.sess.idx]||0)+elap;
+  SPK._recStart=0}
  SPK.rec=false;
  try{if(SPK._sr){SPK._sr.onend=null;SPK._sr.stop();SPK._sr=null}}catch(e){}
  try{if(SPK._mr&&SPK._mr.state!='inactive'){SPK._mr.stop()}SPK._mr=null}catch(e){}
@@ -8562,7 +8605,7 @@ async function spkToggleMic(){
   drawSpkRoom();
   return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- SPK.rec=true;SPK.paused=false;
+ SPK.rec=true;SPK.paused=false;SPK._recStart=Date.now();
  const idx=SPK.sess.idx;
  const baseTxt=(SPK.sess.ans[idx]||'').trim();
  let finalTxt=baseTxt;
@@ -8596,7 +8639,8 @@ async function spkToggleMic(){
     mr.ondataavailable=e=>{if(e.data&&e.data.size>0)SPK._chunks.push(e.data)};
     mr.onstop=()=>{
      if(SPK._chunks.length&&SPK.sess){
-      const blob=new Blob(SPK._chunks,{type:'audio/webm'});
+      const blob=new Blob(SPK._chunks,{type:mr.mimeType||'audio/webm'});
+      SPK.sess.audioBlobs[idx]=blob;
       SPK.sess.audioUrls[idx]=URL.createObjectURL(blob);
       drawSpkRoom()}};
     SPK._mr=mr;mr.start()}
@@ -8624,7 +8668,7 @@ function spkLaunchSession(title,items,isExam,startIdx){
   phase:items[idx].part==2?'prep':'speak',
   secs:items[idx].part==2?60:(items[idx].part==3?60:45),
   maxSecs:items[idx].part==2?60:(items[idx].part==3?60:45),
-  notes:'',ans:items.map(()=>''),audioUrls:items.map(()=>''),
+  notes:'',ans:items.map(()=>''),audioUrls:items.map(()=>''),audioBlobs:items.map(()=>null),speakSecs:items.map(()=>0),
   showQ:!isExam,helpOpen:false,helpTab:'outline',aiHelp:'',grading:false,gradeRes:null,qGrades:{}
  };
  SPK.paused=false;
@@ -8797,27 +8841,11 @@ function drawSpkRoom(){
  const m=$('#m'),ss=SPK.sess;if(!m||!ss)return;
  const it=ss.items[ss.idx],ans=ss.ans[ss.idx]||'',aud=ss.audioUrls[ss.idx]||'',qg=ss.qGrades[ss.idx];
  const isLast=ss.idx>=ss.items.length-1;
- const answeredCnt=ss.ans.filter(x=>wordsN(x)>=5).length;
+ const answeredCnt=ss.items.filter((_,i)=>wordsN(ss.ans[i])>=3||!!ss.audioBlobs[i]).length;
 
  let stageHTML='';
  if(ss.gradeRes){
-  const g=ss.gradeRes,sc=g.scores;
-  stageHTML=`<div class="card pad" style="text-align:left">
-   <div class="row between wrap gap mb"><h2 style="margin:0">🏅 Phiếu Chấm IELTS Speaking (4 Tiêu chí)</h2><button class="btn sm sec" data-a="spkback">‹ Về kho đề Speaking</button></div>
-   ${sc?`<div class="scores">
-    <div class="sc ${bandCls(sc.fc)}"><b>${sc.fc.toFixed(1)}</b><span>Fluency (FC)</span></div>
-    <div class="sc ${bandCls(sc.lr)}"><b>${sc.lr.toFixed(1)}</b><span>Lexical (LR)</span></div>
-    <div class="sc ${bandCls(sc.gra)}"><b>${sc.gra.toFixed(1)}</b><span>Grammar (GRA)</span></div>
-    <div class="sc ${bandCls(sc.pr)}"><b>${sc.pr.toFixed(1)}</b><span>Pronunciation</span></div>
-    <div class="sc tot"><b>${sc.overall.toFixed(1)}</b><span>OVERALL</span></div>
-   </div>`:''}
-   <div class="out" data-lookup="1">${md(g.body||'')}</div>
-   <div class="row gap wrap mt2">
-    ${g.modelEn?`<button class="btn sm" data-a="spksaymodel">🔊 Nghe bài mẫu chuẩn (${SPK.accent=='en-GB'?'UK':'US'})</button>`:''}
-    <button class="btn sm sec" data-a="spkretry">🔄 Luyện lại bộ này</button>
-    <button class="btn sm sec" data-a="spkback">🎙️ Chọn đề khác</button>
-   </div>
-  </div>`}
+  stageHTML=renderSpkReportHTML(ss)}
  else if(ss.phase=='prep'&&it.part==2){
   stageHTML=`<div class="spk-stage">
    <div class="tag o mb">⏱ PART 2 · CHUẨN BỊ 1 PHÚT</div>
@@ -9001,24 +9029,106 @@ function parseSpkScores(t){
  const fc=rnd(m[1]),lr=rnd(m[2]),gra=rnd(m[3]),pr=rnd(m[4]);
  return {fc,lr,gra,pr,overall:rnd((fc+lr+gra+pr)/4)}}
 
+const SPK_FILLER_RE=/\b(um+|uh+|er+|erm+|like|you know|actually|basically|kind of|sort of)\b/gi;
+function spkHighlightFillers(txt){
+ return esc(txt||'').replace(SPK_FILLER_RE,m=>`<span class="spk-filler" title="Từ đệm / ngập ngừng">${m}</span>`)}
+
+function spkCalcTelemetry(ss){
+ let words=0,secs=0,fillers=0,audioN=0,ansN=0;
+ ss.items.forEach((_,i)=>{
+  const a=(ss.ans[i]||'').trim(),w=wordsN(a);
+  if(w>=3||ss.audioBlobs[i]){ansN++;words+=w;secs+=(ss.speakSecs[i]||0);
+   fillers+=(a.match(SPK_FILLER_RE)||[]).length;
+   if(ss.audioBlobs[i])audioN++}});
+ const wpm=(secs>=4&&words>=8)?Math.round(words/(secs/60)):null;
+ const wpmTag=wpm==null?'Chưa đo (gõ chữ)':wpm<105?'Hơi chậm (nhiều khoảng ngừng)':wpm<=168?'Chuẩn tự nhiên (125–165)':'Hơi nhanh (cần rõ âm cuối)';
+ return {words,secs,fillers,audioN,ansN,wpm,wpmTag}}
+
+function renderSpkReportHTML(ss){
+ const g=ss.gradeRes,sc=g.scores,tel=g.tel||spkCalcTelemetry(ss),jd=g.json;
+ const modeTag=g.mode=='audio'
+  ?`<span class="tag g">🎧 Đã chấm trực tiếp từ giọng nói thật (${g.audioCount} file thu âm)</span>`
+  :`<span class="tag n">📝 Chấm từ bản ghi lời nói (bấm 🎙️ thu âm để AI nghe giọng thật)</span>`;
+ const critList=jd&&jd.criteria?[
+  ['1. Fluency & Coherence (FC)',sc?sc.fc:null,jd.criteria.fc],
+  ['2. Lexical Resource (LR)',sc?sc.lr:null,jd.criteria.lr],
+  ['3. Grammatical Range & Accuracy (GRA)',sc?sc.gra:null,jd.criteria.gra],
+  ['4. Pronunciation & Intonation (PR)',sc?sc.pr:null,jd.criteria.pr]
+ ]:[];
+ const ipaList=(jd&&Array.isArray(jd.pronunciation))?jd.pronunciation:[];
+ const qReviews=(jd&&Array.isArray(jd.questions))?jd.questions:[];
+ return `<div class="card pad" style="text-align:left">
+  <div class="row between wrap gap mb">
+   <div><h2 style="margin:0 0 6px">🏅 Phiếu Chấm IELTS Speaking (4 Tiêu chí)</h2>${modeTag}</div>
+   <button class="btn sm sec" data-a="spkback">‹ Về kho đề Speaking</button>
+  </div>
+  ${sc?`<div class="scores">
+   <div class="sc ${bandCls(sc.fc)}"><b>${sc.fc.toFixed(1)}</b><span>Fluency (FC)</span></div>
+   <div class="sc ${bandCls(sc.lr)}"><b>${sc.lr.toFixed(1)}</b><span>Lexical (LR)</span></div>
+   <div class="sc ${bandCls(sc.gra)}"><b>${sc.gra.toFixed(1)}</b><span>Grammar (GRA)</span></div>
+   <div class="sc ${bandCls(sc.pr)}"><b>${sc.pr.toFixed(1)}</b><span>Pronunciation</span></div>
+   <div class="sc tot"><b>${sc.overall.toFixed(1)}</b><span>OVERALL</span></div>
+  </div>`:''}
+  <div class="spk-tel">
+   <div><b>${tel.wpm?tel.wpm+' WPM':'–'}</b><span>${esc(tel.wpmTag)}</span></div>
+   <div><b>${tel.words} từ</b><span>${tel.ansN}/${ss.items.length} câu đã trả lời</span></div>
+   <div><b style="color:${tel.fillers>6?'var(--pr)':tel.fillers>2?'var(--wr)':'var(--ok)'}">${tel.fillers} lần</b><span>Từ đệm / ngập ngừng</span></div>
+   <div><b style="color:${tel.audioN?'var(--ok)':'var(--mut)'}">${tel.audioN}/${tel.ansN}</b><span>Câu có file giọng nói thật</span></div>
+  </div>
+  ${jd&&jd.summary?`<div class="kv mt"><b>🎯 Chẩn đoán thẳng thắn từ Giám khảo</b>${esc(jd.summary)}</div>`:''}
+  ${critList.length?`<div class="spk-crit-grid">${critList.map(([nm,b,txt])=>`<div class="spk-crit">
+   <div class="row between gap mb"><b class="sm">${esc(nm)}</b>${b!=null?`<span class="tag ${bandCls(b)=='hi'?'g':bandCls(b)=='mid'?'o':'r'}">Band ${b.toFixed(1)}</span>`:''}</div>
+   <div class="sm" style="line-height:1.6">${esc(txt||'')}</div>
+  </div>`).join('')}</div>`:''}
+  ${ipaList.length?`<div class="mt2"><h3 style="margin:0 0 4px">🗣️ Huấn luyện Phát âm &amp; Trọng âm (IPA Coach)</h3><div class="mut sm">Bấm 🔊 để nghe giọng chuẩn ${SPK.accent=='en-GB'?'Anh (UK)':'Mỹ (US)'} và nhại theo đúng trọng âm, âm cuối.</div>
+   <div class="spk-ipa-grid">${ipaList.map(p=>`<div class="spk-ipa">
+    <div class="row between gap"><b data-lookup="1">${esc(p.word||'')}</b><div class="row" style="gap:4px"><button class="iconbtn" style="height:26px;min-width:26px;padding:0 5px" data-a="say" data-w="${esc(p.word||'')}">🔊</button><button class="btn sm sec" style="padding:2px 7px;font-size:11px" data-a="spksavew" data-w="${esc(p.word||'')}" data-m="${esc(p.tip||p.ipa||'')}">${hasW(p.word)?'✓':'＋'}</button></div></div>
+    <div class="sm" style="color:var(--pr);font-weight:700;margin:2px 0">${esc(p.ipa||'')}</div>
+    <div class="mut sm" style="line-height:1.45">${esc(p.tip||'')}</div>
+   </div>`).join('')}</div></div>`:''}
+  ${qReviews.length?`<div class="mt2"><h3 style="margin:0 0 6px">🎧 Chi tiết từng câu (Nghe lại giọng bạn · Sửa lỗi · Bài mẫu)</h3>
+   ${qReviews.map((qr,ri)=>{
+    const origIdx=(qr.qIndex!=null&&ss.items[qr.qIndex])?qr.qIndex:ri;
+    const origItem=ss.items[origIdx]||{part:1,q:qr.question||''};
+    const origAud=ss.audioUrls[origIdx]||'',origTxt=ss.ans[origIdx]||qr.transcript||'';
+    return `<div class="spk-qcard">
+     <div class="row between wrap gap mb"><b>Part ${origItem.part} · Câu ${origIdx+1}: ${esc(origItem.q)}</b>${qr.band?`<span class="tag n">~Band ${esc(qr.band)}</span>`:''}</div>
+     ${origAud?`<div class="row gap mb" style="align-items:center"><span class="sm b">🎙️ Giọng của bạn:</span><audio controls src="${origAud}" style="height:32px;flex:1"></audio></div>`:''}
+     ${origTxt?`<div class="sm mb" style="background:var(--card);padding:9px 12px;border-radius:10px;border:1px solid var(--bd);line-height:1.65" data-lookup="1"><strong>Bạn đã nói:</strong> ${spkHighlightFillers(origTxt)}</div>`:''}
+     ${qr.fixes?`<div class="sm mb" style="line-height:1.6"><strong>✏️ Sửa lỗi &amp; Nâng cấp:</strong> ${esc(qr.fixes)}</div>`:''}
+     ${qr.model?`<div class="sm" style="background:var(--okl);padding:10px 12px;border-radius:10px;border:1px solid rgba(22,163,74,.25);line-height:1.65" data-lookup="1"><div class="row between gap mb"><strong style="color:var(--ok)">✨ Bài mẫu tự nhiên Band ${BAND}</strong><button class="btn sm sec" style="padding:2px 9px;font-size:11.5px" data-a="spksaytxt" data-t="${esc(qr.model)}">🔊 Nghe mẫu</button></div>${esc(qr.model)}</div>`:''}
+    </div>`}).join('')}</div>`:''}
+  ${!jd&&g.body?`<div class="out mt" data-lookup="1">${md(g.body)}</div>`:''}
+  <div class="row gap wrap mt2">
+   ${g.modelEn?`<button class="btn sm" data-a="spksaymodel">🔊 Nghe bài mẫu tiêu biểu (${SPK.accent=='en-GB'?'UK':'US'})</button>`:''}
+   <button class="btn sm sec" data-a="spkretry">🔄 Luyện lại bộ này</button>
+   <button class="btn sm sec" data-a="spkback">🎙️ Chọn đề khác</button>
+  </div>
+ </div>`}
+
+H.spksaytxt=d=>{if(d.t)spkSpeak(d.t)};
+
 H.spkgrade1=async()=>{
  if(!SPK.sess||SPK.sess.grading)return;
  spkStopAudio();
- const ss=SPK.sess,it=ss.items[ss.idx],ans=(ss.ans[ss.idx]||'').trim();
- if(wordsN(ans)<5)return toast('Hãy nói hoặc gõ ít nhất 5 từ để AI chấm câu này nhé.');
+ const ss=SPK.sess,it=ss.items[ss.idx],ans=(ss.ans[ss.idx]||'').trim(),blob=ss.audioBlobs[ss.idx];
+ if(wordsN(ans)<4&&!blob)return toast('Hãy bấm 🎙️ nói hoặc gõ ít nhất 4 từ để AI chấm câu này nhé.');
  ss.grading=true;drawSpkRoom();
  try{
-  const r=await aiT(`Bạn là giám khảo IELTS Speaking nghiêm khắc (thang 1.0–9.0, không chấm nương tay).
+  const prompt=`Bạn là giám khảo IELTS Speaking nghiêm khắc (thang 1.0–9.0, không chấm nương tay).
 Part ${it.part} Question: "${it.q}"
-Câu trả lời của thí sinh (${wordsN(ans)} từ): """${ans}"""
-Đánh giá ngắn gọn, thẳng thắn bằng tiếng Việt:
-1) **Band ước lượng cho câu này** (ghi rõ: **Band X.X** — chỉ rõ điểm yếu lớn nhất về độ trôi chảy / độ sâu ý / từ vựng / ngữ pháp).
-2) **Sửa lỗi & nâng cấp 2–3 câu diễn đạt tự nhiên hơn** chuẩn Speaking Band ${BAND}.
-3) **Câu trả lời mẫu tự nhiên đúng tầm Band ${BAND}** (đặt trong khối \`MODEL:\` trên 1 đoạn tiếng Anh sạch để hệ thống đọc mẫu).`,null,'grade');
+${blob?'ĐÍNH KÈM FILE GHI ÂM GIỌNG NÓI THẬT CỦA THÍ SINH — HÃY NGHE KỸ ÂM THANH để chấm chính xác Phát âm (âm cuối -s/-ed, trọng âm, ngữ điệu, độ ngập ngừng, ngắt nghỉ) và đối chiếu bản chữ (nếu file im lặng/nhiễu hãy nói thẳng!).':''}
+Bản ghi lời nói (${wordsN(ans)} từ): """${ans||'(xem trực tiếp file âm thanh đính kèm)'}"""
+Đánh giá ngắn gọn, sắc bén bằng tiếng Việt:
+1) **Band ước lượng cho câu này** (ghi rõ: **Band X.X** — chỉ thẳng điểm yếu lớn nhất về độ trôi chảy / phát âm / từ vựng / ngữ pháp).
+2) **Nhận xét Phát âm & Sửa 2–3 câu diễn đạt tự nhiên hơn** chuẩn Speaking Band ${BAND}.
+3) **Câu trả lời mẫu tự nhiên đúng tầm Band ${BAND}** (đặt trong khối \`MODEL:\` trên 1 đoạn tiếng Anh sạch).`;
+  const r=await aiAudioGrade(prompt,blob?[{label:`Part ${it.part} Q${ss.idx+1}`,blob}]:[]);
   const bm=r.t.match(/Band\s*([0-9](?:\.[05])?)/i);
   const mm=r.t.match(/MODEL:\s*([\s\S]+?)(?:\n\n|$)/i);
-  ss.qGrades[ss.idx]={band:bm?bm[1]:'',body:r.t,model:mm?mm[1].replace(/[*`"]/g,'').trim():''};
-  toast('✓ Đã chấm nhanh câu '+(ss.idx+1));
+  const badge=r.mode=='audio'?'🎧 Nghe giọng thật · ':'';
+  ss.qGrades[ss.idx]={band:(badge+(bm?bm[1]:'')).trim(),body:r.t,model:mm?mm[1].replace(/[*`"]/g,'').trim():''};
+  toast(r.mode=='audio'?'🎧 Đã nghe giọng thật & chấm câu '+(ss.idx+1):'✓ Đã chấm nhanh câu '+(ss.idx+1));
  }catch(e){toast('⚠️ '+em(e).slice(0,90))}
  ss.grading=false;drawSpkRoom()};
 
@@ -9026,40 +9136,59 @@ H.spkgradeall=async()=>{
  if(!SPK.sess||SPK.sess.grading)return;
  spkStopAudio();spkStopTimers();
  const ss=SPK.sess;
- const pairs=ss.items.map((it,i)=>({part:it.part,q:it.q,a:(ss.ans[i]||'').trim()})).filter(x=>wordsN(x.a)>=3);
+ const pairs=ss.items.map((it,i)=>({qIndex:i,part:it.part,q:it.q,a:(ss.ans[i]||'').trim(),blob:ss.audioBlobs[i]})).filter(x=>wordsN(x.a)>=3||x.blob);
  if(!pairs.length)return toast('Bạn chưa trả lời câu nào! Hãy bấm 🎙️ nói hoặc gõ câu trả lời trước khi nộp.');
- const totW=pairs.reduce((a,x)=>a+wordsN(x.a),0);
- const fillers=(pairs.map(x=>x.a).join(' ').toLowerCase().match(/\b(um|uh|er|like|you know|actually)\b/g)||[]).length;
+ const tel=spkCalcTelemetry(ss);
  ss.grading=true;drawSpkRoom();
  try{
-  const transcript=pairs.map((x,i)=>`[Part ${x.part} · Q${i+1}] ${x.q}\nCandidate: "${x.a}" (${wordsN(x.a)} từ)`).join('\n\n');
-  const r=await aiT(`Bạn là Giám khảo IELTS Speaking cấp cao (chấm nghiêm khắc, khách quan thang 1.0–9.0 theo 4 tiêu chí chính thức: Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation).
-Dữ liệu bài nói của thí sinh (${pairs.length}/${ss.items.length} câu, tổng ${totW} từ, từ đệm/ngập ngừng phát hiện: ${fillers}):
+  const audioItems=pairs.filter(x=>x.blob).map(x=>({label:`Part ${x.part} · Q${x.qIndex+1}`,blob:x.blob}));
+  const transcript=pairs.map(x=>`[qIndex=${x.qIndex} | Part ${x.part} · Q${x.qIndex+1}] ${x.q}\nTranscript (${wordsN(x.a)} words): "${x.a||'(listen directly to attached audio)'}"`).join('\n\n');
+  const prompt=`Bạn là Giám khảo IELTS Speaking cấp cao (chấm cực kỳ nghiêm khắc, khách quan thang 1.0–9.0 theo 4 tiêu chí chính thức: Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation).
+${audioItems.length?`ĐÃ ĐÍNH KÈM ${audioItems.length} FILE GHI ÂM GIỌNG NÓI THẬT CỦA THÍ SINH! BẮT BUỘC NGHE KỸ TỪNG FILE ÂM THANH để đánh giá CHÍNH XÁC: phát âm âm cuối (-s/-ed/-t/-d), nguyên âm dài/ngắn, trọng âm từ, ngữ điệu tự nhiên hay đều đều, nối âm, độ ngập ngừng/ngắt nghỉ và tốc độ nói thật. Nếu file âm thanh im lặng hoặc không rõ lời, hãy ghi thẳng điều đó và chấm đúng thực tế!`:'Chưa có file ghi âm — chấm dựa trên bản ghi lời nói (nêu rõ Pronunciation là ước lượng).'}
+Thông số đo được: ${pairs.length}/${ss.items.length} câu, tổng ${tel.words} từ${tel.wpm?`, tốc độ ${tel.wpm} WPM`:''}, từ đệm/ngập ngừng: ${tel.fillers}.
+Dữ liệu từng câu:
 ${transcript}
 
-QUY TẮC BẮT BUỘC:
-- Trả lời quá ngắn (<20 từ/câu Part 1, <110 từ Part 2, <35 từ/câu Part 3) BẮT BUỘC bị trừ nặng điểm FC.
-- Dòng ĐẦU TIÊN PHẢI đúng định dạng (thay [x.x] bằng bội 0.5 từ 1.0–9.0):
-SCORES: FC=[x.x]; LR=[x.x]; GRA=[x.x]; PR=[x.x]; OVERALL=[x.x]
+QUY TẮC CHẤM GẮT:
+- Trả lời quá cụt (<18 từ/câu Part 1, <100 từ Part 2, <30 từ/câu Part 3) BẮT BUỘC hạ mạnh điểm FC (trần 5.0–5.5).
+- Điểm từng tiêu chí là bội 0.5 từ 1.0 đến 9.0; overall = trung bình 4 tiêu chí làm tròn về 0.5 gần nhất.
 
-Sau dòng SCORES trình bày markdown bằng tiếng Việt:
-## 1. Bảng Điểm 4 Tiêu Chí Speaking
-| Tiêu chí | Band | Nhận xét thẳng thắn & Bằng chứng từ bài nói |
-## 2. Sửa lỗi & Nâng cấp cách diễn đạt (từ chính câu thí sinh nói)
-- Lập bảng 4–6 câu: \`| Câu thí sinh nói | Cách nói tự nhiên Band ${BAND} | Lý do ăn điểm |\`.
-## 3. Huấn luyện Phát âm & Ngữ điệu (Pronunciation Coach)
-- Liệt kê 5 từ/cụm khó phát âm từ bài nói kèm phiên âm IPA, trọng âm và mẹo nối âm.
-## 4. Bài trả lời mẫu chuẩn Band ${BAND} (cho câu trọng tâm nhất)
-Đặt 1 đoạn tiếng Anh tự nhiên sau tiền tố \`MODEL_SPEECH:\` để học viên nghe đọc mẫu.`,null,'grade');
-  const sc=parseSpkScores(r.t);
-  const body=r.t.replace(/^SCORES:[^\n]*\n*/i,'').trim();
-  const mm=body.match(/MODEL_SPEECH:\s*([\s\S]+?)(?:\n##|$)/i);
-  const modelEn=mm?mm[1].replace(/[*`"]/g,'').trim():'';
-  ss.gradeRes={scores:sc,body,modelEn};
-  SPK_HIST.unshift({id:uid(),ts:Date.now(),title:ss.title,topicId:(ss.items[0]&&ss.items[0].topicId)||'',qCount:pairs.length,words:totW,scores:sc,overall:sc?sc.overall:null,body});
+Trả về CHỈ 1 JSON object hợp lệ (không thêm chữ thừa ngoài JSON):
+{
+ "scores":{"fc":6.0,"lr":6.0,"gra":6.0,"pr":6.0,"overall":6.0},
+ "summary":"2–3 câu nhận xét thẳng thắn nhất bằng tiếng Việt: điểm mạnh & 2 lỗi chí mạng đang kéo tụt band",
+ "criteria":{
+  "fc":"Nhận xét chi tiết Fluency & Coherence (tốc độ, độ trôi chảy, ngập ngừng, phát triển ý) bằng tiếng Việt",
+  "lr":"Nhận xét chi tiết Lexical Resource (collocation, idiom, lặp từ, diễn đạt tự nhiên) bằng tiếng Việt",
+  "gra":"Nhận xét chi tiết Grammatical Range & Accuracy (thì, câu phức, lỗi sai ngữ pháp cụ thể) bằng tiếng Việt",
+  "pr":"Nhận xét chi tiết Pronunciation (âm cuối -s/-ed, trọng âm, ngữ điệu, độ rõ lời từ giọng nói thật) bằng tiếng Việt"
+ },
+ "pronunciation":[
+  {"word":"từ tiếng Anh khó/sai từ bài nói","ipa":"/phiên âm IPA chuẩn/","tip":"Mẹo sửa phát âm, trọng âm, bật âm cuối bằng tiếng Việt"}
+ ],
+ "questions":[
+  {"qIndex":0,"band":"6.0","transcript":"bản ghi chính xác lời thí sinh nói (nếu nghe từ audio)","fixes":"Chỉ ra lỗi sai cụ thể & cách nói tự nhiên hơn (tiếng Việt + ví dụ tiếng Anh)","model":"1 đoạn trả lời mẫu hoàn chỉnh cực tự nhiên bằng tiếng Anh đúng chuẩn Band ${BAND} cho câu hỏi này"}
+ ]
+}
+(Liệt kê 5–6 từ trong "pronunciation" và trả đủ mục trong "questions" cho mọi câu thí sinh đã trả lời).`;
+  const r=await aiAudioGrade(prompt,audioItems);
+  let jd=null,sc=null,body=r.t,modelEn='';
+  try{
+   jd=parseJ(r.t);
+   if(jd&&jd.scores){
+    const rnd=x=>Math.max(1,Math.min(9,Math.round((parseFloat(x)||5)*2)/2));
+    const fc=rnd(jd.scores.fc),lr=rnd(jd.scores.lr),gra=rnd(jd.scores.gra),pr=rnd(jd.scores.pr);
+    sc={fc,lr,gra,pr,overall:rnd((fc+lr+gra+pr)/4)};
+    if(Array.isArray(jd.questions)&&jd.questions[0]&&jd.questions[0].model)modelEn=jd.questions[0].model;
+    body=`**${jd.summary||''}**\n\n- **FC (${sc.fc.toFixed(1)}):** ${jd.criteria&&jd.criteria.fc||''}\n- **LR (${sc.lr.toFixed(1)}):** ${jd.criteria&&jd.criteria.lr||''}\n- **GRA (${sc.gra.toFixed(1)}):** ${jd.criteria&&jd.criteria.gra||''}\n- **PR (${sc.pr.toFixed(1)}):** ${jd.criteria&&jd.criteria.pr||''}`}
+  }catch(pe){
+   sc=parseSpkScores(r.t);
+   body=r.t.replace(/^SCORES:[^\n]*\n*/i,'').trim()}
+  ss.gradeRes={scores:sc,body,json:jd,modelEn,mode:r.mode,audioCount:r.audioCount,tel};
+  SPK_HIST.unshift({id:uid(),ts:Date.now(),title:ss.title,topicId:(ss.items[0]&&ss.items[0].topicId)||'',qCount:pairs.length,words:tel.words,scores:sc,overall:sc?sc.overall:null,body});
   saveSpkH();
-  act('words',totW);
-  toast(sc?'🏅 Đã chấm Speaking: Band '+sc.overall.toFixed(1):'✓ Đã chấm Speaking!');
+  act('words',tel.words);
+  toast(sc?(r.mode=='audio'?'🎧 Đã nghe giọng thật & chấm Band ':'🏅 Đã chấm Speaking: Band ')+sc.overall.toFixed(1):'✓ Đã chấm Speaking!');
  }catch(e){toast('⚠️ '+em(e).slice(0,95))}
  ss.grading=false;drawSpkRoom()};
 
