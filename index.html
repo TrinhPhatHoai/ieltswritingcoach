@@ -157,10 +157,17 @@ code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:.92em}
 .wr-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:10px 16px;margin-bottom:14px;box-shadow:var(--sh)}
 .wr-badge{width:38px;height:38px;border-radius:50%;background:var(--pr);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none;box-shadow:0 2px 8px rgba(214,52,43,.3)}
 .wr-meta{min-width:0;max-width:340px}.wr-meta .sub{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}.wr-meta .tt{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.studio{display:grid;grid-template-columns:minmax(320px,43%) minmax(0,57%);gap:16px;align-items:start}
-.st-left{position:sticky;top:72px;display:flex;flex-direction:column;max-height:calc(100vh - 96px);overflow:hidden}
-.st-left-body{padding:16px;overflow-y:auto;flex:1}
-.st-right{display:flex;flex-direction:column;overflow:hidden}
+.studio{display:grid;grid-template-columns:minmax(310px,42%) minmax(0,58%);gap:16px;align-items:start}
+.st-left{position:sticky;top:68px;display:flex;flex-direction:column;max-height:calc(100vh - 88px);overflow:hidden}
+.st-left-body{padding:14px 16px;overflow-y:auto;flex:1}
+.st-right{display:flex;flex-direction:column;overflow:hidden;min-height:calc(100vh - 160px)}
+.st-rtabs{display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--bd);background:var(--bg);overflow-x:auto;scrollbar-width:none}
+.st-rtabs::-webkit-scrollbar{display:none}
+.st-rtabs button{border:0;background:transparent;padding:7px 11px;border-radius:10px;font-weight:700;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:.14s;flex:none}
+.st-rtabs button:hover{color:var(--tx);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.st-rtabs button.on{background:var(--card);color:var(--pr);box-shadow:var(--sh)}
+.st-rtabs .rdot{width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+.st-rbody{padding:16px 18px;flex:1;overflow-y:auto}
 .st-rhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--bd);background:var(--card)}
 .tpl-pick{display:flex;align-items:center;gap:8px;min-width:170px;flex:1 1 190px;overflow:hidden}
 .tpl-pick .ic{width:30px;height:30px;border-radius:9px;background:var(--pr);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
@@ -358,11 +365,27 @@ html[data-theme=dark] .cw-b1{background:#1e3a5f;color:#93c5fd}html[data-theme=da
 .rub-box h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
 .rub-item{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:4px 0;border-top:1px dashed var(--bd)}
 .rub-item:first-of-type{border-top:0}
-.chat-log{max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px}
-.cmsg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.6}
-.cmsg.u{align-self:flex-end;background:var(--pr);color:#fff;border-bottom-right-radius:4px}
-.cmsg.a{align-self:flex-start;background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:4px}
-@media(max-width:768px){.cefr-dims{grid-template-columns:repeat(2,1fr)}.rub-grid{grid-template-columns:1fr}}
+.chat-log{min-height:280px;max-height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px}
+.cmsg{padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.65}
+.cmsg.u{align-self:flex-end;max-width:85%;background:var(--pr);color:#fff;border-bottom-right-radius:4px}
+.cmsg.a{align-self:stretch;width:100%;background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:4px}
+/* ===== Study Roadmap (Lộ trình học cá nhân hóa) ===== */
+.rm-hero{background:linear-gradient(135deg,var(--prl),var(--card));border:1px solid rgba(214,52,43,.22);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.rm-phase{margin-bottom:16px;overflow:hidden}
+.rm-ph-h{padding:14px 18px;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rm-step{display:flex;align-items:flex-start;gap:12px;padding:13px 18px;border-bottom:1px solid var(--bd);transition:.12s}
+.rm-step:last-child{border-bottom:0}
+.rm-step:hover{background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.rm-step.done{background:color-mix(in srgb,var(--okl) 45%,var(--card))}
+.rm-chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--bd);background:var(--card);cursor:pointer;display:grid;place-items:center;flex:none;margin-top:2px;font-weight:800;font-size:13px;color:#fff;transition:.14s}
+.rm-step.done .rm-chk{background:var(--ok);border-color:var(--ok)}
+.rm-step .rbody{flex:1;min-width:0}
+.rm-step .rtit{font-weight:700;font-size:15px}
+.rm-step.done .rtit{text-decoration:line-through;opacity:.75}
+.crit-bars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.cbar{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.cbar .cv{font-size:22px;font-weight:800;line-height:1.15;margin:4px 0}
+@media(max-width:768px){.cefr-dims{grid-template-columns:repeat(2,1fr)}.rub-grid{grid-template-columns:1fr}.crit-bars{grid-template-columns:repeat(2,1fr)}.rm-step{padding:12px}}
 
 /* ===== image paste / drop zone ===== */
 .imgdrop{border:2px dashed var(--bd);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 60%,transparent);transition:.15s;margin-top:10px}
@@ -427,6 +450,13 @@ body.gated .page{max-width:100%;padding:24px;display:grid;place-items:center;min
 .tscroll{overflow-x:auto}
 .sc-mini{display:inline-flex;gap:4px;flex-wrap:wrap;font-size:11.5px}
 .sc-mini span{background:var(--bg);border-radius:6px;padding:1px 6px;font-weight:700}
+.on-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(22,163,74,.22);animation:onpulse 2s infinite}
+@keyframes onpulse{0%,100%{box-shadow:0 0 0 2px rgba(22,163,74,.28)}50%{box-shadow:0 0 0 6px rgba(22,163,74,.05)}}
+.on-list{display:flex;flex-wrap:wrap;gap:10px}
+.on-chip{display:flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid rgba(22,163,74,.32);background:var(--okl);border-radius:13px;cursor:pointer;transition:.14s;min-width:210px}
+.on-chip:hover{transform:translateY(-1px);box-shadow:var(--sh);border-color:var(--ok)}
+.on-chip .oav{width:34px;height:34px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-size:18px;flex:none;position:relative}
+.on-chip .oav .on-dot{position:absolute;right:-2px;bottom:-2px;border:2px solid var(--card)}
 
 /* ===== inline lookup popover (tra từ & lưu từ khi bôi đen bài mẫu/bài làm) ===== */
 .wpop{position:fixed;z-index:160;background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:var(--sh2);padding:6px;max-width:340px;min-width:210px;animation:tin .15s}
@@ -596,7 +626,9 @@ const BAND_SPEC={
  '6.5':'TR/TA: trả lời đủ mọi phần của đề, lập trường/overview nhất quán, ý chính có giải thích và ví dụ nhưng một số chỗ cần cụ thể hơn. CC: bố cục mạch lạc, liên kết câu tốt, dùng đại từ thay thế hợp lý. LR: có vốn từ chủ đề tốt và một số collocation tự nhiên, rất ít lỗi dùng từ. GRA: đa dạng hơn về câu phức (mệnh đề quan hệ, câu điều kiện, nhượng bộ), đa số câu đúng ngữ pháp.',
  '7.0':'TR/TA: trả lời ĐẦY ĐỦ tất cả các phần của đề; lập trường (T2) hoặc overview (T1) rõ ràng xuyên suốt; ý chính được mở rộng, giải thích sâu và có ví dụ/số liệu so sánh cụ thể (không nói chung chung). CC: mỗi đoạn có 1 ý trung tâm rõ, mạch lập luận tiến triển tự nhiên, dùng từ nối & tham chiếu linh hoạt không rập khuôn. LR: từ vựng ít phổ biến hơn + collocation chuẩn xác, đúng văn phong học thuật, ít lỗi. GRA: nhiều cấu trúc câu phức đa dạng (mệnh đề quan hệ, bị động, phân từ, nhượng bộ, điều kiện), phần lớn câu hoàn toàn không lỗi.',
  '7.5':'TR/TA: giải quyết toàn diện và sắc bén mọi yêu cầu của đề; lập luận thuyết phục/chọn lọc và so sánh số liệu tinh tế, không có chi tiết thừa hay khái quát hóa quá mức. CC: liên kết mượt mà tự nhiên giữa câu và đoạn, gần như không dùng từ nối máy móc. LR: vốn từ rộng, chính xác, dùng collocation học thuật tự nhiên, kiểm soát tốt sắc thái nghĩa. GRA: dùng linh hoạt cấu trúc phức tạp (đảo ngữ, mệnh đề phân từ, danh từ hóa...), đa số câu chính xác tuyệt đối.',
- '8.0':'TR/TA: giải quyết đầy đủ, sâu sắc và tinh tế mọi khía cạnh của đề với lập luận chặt chẽ, ví dụ/dẫn chứng sắc nét (T2) hoặc tổng quan xuất sắc + chọn lọc & so sánh số liệu chính xác (T1). CC: mạch văn trôi chảy tự nhiên như người viết thành thạo, chia đoạn và tham chiếu hoàn hảo. LR: từ vựng phong phú, chính xác, tự nhiên, sắc thái học thuật cao, gần như không có lỗi. GRA: kiểm soát toàn diện đa dạng cấu trúc câu nâng cao, tuyệt đại đa số câu hoàn toàn không lỗi.'
+ '8.0':'TR/TA: giải quyết đầy đủ, sâu sắc và tinh tế mọi khía cạnh của đề với lập luận chặt chẽ, ví dụ/dẫn chứng sắc nét (T2) hoặc tổng quan xuất sắc + chọn lọc & so sánh số liệu chính xác (T1). CC: mạch văn trôi chảy tự nhiên như người viết thành thạo, chia đoạn và tham chiếu hoàn hảo. LR: từ vựng phong phú, chính xác, tự nhiên, sắc thái học thuật cao, gần như không có lỗi. GRA: kiểm soát toàn diện đa dạng cấu trúc câu nâng cao, tuyệt đại đa số câu hoàn toàn không lỗi.',
+ '8.5':'TR/TA: lập luận xuất sắc, sắc bén và thấu đáo mọi góc độ của đề, ví dụ thuyết phục tuyệt đối. CC: liên kết mạch lạc vô hình như bài báo học thuật xuất bản. LR: sử dụng từ vựng tinh tế, collocation chính xác tuyệt đối, sắc thái học thuật tự nhiên gần như hoàn hảo. GRA: vận dụng đa dạng cấu trúc phức tạp hoàn toàn tự nhiên và hầu như không có bất kỳ lỗi nào.',
+ '9.0':'TR/TA: đáp ứng trọn vẹn, sâu sắc và đầy sức thuyết phục mọi khía cạnh của đề bài. CC: mạch lạc hoàn hảo như người bản xứ có học thuật cao. LR: kiểm soát hoàn toàn vốn từ rộng, tinh tế và chuẩn xác tuyệt đối. GRA: đa dạng cấu trúc nâng cao linh hoạt, tự nhiên và chính xác hoàn toàn.'
 };
 const T_BASE=[{n:'Opinion (Agree/Disagree)',k:'To what extent do you agree/disagree? What is your opinion?',s:'Chọn 1 trong 3: đồng ý / không đồng ý / đồng ý một phần (nói rõ phần nào). Mở bài nêu lập trường + 2 lý do.',
 t:[['Mở bài','It is often argued that [CLAIM]. I [completely agree / disagree / partly agree] with this view because [REASON 1] and [REASON 2].'],['Thân bài 1','The first reason is that [REASON 1]. This is important because [EXPLANATION]. For example, [EXAMPLE]. Therefore, [LINK TO QUESTION].'],['Thân bài 2','Another reason is that [REASON 2]. If [CONDITION], [GROUP] are more likely to [RESULT]. This can be seen in [EXAMPLE]. For this reason, I believe [CLAIM] is reasonable.'],['Kết bài','In conclusion, I [position] that [CLAIM], mainly because [REASON 1] and [REASON 2].'],['Đồng ý một phần (mở bài)','I agree with this view to some extent. While [PART YOU AGREE WITH] is true in certain situations, I believe [LIMITATION].']]},
@@ -829,6 +861,7 @@ function chain(role){
  return pref.filter((x,i)=>pref.indexOf(x)==i&&has(x))}
 
 const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
+const PRE_BLIND=()=>SYS+`CHẾ ĐỘ CHẤM MÙ KHÁCH QUAN (BLIND EXAMINER MODE): Bạn KHÔNG biết mục tiêu band của thí sinh. Hãy đánh giá 100% khách quan dựa trên đúng văn bản bài làm theo chuẩn thang điểm IELTS 0.0–9.0 chính thức (bài yếu chấm đúng 4.0–5.5, bài khá chấm 6.0–7.0, bài xuất sắc chấm đúng 7.5–9.0).\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi chấm. ':'');
 const NOAI_MSG=()=>(typeof isAdmin=='function'&&isAdmin())?'Chưa cấu hình AI dùng chung. Vào mục ⚙️ Cài đặt & AI để nhập API key Gemini hoặc Groq cho hệ thống.':'Hệ thống AI đang tạm bảo trì hoặc chưa được kích hoạt. Vui lòng thử lại sau hoặc báo cho quản trị viên.';
 
 async function aiJ(p,useSearch,temp,role,cacheKey){
@@ -903,9 +936,9 @@ H.vdadd=()=>{const w=$('#vdw').value.trim(),m=$('#vdm').value.trim();if(!w||!m)r
 H.vdseed=()=>{let n=0;Object.values(VB).forEach(arr=>{const s=arr[0].split('|');if(!hasW(s[0])){V.unshift({word:s[0],pos:s[1],ipa:'',vi:s[2],example:s[3],example_vi:'',synonyms:[],collocations:[],box:0,due:0});n++}});saveV();toast('✓ Đã thêm '+n+' từ IELTS cốt lõi');drawVDrawer();drawNav(location.hash.replace(/^#\/?/,'').split('/')[0]||'home')};
 H.vdins=d=>{if(typeof insertAtWrite=='function'){insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')}else copyText(d.w,()=>toast('✓ Đã copy "'+d.w+'"'))};
 function updTop(){updVTab();const s=streak();const e=$('#topstreak');if(e)e.textContent='🔥 '+s+' ngày';const f=$('#sfoot');if(f){const w=(ACTV[dayKey()]||{}).words||0,p=Math.min(100,Math.round(w/GOAL*100));f.innerHTML=`<div class="row between sm"><b>🎯 Hôm nay</b><span class="mut">${w}/${GOAL} từ</span></div><div class="bar" style="margin:7px 0"><i style="width:${p}%"></i></div><div class="row between sm"><span class="mut">Band ${BAND} · 🔥 ${s}</span><a href="#/settings" style="color:var(--mut);text-decoration:none;font-weight:600" title="Cài đặt & Sao lưu">⚙️ Cài đặt</a></div>`}}
-const NAV=[['Học tập',[['home','🏠','Trang chủ'],['write','✍️','Phòng viết'],['practice','📚','Luyện đề'],['vocab','🔤','Từ vựng & Game']]],['Tiện ích',[['templates','🧩','Kho Template'],['history','📈','Lịch sử & Tiến bộ']]]];
-const TITLES={home:'Trang chủ',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Kho Template',vocab:'Từ vựng & Game',history:'Lịch sử & Tiến bộ',account:'Tài khoản cá nhân',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt'};
-function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin();const groups=adm?[...NAV,['Quản trị',[['admin','👑','Quản lý (Admin)'],['settings','⚙️','Cài đặt & AI']]]]:NAV;$('#snav').innerHTML=groups.map(([t,items])=>`<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}</a>`).join('')).join('');
+const NAV=[['Học tập',[['home','🏠','Trang chủ'],['roadmap','🗺️','Lộ trình học'],['write','✍️','Phòng viết'],['practice','📚','Luyện đề'],['vocab','🔤','Từ vựng & Game']]],['Tiện ích',[['templates','🧩','Kho Template'],['history','📈','Lịch sử & Tiến bộ']]]];
+const TITLES={home:'Trang chủ',roadmap:'Lộ trình học',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Kho Template',vocab:'Từ vựng & Game',history:'Lịch sử & Tiến bộ',account:'Tài khoản cá nhân',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt'};
+function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin(),onN=typeof onlineCount=='function'?onlineCount():0;const groups=adm?[...NAV,['Quản trị',[['admin','👑','Quản lý (Admin)'],['settings','⚙️','Cài đặt & AI']]]]:NAV;$('#snav').innerHTML=groups.map(([t,items])=>`<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}${k=='admin'&&onN?`<span class="bdg" style="background:var(--ok)" title="${onN} người đang online">${onN}</span>`:''}</a>`).join('')).join('');
  const bn=$('#bnav');if(bn){const bi=[['home','🏠','Trang chủ'],['write','✍️','Viết'],['practice','📚','Luyện đề'],['vocab','🔤','Từ & Game']];bn.innerHTML=bi.map(([k,i,n])=>`<a href="#/${k}" class="${k==cur||(k=='practice'&&cur=='topic')?'on':''}"><span class="bic">${i}</span><span>${n}</span>${k=='vocab'&&d?`<span class="bbdg">${d}</span>`:''}</a>`).join('')+`<button type="button" onclick="document.body.classList.toggle('nav')"><span class="bic">☰</span><span>Thêm</span></button>`}}
 function nav(p,a){const h='#/'+p+(a!=null?'/'+encodeURIComponent(a):'');if(location.hash==h)route();else location.hash=h}
 let CLEAN=null;
@@ -924,6 +957,7 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=RO
   ROUTES.account&&ROUTES.account();return}
  document.body.classList.remove('gated');
  $('#ptitle').textContent=TITLES[k];document.title=TITLES[k]+' · IELTS Writing Coach';drawNav(k);updTop();window.scrollTo(0,0);
+ if(typeof trackPresence=='function')trackPresence(k);
  try{ROUTES[k](arg)}catch(e){console.error(e);$('#m').innerHTML='<div class="card pad err">Lỗi hiển thị: '+esc(e.message)+'</div>'}}
 window.addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=H[b.dataset.a];if(f){if(b.tagName=='A')e.preventDefault();f(b.dataset,b,e)}});
@@ -936,8 +970,8 @@ async function aiT(p,el,role,cacheKey){
  if(cacheKey){const hit=AIC.get(cacheKey);if(hit!=null)return{t:hit,id:'cache',errs:[]}}
  const ch=chain(role),adm=typeof isAdmin=='function'&&isAdmin();
  if(!ch.length)throw new Error(hasImg()?(adm?'Chưa có AI hỗ trợ đọc ảnh. Kiểm tra lại cấu hình trong Cài đặt & AI hoặc dán đề dạng chữ.':'Hệ thống chưa hỗ trợ đọc ảnh đề lúc này. Bạn hãy dán đề dạng chữ hoặc báo quản trị viên nhé.'):NOAI_MSG());
- const full=PRE()+p,errs=[];
- for(const id of ch){if(el)el.innerHTML=skel('AI');try{const t=await run1(id,full,0,el);if(cacheKey)AIC.set(cacheKey,t);return{t,id,errs}}catch(e){errs.push((adm&&PV[id]?PV[id].n:'AI')+': '+em(e))}}
+ const full=(role=='grade'&&typeof PRE_BLIND=='function'?PRE_BLIND():PRE())+p,errs=[],temp=role=='grade'?0.1:null;
+ for(const id of ch){if(el)el.innerHTML=skel('AI');try{const t=await run1(id,full,0,el,false,temp);if(cacheKey)AIC.set(cacheKey,t);return{t,id,errs}}catch(e){errs.push((adm&&PV[id]?PV[id].n:'AI')+': '+em(e))}}
  throw new Error(adm?errs.join('\n'):'Hệ thống AI đang tạm bận hoặc gặp sự cố kết nối. Vui lòng thử lại sau ít phút.')}
 const aiErr=e=>`<div class="err">${esc(e.message)}</div>`+((typeof isAdmin=='function'&&isAdmin())?'<p><a href="#/settings">⚙️ Mở Cài đặt &amp; AI (Admin)</a></p>':'');
 async function aiOut(p,el,btn,cb,role,cacheKey){btn&&(btn.disabled=true);try{const r=await aiT(p,el,role,cacheKey);el.innerHTML=md(r.t);cb&&cb(r.t)}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)}
@@ -1806,7 +1840,7 @@ function pgHome(){
    <h1>${hi}${uname?', '+esc(uname):''}! 👋</h1>
    <div class="mut">Mục tiêu <b>Band ${BAND}</b> · Hôm nay bạn đã viết <b>${w}/${GOAL} từ</b> (${pct}%)${d?` · Có <b class="err">${d}</b> từ đến hạn ôn`:''}</div>
   </div>
-  <a class="btn home-cta" href="#/write">✍️ Viết bài ngay</a>
+  <div class="row gap home-cta"><a class="btn sec" href="#/roadmap">🗺️ Lộ trình học</a><a class="btn" href="#/write">✍️ Viết bài ngay</a></div>
  </div>
  <div class="qgrid">
   <a class="qcard" href="#/write"><span class="qic">✍️</span><div><b>Phòng viết IELTS</b><span>Viết từng đoạn có khung gợi ý &amp; AI chấm 4 tiêu chí</span></div></a>
@@ -2000,7 +2034,7 @@ function setPrompt(p,o={}){archiveDraft();const m=o.m||'2',t=o.t||'';
  const tplIdx=detectTplIdx(p,m,t);
  S={id:uid(),p,e:o.e||'',m,t,secs:0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx,parts:null,visId:o.visId||null,customVis:o.customVis||null,aiData:o.aiData||'',src:o.src||'',imgQuery:o.imgQuery||'',imgUrls:o.imgUrls||[]};
  if(o.e)syncEssayToParts();
- clearImgs();W_EDIT=!p.trim();W_TR=false;W_LT='prompt';W_ACT=0;if(typeof CAT!='undefined'){CAT.gradeHTML='';CAT.reviser=null;CAT.chat=[];CAT.aiHTML='';CAT.aiTitle=''}saveS();tmReset();nav('write')}
+ clearImgs();W_EDIT=!p.trim();W_TR=false;W_LT='prompt';W_ACT=0;if(typeof CAT!='undefined'){CAT.tab='write';CAT.lastScore=null;CAT.gradeBody='';CAT.gradeHTML='';CAT.reviser=null;CAT.chat=[];CAT.aiHTML='';CAT.aiTitle=''}saveS();tmReset();nav('write')}
 function archiveDraft(){if(wordsN(S.e)>=30&&!HIST.find(h=>h.id==S.id))saveEntry()}
 function saveEntry(extra){const w=wordsN(S.e);let h=HIST.find(x=>x.id==S.id);const prev=h?h.words:0;if(!h){h={id:S.id};HIST.unshift(h);act('essays',1)}
  Object.assign(h,{ts:Date.now(),task:S.m,type:S.t,prompt:S.p||(hasImg()?'(đề dạng ảnh)':''),essay:S.e,words:w,secs:S.secs||0},extra||{});saveH();if(w>prev)act('words',w-prev);return h}
@@ -2041,7 +2075,7 @@ function analyze(e,m,t){const text=e||'',w=text.match(/[A-Za-z][A-Za-z'’-]*/g)
 /* ---- prompt AI chuẩn tiêu chí IELTS Band Descriptors ---- */
 const T1s=()=>S.m=='1'?'IELTS Writing Task 1 ('+(S.t?'dạng: '+S.t:'tự nhận diện chính xác dạng: Line graph / Bar chart / Pie chart / Table / Mixed charts / Map / Process hoặc Thư General Training')+'; yêu cầu TỐI THIỂU 150 từ, bài mẫu chuẩn 170–210 từ; Academic TUYỆT ĐỐI không nêu ý kiến cá nhân và BẮT BUỘC có Overview nêu xu hướng/đặc điểm nổi bật nhất; Thư GT phải giải quyết đủ 3 gạch đầu dòng và đúng sắc thái formal/semi-formal/informal)':'IELTS Writing Task 2 (yêu cầu TỐI THIỂU 250 từ, bài mẫu chuẩn 270–310 từ; bắt buộc trả lời đầy đủ mọi phần của đề, lập trường nhất quán xuyên suốt, 4 đoạn rõ ràng theo P-E-E-L)';
 const crit=()=>S.m=='1'?'Task Achievement (TA)':'Task Response (TR)';
-const upBand=()=>Math.max(7.0,+BAND).toFixed(1);
+const upBand=()=>{const cur=(typeof CAT!='undefined'&&CAT.lastScore&&CAT.lastScore.overall)||0;return Math.min(9.0,Math.max(7.0,+BAND,cur?cur+0.5:0)).toFixed(1)};
 const promptRef=()=>(S.p.trim()?`"${S.p.trim()}"`:'(xem kỹ toàn bộ đề bài / biểu đồ / số liệu trong hình ảnh đính kèm)')+(S.aiData?`\n[Dữ liệu chính xác của biểu đồ/bản đồ/quy trình đính kèm: ${S.aiData}]`:'');
 
 const ASK={
@@ -2051,13 +2085,13 @@ const ASK={
  para:['🔁','Luyện paraphrase mở bài','4 phiên bản Band 6.0 → 8.0 + giải thích kỹ thuật + bài tập',()=>`${T1s()}.\nĐề: ${promptRef()}\nViết **4 câu mở bài (Introduction)** tăng dần: **Band 6.0**, **Band 6.5**, **Band 7.0**, và **Band 8.0** (${S.m=='1'?'paraphrase đề chuẩn đơn vị & thời gian':'gồm Paraphrase đề + Thesis nêu lập trường rõ ràng'}).\nMỗi phiên bản chỉ rõ kỹ thuật đã dùng (danh từ hóa, đảo bị động/chủ động, đổi từ loại, collocation chính xác) và vì sao hơn band dưới 0.5–1.0 điểm. Cuối cùng cho 1 câu luyện tập nhỏ.`],
  rewrite:['⬆️','Nâng cấp bài viết','Viết lại đủ chữ + bản dịch tiếng Việt + đối chiếu nâng cấp',()=>{const tb=upBand();return `${T1s()}.\nĐề: ${promptRef()}\nBài gốc của học sinh (${wordsN(S.e)} từ):\n"""${S.e}"""\nHãy viết lại thành **BÀI HOÀN CHỈNH ĐẠT CHUẨN BAND ${tb}** giữ tối đa ý chính của học sinh:\n## 1. Bài viết lại chuẩn Band ${tb}\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'175–210 từ (tuyệt đối ≥ 150 từ)':'275–310 từ (tuyệt đối ≥ 250 từ)'}. Nếu bài gốc thiếu Overview/Conclusion, thiếu ví dụ hoặc thiếu chữ, hãy bổ sung hợp lý để đạt trọn vẹn Band ${tb}.\n- **Chuẩn Band ${tb}**: ${BAND_SPEC[tb]||BAND_SPEC['7.0']}\n- Ghi **[Số từ: ~XXX từ]** ở cuối bài.\n## 2. Bản dịch tiếng Việt (phần bài viết lại)\n- Dịch tự nhiên theo từng đoạn để học sinh so sánh sắc thái diễn đạt.\n## 3. Bảng đối chiếu 6–8 nâng cấp đắt giá & gợi ý mở rộng ý\n- Lập bảng: \`| Câu gốc | Câu nâng cấp Band ${tb} | Tiêu chí & Lý do ăn điểm |\`.\n- Thêm 2 gợi ý ngắn để mở rộng thêm lập luận / dẫn chứng cho bài hay hơn nữa.`;}],
  next:['🧩','Gợi ý câu tiếp theo thông minh','3 hướng viết tiếp (giải thích / ví dụ / phản biện) chuẩn band',()=>`${T1s()}.\nĐề: ${promptRef()}\nBài đang viết dở (${wordsN(S.e)} từ):\n"""${S.e}"""\nKHÔNG viết hộ cả bài. Hãy:\n1) Chẩn đoán nhanh đoạn hiện tại đang thiếu mắt xích nào theo chuẩn IELTS Band ${BAND} (${S.m=='1'?'Overview / so sánh số liệu nổi bật / nhóm thông tin / độ chính xác thì':'giải thích sâu Explain / ví dụ cụ thể Example / phản biện / câu chốt Link'}).\n2) Gợi ý **3 câu tiếng Anh nối tiếp cực tự nhiên** chuẩn **Band ${BAND}** (1 câu phát triển sâu, 1 câu ví dụ/dẫn chứng, 1 câu đối lập/kết nối) kèm giải thích ngắn cụm từ ăn điểm.`],
- grade:['✅','Chấm bài theo chuẩn giám khảo IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250,rb=S.m=='1'?RUBRIC_T1:RUBRIC_T2;return `${T1s()}.\n${rb}\n\nQUY TẮC TRẦN ĐIỂM GIÁM KHẢO IELTS (BẮT BUỘC ÁP DỤNG NGHIÊM NGẶT — KHÔNG CHẤM CAO ẢO):\n- Thiếu số từ (${wc} < ${min}): trừ điểm ${crit()} theo mức độ thiếu.\n- ${S.m=='1'?'Academic thiếu Overview rõ ràng → TA KHÔNG QUÁ 5.0; nêu ý kiến cá nhân hoặc bịa số liệu sai biểu đồ → hạ TA; liệt kê số máy móc không so sánh → TA tối đa 5.5–6.0.':'Trả lời thiếu 1 phần câu hỏi của đề hoặc không có lập trường rõ → TR KHÔNG QUÁ 5.0–5.5; lập luận chung chung thiếu giải thích/ví dụ cụ thể → TR tối đa 6.0.'}\n- Lạm dụng từ nối máy móc (Firstly/Secondly/Moreover đầu mọi câu) hoặc thiếu chia đoạn rõ → CC tối đa 6.0.\n- Chỉ dùng từ cơ bản (good, bad, important, a lot of, big...) hoặc sai collocation thường xuyên → LR tối đa 6.0.\n- Còn nhiều lỗi chia thì, mạo từ, chủ-vị, run-on sentence → GRA tối đa 6.0.\n- Chỉ cho Band 7.0+ ở tiêu chí nào thực sự đáp ứng đầy đủ mô tả Band 7.0 trở lên. Overall = (TR + CC + LR + GRA) / 4 làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên).\n\nĐề: ${promptRef()}\nBài làm của học sinh (đã đếm chính xác: **${wc} từ**, tối thiểu yêu cầu ${min} từ):\n"""${S.e}"""\n\nQUAN TRỌNG: dòng ĐẦU TIÊN của câu trả lời PHẢI đúng định dạng sau, không thêm bất kỳ chữ nào trước nó (mỗi số là bội của 0.5):\nSCORES: TR=6.0; CC=6.0; LR=6.0; GRA=6.0; OVERALL=6.0\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày bằng markdown gồm 5 mục rõ ràng:\n## 1. Phiếu Chấm Điểm 4 Tiêu Chí (25% mỗi tiêu chí)\nLập bảng markdown 4 cột: \`| Tiêu chí | Trọng số | Band | Nhận xét & Lý do chưa lên +0.5 |\` gồm đủ 4 hàng:\n- 1. ${crit()} (25%): ${S.m=='1'?'Overview, mức độ bao quát & độ chính xác số liệu/key features':'Luận điểm, lập trường xuyên suốt & mức độ trả lời đủ mọi phần đề'}\n- 2. Coherence & Cohesion (25%): Chia đoạn, từ nối, quy chiếu & mạch logic\n- 3. Lexical Resource (25%): Paraphrase, từ học thuật, collocations & chính tả\n- 4. Grammatical Range & Accuracy (25%): Câu phức, chia thì, mạo từ & dấu câu\n## 2. Đánh giá tổng quan & Khoảng cách tới Band ${BAND}\n- So sánh mức hiện tại với Band mục tiêu **${BAND}**, chỉ rõ 1–2 tiêu chí đang kéo điểm tổng xuống mạnh nhất.\n## 3. Sửa lỗi cụ thể (tối đa 8 lỗi quan trọng nhất)\n- Mỗi lỗi ghi: **Câu gốc** → **Sửa chuẩn Band ${BAND}** → **Lỗi gì & cách nhớ để không lặp lại**.\n## 4. Nâng cấp Từ vựng & Câu phức từ chính bài của bạn\n- **4 cặp từ/cụm** trong bài nâng cấp lên collocation học thuật Band ${BAND}+.\n- **2 câu gốc** trong bài viết lại thành câu phức ăn điểm GRA (mệnh đề quan hệ / phân từ / nhượng bộ / đảo ngữ nhẹ).\n## 5. Lộ trình 3 việc ưu tiên nhất để bật +0.5 đến Band ${BAND}`}]
+ grade:['✅','Chấm bài theo chuẩn giám khảo IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250,rb=S.m=='1'?RUBRIC_T1:RUBRIC_T2;return `${T1s()}.\n${rb}\n\nNGUYÊN TẮC CHẤM ĐIỂM KHÁCH QUAN TUYỆT ĐỐI (THANG 0.0–9.0):\n- Chấm độc lập từng tiêu chí (25% mỗi tiêu chí) DỰA HOÀN TOÀN vào chất lượng thực tế của bài viết. KHÔNG áp đặt hay đoán mục tiêu điểm của thí sinh.\n- Đánh giá CÔNG BẰNG cả hai đầu thang điểm:\n  • Nếu bài viết thực sự xuất sắc (trả lời sâu sắc mọi khía cạnh, lập luận sắc nét, mạch lạc tự nhiên không gượng ép, từ vựng học thuật C1–C2 chính xác và collocation tự nhiên, cấu trúc câu phức đa dạng gần như không lỗi) → PHẢI chấm đúng thực lực **7.5, 8.0, 8.5 hoặc 9.0**! TUYỆT ĐỐI KHÔNG tự ý ép trần xuống 6.0–6.5!\n  • Nếu bài viết khá (đủ ý, rõ ràng, có từ vựng tốt và câu phức dù còn vài lỗi nhỏ) → chấm **6.5–7.0**.\n  • Nếu thiếu số từ (${wc} < ${min}), ${S.m=='1'?'thiếu Overview hoặc bịa số liệu/nêu ý kiến cá nhân':'bỏ sót một phần câu hỏi hoặc thiếu lập trường rõ'}, lạm dụng từ nối máy móc, dùng toàn từ cơ bản hoặc nhiều lỗi ngữ pháp cơ bản → trừ điểm tương ứng về **4.0–6.0**.\n- Mỗi tiêu chí có thể có band KHÁC NHAU (ví dụ TR cao hơn GRA hoặc ngược lại — KHÔNG cào bằng 4 tiêu chí cùng 1 con số nếu thực tế bài viết có độ lệch). Overall = (TR + CC + LR + GRA) / 4 làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên).\n\nĐề bài: ${promptRef()}\nBài làm của thí sinh (đã đếm chính xác: **${wc} từ**, chuẩn tối thiểu ${min} từ):\n"""${S.e}"""\n\nQUAN TRỌNG: Dòng ĐẦU TIÊN PHẢI đúng định dạng sau (thay [x.x] bằng điểm thực tế bội của 0.5 từ 1.0 đến 9.0, KHÔNG ghi chữ nào trước SCORES):\nSCORES: TR=[x.x]; CC=[x.x]; LR=[x.x]; GRA=[x.x]; OVERALL=[x.x]\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày markdown gồm 5 mục rõ ràng bằng tiếng Việt:\n## 1. Phiếu Chấm Điểm 4 Tiêu Chí (25% mỗi tiêu chí)\nLập bảng markdown 4 cột: \`| Tiêu chí | Trọng số | Band | Nhận xét cụ thể & Lý do điểm này |\` gồm đủ 4 hàng:\n- 1. ${crit()} (25%)\n- 2. Coherence & Cohesion (25%)\n- 3. Lexical Resource (25%)\n- 4. Grammatical Range & Accuracy (25%)\n## 2. Đánh giá tổng quan thực lực bài viết\n- Nêu rõ điểm mạnh nổi bật nhất và 1–2 yếu tố còn hạn chế (nếu bài đã đạt 8.0–9.0, chỉ rõ vì sao bài xuất sắc và điểm tinh chỉnh nhỏ nếu có).\n## 3. Sửa lỗi cụ thể (nếu có — tối đa 8 lỗi quan trọng nhất)\n- Nếu bài có lỗi ngữ pháp/từ vựng/diễn đạt: ghi **Câu gốc** → **Câu sửa** → **Giải thích ngắn**. Nếu bài gần như không lỗi, khen rõ các câu xuất sắc và chỉ gợi ý tinh chỉnh sắc thái nhỏ (nếu cần).\n## 4. Điểm sáng Từ vựng & Gợi ý nâng cấp\n- Trích dẫn **3–4 cụm từ/cấu trúc hay** đã dùng trong bài (nếu có) + gợi ý **3–4 nâng cấp** giúp bài tiến thêm +0.5 band so với mức hiện tại.\n## 5. Lộ trình 3 việc ưu tiên nhất để bật +0.5 band từ mức điểm hiện tại`}]
 };
 
 function parseScores(t){const m=t.match(/SCORES:\s*(.+)/i);if(!m)return null;const g=k=>{const x=m[1].match(new RegExp('\\b'+k+'\\s*=\\s*([0-9](?:\\.[0-9])?)','i'));return x?+x[1]:null};const s={tr:g('TR'),cc:g('CC'),lr:g('LR'),gra:g('GRA'),overall:g('OVERALL')};
  if(s.tr!=null&&s.cc!=null&&s.lr!=null&&s.gra!=null){const avg=(s.tr+s.cc+s.lr+s.gra)/4;s.overall=Math.round(avg*2)/2}
  return s.overall==null?null:s}
-function scoreHTML(s){if(!s)return'';const o=s.overall,gap=+BAND-o;return `<div class="scores">${scTile(S.m=='1'?'Task Achievement':'Task Response',s.tr)}${scTile('Coherence',s.cc)}${scTile('Lexical',s.lr)}${scTile('Grammar',s.gra)}${scTile('TỔNG',o,'tot')}</div><div class="kv" style="margin-bottom:12px">🎯 Mục tiêu <b>Band ${BAND}</b> — ${gap<=0?'<b class="ok">bạn đã đạt mục tiêu! 🎉</b>':'còn cách <b>'+gap.toFixed(1)+'</b> band.'}</div>`}
+function scoreHTML(s){if(!s)return'';const o=s.overall,diff=+(o-+BAND).toFixed(1);const msg=diff>0?`<b class="ok">🎉 Vượt mục tiêu +${diff.toFixed(1)} band!</b>`:diff==0?'<b class="ok">🎉 Đạt đúng mục tiêu!</b>':`còn cách <b>${Math.abs(diff).toFixed(1)}</b> band.`;return `<div class="scores">${scTile(S.m=='1'?'Task Achievement':'Task Response',s.tr)}${scTile('Coherence',s.cc)}${scTile('Lexical',s.lr)}${scTile('Grammar',s.gra)}${scTile('TỔNG',o,'tot')}</div><div class="kv" style="margin-bottom:12px">🎯 So với mục tiêu cá nhân <b>Band ${BAND}</b>: ${msg} <span class="mut sm">(Điểm chấm hoàn toàn khách quan theo chuẩn IELTS 0–9, không phụ thuộc mục tiêu bạn chọn)</span></div>`}
 const stripScores=t=>t.replace(/^\s*SCORES:.*$/im,'').trim();
 
 function needInput(k){if(!S.p.trim()&&!hasImg()){toast('Hãy nhập đề bài hoặc dán ảnh đề (Ctrl+V).');W_LT='prompt';W_EDIT=true;drawLeft();const p=$('#wp');p&&p.focus();return true}
@@ -2068,14 +2102,11 @@ H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];const ttl=a
  if(k!='grade'){
   CAT.aiTitle=ttl;CAT.aiHTML='';openCatStudio('ai');const el=$('#wo');
   return aiOut(a[3](),el,b,t=>{CAT.aiHTML=md(t);if(CAT.tab=='ai')drawCatStudio()},ASK_ROLE[k],ckey)}
- CAT.gradeHTML='';openCatStudio('grade');const el=$('#wo');
+ CAT.lastScore=null;CAT.gradeBody='';CAT.gradeHTML='';openCatStudio('grade');const el=$('#wo');
  const btn=$('#bg');btn&&(btn.disabled=true);try{const r=await aiT(a[3](),el,'grade');const sc=parseScores(r.t),body=stripScores(r.t);
-  const cefr=typeof analyzeCEFR=='function'?analyzeCEFR(S.e):null;
-  const subH=typeof renderSubRubricHTML=='function'?renderSubRubricHTML(sc,cefr):'';
-  const nextBtns=`<div class="row gap wrap mt2" style="padding-top:12px;border-top:1px dashed var(--bd)"><button class="btn sm" data-a="cattab" data-v="cefr">🎨 Xem Tô màu CEFR (${cefr?cefr.genLv:''})</button><button class="btn sm sec" data-a="runrev">✍️ Sửa từng câu (AI Reviser)</button><button class="btn sm sec" data-a="cattab" data-v="chat">💬 Hỏi Gia sư AI</button></div>`;
-  CAT.gradeHTML=scoreHTML(sc)+subH+md(body)+nextBtns;
+  CAT.lastScore=sc;CAT.gradeBody=body;CAT.gradeHTML='ok';
   if(CAT.tab=='grade')drawCatStudio();
-  saveEntry({scores:sc,feedback:body});toast(sc?'✓ Đã chấm: Band '+sc.overall.toFixed(1)+' · đã lưu vào lịch sử':'✓ Đã chấm · đã lưu vào lịch sử');updTop()}catch(e){CAT.gradeHTML=aiErr(e);if(CAT.tab=='grade')drawCatStudio()}btn&&(btn.disabled=false)};
+  saveEntry({scores:sc,feedback:body});toast(sc?'✓ Đã chấm: Band '+sc.overall.toFixed(1)+' · đã lưu vào lịch sử':'✓ Đã chấm · đã lưu vào lịch sử');updTop()}catch(e){CAT.lastScore=null;CAT.gradeBody='';CAT.gradeHTML=aiErr(e);if(CAT.tab=='grade')drawCatStudio()}btn&&(btn.disabled=false)};
 
 /* ---- trạng thái phòng viết ---- */
 let W_LT='prompt',W_EDIT=false,W_TR=false,W_ACT=0,W_ITOP=null;
@@ -2148,6 +2179,10 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
   ${a.c.map(x=>`<div class="ck ${x.l=='w'?'w':x.l=='x'?'x':''}"><span class="d">${x.l=='ok'?'✓':x.l=='w'?'!':'✕'}</span><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></div>`).join('')}
   ${a.rep.length?`<h4 class="mt sm">Từ lặp nhiều</h4><div class="chips mt">${a.rep.map(x=>`<span class="hot">${esc(x[0])} ×${x[1]}</span>`).join('')}</div>`:''}
   <p class="mut sm mt">⚡ Kiểm tra tức thì trên máy bạn (offline). Bấm <b>Nộp bài &amp; Chấm AI</b> ở thanh trên để chấm 4 tiêu chí IELTS.</p>`}
+ else if(W_LT=='essay'){
+  const wc=wordsN(S.e),min=t1?150:250;
+  el.innerHTML=`<div class="row between mb"><span class="sm b mut">BÀI LÀM CỦA BẠN (${wc}/${min} từ)</span><button class="btn sm sec" data-a="cattab" data-v="write">✍️ Sửa bài</button></div>`
+   +(S.e.trim()?`<div class="pbox" data-lookup="1" style="font-weight:400;white-space:pre-wrap;line-height:1.75">${esc(S.e)}</div>`:'<div class="mut sm">Bạn chưa viết nội dung nào. Chuyển sang tab <b>✍️ Viết bài</b> ở cột phải để bắt đầu nhé.</div>')}
  else{
   const items=[['an',ASK.an[0],ASK.an[1],'Dạng bài, yêu cầu Band '+BAND+', dàn ý chi tiết'],['idea',ASK.idea[0],ASK.idea[1],ASK.idea[2]],['tpl',ASK.tpl[0],'Bài mẫu hoàn chỉnh Band '+BAND,'Đủ chữ ('+(S.m=='1'?'170–210':'270–310')+' từ) + phân tích 4 tiêu chí'],['para',ASK.para[0],ASK.para[1],ASK.para[2]],['rewrite',ASK.rewrite[0],'Nâng cấp bài lên Band '+upBand(),'Viết lại đủ chữ chuẩn IELTS + 6–8 nâng cấp'],['next',ASK.next[0],ASK.next[1],ASK.next[2]]];
   el.innerHTML=`<div class="kv mb" style="font-size:12.5px"><b>🎯 Chuẩn Band ${BAND} đang áp dụng</b>${esc(BAND_SPEC[BAND]||BAND_SPEC['7.0'])}</div>`
@@ -2157,11 +2192,13 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
   +items.map(([k,ic,tt,sub])=>`<button class="ai-btn" data-a="ask" data-k="${k}"><span class="e">${ic}</span><span>${tt}<small>${sub}</small></span></button>`).join('')
   +`<button class="ai-btn" data-a="aiwords"><span class="e">🔤</span><span>Thêm 8 từ vựng Band ${BAND} cho đề này<small>AI lưu thẳng vào Sổ từ &amp; Giấy nhớ từ vựng</small></span></button>`}}
 
-/* ---- cột phải: Guided Paragraph Editor / Free Editor ---- */
+/* ---- cột phải: Workspace thống nhất (Viết bài + 5 tab Cathoven cạnh Đề bài) ---- */
 function drawRight(){const el=$('#strb');if(!el)return;
+ if(typeof CAT!='undefined'&&CAT.tab!='write'){return drawCatStudio()}
  const g=S.m=='1'?1:2,L=TT(g);const {tpl,secs}=ensureParts();const {extras}=getSections(tpl);
  const guided=(S.mode!='free');const showGuide=(S.guide!==false);
  el.innerHTML=`
+  ${typeof rightTabsHTML=='function'?rightTabsHTML():''}
   <div class="st-rhead">
    <div class="tpl-pick"><span class="ic">📖</span><select id="wtpl" title="Chọn khung template hướng dẫn">${L.map((x,i)=>`<option value="${i}" ${i==S.tplIdx?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div>
    <div class="row gap wrap">
@@ -2226,7 +2263,7 @@ H.rnd=async(d,b)=>{
 H.newp=()=>{if(S.e.trim()&&!confirm('Bắt đầu bài mới? Bài hiện tại sẽ được lưu vào lịch sử (nếu đủ dài).'))return;setPrompt('',{m:S.m})};
 H.focus=()=>document.body.classList.toggle('focus');
 H.savehist=()=>{if(!S.e.trim())return toast('Chưa có nội dung để lưu.');saveEntry();toast('💾 Đã lưu vào Lịch sử');updTop()};
-H.copyout=()=>copyText($('#wo').innerText,()=>toast('✓ Đã copy'));
+H.copyout=()=>{const t=($('#wo')?$('#wo').innerText:'')||S.e;copyText(t,()=>toast(t.trim()?'✓ Đã copy':'Chưa có nội dung để copy'))};
 H.aiwords=async(d,b)=>{if(needInput('x'))return;b.disabled=true;try{const r=await aiJ(`Đề IELTS Writing: ${promptRef()}. Mục tiêu band ${BAND}. Trả về CHỈ JSON mảng 8 phần tử {"word":"","ipa":"","pos":"","vi":"","example":"","example_vi":"","synonyms":[],"collocations":[]}: từ/collocation học thuật chuẩn IELTS Band ${BAND} hữu ích để viết đề này.`);let n=0;r.forEach(x=>{if(x&&x.word&&!hasW(x.word)){x.box=0;x.due=0;V.unshift(x);n++}});saveV();toast('✓ Đã thêm '+n+' từ vào sổ từ vựng');drawNav('write')}catch(e){toast('Lỗi: '+em(e).slice(0,80))}b.disabled=false};
 
 function pgWrite(){const t1=S.m=='1';if(!S.p.trim())W_EDIT=true;W_ITOP=null;
@@ -2245,12 +2282,11 @@ function pgWrite(){const t1=S.m=='1';if(!S.p.trim())W_EDIT=true;W_ITOP=null;
  </div>
  <div class="studio">
   <div class="card st-left">
-   <div style="padding:10px 12px 0"><div class="tabs" id="wlt"><button data-a="wlt" data-v="prompt">📄 Đề bài</button><button data-a="wlt" data-v="outline">💡 Dàn ý</button><button data-a="wlt" data-v="chk">⚡ Kiểm tra</button><button data-a="wlt" data-v="ai">🤖 AI</button></div></div>
+   <div style="padding:10px 12px 0"><div class="tabs" id="wlt"><button data-a="wlt" data-v="prompt">📄 Đề bài</button><button data-a="wlt" data-v="outline">💡 Dàn ý</button><button data-a="wlt" data-v="essay">📝 Bài làm</button><button data-a="wlt" data-v="chk">⚡ Kiểm tra</button><button data-a="wlt" data-v="ai">🤖 AI</button></div></div>
    <div class="st-left-body" id="stlb"></div>
   </div>
   <div class="card st-right" id="strb"></div>
- </div>
- <div class="card pad hide mt2" id="oc"></div>`;
+ </div>`;
  CLEAN=()=>{try{saveS()}catch(e){}};
  tmDraw();drawLeft();drawRight()}
 ROUTES.write=pgWrite;
@@ -2381,7 +2417,8 @@ function analyzeCEFR(text){
  const idx=x=>CEFR_ORDER.indexOf(x);
  const genIdx=Math.round((idx(vocLv)*1.4+idx(tenseLv)*0.9+idx(clauseLv)*1.1+idx(sentLv)*0.8)/4.2);
  const genLv=CEFR_ORDER[Math.max(0,Math.min(4,genIdx))];
- const reps=Object.entries(freq).filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const promptWs=new Set(((typeof S!='undefined'&&S.p)||'').toLowerCase().match(/[a-z]{4,}/g)||[]);
+ const reps=Object.entries(freq).filter(([w,n])=>promptWs.has(w)?n>=6:n>=4).sort((a,b)=>b[1]-a[1]).slice(0,8);
  return{total,cnt,pct,vocLv,tenseLv,clauseLv,sentLv,genLv,tHits,rel,sub,part,avgLen,sents:sents.length,inf:[...infFound],reps,uniqHi:uniqHi.size}}
 
 function highlightCEFREssay(text,filter='all'){
@@ -2392,40 +2429,42 @@ function highlightCEFREssay(text,filter='all'){
   const tag=lv=='warn'?'Từ hơi thân mật / nên thay bằng từ học thuật':lv=='a'?'A1–A2 (cơ bản)':lv.toUpperCase();
   return `<span class="${cls}${dim?' cw-dim':''}" title="${tag}">${m}</span>`})}
 
-/* ---- State của Cathoven Analysis Studio trong Phòng viết ---- */
-let CAT={tab:'grade',cefrFilter:'all',gradeHTML:'',reviser:null,revBusy:false,chat:[],chatBusy:false,aiHTML:'',aiTitle:''};
+/* ---- State của Cathoven Analysis Studio (gắn thẳng vào cột phải cạnh Đề bài) ---- */
+let CAT={tab:'write',cefrFilter:'all',lastScore:null,gradeBody:'',gradeHTML:'',reviser:null,revBusy:false,chat:[],chatBusy:false,aiHTML:'',aiTitle:''};
+
+function rightTabsHTML(){
+ const tabs=[
+  ['write','✍️ Viết bài',false],
+  ['grade','📊 Chấm điểm',!!CAT.gradeHTML],
+  ['cefr','🎨 CEFR',false],
+  ['rev','✍️ Sửa câu',!!(CAT.reviser&&CAT.reviser.length)],
+  ['ai','📖 Bài mẫu',!!CAT.aiHTML],
+  ['chat','💬 Gia sư AI',!!CAT.chat.length]
+ ];
+ return `<div class="st-rtabs">${tabs.map(([k,l,has])=>`<button data-a="cattab" data-v="${k}" class="${CAT.tab==k?'on':''}">${l}${has&&CAT.tab!=k?'<i class="rdot"></i>':''}</button>`).join('')}${CAT.tab!='write'?`<span class="grow"></span><button class="btn sm sec" style="padding:4px 9px;font-size:12px" data-a="copyout" title="Copy nội dung tab này">📋 Copy</button>`:''}</div>`}
 
 function openCatStudio(tab){
- CAT.tab=tab||CAT.tab||'cefr';
- const oc=$('#oc');if(!oc)return;
- oc.classList.remove('hide');
- drawCatStudio();
- oc.scrollIntoView({behavior:'smooth',block:'start'})}
+ CAT.tab=tab||'cefr';
+ drawRight();
+ const rb=$('#strb');if(rb&&innerWidth<=1000)rb.scrollIntoView({behavior:'smooth',block:'start'})}
 
 function drawCatStudio(){
- const oc=$('#oc');if(!oc)return;
- const tabs=[
-  ['grade','📊 Chấm điểm (4 tiêu chí)'],
-  ['cefr','🎨 Tô màu CEFR'],
-  ['rev','✍️ Sửa từng câu'],
-  ['ai','📖 Bài mẫu / AI'],
-  ['chat','💬 Gia sư AI']
- ];
- oc.innerHTML=`
-  <div class="row between wrap gap mb">
-   <div class="tabs">${tabs.map(([k,l])=>`<button data-a="cattab" data-v="${k}" class="${CAT.tab==k?'on':''}">${l}</button>`).join('')}</div>
-   <div class="row gap"><span class="mut sm hm">💡 Bôi đen từ tiếng Anh để tra &amp; lưu</span><button class="btn sm sec" data-a="copyout">📋 Copy</button></div>
-  </div>
-  <div id="wo" class="out" data-lookup="1"></div>`;
+ if(CAT.tab=='write'){drawRight();return}
+ const rb=$('#strb');if(!rb)return;
+ rb.innerHTML=rightTabsHTML()+`<div id="wo" class="st-rbody out" data-lookup="1"></div>`;
  const el=$('#wo');
  if(CAT.tab=='cefr')return renderCefrTab(el);
  if(CAT.tab=='rev')return renderRevTab(el);
  if(CAT.tab=='chat')return renderChatTab(el);
  if(CAT.tab=='grade'){
-  el.innerHTML=CAT.gradeHTML||`<div class="empty" style="padding:26px 12px"><div class="em">📊</div><h3>Chưa chấm bài viết này</h3><p class="sm">Viết bài rồi bấm nút bên dưới để chấm chi tiết 4 tiêu chí + 12 tiêu chí phụ chuẩn giám khảo IELTS.</p><button class="btn" data-a="ask" data-k="grade">✅ Chấm bài AI ngay</button></div>`;return}
- el.innerHTML=(CAT.aiTitle?`<h3 style="margin-top:0">${esc(CAT.aiTitle)}</h3>`:'')+(CAT.aiHTML||`<div class="empty" style="padding:26px 12px"><div class="em">📖</div><h3>Bài mẫu · Bản dịch · Nâng cấp</h3><p class="sm">Chọn một công cụ AI bên cột trái hoặc bấm nhanh bên dưới.</p><div class="row gap wrap" style="justify-content:center"><button class="btn sm" data-a="ask" data-k="tpl">📖 Bài mẫu + Dịch + Idea</button><button class="btn sm sec" data-a="ask" data-k="rewrite">⬆️ Nâng cấp Band ${upBand()}</button></div></div>`)}
+  if(CAT.lastScore||CAT.gradeBody){
+   const cefr=analyzeCEFR(S.e),subH=renderSubRubricHTML(CAT.lastScore,cefr);
+   const nextBtns=`<div class="row gap wrap mt2" style="padding-top:12px;border-top:1px dashed var(--bd)"><button class="btn sm" data-a="cattab" data-v="cefr">🎨 Xem Tô màu CEFR (${cefr.genLv})</button><button class="btn sm sec" data-a="runrev">✍️ Sửa từng câu (AI Reviser)</button><button class="btn sm sec" data-a="cattab" data-v="chat">💬 Hỏi Gia sư AI</button></div>`;
+   el.innerHTML=scoreHTML(CAT.lastScore)+subH+md(CAT.gradeBody)+nextBtns;return}
+  el.innerHTML=CAT.gradeHTML||`<div class="empty" style="padding:36px 12px"><div class="em">📊</div><h3>Chưa chấm bài viết này</h3><p class="sm">Viết bài xong rồi bấm nút bên dưới để AI chấm khách quan 4 tiêu chí (thang 0–9, không bị ảnh hưởng bởi Band mục tiêu).</p><button class="btn" data-a="ask" data-k="grade">✅ Chấm bài AI ngay</button></div>`;return}
+ el.innerHTML=(CAT.aiTitle?`<h3 style="margin-top:0">${esc(CAT.aiTitle)}</h3>`:'')+(CAT.aiHTML||`<div class="empty" style="padding:36px 12px"><div class="em">📖</div><h3>Bài mẫu · Bản dịch · Nâng cấp</h3><p class="sm">Tạo bài mẫu hoàn chỉnh chuẩn Band ${BAND} kèm bản dịch từng đoạn và hướng mở rộng ý ngay cạnh đề bài.</p><div class="row gap wrap" style="justify-content:center"><button class="btn sm" data-a="ask" data-k="tpl">📖 Bài mẫu + Dịch + Idea</button><button class="btn sm sec" data-a="ask" data-k="rewrite">⬆️ Nâng cấp Band ${upBand()}</button></div></div>`)}
 
-H.cattab=d=>{CAT.tab=d.v;drawCatStudio()};
+H.cattab=d=>{CAT.tab=d.v;drawRight()};
 
 /* ---- TAB 2: CEFR HIGHLIGHTER + 5-DIMENSION ANALYZER ---- */
 function renderCefrTab(el){
@@ -2503,13 +2542,15 @@ H.runrev=async()=>{
  if(wordsN(S.e)<15){toast('Hãy viết ít nhất 1–2 câu trước khi sửa từng câu.');return}
  CAT.revBusy=true;openCatStudio('rev');
  try{
-  const q=`Đóng vai công cụ Cathoven Writing Reviser cho IELTS Writing Task ${S.m} (mục tiêu Band ${upBand()}).
+  const tb=upBand();
+  const q=`Đóng vai công cụ Cathoven Writing Reviser cho IELTS Writing Task ${S.m} (hướng tới chuẩn Band ${tb}).
 Đề bài: ${promptRef()}
-Bài làm của học sinh:
+Bài làm của thí sinh:
 """${S.e}"""
-Hãy tách bài làm thành TỪNG CÂU riêng biệt (theo đúng thứ tự từ đầu đến cuối bài, tối đa 18 câu) và đánh giá TỪNG CÂU, giữ nguyên ý gốc của học sinh khi sửa.
+Hãy tách bài làm thành TỪNG CÂU riêng biệt (theo đúng thứ tự từ đầu đến cuối bài, tối đa 18 câu) và đánh giá KHÁCH QUAN TỪNG CÂU, giữ nguyên ý gốc của thí sinh khi sửa.
+QUAN TRỌNG: Nếu một câu ĐÃ ĐẠT trình độ Band 8.0–9.0 (ngữ pháp chuẩn xác, từ vựng học thuật tinh tế, mạch lạc tự nhiên), BẮT BUỘC đánh dấu "status":"good" và giữ nguyên nguyên văn — KHÔNG sửa gượng ép hoặc làm giảm chất lượng câu!
 Trả về CHỈ JSON mảng các phần tử:
-[{"orig":"nguyên văn chính xác câu gốc của học sinh","status":"fix hoặc up hoặc good","tag":"Grammar | Vocabulary | Coherence | Task | Great","revised":"câu đã sửa chuẩn Band ${upBand()} (nếu status là good thì giữ nguyên orig)","reason":"giải thích ngắn gọn bằng tiếng Việt TẠI SAO cần sửa hoặc tại sao câu đã hay"}]`;
+[{"orig":"nguyên văn chính xác câu gốc","status":"fix hoặc up hoặc good","tag":"Grammar | Vocabulary | Coherence | Task | Great","revised":"câu đã sửa chuẩn Band ${tb} (nếu status là good thì giữ nguyên orig)","reason":"giải thích ngắn gọn bằng tiếng Việt TẠI SAO cần sửa hoặc tại sao câu đã xuất sắc"}]`;
   const r=await aiJ(q,false,0.2,'grade');
   CAT.reviser=Array.isArray(r)?r:(r&&Array.isArray(r.sentences)?r.sentences:[]);
   if(!CAT.reviser.length)throw new Error('AI chưa tách được câu, hãy thử lại.');
@@ -2524,8 +2565,9 @@ H.applyrev=d=>{
  if(idx<0){toast('Không tìm thấy nguyên văn câu gốc (có thể bạn đã chỉnh sửa trước đó).');return}
  S.e=S.e.slice(0,idx)+it.revised+S.e.slice(idx+it.orig.length);
  syncEssayToParts();saveS();it._applied=true;
- drawRight();drawCatStudio();
- toast('✓ Đã áp dụng câu sửa #'+ (i+1) +' vào bài viết!')};
+ if(W_LT=='essay'||W_LT=='chk')drawLeft();
+ drawCatStudio();
+ toast('✓ Đã áp dụng câu sửa #'+(i+1)+' vào bài viết!')};
 
 /* ---- GRANULAR SUB-RUBRIC RENDERER (CATHOVEN EXAMINER REPORT) ---- */
 function renderSubRubricHTML(sc,c){
@@ -2533,7 +2575,7 @@ function renderSubRubricHTML(sc,c){
  const is1=S.m=='1',min=is1?150:250,wc=wordsN(S.e),a=analyze(S.e,S.m,S.t);
  const stI=v=>v=='ok'?'<span class="ok b">✓</span>':v=='w'?'<span class="wr b">!</span>':'<span class="err b">✕</span>';
  const okBand=(b,thr)=>b>=thr?'ok':b>=thr-1?'w':'x';
- const boxes=[
+  const boxes=[
   [is1?'1. Task Achievement':'1. Task Response',sc.tr,[
    [wc>=min?'ok':'x',`Độ dài bài viết: ${wc}/${min} từ`],
    [okBand(sc.tr,7.0),is1?'Có Overview rõ xu hướng/đặc điểm nổi bật':'Trả lời đủ mọi phần câu hỏi & lập trường nhất quán'],
@@ -2541,21 +2583,21 @@ function renderSubRubricHTML(sc,c){
   ]],
   ['2. Coherence & Cohesion',sc.cc,[
    [a.st.paras>=4?'ok':'w',`Chia đoạn rõ ràng (${a.st.paras} đoạn)`],
-   [a.link.length>=4?'ok':'w',`Từ nối & liên kết (${a.link.length} loại)`],
+   [a.link.length>=3||sc.cc>=7.5?'ok':'w',`Từ nối & liên kết (${a.link.length} loại)`],
    [okBand(sc.cc,7.0),'Mạch logic tự nhiên, tránh lạm dụng nối máy móc']
   ]],
   ['3. Lexical Resource',sc.lr,[
-   [c.vocLv=='C1'||c.vocLv=='C2'?'ok':c.vocLv=='B2'?'w':'x',`Từ vựng CEFR ${c.vocLv} (${c.uniqHi} từ B2–C2)`],
+   [c.vocLv=='C1'||c.vocLv=='C2'||sc.lr>=7.5?'ok':c.vocLv=='B2'?'w':'x',`Từ vựng CEFR ${c.vocLv} (${c.uniqHi} từ B2–C2)`],
    [!c.reps.length?'ok':'w',c.reps.length?`Lặp từ: ${c.reps.slice(0,3).map(x=>x[0]+' ×'+x[1]).join(', ')}`:'Paraphrase tốt, ít lặp từ'],
    [!c.inf.length?'ok':'w',c.inf.length?`Từ thân mật cần đổi: ${c.inf.slice(0,3).join(', ')}`:'Giữ văn phong học thuật chuẩn mực']
   ]],
   ['4. Grammatical Range & Accuracy',sc.gra,[
-   [c.clauseLv=='C1'||c.clauseLv=='C2'?'ok':c.clauseLv=='B2'?'w':'x',`Câu phức & mệnh đề (${c.clauseLv}: ${c.rel} quan hệ, ${c.sub} phụ thuộc)`],
-   [c.tenseLv=='C1'||c.tenseLv=='C2'?'ok':'w',`Đa dạng thì & thể (${c.tenseLv}${c.tHits.length?' · '+c.tHits.slice(0,2).join(', '):''})`],
+   [c.clauseLv=='C1'||c.clauseLv=='C2'||sc.gra>=7.5?'ok':c.clauseLv=='B2'?'w':'x',`Câu phức & mệnh đề (${c.clauseLv}: ${c.rel} quan hệ, ${c.sub} phụ thuộc)`],
+   [c.tenseLv=='C1'||c.tenseLv=='C2'||sc.gra>=7.5?'ok':c.tenseLv=='B2'?'w':'x',`Đa dạng thì & thể (${c.tenseLv}${c.tHits.length?' · '+c.tHits.slice(0,2).join(', '):''})`],
    [okBand(sc.gra,7.0),'Độ chính xác ngữ pháp, mạo từ & dấu câu']
   ]]
  ];
- return `<div class="rub-grid">${boxes.map(([tt,b,its])=>`<div class="rub-box"><h4><span>${tt}</span><span class="tag ${b>=+BAND?'g':b>=+BAND-1?'o':'r'}">Band ${b.toFixed(1)}</span></h4>${its.map(([lv,tx])=>`<div class="rub-item">${stI(lv)}<span>${esc(tx)}</span></div>`).join('')}</div>`).join('')}</div>`}
+ return `<div class="rub-grid">${boxes.map(([tt,b,its])=>`<div class="rub-box"><h4><span>${tt}</span><span class="tag ${b>=7.0||b>=+BAND?'g':b>=6.0?'o':'r'}">Band ${b.toFixed(1)}</span></h4>${its.map(([lv,tx])=>`<div class="rub-item">${stI(lv)}<span>${esc(tx)}</span></div>`).join('')}</div>`).join('')}</div>`}
 
 /* ---- TAB 5: INTERACTIVE AI WRITING TUTOR (CATBOT-STYLE) ---- */
 function renderChatTab(el){
@@ -2623,6 +2665,288 @@ H.ocressay=()=>{
    openCatStudio('cefr');
   }catch(e){IMGS=savedImgs;toast('⚠️ '+em(e).slice(0,100))}};
  inp.click()};
+
+/* ====================================================================
+   LỘ TRÌNH HỌC IELTS WRITING CÁ NHÂN HÓA (30 / 60 / 90 NGÀY)
+   + MICRO-LESSONS + CHẨN ĐOÁN 4 TIÊU CHÍ + THI THỬ 60 PHÚT
+   ==================================================================== */
+let RM=store.get('roadmap',{cur:'5.5',days:60,track:'academic',done:{}});
+if(!RM.done)RM.done={};
+const saveRM=()=>{store.set('roadmap',RM);if(typeof scheduleSync=='function')scheduleSync()};
+
+function avgCriteria(){
+ const sc=HIST.filter(h=>h.scores&&h.scores.tr!=null&&h.scores.cc!=null&&h.scores.lr!=null&&h.scores.gra!=null);
+ if(!sc.length)return null;
+ const avg=k=>+(sc.reduce((a,h)=>a+h.scores[k],0)/sc.length).toFixed(1);
+ const res={n:sc.length,tr:avg('tr'),cc:avg('cc'),lr:avg('lr'),gra:avg('gra'),overall:avg('overall')};
+ const pairs=[['tr','Task Response / Achievement',res.tr],['cc','Coherence & Cohesion',res.cc],['lr','Lexical Resource',res.lr],['gra','Grammatical Range & Accuracy',res.gra]].sort((a,b)=>a[2]-b[2]);
+ res.weak=pairs[0];res.strong=pairs[3];
+ return res}
+
+function renderCriteriaAnalytics(showLink=true){
+ const a=avgCriteria();
+ if(!a)return '';
+ const items=[['TR / TA','Task Response / Achievement',a.tr],['CC','Coherence & Cohesion',a.cc],['LR','Lexical Resource',a.lr],['GRA','Grammar Range & Accuracy',a.gra]];
+ return `<div class="card pad mb">
+  <div class="row between wrap gap mb">
+   <div><h3 style="margin:0">🎯 Phân tích điểm trung bình 4 tiêu chí (${a.n} bài đã chấm)</h3><div class="mut sm">Tiêu chí đang kéo điểm mạnh nhất: <b class="err">${a.weak[1]} (${a.weak[2]})</b> · Thế mạnh: <b class="ok">${a.strong[1]} (${a.strong[2]})</b></div></div>
+   ${showLink?'<a class="btn sm sec" href="#/roadmap">🗺️ Xem lộ trình cải thiện ›</a>':''}
+  </div>
+  <div class="crit-bars">${items.map(([k,nm,v])=>{
+   const cls=bandCls(v),pct=Math.min(100,Math.round(v/9*100));
+   return `<div class="cbar"><div class="row between"><span class="sm b mut">${k}</span><span class="tag ${cls=='hi'?'g':cls=='mid'?'o':'r'}">${v>=+BAND?'Đạt mục tiêu':'Thiếu '+(+BAND-v).toFixed(1)}</span></div><div class="cv">${v.toFixed(1)}</div><div class="bar ${cls=='hi'?'g':''}"><i style="width:${pct}%"></i></div><div class="mut" style="font-size:11.5px;margin-top:5px">${nm}</div></div>`}).join('')}</div>
+ </div>`}
+
+function getRoadmapPhases(){
+ const ac=RM.track!='gt';
+ const sc=d=>Math.max(1,Math.round(d*RM.days/60));
+ return [
+  {id:'p1',title:'Giai đoạn 1: Chẩn đoán đầu vào & Cấu trúc chuẩn IELTS',desc:'Hiểu rõ 4 tiêu chí giám khảo chấm điểm, tránh lỗi mất điểm oan và nắm chắc khung bài 4 đoạn.',days:`Ngày 1 – ${sc(12)}`,steps:[
+   {id:'s1',day:`Ngày 1–${sc(3)}`,tag:'Chẩn đoán',tit:'Viết bài kiểm tra trình độ đầu vào (Task 2)',sub:'Viết 1 bài hoàn chỉnh không dùng tài liệu rồi bấm Chấm bài AI + Phân tích CEFR để biết chính xác Band hiện tại và tiêu chí yếu nhất.',
+    lesson:{goal:'Xác định Band nền tảng và tìm ra 1–2 tiêu chí đang kéo điểm mạnh nhất.',
+     points:['Đặt đồng hồ 40 phút, viết đủ ít nhất 250 từ để AI chấm đúng thực lực.',
+      'Sau khi bấm ✅ Chấm bài AI, mở tab 🎨 Tô màu CEFR để xem tỷ lệ từ B2–C2 và lỗi lặp từ.',
+      'Ghi nhớ tiêu chí thấp điểm nhất (thường là TR hoặc GRA ở mức 5.5–6.0).'],
+     ex:'Thesis chuẩn Band 7.5: "While rapid automation undoubtedly displaces routine labour, I firmly believe that proactive education reform can ensure its long-term economic benefits outweigh these disruptions."',
+     trap:'Đừng viết dưới 250 từ hoặc thiếu quan điểm rõ ràng ở Mở bài — giám khảo sẽ chốt trần TR ở Band 5.0–5.5.'},
+    act:{kind:'ai',task:'2',type:'Opinion (Agree/Disagree)',lbl:'🤖 Làm bài test đầu vào'}},
+   {id:'s2',day:`Ngày ${sc(4)}–${sc(7)}`,tag:'Task 2 · TR',tit:'Công thức mở bài 2 câu & Thân bài P-E-E-L',sub:'Paraphrase đề tự nhiên + viết câu luận điểm sắc nét, phát triển theo chuỗi Point → Explain → Example → Link.',
+    lesson:{goal:'Nắm vững bố cục 4 đoạn chuẩn để đạt tối thiểu Band 6.5–7.0 phần TR & CC.',
+     points:['Mở bài (40–50 từ): Câu 1 paraphrase bối cảnh đề; Câu 2 nêu rõ quan điểm/hướng bài (Thesis).',
+      'Thân bài 1 & 2 (90–100 từ/đoạn): 1 ý lớn duy nhất → Giải thích cơ chế (Why/How) → Ví dụ thực tế cụ thể → Chốt liên kết về đề.',
+      'Kết bài (35–45 từ): Khẳng định lại quan điểm bằng từ mới, KHÔNG thêm ý mới.'],
+     ex:'Chuỗi P-E-E-L mẫu: "Public transport investment directly alleviates urban congestion (P). When commuter rail networks are reliable and affordable, office workers are far less inclined to rely on private vehicles (E). For instance, Singapore’s integrated MRT expansion reduced peak-hour car traffic by nearly 20% over a decade (Ex). Consequently, municipal transit remains the most viable remedy for gridlock (L)."',
+     trap:'Liệt kê 4–5 ý rời rạc trong 1 thân bài mà không giải thích sâu bất kỳ ý nào (lỗi "listing ideas" → trần TR 6.0).'},
+    act:{kind:'ai',task:'2',type:'Opinion (Agree/Disagree)',lbl:'✍️ Luyện bài Opinion'}},
+   {id:'s3',day:`Ngày ${sc(8)}–${sc(12)}`,tag:ac?'Task 1 · TA':'Task 1 GT',tit:ac?'Bí quyết viết Overview ăn điểm Task 1 Academic':'Cấu trúc & Sắc thái Thư General Training',sub:ac?'Cách nhìn biểu đồ trong 2 phút, chọn 2–3 đặc điểm nổi bật nhất để viết đoạn Overview không ghi số lẻ.':'Phân biệt rõ giọng văn Formal / Semi-formal / Informal và cách giải quyết trọn vẹn 3 gạch đầu dòng.',
+    lesson:ac?{goal:'Viết đoạn Overview sắc nét — yếu tố sống còn để vượt qua ngưỡng Band 6.0 TA.',
+     points:['Task 1 Academic bắt buộc có Overview (thường đặt ngay đoạn 2, sau Mở bài).',
+      'Overview chỉ nêu bức tranh lớn: xu hướng tăng/giảm chủ đạo, hạng mục cao nhất/thấp nhất, hoặc sự thay đổi lớn nhất — KHÔNG nhồi số liệu chi tiết.',
+      'Tuyệt đối KHÔNG đưa ý kiến cá nhân hoặc suy đoán nguyên nhân không có trong biểu đồ.'],
+     ex:'Overview chuẩn Band 8.0: "Overall, renewable energy consumption experienced a pronounced upward trajectory across all four nations, whereas reliance on coal declined steadily, with Germany emerging as the leading adopter by the end of the period."',
+     trap:'Thiếu Overview hoặc chỉ liệt kê số liệu từng năm máy móc → điểm Task Achievement không thể vượt quá Band 5.0–5.5.'}:{goal:'Viết thư đúng sắc thái (tone) và phủ đủ 3 yêu cầu đề bài.',
+     points:['Xác định người nhận: Người lạ/Công ty (Formal: Dear Sir/Madam → Yours faithfully), Quản lý/Chủ nhà (Semi-formal: Dear Mr. Smith → Yours sincerely), Bạn bè (Informal: Dear Alex → Best wishes).',
+      'Chia đúng 3 đoạn thân bài tương ứng 3 gạch đầu dòng của đề để giám khảo chấm điểm dễ dàng.'],
+     ex:'Mở thư Formal: "I am writing to formally express my dissatisfaction with the delayed delivery of the conference equipment ordered under reference #4821."',
+     trap:'Dùng viết tắt (don’t, I’m) hoặc từ thân mật trong thư Formal; bỏ sót 1 trong 3 gạch đầu dòng.'},
+    act:{kind:'ai',task:'1',type:ac?'Line graph (biểu đồ đường)':'Thư trang trọng (GT Formal)',lbl:ac?'📊 Luyện viết Overview':'✉️ Luyện viết Thư GT'}}
+  ]},
+  {id:'p2',title:'Giai đoạn 2: Làm chủ mọi dạng đề trọng tâm (Task 1 & Task 2)',desc:'Luyện thực chiến đầy đủ các dạng đề phổ biến nhất trong đề thi Cambridge & IDP.',days:`Ngày ${sc(13)} – ${sc(32)}`,steps:[
+   {id:'s4',day:`Ngày ${sc(13)}–${sc(17)}`,tag:'Task 2 · Discussion',tit:'Dạng Discussion + Opinion & Outweigh',sub:'Cách triển khai cân bằng 2 mặt vấn đề mà vẫn giữ lập trường cá nhân sắc nét xuyên suốt bài.',
+    lesson:{goal:'Xử lý mượt dạng đề Discussion ("Discuss both views and give your opinion") và Advantages outweigh Disadvantages.',
+     points:['Nêu rõ quan điểm cá nhân ngay ở Mở bài (không giấu đến Kết bài!).',
+      'Body 1 bàn về quan điểm bạn ít đồng ý hơn (dùng ngôn ngữ khách quan: Proponents argue that... / Admittedly...).',
+      'Body 2 bàn về quan điểm bạn ủng hộ mạnh hơn và chốt lý do vì sao nó thuyết phục hơn.'],
+     ex:'Câu chuyển đoạn sắc nét: "Nevertheless, I contend that the long-term social costs of unrestricted screen exposure far outweigh these short-lived conveniences."',
+     trap:'Chỉ thảo luận 1 phía quá dài và viết phía kia sơ sài 2 câu, hoặc không nói rõ bạn đứng về phía nào.'},
+    act:{kind:'ai',task:'2',type:'Discussion (Both views + Opinion)',lbl:'🤖 Luyện dạng Discussion'}},
+   {id:'s5',day:`Ngày ${sc(18)}–${sc(22)}`,tag:'Task 2 · Problem',tit:'Dạng Causes / Problems & Solutions',sub:'Kỹ thuật phân tích nguyên nhân sâu (Why ×3) và đề xuất giải pháp thực tế gắn đúng chủ thể (Chính phủ / Doanh nghiệp / Cá nhân).',
+    lesson:{goal:'Tránh giải pháp chung chung ("government should educate people") bằng cơ chế thực thi cụ thể.',
+     points:['Body 1: Chọn 2 nguyên nhân gốc rễ khác nhau rõ rệt (ví dụ: kinh tế + thói quen xã hội).',
+      'Body 2: Đưa 2 giải pháp tương ứng trực tiếp với 2 nguyên nhân ở Body 1, nêu rõ AI làm, LÀM GÌ và KẾT QUẢ ra sao.'],
+     ex:'Giải pháp cụ thể Band 7.5: "To curb single-use packaging, municipal authorities could introduce progressive levies on non-biodegradable containers while subsidising local refill stations."',
+     trap:'Viết giải pháp quá mơ hồ hoặc không khớp với nguyên nhân đã nêu ở Body 1.'},
+    act:{kind:'ai',task:'2',type:'Causes/Problems & Solutions',lbl:'🤖 Luyện Problem & Solution'}},
+   {id:'s6',day:`Ngày ${sc(23)}–${sc(27)}`,tag:ac?'Task 1 · Charts':'Task 1 GT',tit:ac?'So sánh số liệu Bar Chart, Pie Chart & Table':'Thư Bán trang trọng & Thư Thân mật (GT)',sub:ac?'Kỹ thuật gom nhóm thông minh, dùng cấu trúc gấp đôi/chiếm tỷ trọng/tương phản thay vì chép lại bảng số.':'Cách điều chỉnh từ vựng tự nhiên, linh hoạt giữa thư gửi quản lý/hàng xóm và bạn thân.',
+    lesson:ac?{goal:'Gom nhóm dữ liệu logic để ăn trọn điểm CC & LR khi gặp nhiều số liệu.',
+     points:['Nhóm theo mức độ (nhóm dẫn đầu vs nhóm thấp nhất) hoặc theo mốc thời gian thay vì mô tả từng cột rời rạc.',
+      'Đa dạng cách diễn đạt tỷ lệ: account for, constitute, make up, a quarter, nearly a third, twice as high as, outpace.'],
+     ex:'Câu so sánh chuẩn Band 8.0: "Housing expenditure accounted for nearly two-fifths of household budgets in Japan, roughly double the proportion allocated to healthcare."',
+     trap:'Lặp đi lặp lại cấu trúc "X was 30%, Y was 20%, Z was 10%" suốt cả bài.'}:{goal:'Tạo giọng văn tự nhiên, lịch sự đúng chuẩn đề thi GT.',
+     points:['Semi-formal: lịch sự nhưng gần gũi (I hope this message finds you well / Would it be possible to...).',
+      'Informal: tự nhiên, có thể dùng viết tắt hợp lý và thành ngữ nhẹ nhàng (It’s been ages since we caught up!).'],
+     ex:'Mở thư Informal: "Thanks so much for inviting me to stay at your place next month — I’m really looking forward to catching up!"',
+     trap:'Viết thư cho bạn thân mà dùng ngôn ngữ cứng nhắc như đơn khiếu nại.'},
+    act:{kind:'ai',task:'1',type:ac?'Bar chart (biểu đồ cột)':'Thư bán trang trọng (GT Semi-formal)',lbl:ac?'📊 Luyện Bar/Pie/Table':'✉️ Luyện Thư GT'}},
+   {id:'s7',day:`Ngày ${sc(28)}–${sc(32)}`,tag:ac?'Task 1 · Map/Proc':'Task 2 · Two-Part',tit:ac?'Chinh phục Map (Bản đồ) & Process (Quy trình)':'Dạng Two-Part Question & Positive/Negative',sub:ac?'Bị động thì hiện tại/quá khứ, từ vựng phương hướng (to the north of, replaced by) và liên từ trình tự quy trình.':'Cách trả lời cân bằng cả 2 câu hỏi phụ của đề mà không bị lệch trọng tâm.',
+    lesson:ac?{goal:'Thành thạo 2 dạng đề "khó nhằn" nhất của Task 1 Academic.',
+     points:['Map: Dùng bị động quá khứ/hiện tại hoàn thành (was demolished, has been converted into, gave way to) + định vị chính xác (in the northwest corner, adjacent to).',
+      'Process: Nêu tổng số bước + điểm đầu/cuối ở Overview; dùng thì hiện tại đơn bị động (are crushed, is filtered) cho quy trình sản xuất và chủ động cho vòng đời tự nhiên.'],
+     ex:'Câu Map Band 8.0: "The former industrial warehouse in the eastern sector was demolished to make way for a pedestrianised waterfront promenade."',
+     trap:'Dùng sai thì động từ trong Map (nhầm quá khứ–tương lai) hoặc quên chia bị động trong quy trình công nghiệp.'}:{goal:'Trả lời trọn vẹn cả 2 vế câu hỏi với độ sâu ngang nhau.',
+     points:['Mỗi thân bài dành trọn cho 1 câu hỏi của đề (Body 1 trả lời câu hỏi 1, Body 2 trả lời câu hỏi 2).',
+      'Mở bài tóm tắt ngắn hướng trả lời cho cả 2 câu hỏi ngay trong Thesis.'],
+     ex:'Thesis Two-Part: "This trend stems largely from rising urban living costs, and I consider it a predominantly negative development for community cohesion."',
+     trap:'Viết quá dài cho câu hỏi 1 rồi chỉ trả lời câu hỏi 2 vỏn vẹn 2–3 câu ở cuối.'},
+    act:{kind:'ai',task:ac?'1':'2',type:ac?'Map (thay đổi bản đồ)':'Two-Part Question (2 câu hỏi)',lbl:ac?'🗺️ Luyện Map / Process':'🤖 Luyện Two-Part'}}
+  ]},
+  {id:'p3',title:'Giai đoạn 3: Bứt phá Từ vựng C1–C2 & Ngữ pháp (LR & GRA)',desc:'Tận dụng tối đa bộ công cụ kiểu Cathoven: Tô màu CEFR, Sửa từng câu và 6 trò chơi từ vựng.',days:`Ngày ${sc(33)} – ${sc(48)}`,steps:[
+   {id:'s8',day:`Ngày ${sc(33)}–${sc(38)}`,tag:'LR · CEFR C1',tit:'Nâng cấp từ vựng bằng Tô màu CEFR & Sổ từ ảnh thật',sub:'Quét bài viết bằng tab 🎨 Tô màu CEFR, xóa sạch từ thân mật (kids, stuff, get, really) và nâng tỷ lệ từ B2–C2 lên trên 20%.',
+    lesson:{goal:'Nâng điểm Lexical Resource từ 6.0 lên 7.0–7.5 nhờ collocation chính xác thay vì nhồi từ khó gượng gạo.',
+     points:['Ưu tiên collocation tự nhiên (alleviate poverty, stringent regulations, far outweigh) hơn là từ hiếm khó hiểu.',
+      'Mỗi khi gặp từ hay trong Bài mẫu AI, bôi đen từ đó để tra và lưu ngay vào Sổ từ vựng + gắn ảnh thật.',
+      'Chơi 10 phút mỗi ngày trong 🎮 6 Trò chơi (đặc biệt là Điền Từ Câu IELTS & Mưa Từ Vựng) để nhớ chính tả chắc chắn.'],
+     ex:'Nâng cấp Band 6 → 8: "Many people get big problems from dirty air" → "Urban residents suffer severe respiratory complications due to worsening air pollution."',
+     trap:'Dùng từ C2 sai ngữ cảnh hoặc sai giới từ đi kèm — giám khảo IELTS trừ điểm rất nặng lỗi unnatural collocation.'},
+    act:{kind:'nav',to:'vocab',tab:'games',lbl:'🎮 Luyện từ vựng & 6 Game'}},
+   {id:'s9',day:`Ngày ${sc(39)}–${sc(43)}`,tag:'GRA · Reviser',tit:'Sửa từng câu & Mở rộng cấu trúc câu phức',sub:'Chạy công cụ ✍️ Sửa từng câu (AI Reviser) trên 2 bài viết gần nhất để loại bỏ lỗi mạo từ, chủ-vị và thêm mệnh đề quan hệ/phân từ.',
+    lesson:{goal:'Tăng điểm Grammatical Range & Accuracy lên 7.0+ bằng sự đa dạng cấu trúc câu tự nhiên.',
+     points:['Kết hợp linh hoạt: câu nhượng bộ (Although / While...), mệnh đề quan hệ không xác định (, which...), cụm phân từ (, leading to / Having + V3), và câu điều kiện.',
+      'Giữ độ dài câu trung bình 18–26 từ — tránh câu cụt <10 từ liên tiếp và tránh câu quá dài >38 từ dễ gãy ngữ pháp.',
+      'Bấm ✓ Áp dụng câu sửa trong tab Sửa từng câu để học thuộc ngay cách viết lại giữ nguyên ý của chính mình.'],
+     ex:'Câu phức phân từ Band 8.0: "Faced with escalating housing costs, young professionals are increasingly relocating to satellite towns, thereby reshaping regional economies."',
+     trap:'Viết toàn câu phức quá rườm rà dẫn đến lỗi run-on sentence (nối 2 mệnh đề chỉ bằng dấu phẩy).'},
+    act:{kind:'cefr',lbl:'🎨 Mở Phòng viết & CEFR'}},
+   {id:'s10',day:`Ngày ${sc(44)}–${sc(48)}`,tag:'CC · Mạch lạc',tit:'Tối ưu Coherence & Cohesion (Từ nối tự nhiên + Quy chiếu)',sub:'Thay thế chuỗi từ nối máy móc (Firstly/Secondly/Moreover đầu mọi câu) bằng từ quy chiếu (This shift, Such measures) và câu chuyển ý mượt.',
+    lesson:{goal:'Đạt Band 7.0–8.0 CC nhờ sự liên kết ý ngầm mượt mà thay vì lạm dụng từ nối đầu câu.',
+     points:['Dùng "This + danh từ tóm tắt" (This trend, Such policies, These drawbacks) để nối câu sau với ý câu trước.',
+      'Mỗi đoạn chỉ nên có tối đa 2–3 từ nối rõ ràng đặt đúng vị trí logic (không gắn đầu mọi câu).',
+      'Dùng tab 💬 Gia sư AI hỏi trực tiếp: "Kiểm tra giúp mình tính mạch lạc giữa các câu trong Body 1".'],
+     ex:'Liên kết mượt Band 8.0: "Remote work eliminates daily commutes. This newfound flexibility not only reduces stress but also allows parents to spend more time with their children."',
+     trap:'Mở đầu mọi câu bằng Firstly, Secondly, Furthermore, In addition, Finally → giám khảo nhận diện ngay lối viết máy móc (trần CC 6.0).'},
+    act:{kind:'ai',task:'2',type:'Advantages & Disadvantages',lbl:'✍️ Luyện bài mạch lạc'}}
+  ]},
+  {id:'p4',title:'Giai đoạn 4: Thi thử bấm giờ 60 phút & Chốt Band mục tiêu',desc:'Mô phỏng áp lực phòng thi thật (Task 1 + Task 2 liên hoàn) và vá nốt tiêu chí yếu nhất.',days:`Ngày ${sc(49)} – ${RM.days}`,steps:[
+   {id:'s11',day:`Ngày ${sc(49)}–${sc(54)}`,tag:'Mock Test · 60p',tit:'Thi thử bấm giờ chuẩn 60 phút (Task 1 20p + Task 2 40p)',sub:'Làm trọn bộ 2 bài liên tiếp với đồng hồ đếm ngược, không mở gợi ý mẫu, sau đó chấm AI cả 2 bài để tính điểm Writing tổng chuẩn (T1×1/3 + T2×2/3).',
+    lesson:{goal:'Rèn sức bền tâm lý, phân bổ thời gian chuẩn phòng thi thật và đạt đủ số từ đúng giờ.',
+     points:['Task 1 (20 phút): 3 phút đọc hình & chọn Key Features → 14 phút viết (170–190 từ) → 3 phút soát thì & số liệu.',
+      'Task 2 (40 phút): 5 phút lập dàn ý P-E-E-L → 30 phút viết (270–290 từ) → 5 phút rà lỗi ngữ pháp & từ lặp.',
+      'Nhớ: Task 2 chiếm 2/3 tổng điểm Writing — tuyệt đối không sa đà quá 22 phút cho Task 1!'],
+     ex:'Chiến lược 5 phút cuối: Chỉ soát 4 lỗi hay mất điểm nhất — chia động từ số ít/nhiều, mạo từ a/an/the, dấu phẩy nối câu, và chính tả từ dài.',
+     trap:'Viết quá 25 phút cho Task 1 dẫn đến thiếu thời gian làm Kết bài Task 2.'},
+    act:{kind:'mock',lbl:'⏱️ Bắt đầu Thi thử 60 phút'}},
+   {id:'s12',day:`Ngày ${sc(55)}–${RM.days}`,tag:'Tổng ôn · Chốt Band',tit:'Vá lỗ hổng tiêu chí yếu nhất & Ôn bộ từ tủ cá nhân',sub:'Xem biểu đồ 4 tiêu chí trong Lịch sử, nhờ AI lập kế hoạch 7 ngày nước rút và ôn sạch Flashcard đến hạn trước ngày thi.',
+    lesson:{goal:'Tối ưu +0.5 band cuối cùng bằng cách tập trung 80% thời gian vào đúng tiêu chí thấp nhất của bạn.',
+     points:['Mở phần Chẩn đoán 4 tiêu chí ngay đầu trang Lộ trình để xem tiêu chí thấp nhất.',
+      'Viết lại 1 bài cũ điểm thấp nhất sau khi đã đọc kỹ sửa từng câu, rồi chấm lại để kiểm chứng sự tiến bộ.',
+      '2 ngày cuối trước thi: chỉ đọc lại Bài mẫu + Bản dịch và ôn Flashcard, giữ tinh thần thoải mái.'],
+     ex:'Công thức tính điểm Writing thật: Overall = (Task 1 + 2 × Task 2) / 3, làm tròn về 0.5 gần nhất.',
+     trap:'Cố nhồi nhét hàng trăm từ vựng mới ngay sát ngày thi thay vì dùng chắc các cụm từ đã thuộc.'},
+    act:{kind:'aiplan',lbl:'🤖 AI Lập kế hoạch nước rút 7 ngày'}}
+  ]}
+ ]}
+
+let RM_AI_PLAN=store.get('rm_ai_plan',''),RM_AI_BUSY=false;
+function pgRoadmap(){
+ const a=avgCriteria();
+ const phases=getRoadmapPhases();
+ const allSteps=phases.flatMap(p=>p.steps);
+ const doneN=allSteps.filter(s=>RM.done[s.id]).length;
+ const pct=Math.round(doneN/Math.max(1,allSteps.length)*100);
+ const curBand=a?a.overall.toFixed(1):(RM.cur||'5.5');
+ $('#m').innerHTML=`
+ <div class="page-h">
+  <div><h1>🗺️ Lộ trình học IELTS Writing</h1><div class="mut">Lộ trình cá nhân hóa theo Band mục tiêu, bài học cô đọng &amp; bài luyện AI thực chiến (chuẩn Cathoven).</div></div>
+  <button class="btn" data-a="rmmock">⏱️ Thi thử 60 phút</button>
+ </div>
+ <div class="rm-hero">
+  <div class="grid g4" style="gap:10px;align-items:end">
+   <div><label class="l" style="margin-top:0">Trình độ hiện tại</label><select class="inp" id="rm_cur">${['4.5','5.0','5.5','6.0','6.5','7.0'].map(x=>`<option value="${x}" ${x==curBand?'selected':''}>Band ${x}${a&&x==curBand?' (từ bài chấm)':''}</option>`).join('')}</select></div>
+   <div><label class="l" style="margin-top:0">Band mục tiêu</label><select class="inp" id="rm_tgt">${['6.0','6.5','7.0','7.5','8.0'].map(x=>`<option value="${x}" ${x==BAND?'selected':''}>Band ${x}</option>`).join('')}</select></div>
+   <div><label class="l" style="margin-top:0">Thời gian ôn</label><select class="inp" id="rm_days"><option value="30" ${RM.days==30?'selected':''}>⚡ 30 ngày (Cấp tốc)</option><option value="60" ${RM.days==60?'selected':''}>🎯 60 ngày (Tiêu chuẩn)</option><option value="90" ${RM.days==90?'selected':''}>🏆 90 ngày (Vững chắc)</option></select></div>
+   <div><label class="l" style="margin-top:0">Hệ thi</label><select class="inp" id="rm_tr"><option value="academic" ${RM.track!='gt'?'selected':''}>📊 Academic</option><option value="gt" ${RM.track=='gt'?'selected':''}>✉️ General Training</option></select></div>
+  </div>
+  <div class="row between wrap gap mt">
+   <div class="grow" style="min-width:200px">
+    <div class="row between sm mb"><b>Tiến độ lộ trình: ${doneN}/${allSteps.length} chặng (${pct}%)</b><span class="mut">Band ${curBand} → <b>Band ${BAND}</b> · ${RM.days} ngày</span></div>
+    <div class="bar ${pct==100?'g':''}"><i style="width:${pct}%"></i></div>
+   </div>
+   <button class="btn sm sec" id="rm_aibtn" data-a="rmaiplan" ${RM_AI_BUSY?'disabled':''}>🤖 AI Lập kế hoạch 7 ngày theo điểm yếu</button>
+  </div>
+ </div>
+ ${renderCriteriaAnalytics(false)}
+ <div id="rm_aiout" class="card pad mb ${RM_AI_PLAN||RM_AI_BUSY?'':'hide'}">
+  <div class="row between wrap gap mb"><h3 style="margin:0">🤖 Kế hoạch 7 ngày cá nhân hóa từ AI</h3><button class="btn sm sec" data-a="rmaiplan" ${RM_AI_BUSY?'disabled':''}>🔄 Tạo lại</button></div>
+  <div id="rm_aibody" class="out" data-lookup="1">${RM_AI_BUSY?'<div class="mut sm">🤖 AI đang phân tích 4 tiêu chí &amp; lập lịch học 7 ngày tối ưu riêng cho bạn…</div><div class="skel"></div><div class="skel" style="width:78%"></div>':md(RM_AI_PLAN)}</div>
+ </div>
+ ${phases.map(ph=>{
+  const pd=ph.steps.filter(s=>RM.done[s.id]).length;
+  return `<div class="card rm-phase">
+   <div class="rm-ph-h">
+    <div><span class="tag r">${ph.days}</span> <b style="font-size:15.5px;margin-left:6px">${ph.title}</b><div class="mut sm" style="margin-top:3px">${ph.desc}</div></div>
+    <span class="tag ${pd==ph.steps.length?'g':'n'}">${pd}/${ph.steps.length} xong</span>
+   </div>
+   ${ph.steps.map(s=>{
+    const dn=!!RM.done[s.id];
+    return `<div class="rm-step ${dn?'done':''}">
+     <button class="rm-chk" data-a="rmchk" data-id="${s.id}" title="Đánh dấu hoàn thành">${dn?'✓':''}</button>
+     <div class="rbody">
+      <div class="row wrap gap" style="gap:6px;margin-bottom:3px"><span class="tag n">${s.day}</span><span class="tag">${s.tag}</span></div>
+      <div class="rtit">${s.tit}</div>
+      <div class="mut sm" style="margin:3px 0 8px">${s.sub}</div>
+      <div class="row wrap gap">
+       <button class="btn sm sec" data-a="rmles" data-id="${s.id}">📖 Học nhanh 3 phút</button>
+       <button class="btn sm" data-a="rmgo" data-id="${s.id}">${s.act.lbl}</button>
+      </div>
+     </div>
+    </div>`}).join('')}
+  </div>`}).join('')}`;
+ $('#rm_cur').onchange=e=>{RM.cur=e.target.value;saveRM();pgRoadmap()};
+ $('#rm_tgt').onchange=e=>{BAND=e.target.value;store.set('band',BAND);if($('#gb'))$('#gb').value=BAND;updTop();if(typeof syncProfileToCloud=='function')syncProfileToCloud();pgRoadmap()};
+ $('#rm_days').onchange=e=>{RM.days=+e.target.value;saveRM();pgRoadmap()};
+ $('#rm_tr').onchange=e=>{RM.track=e.target.value;saveRM();pgRoadmap()};
+ drawNav('roadmap')}
+
+function findRmStep(id){for(const ph of getRoadmapPhases()){const s=ph.steps.find(x=>x.id==id);if(s)return s}return null}
+H.rmchk=d=>{RM.done[d.id]=!RM.done[d.id];saveRM();if(RM.done[d.id])toast('🎉 Hoàn thành chặng học! Tiếp tục phát huy nhé!');pgRoadmap()};
+H.rmles=d=>{
+ const s=findRmStep(d.id);if(!s||!s.lesson)return;
+ const L=s.lesson;
+ modal(`<div class="row between mb"><h3 style="margin:0">📖 ${esc(s.tit)}</h3><button class="iconbtn" data-a="close">✕</button></div>
+  <div class="kv"><b>🎯 Mục tiêu bài học</b>${esc(L.goal)}</div>
+  <div class="card pad mb"><b>📌 Kiến thức cốt lõi</b><ul style="margin:6px 0 0;padding-left:20px;line-height:1.7">${L.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>
+  <div class="kv" style="background:var(--okl)"><b style="color:var(--ok)">✨ Ví dụ chuẩn Band 7.5–8.0</b><div data-lookup="1" style="font-style:italic;margin-top:3px">${esc(L.ex)}</div></div>
+  <div class="kv" style="background:var(--prl)"><b>⚠️ Bẫy hay mất điểm cần tránh</b>${esc(L.trap)}</div>
+  <div class="row gap wrap mt"><button class="btn" data-a="rmgo" data-id="${s.id}" onclick="closeModal()">${s.act.lbl} ▶</button><button class="btn sec" data-a="rmchk" data-id="${s.id}" onclick="closeModal()">${RM.done[s.id]?'↺ Bỏ đánh dấu':'✓ Đánh dấu đã học'}</button></div>`)};
+
+H.rmgo=async(d,b)=>{
+ const s=findRmStep(d.id);if(!s)return;
+ const act=s.act;
+ if(act.kind=='nav'){VS.t=act.tab||'list';if(typeof VG!='undefined')VG.id=null;nav(act.to);return}
+ if(act.kind=='cefr'){nav('write');setTimeout(()=>openCatStudio('cefr'),150);return}
+ if(act.kind=='mock'){return H.rmmock()}
+ if(act.kind=='aiplan'){return H.rmaiplan()}
+ if(act.kind=='ai'){
+  if(b){b.disabled=true;b.textContent='⏳ AI đang tạo đề…'}
+  try{
+   const r=await aiGenOne(act.task,act.type,'');
+   if(!r||!r.prompt)throw new Error('AI chưa trả về đề hợp lệ.');
+   const is1=act.task=='1';
+   setPrompt(r.prompt,{m:act.task,t:is1?(r.type||act.type):'',customVis:is1&&r.vis?r.vis:null,aiData:r.aiData||'',src:r.source||'Lộ trình · AI IELTS',imgQuery:r.imageQuery||''});
+   toast('🗺️ Đã tạo đề thực hành cho chặng “'+s.tit+'”!')
+  }catch(e){toast('⚠️ '+em(e).slice(0,90));if(b){b.disabled=false;b.textContent=act.lbl}}}};
+
+H.rmmock=()=>{
+ modal(`<div class="row between mb"><h3 style="margin:0">⏱️ Thi thử IELTS Writing 60 phút</h3><button class="iconbtn" data-a="close">✕</button></div>
+  <p class="mut sm">Mô phỏng phòng thi thật: <b>Phần 1 (Task 1 · 20 phút · ≥150 từ)</b> → <b>Phần 2 (Task 2 · 40 phút · ≥250 từ)</b>. Khi vào phòng thi, đồng hồ tự chạy và khung gợi ý mẫu sẽ tạm ẩn để bạn tự viết đúng năng lực!</p>
+  <div class="grid g2 mt">
+   <button class="btn" data-a="rmmockgo" data-t="1">📊 Bắt đầu Phần 1: Task 1 (20p)</button>
+   <button class="btn sec" data-a="rmmockgo" data-t="2">📝 Bắt đầu Phần 2: Task 2 (40p)</button>
+  </div>`)};
+
+H.rmmockgo=async(d,b)=>{
+ const task=d.t||'1';
+ if(b){b.disabled=true;b.textContent='⏳ AI đang ra đề thi thử…'}
+ try{
+  const tp=task=='1'?(RM.track=='gt'?'Thư trang trọng (GT Formal)':'all'):'all';
+  const r=await aiGenOne(task,tp,'');
+  if(!r||!r.prompt)throw new Error('Không tạo được đề thi thử.');
+  closeModal();
+  const is1=task=='1';
+  S.guide=false;S.mode='free';
+  setPrompt(r.prompt,{m:task,t:is1?(r.type||''):'',customVis:is1&&r.vis?r.vis:null,aiData:r.aiData||'',src:'⏱️ Mock Test · '+(r.source||'IELTS'),imgQuery:r.imageQuery||''});
+  setTimeout(()=>{if(!TM.on)H.tmt();toast('⏱️ Bắt đầu tính giờ '+(is1?'20':'40')+' phút — Chúc bạn làm bài tốt!')},180);
+ }catch(e){toast('⚠️ '+em(e).slice(0,90));if(b){b.disabled=false;b.textContent='Thử lại'}}};
+
+H.rmaiplan=async()=>{
+ if(RM_AI_BUSY)return;
+ RM_AI_BUSY=true;pgRoadmap();
+ try{
+  const a=avgCriteria();
+  const statsTxt=a?`Đã chấm ${a.n} bài: Overall TB ${a.overall}, TR/TA=${a.tr}, CC=${a.cc}, LR=${a.lr}, GRA=${a.gra}. Tiêu chí yếu nhất: ${a.weak[1]} (${a.weak[2]}).`:`Chưa có bài chấm AI (trình độ tự đánh giá: Band ${RM.cur}).`;
+  const q=`Đóng vai cố vấn IELTS Writing (phong cách Cathoven Study Plan).
+Học viên: Hệ ${RM.track=='gt'?'General Training':'Academic'}, Trình độ hiện tại Band ${a?a.overall:RM.cur} → Mục tiêu Band ${BAND}, Lộ trình ${RM.days} ngày.
+Dữ liệu thực tế của học viên: ${statsTxt}. Sổ từ hiện có ${V.length} từ.
+Hãy lập **KẾ HOẠCH 7 NGÀY TỚI CÁ NHÂN HÓA** cực kỳ cụ thể, thực tế bằng tiếng Việt (markdown):
+1) **Chẩn đoán ngắn 2–3 dòng**: chỉ rõ nút thắt lớn nhất đang cản học viên lên Band ${BAND}.
+2) **Lịch học từng ngày (Ngày 1 → Ngày 7)**: mỗi ngày ghi rõ thời lượng (~30–45 phút), nhiệm vụ cụ thể (luyện dạng Task 1/Task 2 nào, dùng công cụ nào như Tô màu CEFR / Sửa từng câu / Game từ vựng), và mục tiêu đầu ra đo lường được.
+3) **3 nguyên tắc vàng riêng cho học viên này** để bật +0.5 band trong tuần tới.`;
+  const r=await aiT(q,null,'long');
+  RM_AI_PLAN=r.t;store.set('rm_ai_plan',RM_AI_PLAN);
+ }catch(e){RM_AI_PLAN='⚠️ '+em(e)}
+ RM_AI_BUSY=false;pgRoadmap()};
+
+ROUTES.roadmap=pgRoadmap;
 
 /* ====================================================================
    TÀI KHOẢN: ĐĂNG NHẬP, ĐĂNG KÝ, HỒ SƠ, ĐỔI MẬT KHẨU & ĐỒNG BỘ
@@ -2701,10 +3025,13 @@ async function loadCloudAndMerge(showToast){
    V=mergeVocab(V,ud.vocab);store.set('vocab',V);
    ACTV=mergeActv(ACTV,ud.activity);store.set('activity',ACTV);
    TRANS={...(ud.trans||{}),...TRANS};store.set('trans',TRANS);
-   if(ud.draft&&!wordsN(S.e)&&wordsN(ud.draft.e)){S={...S,...ud.draft};store.set('draft',S)}
+   if(ud.draft){
+    if(ud.draft._rm&&typeof RM!='undefined'){RM={...ud.draft._rm,...RM,done:{...(ud.draft._rm.done||{}),...(RM.done||{})}};store.set('roadmap',RM)}
+    if(!wordsN(S.e)&&wordsN(ud.draft.e)){const d2={...ud.draft};delete d2._rm;S={...S,...d2};store.set('draft',S)}}
    SYNC_LOCK=false}
   await pushCloud(false);
   LAST_SYNC=Date.now();SYNC_ST='ok';updTop();updUserPill();drawNav((location.hash.replace(/^#\/?/,'').split('/')[0])||'home');
+  startPresence();
   if(showToast)toast('☁️ Đã đồng bộ dữ liệu thành công!')
  }catch(e){
   SYNC_LOCK=false;SYNC_ST='err';updUserPill();
@@ -2714,7 +3041,8 @@ async function pushCloud(showToast){
  if(!SB||!USER)return;
  SYNC_ST='syncing';updUserPill();
  try{
-  const {error}=await SB.from('user_data').upsert({user_id:USER.id,hist:HIST,vocab:V,activity:ACTV,trans:TRANS,draft:S,updated_at:new Date().toISOString()});
+  const draftPayload={...S,_rm:typeof RM!='undefined'?RM:null};
+  const {error}=await SB.from('user_data').upsert({user_id:USER.id,hist:HIST,vocab:V,activity:ACTV,trans:TRANS,draft:draftPayload,updated_at:new Date().toISOString()});
   if(error)throw error;
   LAST_SYNC=Date.now();SYNC_ST='ok';updUserPill();
   if(showToast)toast('☁️ Đã đồng bộ lên tài khoản!')
@@ -2870,10 +3198,79 @@ H.chpass=async(d,b)=>{
 
 H.syncnow=()=>loadCloudAndMerge(true);
 H.logout=async()=>{if(!confirm('Đăng xuất khỏi tài khoản này?'))return;
+ stopPresence();
  try{const sb=await getSB();if(sb)await sb.auth.signOut()}catch(e){}
- USER=null;PROF=null;SHARED_AI=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;updUserPill();toast('Đã đăng xuất');route()};
+ USER=null;PROF=null;SHARED_AI=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;ONLINE_MAP.clear();updUserPill();toast('Đã đăng xuất');route()};
 
 ROUTES.account=pgAccount;
+
+/* ====================================================================
+   REALTIME PRESENCE: THEO DÕI AI ĐANG ONLINE TRỰC TIẾP (SUPABASE REALTIME)
+   ==================================================================== */
+let PRES_CH=null,PRES_READY=false,PRES_SINCE=Date.now(),ONLINE_MAP=new Map();
+const onlineCount=()=>ONLINE_MAP.size;
+const isUserOnline=id=>ONLINE_MAP.has(id);
+
+function buildPresencePayload(pageKey){
+ const k=pageKey||(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';
+ const nm=(PROF&&PROF.full_name)||(USER&&USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER&&USER.email||'').split('@')[0]||'Học viên';
+ return{id:USER.id,name:nm,email:(USER&&USER.email)||(PROF&&PROF.email)||'',avatar:(PROF&&PROF.avatar_emoji)||'🎓',role:(PROF&&PROF.role)||'user',page:k,since:PRES_SINCE}}
+
+function syncPresenceState(){
+ if(!PRES_CH)return;
+ const st=PRES_CH.presenceState()||{};
+ const m=new Map();
+ Object.entries(st).forEach(([k,arr])=>{
+  if(!Array.isArray(arr)||!arr.length)return;
+  const p=arr[arr.length-1];
+  const uid0=p.id||k;
+  m.set(uid0,{id:uid0,name:p.name||'Học viên',email:p.email||'',avatar:p.avatar||'🎓',role:p.role||'user',page:p.page||'home',since:p.since||Date.now()})});
+ ONLINE_MAP=m;
+ const rk=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';
+ drawNav(rk);
+ if(rk=='admin'&&isAdmin()&&!ADM.loading){
+  const activeId=document.activeElement&&document.activeElement.id;
+  if(activeId!='admq'&&activeId!='admvq')drawAdmin();
+  else{const box=$('#adm_online_box');if(box)box.innerHTML=renderOnlineBoxInner()}}}
+
+function startPresence(){
+ if(!SB||!USER||typeof SB.channel!='function')return;
+ if(PRES_CH&&PRES_READY){trackPresence();return}
+ stopPresence();
+ PRES_SINCE=Date.now();
+ try{
+  PRES_CH=SB.channel('ielts_online_v1',{config:{presence:{key:USER.id}}});
+  PRES_CH.on('presence',{event:'sync'},syncPresenceState);
+  PRES_CH.on('presence',{event:'join'},syncPresenceState);
+  PRES_CH.on('presence',{event:'leave'},syncPresenceState);
+  PRES_CH.subscribe(async status=>{
+   if(status=='SUBSCRIBED'){PRES_READY=true;try{await PRES_CH.track(buildPresencePayload())}catch(e){}}});
+ }catch(e){}}
+
+function trackPresence(pageKey){
+ if(!PRES_CH||!PRES_READY||!USER)return;
+ try{PRES_CH.track(buildPresencePayload(pageKey))}catch(e){}}
+
+function stopPresence(){
+ PRES_READY=false;
+ if(PRES_CH){try{PRES_CH.untrack()}catch(e){}try{SB&&SB.removeChannel&&SB.removeChannel(PRES_CH)}catch(e){}PRES_CH=null}}
+
+window.addEventListener('beforeunload',()=>{try{stopPresence()}catch(e){}});
+
+function renderOnlineBoxInner(){
+ const list=[...ONLINE_MAP.values()].sort((a,b)=>(a.since||0)-(b.since||0));
+ if(!list.length)return `<div class="mut sm">Đang kết nối kênh trực tuyến…</div>`;
+ return `<div class="on-list">${list.map(o=>{
+  const self=USER&&o.id==USER.id;
+  const pg=(typeof TITLES!='undefined'&&TITLES[o.page])||o.page||'Trang chủ';
+  const tm=o.since?new Date(o.since).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'';
+  return `<div class="on-chip" data-a="admview" data-id="${esc(o.id)}" title="Bấm để xem chi tiết tài khoản này">
+   <span class="oav">${esc(o.avatar||'🎓')}<i class="on-dot"></i></span>
+   <div style="min-width:0">
+    <div class="b sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px">${esc(o.name)} ${self?'<span class="tag g">Bạn</span>':''}${o.role=='admin'&&!self?'<span class="tag r">Admin</span>':''}</div>
+    <div class="mut" style="font-size:11.5px">📍 ${esc(pg)}${tm?' · từ '+tm:''}</div>
+   </div>
+  </div>`}).join('')}</div>`}
 
 /* ====================================================================
    TRANG QUẢN LÝ ADMIN: XEM TÀI KHOẢN, ĐIỂM SỐ, TỪ VỰNG & HOẠT ĐỘNG
@@ -2919,32 +3316,38 @@ function drawAdmin(){
  const allScores=ADM.list.flatMap(u=>(u.hist||[]).filter(h=>h&&h.scores&&h.scores.overall!=null).map(h=>h.scores.overall));
  const sysAvg=allScores.length?allScores.reduce((a,b)=>a+b,0)/allScores.length:null;
  const lockedN=ADM.list.filter(u=>u.locked).length;
+ const onN=ONLINE_MAP.size;
 
  const q=ADM.q.toLowerCase().trim();
  const filtered=allS.filter(({u})=>{
   if(q&&!((u.full_name||'')+' '+(u.email||'')).toLowerCase().includes(q))return false;
+  if(ADM.f=='online')return isUserOnline(u.id);
   if(ADM.f=='admin')return u.role=='admin';
   if(ADM.f=='user')return u.role!='admin';
   if(ADM.f=='locked')return!!u.locked;
   return true});
 
  m.innerHTML=`
-  <div class="page-h"><div><h1>👑 Quản lý tài khoản &amp; hoạt động</h1><div class="mut">Theo dõi tiến độ viết, điểm chấm AI, sổ từ vựng và quản trị quyền tài khoản</div></div>
+  <div class="page-h"><div><h1>👑 Quản lý tài khoản &amp; hoạt động</h1><div class="mut">Theo dõi ai đang online trực tiếp, tiến độ viết, điểm chấm AI và sổ từ vựng</div></div>
    <button class="btn sm sec" data-a="admref" ${ADM.loading?'disabled':''}>${ADM.loading?'⏳ Đang tải…':'↻ Làm mới'}</button></div>
-  <div class="grid g4 mb">
-   <div class="card stat"><div class="si">👥</div><div><b>${ADM.list.length}</b><span>Tài khoản${lockedN?' · '+lockedN+' khóa':''}</span></div></div>
-   <div class="card stat"><div class="si">📝</div><div><b>${totEssays}</b><span>Tổng bài viết (${allScores.length} đã chấm)</span></div></div>
-   <div class="card stat"><div class="si">🏅</div><div><b>${sysAvg==null?'–':sysAvg.toFixed(1)}</b><span>Band TB toàn hệ thống</span></div></div>
-   <div class="card stat"><div class="si">🔤</div><div><b>${totVocab}</b><span>Tổng từ vựng đã lưu</span></div></div>
+  <div class="stat-strip">
+   <div class="stat-mini" style="cursor:pointer;border-color:rgba(22,163,74,.35)" onclick="$('#admf').value='online';ADM.f='online';drawAdmin()"><div class="si" style="background:var(--okl)"><i class="on-dot"></i></div><div><b class="ok">${onN}</b><span>Đang online trực tiếp</span></div></div>
+   <div class="stat-mini"><div class="si">👥</div><div><b>${ADM.list.length}</b><span>Tài khoản${lockedN?' · '+lockedN+' khóa':''}</span></div></div>
+   <div class="stat-mini"><div class="si">📝</div><div><b>${totEssays}</b><span>Bài viết (${allScores.length} chấm)</span></div></div>
+   <div class="stat-mini"><div class="si">🏅</div><div><b>${sysAvg==null?'–':sysAvg.toFixed(1)}</b><span>Band TB · ${totVocab} từ</span></div></div>
+  </div>
+  <div class="card pad mb" style="border-color:rgba(22,163,74,.3)">
+   <div class="row between wrap gap mb"><h3 style="margin:0;display:flex;align-items:center;gap:8px"><i class="on-dot"></i> Đang trực tuyến ngay lúc này (${onN})</h3><span class="mut sm">Tự động cập nhật theo thời gian thực · Bấm vào học viên để xem chi tiết</span></div>
+   <div id="adm_online_box">${renderOnlineBoxInner()}</div>
   </div>
   <div class="card pad mb row wrap gap">
    <input class="inp grow" id="admq" style="min-width:220px" placeholder="🔍 Tìm học viên theo tên hoặc email…" value="${esc(ADM.q)}">
-   <select class="inp" id="admf" style="width:auto"><option value="all">Tất cả (${ADM.list.length})</option><option value="user">Học viên</option><option value="admin">Admin</option><option value="locked">Đang khóa</option></select>
+   <select class="inp" id="admf" style="width:auto"><option value="all">Tất cả (${ADM.list.length})</option><option value="online">🟢 Đang online (${onN})</option><option value="user">Học viên</option><option value="admin">Admin</option><option value="locked">Đang khóa</option></select>
   </div>
   <div class="card tscroll">
    ${filtered.length?`<table class="atbl"><thead><tr><th>Tài khoản</th><th>Mục tiêu</th><th>Band TB</th><th>Bài viết</th><th>Từ vựng</th><th>Hoạt động</th><th style="text-align:right">Thao tác</th></tr></thead><tbody>
-   ${filtered.map(({u,st})=>{const self=USER&&u.id==USER.id;return `<tr>
-    <td><div class="row gap"><span class="uav">${esc(u.avatar_emoji||'🎓')}</span><div><div class="b">${esc(u.full_name||'(Chưa đặt tên)')} ${u.role=='admin'?'<span class="tag r">👑 Admin</span>':''} ${u.locked?'<span class="tag o">🔒 Khóa</span>':''} ${self?'<span class="tag g">Bạn</span>':''}</div><div class="mut sm">${esc(u.email||u.id)}</div></div></div></td>
+   ${filtered.map(({u,st})=>{const self=USER&&u.id==USER.id,on=ONLINE_MAP.get(u.id);const onPg=on&&typeof TITLES!='undefined'?(TITLES[on.page]||on.page):'';return `<tr>
+    <td><div class="row gap"><span class="uav" style="position:relative">${esc(u.avatar_emoji||'🎓')}${on?'<i class="on-dot" style="position:absolute;right:-2px;bottom:-2px;border:2px solid var(--card)"></i>':''}</span><div><div class="b">${esc(u.full_name||'(Chưa đặt tên)')} ${on?'<span class="tag g">● Online</span>':''} ${u.role=='admin'?'<span class="tag r">👑 Admin</span>':''} ${u.locked?'<span class="tag o">🔒 Khóa</span>':''} ${self?'<span class="tag n">Bạn</span>':''}</div><div class="mut sm">${esc(u.email||u.id)}${onPg?' · đang ở <b>'+esc(onPg)+'</b>':''}</div></div></div></td>
     <td><span class="tag n">Band ${esc(u.target_band||'6.5')}</span></td>
     <td><span class="score ${st.avg==null?'na':bandCls(st.avg,+(u.target_band||6.5))}" style="display:inline-block;padding:3px 9px;font-size:14px">${st.avg==null?'–':st.avg.toFixed(1)}</span></td>
     <td><b>${st.essays}</b> <span class="mut sm">(${st.scored} chấm)</span></td>
@@ -3835,6 +4238,7 @@ function pgHistory(){const sc=HIST.filter(h=>h.scores&&h.scores.overall),words=H
  const L=HIST.filter(h=>HF=='all'||h.task==HF);
  $('#m').innerHTML=`<div class="page-h"><div><h1>Lịch sử & tiến bộ</h1><div class="mut">Mọi bài viết được lưu ngay trên trình duyệt của bạn.</div></div><div class="tabs"><button data-a="hf" data-v="all" class="${HF=='all'?'on':''}">Tất cả</button><button data-a="hf" data-v="2" class="${HF=='2'?'on':''}">Task 2</button><button data-a="hf" data-v="1" class="${HF=='1'?'on':''}">Task 1</button></div></div>
  <div class="stat-strip"><div class="stat-mini"><div class="si">📝</div><div><b>${HIST.length}</b><span>Bài đã lưu</span></div></div><div class="stat-mini"><div class="si">✍️</div><div><b>${words}</b><span>Tổng từ đã viết</span></div></div><div class="stat-mini"><div class="si">🏅</div><div><b>${best==null?'–':best.toFixed(1)}</b><span>Band cao nhất</span></div></div><div class="stat-mini"><div class="si">⏱</div><div><b>${Math.round(HIST.reduce((a,h)=>a+(h.secs||0),0)/60)}p</b><span>Luyện viết</span></div></div></div>
+ ${typeof renderCriteriaAnalytics=='function'?renderCriteriaAnalytics():''}
  <div class="card pad mb"><h3>📈 Band tổng theo thời gian</h3>${sc.length?lineChart(sc.slice(0,20).reverse().map(h=>({v:h.scores.overall,l:fmtDate(h.ts)})),+BAND):empty('📊','Chưa có bài được chấm','Bấm “Chấm bài” trong Phòng viết để theo dõi tiến bộ.')}</div>
  <div class="card pad"><h3>Bài viết</h3>${L.length?L.map(h=>`<div class="li"><span class="score ${bandCls(h.scores&&h.scores.overall)}">${h.scores&&h.scores.overall?h.scores.overall.toFixed(1):'–'}</span><div class="tx" style="cursor:pointer" data-a="hview" data-id="${h.id}"><div>${esc(h.prompt||'(đề dạng ảnh)')}</div><span class="mut sm">${fmtDate(h.ts)} · Task ${h.task}${h.type?' · '+esc(h.type.split(' (')[0]):''} · ${h.words} từ</span></div><button class="iconbtn" data-a="hopen" data-id="${h.id}" title="Mở lại">↻</button><button class="iconbtn" data-a="hdel" data-id="${h.id}" title="Xóa">🗑</button></div>`).join(''):empty('📭','Chưa có bài viết','Hãy viết bài đầu tiên của bạn!','<a class="btn" href="#/write">✍️ Viết ngay</a>')}</div>`}
 H.hf=d=>{HF=d.v;pgHistory()};
@@ -3846,7 +4250,7 @@ ROUTES.history=pgHistory;
 /* ====================================================================
    CÀI ĐẶT & AI
    ==================================================================== */
-const KEYS=['cfg2','hist','vocab','trans','activity','draft','band','goal','theme'];
+const KEYS=['cfg2','hist','vocab','trans','activity','draft','band','goal','theme','roadmap'];
 function pgSettings(){const adm=typeof isAdmin=='function'&&isAdmin();
  if(!adm){
   $('#m').innerHTML=`<div class="page-h"><div><h1>Cài đặt</h1><div class="mut">Tùy chỉnh mục tiêu học tập và sao lưu dữ liệu cá nhân.</div></div></div>
