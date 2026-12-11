@@ -608,7 +608,47 @@ body.gated .bnav,body.focus .bnav{display:none!important}
 .ccp-sel{display:inline-block;padding:3px 8px;margin:0 3px;border:2px solid var(--pr);border-radius:8px;background:var(--prl);color:var(--tx);font:700 14px/1.3 inherit;cursor:pointer}
 .ccp-sel.ok{border-color:var(--ok);background:var(--okl);color:var(--ok)}
 .ccp-sel.bad{border-color:#dc2626;background:#fee2e2;color:#b91c1c}
-@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.scores{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.home-cta{display:none}}
+/* ===== IELMate-Style Writing Exam Gallery & Quick Outline Drawer ===== */
+.im-toolbar{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;box-shadow:var(--sh);margin-bottom:14px;display:flex;flex-direction:column;gap:10px}
+.im-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.im-mode{display:inline-flex;background:var(--bg);padding:3px;border-radius:11px;border:1px solid var(--bd);gap:2px}
+.im-mode button{border:0;background:transparent;padding:6px 13px;border-radius:8px;font:700 13px/1.2 inherit;color:var(--mut);cursor:pointer;transition:.14s}
+.im-mode button.on{background:var(--card);color:var(--pr);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.im-search{flex:1;min-width:200px;padding:8px 12px;border:1.5px solid var(--bd);border-radius:11px;background:var(--bg);color:var(--tx);font:inherit;font-size:13.5px;outline:none}
+.im-search:focus{border-color:var(--pr);background:var(--card)}
+.im-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.im-pill{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:5px 11px;border-radius:99px;font:700 12.5px/1.2 inherit;cursor:pointer;transition:.13s;white-space:nowrap}
+.im-pill:hover{border-color:var(--pr);color:var(--pr)}
+.im-pill.on{background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#d97706;color:#fff;box-shadow:0 2px 6px rgba(217,119,6,.25)}
+.im-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.im-card{background:var(--card);border:1.5px solid var(--bd);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(15,23,42,.05);transition:transform .16s,box-shadow .16s,border-color .16s}
+.im-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,23,42,.11);border-color:#93c5fd}
+.im-card.picked{border-color:#d97706;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+.im-thumb{position:relative;aspect-ratio:16/10;background:#f8fafc;border-bottom:1px solid var(--bd);overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px}
+.im-thumb svg,.im-thumb>div{width:100%!important;max-height:100%!important;pointer-events:none}
+.im-thumb .im-tbl-scale{transform:scale(.76);transform-origin:top center;width:131%!important}
+.im-thumb .im-badge-l{position:absolute;left:10px;bottom:8px;background:rgba(255,255,255,.94);color:#15803d;border:1px solid #bbf7d0;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.1);backdrop-filter:blur(4px)}
+.im-thumb .im-badge-ai{position:absolute;left:10px;top:8px;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:800;box-shadow:0 2px 6px rgba(37,99,235,.3)}
+.im-thumb .im-zm{position:absolute;right:8px;top:8px;border:0;background:rgba(15,23,42,.68);color:#fff;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700;cursor:pointer;opacity:0;transition:.14s}
+.im-card:hover .im-zm{opacity:1}
+.im-t2thumb{width:100%;height:100%;border-radius:10px;background:repeating-linear-gradient(180deg,#fefce8 0 24px,#fde68a 24px 25px);border:1.5px solid #fcd34d;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;color:#78350f}
+.im-t2thumb::after{content:"WRITING";position:absolute;right:12px;bottom:8px;font-size:28px;font-weight:900;letter-spacing:.08em;color:rgba(180,83,9,.1);pointer-events:none}
+.im-t2thumb .t2tag{align-self:flex-start;background:#b45309;color:#fff;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:99px}
+.im-t2thumb .t2txt{font-size:13px;font-weight:700;line-height:1.45;color:#451a03;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.im-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:9px;flex:1;justify-content:space-between}
+.im-title{font-size:14.2px;font-weight:800;line-height:1.45;color:var(--tx);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.im-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:var(--mut);font-weight:600}
+.im-go{width:100%;border:0;border-radius:12px;padding:10px 14px;background:linear-gradient(180deg,#eab308,#ca8a04);color:#fff;font:800 13.5px/1.2 inherit;letter-spacing:.02em;cursor:pointer;box-shadow:0 3px 0 #a16207;transition:.12s}
+.im-go:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.im-go:active{transform:translateY(1px);box-shadow:0 1px 0 #a16207}
+.im-go.picked{background:linear-gradient(180deg,#16a34a,#15803d);box-shadow:0 3px 0 #166534}
+.im-pickbar{position:sticky;bottom:12px;z-index:30;background:var(--card);border:2px solid #d97706;border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px rgba(15,23,42,.2);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px}
+.w-odrawer{margin-top:10px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);padding:8px 12px}
+.w-odrawer summary{cursor:pointer;font-size:13px;font-weight:800;color:var(--tx);display:flex;align-items:center;justify-content:space-between;list-style:none}
+.w-ochk{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:12.5px}
+.w-ochk:last-of-type{border-bottom:0}
+.w-ochk input{margin-top:3px;accent-color:var(--pr);cursor:pointer}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.scores{grid-template-columns:repeat(2,1fr)}.cards,.im-grid{grid-template-columns:1fr}.home-cta{display:none}}
 </style>
 </head>
 <body class="gated">
@@ -664,6 +704,7 @@ let sample=null;try{typeof claude!='undefined'&&claude.use('sample').then(s=>{sa
 </script>
 <script>
 /* ====== DỮ LIỆU + AI (giữ nguyên từ bản cũ) ====== */
+
 const RUBRIC_T1=`BẢNG TIÊU CHÍ CHẤM IELTS WRITING TASK 1 CHUẨN QUỐC TẾ (mỗi tiêu chí 25%):
 - Band 9.0: TA đáp ứng trọn vẹn mọi yêu cầu, key features đầy đủ/chính xác/có chiều sâu, không thừa/sai lệch; CC mạch lạc tự nhiên như người bản xứ, chia đoạn hoàn hảo, liên kết mượt không gượng; LR vốn từ rộng/linh hoạt/chính xác tuyệt đối, kiểm soát sắc thái học thuật & collocations, chỉ sơ suất cực nhỏ; GRA đa dạng câu phức tự nhiên chính xác hoàn toàn, dấu câu chuẩn, hầu như không lỗi.
 - Band 8.0: TA bao quát đầy đủ yêu cầu, nêu bật & minh họa rõ các đặc điểm chính bằng số liệu chính xác phù hợp; CC sắp xếp logic, tiến trình rõ, chia đoạn hợp lý, kiểm soát tốt liên kết & đoạn; LR vốn từ phong phú/linh hoạt/chính xác, có từ ít phổ biến & collocations tự nhiên, rất hiếm lỗi chọn từ/chính tả; GRA vận dụng linh hoạt nhiều cấu trúc phức tạp, phần lớn câu hoàn toàn không lỗi, lỗi ngữ pháp/dấu câu rất hiếm và không mang tính hệ thống.
@@ -1017,6 +1058,7 @@ async function aiJ(p,useSearch,temp,role,cacheKey){
     try{const res=parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,false,temp));if(cacheKey)AIC.set(cacheKey,res);return res}catch(e2){errs.push('AI: '+em(e2));continue}}
    errs.push('AI: '+em(e))}}
  throw new Error(errs.join('\n'))}
+
 
 /* ====================================================================
    KHO BÁCH KHOA Ý TƯỞNG & TỪ VỰNG IELTS WRITING (16 CHỦ ĐỀ)
@@ -1716,6 +1758,7 @@ Object.assign(TOPIC_PROMPTS,{
  ]
 });
 
+
 </script>
 <script>
 /* ====================================================================
@@ -1960,10 +2003,72 @@ document.addEventListener('selectionchange',()=>{
   try{const rc=sel.getRangeAt(0).getBoundingClientRect();if(rc.width>0)showWPop(w,rc.left+rc.width/2,rc.top)}catch(x){}},260)});
 window.addEventListener('scroll',()=>{if(WPOP_OPEN&&$('#wpres')&&$('#wpres').classList.contains('hide'))hideWPop()},true);
 
+
 /* ====================================================================
    KHO ĐỀ THI THẬT CAMBRIDGE / ACTUAL TESTS + VẼ BIỂU ĐỒ / BẢN ĐỒ / PROCESS ĐA DẠNG THỰC TẾ
    ==================================================================== */
 const REAL_T1=[
+ /* --- CUTAWAY APPARATUS & ENGINEERING CROSS-SECTIONS (IELMate Studio Style) --- */
+ {id:'t1_cut_filter',src:'Actual Test 2026 · Water Filter Cutaway',t:'Process (quy trình)',
+  q:'The diagram below shows how a simple water filter is constructed and how it functions to produce clean drinking water.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Water Filter Cutaway: Impure water poured into open barrel containing 3 filter layers from top to bottom: Sand, Charcoal, Gravel -> filtered water passes through an internal curved hose/pipe into a closed Drinking water storage tank fitted with an outlet tap.',
+  vis:{kind:'cutaway',layout:'apparatus',title:'Simple Water Filter Construction & Function',input:'Impure water',pipe:'Hose / Pipe',output:'Drinking water storage tank',layers:[{n:'Water',c:'#38bdf8'},{n:'Sand',c:'#fbbf24'},{n:'Charcoal',c:'#475569'},{n:'Gravel',c:'#cbd5e1'}]}},
+
+ {id:'t1_cut_tunnels',src:'Actual Test 2026 · Two Tunnels Cross-Section',t:'Mixed charts (2 biểu đồ khác loại)',
+  q:'The diagrams below give information about two road tunnels in two Australian cities, showing their construction period, cost, length, depth, ground strata and lane capacity.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Two Australian Road Tunnels: Tunnel 1 (Built 1986–1998, Cost $555 million, 2.2 km long, 1.5 m below river/bridge through Sand layer, 2 twin-lane bores = 4 lanes total). Tunnel 2 (Built 2002–2006, Cost $1.1 billion, 3.6 km long, 2.5 m beneath urban road through Stone and clay, 2 three-lane bores = 6 lanes total).',
+  vis:{kind:'cutaway',layout:'cross_section',title:'Comparison of Two Road Tunnels in Australia',panels:[
+   {title:'Tunnel 1 (River Crossing)',surface:'water bridge',build:'Build: 1986 – 1998',cost:'Cost: $555 million',length:'2.2 kilometers',depth:'1.5 meters',lanes:2,spec:'2 bores × 2 lanes (4 total)',strata:[{n:'Sand',c:'#d97706'}]},
+   {title:'Tunnel 2 (Urban Highway)',surface:'urban road',build:'Build: 2002 – 2006',cost:'Cost: $1.1 billion',length:'3.6 kilometers',depth:'2.5 meters',lanes:3,spec:'2 bores × 3 lanes (6 total)',strata:[{n:'Stone and clay',c:'#64748b'},{n:'Bedrock',c:'#334155'}]}
+  ]}},
+
+ {id:'t1_line_ukair',src:'Actual Test 2026 · Line Graph',t:'Line graph (xu hướng)',
+  q:'The graph below shows UK air pollutants in millions of tonnes, from three different sources, between 1990 and 2005.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Line graph (UK air pollutants, million tonnes, 1990–2005): Total fell steadily from 7.4 to 3.1; Industry dropped sharply from 5.5 to 2.0; Transport stayed stable around 1.0; Households declined slightly from 0.8 to 0.2.',
+  vis:{kind:'line',legendPos:'bottom',hideVals:true,title:'Sources of UK air pollutants (million tonnes), 1990–2005',unit:'',labels:['1990','1993','1996','1999','2002','2005'],max:8,series:[{n:'Total air pollutants',c:'#2563eb',v:[7.4,6.9,4.5,4.0,3.4,3.1]},{n:'Industry',c:'#ef4444',v:[5.5,5.0,3.0,2.7,2.4,2.0]},{n:'Transport',c:'#16a34a',v:[1.0,1.0,1.0,1.0,1.0,1.0]},{n:'Households',c:'#eab308',v:[0.8,0.6,0.5,0.6,0.3,0.2]}]}},
+
+ {id:'t1_bar_dual',src:'Actual Test 2026 · Dual Bar Chart',t:'Bar chart (so sánh)',
+  q:'The charts below compare the average price of airline tickets ($) from Melbourne to Sydney across seven days of the week during two consecutive weeks in 2024.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Dual bar chart (Airline ticket price $, Melbourne to Sydney): Week 1 -> Mon 65, Tue 35, Wed 35, Thu 40, Fri 75, Sat 70, Sun 50. Week 2 -> Mon 50, Tue 35, Wed 35, Thu 40, Fri 75, Sat 68, Sun 48.',
+  vis:{kind:'bar',layout:'dual',unit:'$',panels:[
+   {title:'Week 1 · Ticket Price ($): Melbourne to Sydney',c:'#2563eb',cats:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],max:80,vals:[65,35,35,40,75,70,50]},
+   {title:'Week 2 · Ticket Price ($): Melbourne to Sydney',c:'#0d9488',cats:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],max:80,vals:[50,35,35,40,75,68,48]}
+  ]}},
+
+ {id:'t1_pie_center',src:'Actual Test 2026 · Dual Pie Charts',t:'Pie chart (tỷ lệ)',
+  q:'The two pie charts below compare the proportion of primary energy derived from six different sources in a European country in 1985 and 2003.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Two pie charts (% energy sources, 1985 vs 2003): 1985 -> Oil 52%, Natural gas 13%, Coal 8%, Nuclear 22%, Hydro 4%, Other 1%. 2003 -> Oil 39%, Natural gas 23%, Coal 22%, Nuclear 8%, Hydro 4%, Other 4%.',
+  vis:{kind:'pies',centerLegend:true,title:'Primary Energy Sources by Type (1985 vs 2003)',legend:[['Oil','#60a5fa'],['Natural gas','#1d4ed8'],['Coal','#16a34a'],['Nuclear','#eab308'],['Hydro','#f472b6'],['Other','#1e293b']],charts:[{t:'in 1985',v:[52,13,8,22,4,1]},{t:'in 2003',v:[39,23,22,8,4,4]}]}},
+
+ {id:'t1_tbl_flags',src:'Actual Test 2026 · Rich Table',t:'Table (bảng số liệu)',
+  q:'The table below shows the number of international tourists (in millions) visiting six major countries in 2019 and 2024, together with the percentage change.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (International tourists, millions, 2019 vs 2024 & % change): France (89M -> 94M, +5.6%), Spain (83M -> 88M, +6.0%), USA (79M -> 74M, -6.3%), Italy (64M -> 68M, +6.3%), UK (41M -> 43M, +4.9%), Japan (32M -> 39M, +21.9%).',
+  vis:{kind:'table',title:'International Tourist Arrivals in Six Countries (2019 vs 2024)',head:['Country','In 2019 (millions)','In 2024 (millions)','Change (%)'],rows:[['France','89','94','+5.6%'],['Spain','83','88','+6.0%'],['USA','79','74','-6.3%'],['Italy','64','68','+6.3%'],['UK','41','43','+4.9%'],['Japan','32','39','+21.9%']]}},
+
+ {id:'t1_map_housing',src:'Actual Test 2026 · Housing Estate Map',t:'Map (thay đổi bản đồ)',
+  q:'The maps below show a residential housing estate as it is now and plans for its future reconstruction.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Housing Estate (Now vs Plans of reconstruction): Now -> Main road along north, U-shaped access road enclosing central houses, two small housing blocks in NW & NE, trees along W & E edges, parking lot at south. Planned -> Central road simplified, trees relocated to north centre, new Lake in NW, new Tennis court in NE, houses reorganised into W & E blocks, new Flower garden in south-centre above Parking.',
+  vis:{kind:'map_free',title:'Housing Estate: Now vs Plans of Reconstruction',beforeTitle:'NOW',afterTitle:'PLANS OF RECONSTRUCTION',
+   before:{paths:[{kind:'highway',d:'M10 18 L250 18',label:'Main road'},{kind:'road',d:'M130 18 L130 80 L55 80 L55 168 L205 168 L205 80 L130 80'}],shapes:[{shape:'houses',x:20,y:34,w:56,h:30,label:'Houses'},{shape:'houses',x:182,y:34,w:56,h:30,label:'Houses'},{shape:'trees',x:24,y:126,label:'Trees'},{shape:'houses',x:86,y:100,w:88,h:36,label:'Houses'},{shape:'trees',x:226,y:126,label:'Trees'},{shape:'parking',x:78,y:180,w:104,h:24,label:'Parking'}]},
+   after:{paths:[{kind:'highway',d:'M10 18 L250 18',label:'Main road'},{kind:'road',d:'M130 18 L130 60'},{kind:'road',d:'M28 96 L232 96'}],shapes:[{shape:'trees',x:130,y:44,label:'Trees'},{shape:'zone',x:16,y:50,w:74,h:34,label:'Lake',c:'#38bdf8'},{shape:'rect',x:168,y:50,w:74,h:34,label:'Tennis court',c:'#16a34a'},{shape:'houses',x:20,y:108,w:66,h:30,label:'Houses'},{shape:'houses',x:174,y:108,w:66,h:30,label:'Houses'},{shape:'zone',x:72,y:144,w:116,h:26,label:'Flower garden',c:'#4ade80'},{shape:'parking',x:78,y:180,w:104,h:24,label:'Parking'}]}}},
+
+ {id:'t1_map_museum',src:'Actual Test 2026 · Museum Floorplan',t:'Map (thay đổi bản đồ)',
+  q:'The floor plans below show the layout of a city museum in 1998 and after its renovation in 2018.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Museum Floorplan (1998 vs 2018): 1998 -> Entrance South leading to Tickets (SW) & Shop (SE), Permanent Exhibition (W), Temporary Exhibition (E), Central Garden courtyard, WC (NW) & Café (NE). 2018 -> Expanded Special Exhibition & Digital Lab (E), relocated Café beside expanded Garden (N), Gift Shop enlarged (SE), Self-service Tickets (SW), WC moved NE, new Lecture Hall (NW).',
+  vis:{kind:'map_free',terrain:'floorplan',title:'City Museum Floor Plan (1998 vs 2018)',beforeTitle:'1998',afterTitle:'2018',
+   before:{paths:[],shapes:[{shape:'rect',x:14,y:14,w:54,h:32,label:'WC',c:'#0284c7'},{shape:'zone',x:86,y:48,w:92,h:56,label:'Garden',c:'#22c55e'},{shape:'rect',x:194,y:14,w:56,h:32,label:'Café',c:'#ea580c'},{shape:'rect',x:14,y:58,w:60,h:74,label:'Permanent Gallery',c:'#7c3aed'},{shape:'rect',x:190,y:58,w:60,h:74,label:'Temporary Gallery',c:'#2563eb'},{shape:'rect',x:14,y:144,w:72,h:36,label:'Tickets',c:'#d97706'},{shape:'rect',x:178,y:144,w:72,h:36,label:'Shop',c:'#16a34a'}]},
+   after:{paths:[],shapes:[{shape:'rect',x:14,y:14,w:72,h:34,label:'Lecture Hall',c:'#7c3aed'},{shape:'zone',x:96,y:14,w:88,h:54,label:'Expanded Garden',c:'#22c55e'},{shape:'rect',x:196,y:14,w:54,h:32,label:'WC',c:'#0284c7'},{shape:'rect',x:14,y:60,w:66,h:72,label:'Permanent Gallery',c:'#7c3aed'},{shape:'rect',x:96,y:76,w:76,h:36,label:'Café',c:'#ea580c'},{shape:'rect',x:184,y:56,w:66,h:76,label:'Digital Lab & Special',c:'#2563eb'},{shape:'rect',x:14,y:144,w:76,h:36,label:'Tickets & Info',c:'#d97706'},{shape:'rect',x:164,y:144,w:86,h:36,label:'Gift Shop',c:'#16a34a'}]}}},
+
+ {id:'t1_proc_clay',src:'Actual Test 2026 · Clay Pots Process',t:'Process (quy trình)',
+  q:'The diagram below shows the industrial process of making clay pots from raw earth to finished ceramic products.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Clay Pots Manufacturing (6 stages): 1. Excavating raw clay with digger -> 2. Mixing clay with water in a vat -> 3. Passing through shaping rollers -> 4. Hydraulic press moulding into pot shapes -> 5. Drying for 4–6 hours on racks -> 6. Firing in high-temperature kiln (1000°C) & packing for delivery.',
+  vis:{kind:'process',layout:'linear',title:'The Process of Making Clay Pots',steps:[['1','Excavating clay','Digger extracts raw clay'],['2','Mixing in vat','Water added & blended'],['3','Roller shaping','Pressed into smooth sheets'],['4','Hydraulic press','Mould forms clay pots'],['5','Drying (4–6 hrs)','Air-dried on racks'],['6','Kiln firing','Baked at 1000°C & packed']]}},
+
+ {id:'t1_mix_climate',src:'Actual Test 2026 · Line + Table Mixed',t:'Mixed charts (2 biểu đồ khác loại)',
+  q:'The line graph shows average monthly maximum and minimum temperatures (°C) in a coastal city, while the table gives figures for average rainfall (cm) and daily sunshine hours across six months.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Mixed (Line + Table): Temp (°C) Jan/Mar/May/Jul/Sep/Nov -> Max: 8, 12, 18, 25, 20, 11; Min: 2, 5, 10, 16, 12, 5. Table (Rainfall cm / Sunshine hrs/day): Jan (11 cm, 1 hr), Mar (8 cm, 4 hrs), May (5 cm, 7 hrs), Jul (3 cm, 9 hrs), Sep (6 cm, 6 hrs), Nov (10 cm, 2 hrs).',
+  vis:{kind:'mixed',top:{kind:'line',legendPos:'bottom',title:'Average Monthly Temperatures (°C)',unit:'°',labels:['Jan','Mar','May','Jul','Sep','Nov'],max:30,series:[{n:'Maximum Temp °C',c:'#2563eb',v:[8,12,18,25,20,11]},{n:'Minimum Temp °C',c:'#0ea5e9',v:[2,5,10,16,12,5]}]},bottom:{kind:'table',title:'Average rainfall (cm) and sunshine (hours per day)',head:['Month','Jan','Mar','May','Jul','Sep','Nov'],rows:[['Rainfall (cm)','11','8','5','3','6','10'],['Sunshine (hrs/day)','1','4','7','9','6','2']]}}},
+
  /* --- LINE GRAPHS (Multi-line, Forecast dashed, Area) --- */
  {id:'t1_c18_line',src:'Cambridge 18 · Line Graph',t:'Line graph (xu hướng)',
   q:'The graph below shows the percentage of households with internet access in three countries (A, B and C) between 2000 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
@@ -2125,113 +2230,214 @@ const WEB_SRCS=[
 ];
 
 /* ====================================================================
-   BỘ VẼ SVG ĐA HÌNH DẠNG THỰC TẾ CHO TASK 1
+   BỘ VẼ SVG CHUẨN SÁCH CAMBRIDGE / IELTS STUDIO (LINE, BAR, PIE, TABLE, MAP, PROCESS)
    ==================================================================== */
-const PAL=['#dc2626','#2563eb','#16a34a','#d97706','#7c3aed','#0ea5e9','#ec4899','#475569'];
+const PAL=['#2563eb','#dc2626','#16a34a','#f59e0b','#7c3aed','#0ea5e9','#ec4899','#334155'];
+const svgWatermark=(W,H)=>`<g opacity="0.042" fill="#0369a1" font-size="11" font-weight="900" pointer-events="none">${[0,1,2].map(r=>[0,1,2].map(c=>`<text x="${70+c*210}" y="${68+r*105}" transform="rotate(-24 ${70+c*210} ${68+r*105})">IELTS STUDIO</text>`).join('')).join('')}</g>`;
+const svgBanner=(W,title)=>{
+ if(!title)return '';
+ const t=String(title),tw=Math.min(W-36,Math.max(180,t.length*6.8+36)),x=(W-tw)/2;
+ return `<rect x="${x.toFixed(1)}" y="8" width="${tw.toFixed(1)}" height="26" rx="13" fill="url(#ielts_hdr)" filter="url(#ielts_sh)"/>
+  <text x="${W/2}" y="25" text-anchor="middle" font-size="${t.length>52?9.8:t.length>42?10.8:12}" font-weight="800" fill="#fff">${esc(t)}</text>`};
+const svgDefs=()=>`<defs>
+ <linearGradient id="ielts_hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+ <linearGradient id="ielts_barhi" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0.28"/><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.16"/></linearGradient>
+ <linearGradient id="ielts_tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7"/><stop offset="30%" stop-color="#38bdf8"/><stop offset="75%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+ <radialGradient id="ielts_pie3d" cx="35%" cy="30%" r="72%"><stop offset="0%" stop-color="#fff" stop-opacity="0.22"/><stop offset="70%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0.22"/></radialGradient>
+ <filter id="ielts_sh" x="-8%" y="-8%" width="116%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.14"/></filter>
+</defs>`;
 
 function svgLine(v){
  if(!v||!Array.isArray(v.labels)||!Array.isArray(v.series)||!v.series.length)return'';
- const W=560,H=278,pl=50,pr=20,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length;
+ const botLeg=(v.legendPos=='bottom'||v.series.length>5);
+ const W=600,H=botLeg?314:296,pl=54,pr=botLeg?24:126,pt=48,pb=botLeg?64:44,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length;
  const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
  const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
  const X=i=>pl+(n==1?pw/2:i*pw/(n-1)),Y=val=>pt+ph-(val/mx)*ph;
- let g='';
- for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=Y(val);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${val}${esc(v.unit||'')}</text>`}
- if(v.splitAt!=null&&v.splitAt>0&&v.splitAt<n-1){const sx=X(v.splitAt);g+=`<rect x="${sx.toFixed(1)}" y="${pt}" width="${(W-pr-sx).toFixed(1)}" height="${ph}" fill="#f8fafc"/><line x1="${sx.toFixed(1)}" x2="${sx.toFixed(1)}" y1="${pt}" y2="${pt+ph}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${(sx+6).toFixed(1)}" y="${pt+13}" font-size="10" font-weight="700" fill="#64748b">Projected →</text>`}
- v.labels.forEach((lb,i)=>{g+=`<text x="${X(i)}" y="${pt+ph+18}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(lb)}</text>`});
+ let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1"/>`;
+ for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=Y(val),uTxt=['$','£','€'].includes(v.unit)?(esc(v.unit)+val):(val+esc(v.unit||''));
+  g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.6:1}"/>
+   <line x1="${pl-4}" x2="${pl}" y1="${y}" y2="${y}" stroke="#334155" stroke-width="1.2"/>
+   <text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">${uTxt}</text>`}
+ g+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ph}" stroke="#334155" stroke-width="1.6"/>`;
+ if(v.splitAt!=null&&v.splitAt>0&&v.splitAt<n-1){const sx=X(v.splitAt);g+=`<rect x="${sx.toFixed(1)}" y="${pt}" width="${(pl+pw-sx).toFixed(1)}" height="${ph}" fill="#eff6ff" fill-opacity="0.7"/><line x1="${sx.toFixed(1)}" x2="${sx.toFixed(1)}" y1="${pt}" y2="${pt+ph}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${(sx+6).toFixed(1)}" y="${pt+14}" font-size="9.5" font-weight="800" fill="#1d4ed8">Projected →</text>`}
+ v.labels.forEach((lb,i)=>{const x=X(i);g+=`<line x1="${x}" x2="${x}" y1="${pt+ph}" y2="${pt+ph+4}" stroke="#334155" stroke-width="1.2"/><text x="${x}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${esc(lb)}</text>`});
  const dash=['','6 3','2 3','8 3 2 3'];
+ const yLbls=Array.from({length:n},(_,i)=>{
+  const pts=v.series.map((s,si)=>({si,y:Y(Number((s.v||[])[i])||0)-8})).sort((a,b)=>a.y-b.y);
+  for(let k=1;k<pts.length;k++)if(pts[k].y-pts[k-1].y<12)pts[k].y=pts[k-1].y+12;
+  const mp={};pts.forEach(p=>mp[p.si]=p.y);return mp});
  const lines=v.series.map((s,si)=>{const col=s.c||PAL[si%PAL.length],vals=(s.v||[]).map(Number);
   const d=vals.map((val,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(val).toFixed(1)).join(' ');
-  const area=v.layout=='area'?`<path d="${d} L${X(vals.length-1).toFixed(1)} ${(pt+ph).toFixed(1)} L${X(0).toFixed(1)} ${(pt+ph).toFixed(1)} Z" fill="${col}" fill-opacity="0.14"/>`:'';
-  const pts=vals.map((val,i)=>{const cx=X(i).toFixed(1),cy=Y(val).toFixed(1);
-   const mk=si%3==1?`<rect x="${(X(i)-3.5).toFixed(1)}" y="${(Y(val)-3.5).toFixed(1)}" width="7" height="7" fill="${col}" stroke="#fff" stroke-width="1.2"/>`:si%3==2?`<polygon points="${cx},${(Y(val)-4.5).toFixed(1)} ${(X(i)+4).toFixed(1)},${(Y(val)+3.5).toFixed(1)} ${(X(i)-4).toFixed(1)},${(Y(val)+3.5).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1.2"/>`:`<circle cx="${cx}" cy="${cy}" r="4" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
-   return `${mk}<text x="${cx}" y="${(Y(val)-8).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${val}</text>`}).join('');
-  return `${area}<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" ${dash[si%4]&&v.layout!='area'?`stroke-dasharray="${dash[si%4]}"`:''} stroke-linejoin="round"/>${pts}`}).join('');
- const step=Math.min(138,Math.floor((W-pl)/Math.max(1,v.series.length)));
- const leg=v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length];return `<g transform="translate(${pl+i*step},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${col}"/><text x="16" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`}).join('');
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${lines}${leg}</svg>`}
+  const area=v.layout=='area'?`<path d="${d} L${X(vals.length-1).toFixed(1)} ${(pt+ph).toFixed(1)} L${X(0).toFixed(1)} ${(pt+ph).toFixed(1)} Z" fill="${col}" fill-opacity="0.16"/>`:'';
+  const pts=vals.map((val,i)=>{const cx=X(i).toFixed(1),cy=Y(val).toFixed(1),ly=Math.max(pt+9,Math.min(pt+ph-3,(yLbls[i]&&yLbls[i][si])||Y(val)-8));
+   const mk=si%3==1?`<rect x="${(X(i)-3.5).toFixed(1)}" y="${(Y(val)-3.5).toFixed(1)}" width="7" height="7" fill="#fff" stroke="${col}" stroke-width="2.2"/>`:si%3==2?`<polygon points="${cx},${(Y(val)-4.8).toFixed(1)} ${(X(i)+4.4).toFixed(1)},${(Y(val)+3.6).toFixed(1)} ${(X(i)-4.4).toFixed(1)},${(Y(val)+3.6).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1.3"/>`:`<circle cx="${cx}" cy="${cy}" r="4.2" fill="#fff" stroke="${col}" stroke-width="2.4"/>`;
+   return `${mk}${v.hideVals?'':`<text x="${cx}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="${col}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${val}</text>`}`}).join('');
+  return `${area}<path d="${d}" fill="none" stroke="${col}" stroke-width="2.8" ${dash[si%4]&&v.layout!='area'?`stroke-dasharray="${dash[si%4]}"`:''} stroke-linejoin="round"/>${pts}`}).join('');
+ let leg='';
+ if(!botLeg){
+  const lh=v.series.length*22+14,ly=pt+(ph-lh)/2;
+  leg=`<rect x="${pl+pw+12}" y="${ly.toFixed(1)}" width="104" height="${lh}" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#ielts_sh)"/>`
+   +v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length],y=ly+17+i*22;return `<line x1="${pl+pw+20}" x2="${pl+pw+34}" y1="${y-3}" y2="${y-3}" stroke="${col}" stroke-width="3" ${dash[i%4]&&v.layout!='area'?`stroke-dasharray="${dash[i%4]}"`:''}/><circle cx="${pl+pw+27}" cy="${y-3}" r="2.8" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${pl+pw+40}" y="${y}" font-size="9.8" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,13))}</text>`}).join('')}
+ else{
+  const step=Math.min(132,Math.floor((W-44)/Math.max(1,v.series.length))),totW=step*v.series.length+18,sx=Math.max(18,(W-totW)/2),ly=H-22;
+  leg=`<rect x="${sx.toFixed(1)}" y="${ly-14}" width="${Math.min(W-36,totW).toFixed(1)}" height="24" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>`
+   +v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length],x=sx+12+i*step;return `<line x1="${x}" x2="${x+18}" y1="${ly-2}" y2="${ly-2}" stroke="${col}" stroke-width="2.6" ${dash[i%4]&&v.layout!='area'?`stroke-dasharray="${dash[i%4]}"`:''}/><circle cx="${x+9}" cy="${ly-2}" r="2.8" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${x+23}" y="${ly+1.5}" font-size="9.6" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,16))}</text>`}).join('')}
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title)}${g}${lines}${leg}</svg>`}
 
 function svgBar(v){
- if(!v||!Array.isArray(v.cats)||!Array.isArray(v.series)||!v.series.length)return'';
+ if(!v)return'';
+ /* 0) Dual Stacked Sub-Bar Panels (IELMate Week 1/Week 2 or Weekdays/Weekends style!) */
+ if(v.layout=='dual'&&Array.isArray(v.panels)&&v.panels.length>=2){
+  const W=600,pH=172,H=pH*2+26,pl=50,pr=22,pw=W-pl-pr;
+  const drawSub=(p,oy,defCol)=>{
+   const cats=p.cats||v.cats||[],vals=(p.vals||[]).map(Number),col=p.c||defCol;
+   const mx=p.max||Math.ceil((Math.max(10,...vals)*1.18)/10)*10,pt=oy+36,ph=104,gw=pw/Math.max(1,cats.length),bw=Math.min(34,gw*0.62);
+   const tw=Math.min(W-60,Math.max(150,String(p.title||'').length*6.8+32));
+   let s=`<rect x="12" y="${oy+4}" width="${W-24}" height="${pH-6}" rx="10" fill="#fff" stroke="#93c5fd" stroke-width="1.3"/>
+    <rect x="${((W-tw)/2).toFixed(1)}" y="${oy+10}" width="${tw.toFixed(1)}" height="21" rx="10.5" fill="url(#ielts_hdr)"/>
+    <text x="${W/2}" y="${oy+24}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${esc(p.title||'')}</text>
+    <rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#f8fbff" stroke="#cbd5e1"/>`;
+   for(let k=0;k<=4;k++){const val=Math.round(mx*k/4),y=pt+ph-(val/mx)*ph,uTxt=['$','£','€'].includes(p.unit||v.unit)?(esc(p.unit||v.unit)+val):(val+esc(p.unit||v.unit||''));
+    s+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.5:1}"/><text x="${pl-7}" y="${y+3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">${uTxt}</text>`}
+   s+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ph}" stroke="#334155" stroke-width="1.5"/>`;
+   cats.forEach((cat,ci)=>{const val=vals[ci]||0,bh=(val/mx)*ph,x=pl+ci*gw+(gw-bw)/2,y=pt+ph-bh;
+    s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2.5" fill="${col}"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2.5" fill="url(#ielts_barhi)"/>
+     <text x="${(x+bw/2).toFixed(1)}" y="${(y-3.5).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1e293b">${val}</text>
+     <text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+15}" text-anchor="middle" font-size="${cats.length>10?8.5:9.8}" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
+   return s};
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${drawSub(v.panels[0],6,'#dc2626')}${drawSub(v.panels[1],pH+12,'#0d9488')}</svg>`}
+ if(!Array.isArray(v.cats)||!Array.isArray(v.series)||!v.series.length)return'';
  const nc=v.cats.length,ns=v.series.length;
  /* 1) Horizontal Ranked Bar */
  if(v.layout=='horizontal'){
-  const W=560,pl=92,pr=28,pt=40,pb=44,rh=Math.max(28,ns*15+10),H=pt+nc*rh+pb,pw=W-pl-pr;
+  const W=600,pl=104,pr=36,pt=48,pb=44,rh=Math.max(30,ns*15+12),H=pt+nc*rh+pb,pw=W-pl-pr;
   const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
   const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
-  let g='';
-  for(let k=0;k<=4;k++){const val=Math.round(mx*k/4),x=pl+(val/mx)*pw;g+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="#e2e8f0"/><text x="${x}" y="${H-pb+14}" text-anchor="middle" font-size="10.5" fill="#64748b">${val}${esc(v.unit||'')}</text>`}
+  let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${nc*rh}" fill="#f8fbff" stroke="#cbd5e1"/>`;
+  for(let k=0;k<=4;k++){const val=Math.round(mx*k/4),x=pl+(val/mx)*pw;g+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.6:1}"/><text x="${x}" y="${H-pb+15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${val}${esc(v.unit||'')}</text>`}
   let bars='';
   v.cats.forEach((cat,ci)=>{
-   const gy=pt+ci*rh+4,bh=Math.min(13,(rh-8)/ns);
-   bars+=`<text x="${pl-8}" y="${(gy+ns*bh/2+4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">${esc(cat)}</text>`;
+   const gy=pt+ci*rh+5,bh=Math.min(14,(rh-10)/ns);
+   bars+=`<text x="${pl-8}" y="${(gy+ns*bh/2+4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="#1e293b">${esc(cat)}</text>`;
    v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bw=(val/mx)*pw,y=gy+si*(bh+2);
-    bars+=`<rect x="${pl}" y="${y.toFixed(1)}" width="${Math.max(2,bw).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/><text x="${(pl+bw+4).toFixed(1)}" y="${(y+bh-2).toFixed(1)}" font-size="9.5" font-weight="700" fill="#334155">${val}${esc(v.unit||'')}</text>`})});
-  const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*125},${H-10})"><rect width="11" height="11" rx="3" y="-9" fill="${s.c||PAL[i%PAL.length]}"/><text x="15" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${bars}${leg}</svg>`}
+    bars+=`<rect x="${pl}" y="${y.toFixed(1)}" width="${Math.max(2,bw).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/><rect x="${pl}" y="${y.toFixed(1)}" width="${Math.max(2,bw).toFixed(1)}" height="${(bh/2).toFixed(1)}" rx="2" fill="#fff" fill-opacity="0.2"/><text x="${(pl+bw+5).toFixed(1)}" y="${(y+bh-2).toFixed(1)}" font-size="9.5" font-weight="800" fill="#1e293b">${val}${esc(v.unit||'')}</text>`})});
+  const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*125},${H-10})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c||PAL[i%PAL.length]}"/><text x="16" y="0" font-size="11" font-weight="700" fill="#1e293b">${esc(s.n)}</text></g>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${leg}</svg>`}
+ const rightLeg=ns<=5;
+ const W=600,H=296,pl=54,pr=rightLeg?114:20,pt=48,pb=44,pw=W-pl-pr,ph=H-pt-pb,gw=pw/nc;
+ const drawRightLeg=()=>{
+  if(!rightLeg)return v.series.map((s,i)=>`<g transform="translate(${pl+i*115},${H-10})"><rect width="11" height="11" rx="3" y="-9" fill="${s.c||PAL[i%PAL.length]}"/><text x="15" y="0" font-size="10.5" font-weight="700" fill="#1e293b">${esc(s.n)}</text></g>`).join('');
+  const lh=ns*22+14,ly=pt+(ph-lh)/2;
+  return `<rect x="${pl+pw+10}" y="${ly.toFixed(1)}" width="96" height="${lh}" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#ielts_sh)"/>`
+   +v.series.map((s,i)=>{const y=ly+17+i*22;return `<rect x="${pl+pw+18}" y="${y-9}" width="11" height="11" rx="2.5" fill="${s.c||PAL[i%PAL.length]}"/><text x="${pl+pw+34}" y="${y}" font-size="10" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,11))}</text>`}).join('')};
  /* 2) Stacked Bar */
- const W=560,H=278,pl=50,pr=18,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,gw=pw/nc;
  if(v.layout=='stacked'){
   const totals=v.cats.map((_,ci)=>v.series.reduce((a,s)=>a+(Number((s.v||[])[ci])||0),0));
   const mx=v.max||Math.ceil((Math.max(10,...totals)*1.1)/10)*10;
-  let g='';for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${val}${esc(v.unit||'')}</text>`}
+  let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#f8fbff" stroke="#cbd5e1"/>`;
+  for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.6:1}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">${val}${esc(v.unit||'')}</text>`}
+  g+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ph}" stroke="#334155" stroke-width="1.6"/>`;
   let bars='';const bw=Math.min(54,gw*0.56);
   v.cats.forEach((cat,ci)=>{let acc=0;const x=pl+ci*gw+(gw-bw)/2;
    v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,y=pt+ph-((acc+val)/mx)*ph;acc+=val;
-    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1"/>`;
-    if(bh>=15)bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y+bh/2+4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${val}${v.unit=='%'?'%':''}</text>`});
-   bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${esc(cat)}</text>`});
-  const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*125},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c||PAL[i%PAL.length]}"/><text x="16" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${bars}${leg}</svg>`}
+    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1.2"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" fill="url(#ielts_barhi)"/>`;
+    if(bh>=15)bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y+bh/2+4).toFixed(1)}" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">${val}${v.unit=='%'?'%':''}</text>`});
+   bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${drawRightLeg()}</svg>`}
  /* 3) Vertical Grouped Bar */
  const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
  const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
- const bw=Math.min(30,(gw-14)/ns);
- let g='';for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${v.unit=='$'?('$'+val):val+esc(v.unit||'')}</text>`}
+ const bw=Math.min(28,(gw-12)/ns);
+ let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#f8fbff" stroke="#cbd5e1"/>`;
+ for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph,uTxt=['$','£','€'].includes(v.unit)?(esc(v.unit)+val):(val+esc(v.unit||''));g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.6:1}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">${uTxt}</text>`}
+ g+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ph}" stroke="#334155" stroke-width="1.6"/>`;
  let bars='';
  v.cats.forEach((cat,ci)=>{const gx=pl+ci*gw+(gw-bw*ns)/2;
   v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,x=gx+si*bw,y=pt+ph-bh;
-   bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-2).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="3" fill="${col}"/><text x="${(x+bw/2-1).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${val}</text>`});
-  bars+=`<text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">${esc(cat)}</text>`});
- const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*120},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c||PAL[i%PAL.length]}"/><text x="16" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${bars}${leg}</svg>`}
+   bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-1.5).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2.5" fill="${col}"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-1.5).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2.5" fill="url(#ielts_barhi)"/><text x="${(x+bw/2-0.8).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">${val}</text>`});
+  bars+=`<text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${drawRightLeg()}</svg>`}
 
 function pieSlices(vals,colors,cx,cy,r,donut){
- let ang=-Math.PI/2,out='';const tot=vals.reduce((a,b)=>a+b,0)||100;
+ let ang=-Math.PI/2,out='',lbls='';const tot=vals.reduce((a,b)=>a+b,0)||100,placed=[];
  vals.forEach((val,i)=>{const da=(val/tot)*Math.PI*2,a2=ang+da,x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
-  const lg=da>Math.PI?1:0,ma=ang+da/2,rr=donut?r*0.74:r*0.64,lx=cx+rr*Math.cos(ma),ly=cy+rr*Math.sin(ma);
-  out+=`<path d="M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="#fff" stroke-width="1.5"/>`;
-  if(val>=6)out+=`<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" font-size="${r<65?9.5:10.5}" font-weight="800" fill="#fff">${val}%</text>`;
+  const lg=da>Math.PI?1:0,ma=ang+da/2;
+  out+=`<path d="M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="#fff" stroke-width="1.6"/>`;
+  if(val>=9){
+   const rr=donut?r*0.74:r*0.62,lx=cx+rr*Math.cos(ma),ly=cy+rr*Math.sin(ma);
+   lbls+=`<rect x="${(lx-16).toFixed(1)}" y="${(ly-8).toFixed(1)}" width="32" height="15" rx="5" fill="#fff" fill-opacity="0.93" stroke="#cbd5e1" stroke-width="0.8"/><text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">${val}%</text>`}
+  else if(val>0){
+   const ox1=cx+(r-3)*Math.cos(ma),oy1=cy+(r-3)*Math.sin(ma);
+   let ox2=cx+(r+14)*Math.cos(ma),oy2=cy+(r+14)*Math.sin(ma);
+   for(const p of placed){if(Math.abs(ox2-p[0])<30&&Math.abs(oy2-p[1])<15){ox2+=ox2>=cx?22:-22;oy2+=oy2<cy?-6:6}}
+   placed.push([ox2,oy2]);
+   lbls+=`<line x1="${ox1.toFixed(1)}" y1="${oy1.toFixed(1)}" x2="${ox2.toFixed(1)}" y2="${oy2.toFixed(1)}" stroke="#475569" stroke-width="1"/><rect x="${(ox2-14).toFixed(1)}" y="${(oy2-7.5).toFixed(1)}" width="28" height="14" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="0.9"/><text x="${ox2.toFixed(1)}" y="${(oy2+2.8).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">${val}%</text>`}
   ang=a2});
- if(donut)out+=`<circle cx="${cx}" cy="${cy}" r="${(r*0.44).toFixed(1)}" fill="#fff"/>`;
- return out}
+ out+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#ielts_pie3d)" pointer-events="none"/>`;
+ if(donut)out+=`<circle cx="${cx}" cy="${cy}" r="${(r*0.44).toFixed(1)}" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>`;
+ return `<g filter="url(#ielts_sh)">${out}</g>${lbls}`}
 
 function svgPies(v){
  if(!v||!Array.isArray(v.legend)||!Array.isArray(v.charts)||!v.charts.length)return'';
  const cols=v.legend.map((x,i)=>Array.isArray(x)?x[1]:PAL[i%PAL.length]);
  const names=v.legend.map(x=>Array.isArray(x)?x[0]:String(x));
  const nc=Math.min(4,v.charts.length);
+ const yrPill=(cx,y,txt)=>{const w=Math.max(66,String(txt||'').length*7+20);return `<rect x="${(cx-w/2).toFixed(1)}" y="${y-14}" width="${w}" height="20" rx="10" fill="url(#ielts_hdr)"/><text x="${cx}" y="${y}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${esc(txt||'')}</text>`};
+ const legBox=(W,y)=>{
+  const step=Math.min(112,Math.floor((W-44)/Math.max(1,names.length))),totW=step*names.length+16,sx=Math.max(16,(W-totW)/2);
+  return `<rect x="${sx.toFixed(1)}" y="${y-14}" width="${Math.min(W-32,totW).toFixed(1)}" height="24" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>`
+   +names.map((nm,i)=>`<g transform="translate(${(sx+10+i*step).toFixed(1)},${y+1})"><rect width="11" height="11" rx="2.5" y="-9" fill="${cols[i]}"/><text x="15" y="0" font-size="10" font-weight="700" fill="#1e293b">${esc(nm)}</text></g>`).join('')};
  if(nc===4){
-  const W=560,H=390,r=58,pos=[[155,112],[405,112],[155,274],[405,274]];
-  const pies=v.charts.slice(0,4).map((ch,i)=>`<text x="${pos[i][0]}" y="${pos[i][1]-66}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">${esc(ch.t||'')}</text>${pieSlices((ch.v||[]).map(Number),cols,pos[i][0],pos[i][1],r,!!v.donut)}${v.donut?`<text x="${pos[i][0]}" y="${pos[i][1]+4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${esc(ch.t||'')}</text>`:''}`).join('');
-  const step=Math.min(110,Math.floor((W-32)/Math.max(1,names.length)));
-  const leg=names.map((nm,i)=>`<g transform="translate(${20+i*step},${H-14})"><rect width="11" height="11" rx="3" y="-9" fill="${cols[i]}"/><text x="15" y="0" font-size="10.5" font-weight="600" fill="#334155">${esc(nm)}</text></g>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${pies}${leg}</svg>`}
- const W=560,H=262,r=nc==3?60:74;
- const cxs=nc==1?[280]:nc==2?[155,405]:[98,280,462];
- const pies=v.charts.slice(0,3).map((ch,i)=>`<text x="${cxs[i]}" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">${esc(ch.t||'')}</text>${pieSlices((ch.v||[]).map(Number),cols,cxs[i],134,r,!!v.donut)}${v.donut?`<text x="${cxs[i]}" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${esc(ch.t||'')}</text>`:''}`).join('');
- const step=Math.min(110,Math.floor((W-32)/Math.max(1,names.length)));
- const leg=names.map((nm,i)=>`<g transform="translate(${20+i*step},${H-14})"><rect width="11" height="11" rx="3" y="-9" fill="${cols[i]}"/><text x="15" y="0" font-size="10.5" font-weight="600" fill="#334155">${esc(nm)}</text></g>`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${pies}${leg}</svg>`}
+  const W=600,H=448,r=56,pos=[[165,144],[435,144],[165,320],[435,320]];
+  const pies=v.charts.slice(0,4).map((ch,i)=>`${yrPill(pos[i][0],pos[i][1]-r-22,ch.t)}${pieSlices((ch.v||[]).map(Number),cols,pos[i][0],pos[i][1],r,!!v.donut)}${v.donut?`<text x="${pos[i][0]}" y="${pos[i][1]+4}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${esc(ch.t||'')}</text>`:''}`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${pies}${legBox(W,H-16)}</svg>`}
+ if(nc===2&&v.centerLegend){
+  const W=600,H=304,r=76,cy=182,lx=300,lh=names.length*22+16,ly=cy-lh/2;
+  const cLeg=`<rect x="${lx-56}" y="${ly.toFixed(1)}" width="112" height="${lh}" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.3" filter="url(#ielts_sh)"/>`
+   +names.map((nm,i)=>{const y=ly+18+i*22;return `<rect x="${lx-47}" y="${y-9}" width="12" height="12" rx="3" fill="${cols[i]}"/><text x="${lx-30}" y="${y+1}" font-size="9.5" font-weight="800" fill="#1e293b">${esc(nm.slice(0,13))}</text>`}).join('');
+  const pies=`${yrPill(118,58,v.charts[0].t)}${pieSlices((v.charts[0].v||[]).map(Number),cols,118,cy,r,!!v.donut)}${yrPill(482,58,v.charts[1].t)}${pieSlices((v.charts[1].v||[]).map(Number),cols,482,cy,r,!!v.donut)}`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title)}${pies}${cLeg}</svg>`}
+ const W=600,H=312,r=nc==3?60:72,cy=170;
+ const cxs=nc==1?[300]:nc==2?[170,430]:[106,300,494];
+ const pies=v.charts.slice(0,3).map((ch,i)=>`${yrPill(cxs[i],58,ch.t)}${pieSlices((ch.v||[]).map(Number),cols,cxs[i],cy,r,!!v.donut)}${v.donut?`<text x="${cxs[i]}" y="${cy+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${esc(ch.t||'')}</text>`:''}`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title)}${pies}${legBox(W,H-18)}</svg>`}
 
 function svgMixed(v){
- if(v.top&&v.bottom)return `<div class="col" style="gap:8px">${renderT1Vis(v.top)}${renderT1Vis(v.bottom)}</div>`;
- const bar=v.bar?svgBar(v.bar):'',pie=v.pie?svgPies({title:v.pie.title,legend:v.pie.legend,charts:[{t:'',v:v.pie.v}]}):'';
- return `<div class="col" style="gap:8px">${bar}${pie}</div>`}
+ const inner=(x)=>x?renderT1Vis(x).replace(/border:1\.5px solid #[0-9a-fA-F]+/g,'border:1px solid #dbeafe'):'';
+ if(v.top&&v.bottom)return `<div style="background:#fff;border-radius:12px;border:1.5px solid #93c5fd;padding:8px;display:flex;flex-direction:column;gap:8px">${inner(v.top)}${inner(v.bottom)}</div>`;
+ const bar=v.bar?inner(v.bar):'',pie=v.pie?inner({kind:'pies',title:v.pie.title,legend:v.pie.legend,charts:[{t:'',v:v.pie.v}]}):'';
+ return `<div style="background:#fff;border-radius:12px;border:1.5px solid #93c5fd;padding:8px;display:flex;flex-direction:column;gap:8px">${bar}${pie}</div>`}
 
+/* Rich Publication Table with auto-matched Navy Header Icons & Mini Country/Dept Badges (IELMate style) */
+const TBL_FLAGS={france:['#0055a4','#fff','#ef4135','v'],italy:['#009246','#fff','#ce2b37','v'],ireland:['#169b62','#fff','#ff883e','v'],germany:['#111','#dd0000','#ffce00','h'],spain:['#aa151b','#f1bf00','#aa151b','h'],uk:['#012169','#c8102e','#fff','uk'],britain:['#012169','#c8102e','#fff','uk'],usa:['#b22234','#fff','#3c3b6e','us'],'united states':['#b22234','#fff','#3c3b6e','us'],japan:['#fff','#bc002d','#fff','dot'],korea:['#fff','#cd2e3a','#0047a0','dot'],china:['#de2910','#ffde00','#de2910','h'],india:['#ff9933','#fff','#138808','h'],brazil:['#009c3b','#ffdf00','#002776','dot'],australia:['#00008b','#fff','#ff0000','uk'],canada:['#ff0000','#fff','#ff0000','v'],poland:['#fff','#dc143c','#dc143c','h'],portugal:['#006600','#ff0000','#ff0000','v'],sweden:['#006aa7','#fecc00','#006aa7','h'],turkey:['#e30a17','#fff','#e30a17','dot'],nigeria:['#008751','#fff','#008751','v'],vietnam:['#da251d','#ffff00','#da251d','dot'],mexico:['#006847','#fff','#ce1126','v'],russia:['#fff','#0039a6','#d52b1e','h'],netherlands:['#ae1c28','#fff','#21468b','h']};
+function miniFlag(txt){
+ const s=String(txt||'').toLowerCase().trim();
+ for(const [k,f] of Object.entries(TBL_FLAGS)){
+  if(s.includes(k)){
+   if(f[3]=='v')return `<svg width="16" height="11" viewBox="0 0 18 12" style="vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="6" height="12" fill="${f[0]}"/><rect x="6" width="6" height="12" fill="${f[1]}"/><rect x="12" width="6" height="12" fill="${f[2]}"/></svg>`;
+   if(f[3]=='dot')return `<svg width="16" height="11" viewBox="0 0 18 12" style="vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="18" height="12" fill="${f[0]}"/><circle cx="9" cy="6" r="3.4" fill="${f[1]}"/></svg>`;
+   if(f[3]=='us')return `<svg width="16" height="11" viewBox="0 0 18 12" style="vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="18" height="12" fill="#fff"/><rect width="18" height="2" fill="#b22234"/><rect y="4" width="18" height="2" fill="#b22234"/><rect y="8" width="18" height="2" fill="#b22234"/><rect width="8" height="6.5" fill="#3c3b6e"/></svg>`;
+   if(f[3]=='uk')return `<svg width="16" height="11" viewBox="0 0 18 12" style="vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="18" height="12" fill="#012169"/><path d="M0 6 H18 M9 0 V12" stroke="#fff" stroke-width="3"/><path d="M0 6 H18 M9 0 V12" stroke="#c8102e" stroke-width="1.6"/></svg>`;
+   return `<svg width="16" height="11" viewBox="0 0 18 12" style="vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="18" height="4" fill="${f[0]}"/><rect y="4" width="18" height="4" fill="${f[1]}"/><rect y="8" width="18" height="4" fill="${f[2]}"/></svg>`}}
+ return ''}
+function tblHdrIcon(h){
+ const s=String(h||'').toLowerCase();
+ if(/country|nation|city|region|destination|place/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#93c5fd" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="3" ry="6.5" fill="none" stroke="#93c5fd" stroke-width="1.2"/><line x1="1.5" y1="8" x2="14.5" y2="8" stroke="#93c5fd" stroke-width="1.2"/></svg>`;
+ if(/people|visitor|passenger|female|male|adult|child|student|population|million/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><circle cx="6" cy="5.5" r="2.3" fill="#fde047"/><path d="M2 13 C2 10,10 10,10 13" fill="#fde047"/><circle cx="11.5" cy="6.2" r="1.8" fill="#93c5fd"/><path d="M9.5 13 C9.5 10.8,14 10.8,14 13" fill="#93c5fd"/></svg>`;
+ if(/change|growth|trend|rate|%|share/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><path d="M2 12 L6 8 L9 10 L14 4" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/><polygon points="11,4 14.5,3.5 14,7" fill="#4ade80"/></svg>`;
+ if(/department|subject|sector|category|type|mode/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><polygon points="8,2 14,5.5 2,5.5" fill="#93c5fd"/><rect x="3" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="7" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="11" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="2" y="13" width="12" height="1.6" fill="#93c5fd"/></svg>`;
+ return ''}
 function svgTable(v){
  if(!v||!Array.isArray(v.head)||!Array.isArray(v.rows))return'';
- return `<div style="background:#fff;color:#0f172a;border-radius:10px;padding:12px;border:1px solid #e2e8f0"><div style="font-weight:800;font-size:13.5px;text-align:center;margin-bottom:8px">${esc(v.title||'')}</div><table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr>${v.head.map(h=>`<th style="background:#f1f5f9;border:1px solid #cbd5e1;padding:6px 8px;text-align:left;font-weight:700">${esc(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map((r,ri)=>`<tr style="${ri%2?'background:#f8fafc':''}">${r.map((c,i)=>`<td style="border:1px solid #cbd5e1;padding:6px 8px;${i==0?'font-weight:700':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+ return `<div style="background:#fff;color:#0f172a;border-radius:12px;padding:12px;border:1.5px solid #93c5fd">
+  ${v.title?`<div style="display:table;margin:0 auto 10px;padding:5px 18px;border-radius:99px;background:linear-gradient(90deg,#0369a1,#1d4ed8);color:#fff;font-weight:800;font-size:12px;box-shadow:0 2px 6px rgba(3,105,161,.22)">${esc(v.title)}</div>`:''}
+  <table style="width:100%;border-collapse:collapse;font-size:12.5px;border-radius:8px;overflow:hidden">
+   <thead><tr>${v.head.map((h,i)=>`<th style="background:linear-gradient(180deg,#1e40af,#1e3a8a);color:#fff;border:1px solid #93c5fd;padding:8px 10px;text-align:${i==0?'left':'center'};font-weight:800">${tblHdrIcon(h)}${esc(h)}</th>`).join('')}</tr></thead>
+   <tbody>${v.rows.map((r,ri)=>`<tr style="background:${ri%2?'#eff6ff':'#fff'}">${r.map((c,i)=>`<td style="border:1px solid #cbd5e1;padding:7px 10px;${i==0?'font-weight:800;background:'+(ri%2?'#dbeafe':'#f1f5f9')+';color:#1e3a8a;text-align:left':'text-align:center;font-weight:600;color:#0f172a'}">${i==0?miniFlag(c):''}${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+  </table>
+  ${v.note?`<div style="margin-top:6px;font-size:11px;color:#64748b;font-style:italic">${esc(v.note)}</div>`:''}
+ </div>`}
 
 /* Free-form realistic terrain & architectural Map renderer (14 địa hình + bảng màu Cambridge chuẩn tương phản cao + chống chồng chữ) */
 function svgMapFree(v){
@@ -2319,48 +2525,79 @@ function svgMapFree(v){
   if(t=='two_sites')return sc(`<rect width="264" height="214" rx="8" fill="#f0fdf4" stroke="#64748b" stroke-width="2.2"/><path d="M0 68 Q95 52 162 72 T264 62" fill="none" stroke="#7dd3fc" stroke-width="12"/><path d="M0 148 L264 148" stroke="#475569" stroke-width="6"/><path d="M132 0 L132 214" stroke="#64748b" stroke-width="5"/><path d="M12 204 L254 14" stroke="#334155" stroke-width="3" stroke-dasharray="6 5"/>`);
   return sc(`<rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>`)};
  const drawPath=p=>{
-  const st=p.kind=='highway'?['#334155',6,'']:p.kind=='river'?['#7dd3fc',9,'']:p.kind=='rail'?['#475569',3,'6 4']:p.kind=='footpath'?['#94a3b8',1.8,'4 3']:['#94a3b8',4.5,''];
-  return `<path d="${esc(p.d||'')}" fill="none" stroke="${st[0]}" stroke-width="${st[1]}" ${st[2]?`stroke-dasharray="${st[2]}"`:''} stroke-linecap="round" stroke-linejoin="round"/>`};
+  const d=esc(p.d||'');if(!d)return'';
+  if(p.kind=='highway')return `<g><path d="${d}" fill="none" stroke="#334155" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fef3c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="6 5" stroke-linecap="round"/></g>`;
+  if(p.kind=='river')return `<g><path d="${d}" fill="none" stroke="#0284c7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-dasharray="9 7" stroke-linecap="round"/></g>`;
+  if(p.kind=='rail')return `<g><path d="${d}" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 5"/></g>`;
+  if(p.kind=='footpath')return `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return `<g><path d="${d}" fill="none" stroke="#64748b" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f8fafc" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/></g>`};
+ const drawPathLbl=p=>{
+  if(!p||!p.label)return'';
+  const nums=(p.d||'').match(/-?\d+(\.\d+)?/g)||[];if(nums.length<4)return'';
+  const mx=(Number(nums[0])+Number(nums[2]))/2,my=(Number(nums[1])+Number(nums[3]))/2,lw=Math.max(46,String(p.label).length*5.2+12);
+  return `<rect x="${(mx-lw/2).toFixed(1)}" y="${(my-6).toFixed(1)}" width="${lw.toFixed(1)}" height="12" rx="4" fill="#fff" fill-opacity="0.94" stroke="#94a3b8" stroke-width="0.8"/><text x="${mx.toFixed(1)}" y="${(my+2.6).toFixed(1)}" text-anchor="middle" font-size="7.6" font-weight="800" fill="#1e293b">${esc(p.label)}</text>`};
+ const miniHouse=(hx,hy,roof='#1e3a8a')=>`<g transform="translate(${hx},${hy})"><ellipse cx="7" cy="14" rx="7" ry="2.2" fill="#0f172a" fill-opacity="0.14"/><rect x="1.5" y="6" width="11" height="8" rx="1" fill="#fff" stroke="#475569" stroke-width="0.9"/><polygon points="0,6.5 7,0.5 14,6.5" fill="${roof}" stroke="#0f172a" stroke-width="0.7"/><rect x="3.2" y="8" width="2.5" height="2.5" fill="#93c5fd"/><rect x="8.3" y="8" width="2.5" height="2.5" fill="#93c5fd"/><rect x="5.8" y="10.2" width="2.4" height="3.8" fill="#92400e"/></g>`;
+ const miniTree=(tx,ty,sc=1)=>`<g transform="translate(${tx},${ty}) scale(${sc})"><ellipse cx="0" cy="11" rx="7" ry="2.4" fill="#14532d" fill-opacity="0.18"/><rect x="-1.6" y="4" width="3.2" height="7" rx="1" fill="#78350f"/><circle cx="0" cy="-1" r="7.5" fill="#16a34a" stroke="#14532d" stroke-width="0.8"/><circle cx="-2.5" cy="-3" r="4.5" fill="#4ade80"/><circle cx="3" cy="-2" r="3.5" fill="#22c55e"/></g>`;
  const drawShape=(s,PW,PH)=>{
-  const c=s.c||'#2563eb',lb=esc(s.label||''),pal=mapPalette(c);
+  const c=s.c||'#2563eb',rawLb=String(s.label||''),lb=esc(rawLb),lowLb=rawLb.toLowerCase(),pal=mapPalette(c);
   const maxX=PW-14,maxY=PH-18;
-  if(s.shape=='trees'){const x=clamp(s.x||60,16,maxX-18),y=clamp(s.y||60,18,maxY-18);return `<g><circle cx="${x}" cy="${y}" r="10" fill="#86efac" stroke="#16a34a" stroke-width="1.2"/><circle cx="${x+13}" cy="${y-5}" r="9" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/><circle cx="${x+11}" cy="${y+8}" r="10" fill="#4ade80" stroke="#15803d" stroke-width="1.2"/>${lb?`<text x="${x+7}" y="${y+24}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#14532d">${lb}</text>`:''}</g>`}
-  if(s.shape=='houses'){const w=clamp(s.w||56,42,120),h=clamp(s.h||26,22,56),x=clamp(s.x||20,8,PW-w-8),y=clamp(s.y||20,10,PH-h-22);return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="3 2"/><rect x="${x+5}" y="${y+5}" width="10" height="9" rx="1.5" fill="#ea580c"/><rect x="${x+19}" y="${y+5}" width="10" height="9" rx="1.5" fill="#ea580c"/>${w>=46?`<rect x="${x+33}" y="${y+5}" width="10" height="9" rx="1.5" fill="#ea580c"/>`:''}${lb?`<text x="${x+w/2}" y="${y+h+10}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#7c2d12">${lb}</text>`:''}</g>`}
-  if(s.shape=='parking'){const w=clamp(s.w||54,44,120),h=clamp(s.h||26,22,56),x=clamp(s.x||20,8,PW-w-8),y=clamp(s.y||20,10,PH-h-22);return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/><foreignObject x="${x+2}" y="${y+1}" width="${w-4}" height="${h-2}"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:800 8.5px/1.15 Segoe UI,sans-serif;color:#0f172a">🅿 ${lb||'Car Park'}</div></foreignObject></g>`}
-  if(s.shape=='bridge'){const w=clamp(s.w||40,28,76),h=clamp(s.h||16,13,28),x=clamp(s.x||110,8,PW-w-8),y=clamp(s.y||60,8,PH-h-18);return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#334155" stroke="#fff" stroke-width="1.4"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${lb||'Bridge'}</text></g>`}
-  if(s.shape=='pin'){const x=clamp(s.x||100,20,PW-20),y=clamp(s.y||100,20,PH-24);return `<g><circle cx="${x}" cy="${y}" r="18" fill="${pal.bd}" fill-opacity="0.18" stroke="${pal.bd}" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="${x}" cy="${y}" r="12" fill="${pal.bd}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${lb||'S1'}</text></g>`}
-  if(s.shape=='oval'){const rx=clamp(s.rx||s.w/2||28,16,68),ry=clamp(s.ry||s.h/2||18,13,44),x=clamp(s.x||120,rx+8,PW-rx-8),y=clamp(s.y||100,ry+10,PH-ry-22);return `<g><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/>${lb?`<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${pal.tx}">${lb}</text>`:''}</g>`}
-  if(s.shape=='circle'){const r=clamp(s.r||14,10,28),x=clamp(s.x||100,r+8,PW-r-8),y=clamp(s.y||100,r+10,PH-r-22);return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/>${lb?`<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${pal.tx}">${lb}</text>`:''}</g>`}
-  if(s.shape=='zone'){const w=clamp(s.w||68,38,170),h=clamp(s.h||36,22,92),x=clamp(s.x||10,8,PW-w-8),y=clamp(s.y||10,10,PH-h-20);return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${pal.bg}" fill-opacity="0.72" stroke="${pal.bd}" stroke-width="1.5" stroke-dasharray="4 2"/><text x="${x+w/2}" y="${y+h/2+3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="${pal.tx}">${lb}</text></g>`}
-  if(s.shape=='dock'){const w=clamp(s.w||28,20,66),h=clamp(s.h||28,18,54),x=clamp(s.x||110,8,PW-w-8),y=clamp(s.y||160,8,PH-h-8);return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#0369a1" stroke="#fff" stroke-width="1.2"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">${lb}</text></g>`}
+  if(s.shape=='trees'){const x=clamp(s.x||60,18,maxX-20),y=clamp(s.y||60,18,maxY-20);return `<g>${miniTree(x-6,y+2,0.95)}${miniTree(x+10,y-4,1.05)}${miniTree(x+8,y+8,0.9)}${lb?`<rect x="${x-14}" y="${y+16}" width="${Math.max(36,rawLb.length*5.4+10)}" height="12" rx="4" fill="#fff" fill-opacity="0.86" stroke="#86efac" stroke-width="0.8"/><text x="${x-14+Math.max(36,rawLb.length*5.4+10)/2}" y="${y+24.5}" text-anchor="middle" font-size="8" font-weight="800" fill="#14532d">${lb}</text>`:''}</g>`}
+  if(s.shape=='houses'){const w=clamp(s.w||62,48,128),h=clamp(s.h||30,24,58),x=clamp(s.x||20,8,PW-w-8),y=clamp(s.y||20,10,PH-h-22);
+   const cols=Math.max(2,Math.min(4,Math.floor((w-8)/18))),rows=h>=42?2:1;let hs='';
+   for(let r=0;r<rows;r++)for(let k=0;k<cols;k++)hs+=miniHouse(x+6+k*17,y+4+r*17,r%2?'#b91c1c':'#1d4ed8');
+   return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>${hs}${lb?`<rect x="${x+w/2-Math.max(24,rawLb.length*2.9+6)}" y="${y+h+2}" width="${Math.max(48,rawLb.length*5.8+12)}" height="12" rx="4" fill="#fff" fill-opacity="0.92" stroke="#fed7aa"/><text x="${x+w/2}" y="${y+h+10.5}" text-anchor="middle" font-size="8" font-weight="800" fill="#7c2d12">${lb}</text>`:''}</g>`}
+  if(s.shape=='parking'||/\b(parking|car park)\b/.test(lowLb)){const w=clamp(s.w||58,46,142),h=clamp(s.h||28,24,58),x=clamp(s.x||20,8,PW-w-8),y=clamp(s.y||20,10,PH-h-22);
+   let bays='';for(let bx=x+10;bx<x+w-8;bx+=10)bays+=`<line x1="${bx}" y1="${y+2}" x2="${bx}" y2="${y+7}" stroke="#94a3b8" stroke-width="1"/><line x1="${bx}" y1="${y+h-7}" x2="${bx}" y2="${y+h-2}" stroke="#94a3b8" stroke-width="1"/>`;
+   const pTxt=lb||'Car Park',px=x+w/2-Math.min(w/2-14,pTxt.length*2.5+8);
+   return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>${bays}<rect x="${px.toFixed(1)}" y="${(y+h/2-6.5).toFixed(1)}" width="13" height="13" rx="3" fill="#2563eb"/><text x="${(px+6.5).toFixed(1)}" y="${(y+h/2+3.2).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">P</text><text x="${(px+17).toFixed(1)}" y="${(y+h/2+3.2).toFixed(1)}" font-size="8.5" font-weight="800" fill="#0f172a">${pTxt}</text></g>`}
+  if(s.shape=='bridge'){const w=clamp(s.w||42,28,76),h=clamp(s.h||16,13,28),x=clamp(s.x||110,8,PW-w-8),y=clamp(s.y||60,8,PH-h-18);return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#475569" stroke="#f8fafc" stroke-width="1.4"/><line x1="${x+2}" y1="${y+2}" x2="${x+w-2}" y2="${y+2}" stroke="#cbd5e1" stroke-width="1.2"/><line x1="${x+2}" y1="${y+h-2}" x2="${x+w-2}" y2="${y+h-2}" stroke="#cbd5e1" stroke-width="1.2"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${lb||'Bridge'}</text></g>`}
+  if(s.shape=='pin'){const x=clamp(s.x||100,20,PW-20),y=clamp(s.y||100,20,PH-24);return `<g filter="url(#ielts_sh)"><circle cx="${x}" cy="${y}" r="18" fill="${pal.bd}" fill-opacity="0.18" stroke="${pal.bd}" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="${x}" cy="${y}" r="12" fill="${pal.bd}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${lb||'S1'}</text></g>`}
+  if(s.shape=='dock'){const w=clamp(s.w||30,22,68),h=clamp(s.h||30,20,54),x=clamp(s.x||110,8,PW-w-8),y=clamp(s.y||160,8,PH-h-8);return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#0369a1" stroke="#e0f2fe" stroke-width="1.3"/><line x1="${x+3}" y1="${y+6}" x2="${x+w-3}" y2="${y+6}" stroke="#38bdf8" stroke-width="1"/><line x1="${x+3}" y1="${y+h-6}" x2="${x+w-3}" y2="${y+h-6}" stroke="#38bdf8" stroke-width="1"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">${lb}</text></g>`}
   if(s.shape=='label'){const x=clamp(s.x||120,18,PW-18),y=clamp(s.y||20,14,PH-10);return `<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">${lb}</text>`}
-  const w=clamp(s.w||58,42,148),h=clamp(s.h||26,22,72),x=clamp(s.x||16,8,PW-w-8),y=clamp(s.y||16,10,PH-h-22);
-  const fsz=(String(s.label||'').length>18||w<54)?7.8:8.6;
-  return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.5"/><foreignObject x="${x+2}" y="${y+1}" width="${Math.max(10,w-4)}" height="${Math.max(10,h-2)}"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:800 ${fsz}px/1.15 Segoe UI,sans-serif;color:${pal.tx};word-break:break-word;overflow-wrap:anywhere;padding:1px 2px">${lb}</div></foreignObject></g>`};
+  /* Tự nhận diện sân thể thao, hồ nước, vườn hoa để vẽ minh họa sống động! */
+  if(/\b(tennis|court|pitch|football|soccer)\b/.test(lowLb)){const w=clamp(s.w||62,48,136),h=clamp(s.h||32,26,64),x=clamp(s.x||16,8,PW-w-8),y=clamp(s.y||16,10,PH-h-22);
+   return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#22c55e" stroke="#15803d" stroke-width="1.5"/><rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="none" stroke="#fff" stroke-width="1.1"/><line x1="${x+w/2}" y1="${y+4}" x2="${x+w/2}" y2="${y+h-4}" stroke="#fff" stroke-width="1.2" stroke-dasharray="2 1"/><rect x="${x+6}" y="${y+h/2-6}" width="${w-12}" height="12" rx="3" fill="#fff" fill-opacity="0.88"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="8" font-weight="800" fill="#14532d">${lb}</text></g>`}
+  if(/\b(lake|pond|lagoon|pool|reservoir)\b/.test(lowLb)){const rx=clamp(s.rx||s.w/2||32,20,68),ry=clamp(s.ry||s.h/2||20,14,42),x=clamp((s.shape=='oval'||s.shape=='circle')?(s.x||120):(s.x||80)+rx,rx+8,PW-rx-8),y=clamp((s.shape=='oval'||s.shape=='circle')?(s.y||100):(s.y||80)+ry,ry+10,PH-ry-22);
+   return `<g filter="url(#ielts_sh)"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.6"/><path d="M${x-rx*0.45} ${y-ry*0.3} Q${x} ${y-ry*0.45} ${x+rx*0.4} ${y-ry*0.25}" fill="none" stroke="#e0f2fe" stroke-width="1.4" stroke-linecap="round"/><path d="M${x-rx*0.35} ${y+ry*0.35} Q${x+rx*0.1} ${y+ry*0.2} ${x+rx*0.45} ${y+ry*0.35}" fill="none" stroke="#e0f2fe" stroke-width="1.2" stroke-linecap="round"/><text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#0c4a6e">${lb}</text></g>`}
+  if(s.shape=='oval'){const rx=clamp(s.rx||s.w/2||28,16,68),ry=clamp(s.ry||s.h/2||18,13,44),x=clamp(s.x||120,rx+8,PW-rx-8),y=clamp(s.y||100,ry+10,PH-ry-22);return `<g filter="url(#ielts_sh)"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/>${lb?`<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${pal.tx}">${lb}</text>`:''}</g>`}
+  if(s.shape=='circle'){const r=clamp(s.r||14,10,28),x=clamp(s.x||100,r+8,PW-r-8),y=clamp(s.y||100,r+10,PH-r-22);return `<g filter="url(#ielts_sh)"><circle cx="${x}" cy="${y}" r="${r}" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/>${lb?`<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="${pal.tx}">${lb}</text>`:''}</g>`}
+  if(s.shape=='zone'){const w=clamp(s.w||68,40,170),h=clamp(s.h||36,24,92),x=clamp(s.x||10,8,PW-w-8),y=clamp(s.y||10,10,PH-h-20);
+   const isGard=/\b(garden|flower|park|botanical|playground|green)\b/.test(lowLb);
+   const dots=isGard?`<circle cx="${x+10}" cy="${y+9}" r="2.2" fill="#f43f5e"/><circle cx="${x+w-10}" cy="${y+10}" r="2.2" fill="#f59e0b"/><circle cx="${x+12}" cy="${y+h-9}" r="2.2" fill="#a855f7"/><circle cx="${x+w-12}" cy="${y+h-9}" r="2.2" fill="#ec4899"/>`:'';
+   return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${pal.bg}" fill-opacity="0.8" stroke="${pal.bd}" stroke-width="1.5" stroke-dasharray="4 2"/>${dots}<text x="${x+w/2}" y="${y+h/2+3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="${pal.tx}">${lb}</text></g>`}
+  const w=clamp(s.w||58,44,148),h=clamp(s.h||26,22,72),x=clamp(s.x||16,8,PW-w-8),y=clamp(s.y||16,10,PH-h-22);
+  const fsz=(rawLb.length>18||w<54)?7.8:8.6;
+  const rIc=/\b(wc|toilet|restroom)\b/.test(lowLb)?`<circle cx="${x+9}" cy="${y+9}" r="5.5" fill="#0369a1"/><text x="${x+9}" y="${y+11.5}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff">WC</text>`
+   :/\b(ticket|reception|enquiry|info)\b/.test(lowLb)?`<rect x="${x+4}" y="${y+5}" width="11" height="7" rx="1.5" fill="#d97706"/><circle cx="${x+9.5}" cy="${y+8.5}" r="1.4" fill="#fff"/>`
+   :/\b(shop|store|gift|retail|mall)\b/.test(lowLb)?`<rect x="${x+4.5}" y="${y+6}" width="10" height="8" rx="1.5" fill="#2563eb"/><path d="M${x+6.5} ${y+6} A3 3 0 0 1 ${x+12.5} ${y+6}" fill="none" stroke="#1e3a8a" stroke-width="1.3"/>`
+   :/\b(cafe|café|coffee|restaurant|food|dining)\b/.test(lowLb)?`<rect x="${x+4.5}" y="${y+6}" width="8" height="7" rx="1.5" fill="#92400e"/><path d="M${x+12.5} ${y+7.5} Q${x+15} ${y+9.5} ${x+12.5} ${y+11.5}" fill="none" stroke="#92400e" stroke-width="1.2"/>`
+   :'';
+  return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/><rect x="${x+1.5}" y="${y+1.5}" width="${Math.max(2,w-3)}" height="4" rx="2" fill="#fff" fill-opacity="0.45"/>${rIc}<foreignObject x="${x+(rIc?15:2)}" y="${y+1}" width="${Math.max(10,w-(rIc?17:4))}" height="${Math.max(10,h-2)}"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:800 ${fsz}px/1.15 Segoe UI,sans-serif;color:${pal.tx};word-break:break-word;overflow-wrap:anywhere;padding:1px 2px">${lb}</div></foreignObject></g>`};
  const renderSide=(side,PW,PH)=>{
-  const shapes=prepareShapes(side&&side.shapes,PW,PH);
-  return (side&&side.paths||[]).map(drawPath).join('')+shapes.map(s=>drawShape(s,PW,PH)).join('')};
- const compass=(PW)=>`<g transform="translate(${PW-20},18)"><circle r="10" fill="#fff" stroke="#64748b" stroke-width="1.2"/><text y="3" text-anchor="middle" font-size="8.5" font-weight="900" fill="#0f172a">N↑</text></g>`;
- const scaleBar=(PW,PH,sc)=>`<g transform="translate(10,${PH-10})"><line x1="0" y1="0" x2="38" y2="0" stroke="#334155" stroke-width="1.8"/><line x1="0" y1="-3" x2="0" y2="3" stroke="#334155" stroke-width="1.5"/><line x1="38" y1="-3" x2="38" y2="3" stroke="#334155" stroke-width="1.5"/><text x="42" y="3" font-size="7.8" font-weight="700" fill="#334155">${esc(sc||'200m')}</text></g>`;
+  const shapes=prepareShapes(side&&side.shapes,PW,PH),paths=(side&&side.paths)||[];
+  return paths.map(drawPath).join('')+paths.map(drawPathLbl).join('')+shapes.map(s=>drawShape(s,PW,PH)).join('')};
+ const compass=(PW)=>`<g transform="translate(${PW-20},20)" filter="url(#ielts_sh)"><circle r="11" fill="#fff" stroke="#0284c7" stroke-width="1.3"/><polygon points="0,-7 3,2 0,0 -3,2" fill="#dc2626"/><text y="8" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0f172a">N</text></g>`;
+ const scaleBar=(PW,PH,sc)=>`<g transform="translate(10,${PH-10})"><line x1="0" y1="0" x2="38" y2="0" stroke="#1e293b" stroke-width="2"/><line x1="0" y1="-3" x2="0" y2="3" stroke="#1e293b" stroke-width="1.6"/><line x1="38" y1="-3" x2="38" y2="3" stroke="#1e293b" stroke-width="1.6"/><text x="42" y="3" font-size="7.8" font-weight="800" fill="#1e293b">${esc(sc||'200m')}</text></g>`;
+ const mapPill=(cx,y,txt,col='#0369a1')=>{const w=Math.max(88,String(txt||'').length*6.8+24);return `<rect x="${(cx-w/2).toFixed(1)}" y="${y-14}" width="${w}" height="19" rx="9.5" fill="${col}"/><text x="${cx}" y="${y-1}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">${esc(txt||'')}</text>`};
  /* Mode A: 1-panel Proposed Sites Map (S1 vs S2) */
  if(v.mode=='two_sites'||(v.single&&v.single.shapes)){
   const side=v.single||v.before||{paths:[],shapes:[]},PW=544,PH=260;
-  return `<svg viewBox="0 0 600 326" style="width:100%;height:auto;background:#fff;border-radius:10px">
-   <text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'Proposed Site Comparison')}</text>
-   <text x="300" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">${esc(v.beforeTitle||'PROPOSED SITES: S1 vs S2')}</text>
-   <g transform="translate(28,48)">${bg(v.terrain||'two_sites',PW,PH)}${renderSide(side,PW,PH)}${compass(PW)}${scaleBar(PW,PH,v.scale||'500m')}</g></svg>`}
+  return `<svg viewBox="0 0 600 342" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">
+   ${svgDefs()}${svgBanner(600,v.title||'Proposed Site Comparison')}
+   ${mapPill(300,56,v.beforeTitle||'PROPOSED SITES: S1 vs S2','#dc2626')}
+   <g transform="translate(28,64)">${bg(v.terrain||'two_sites',PW,PH)}${renderSide(side,PW,PH)}${compass(PW)}${scaleBar(PW,PH,v.scale||'500m')}</g></svg>`}
  /* Mode B: 3-panel Chronological Map (e.g. 1975 -> 2000 -> Present) */
  if(v.mid&&v.mid.shapes){
-  const panel3=(side,tx,ty,lbl,col)=>`<text x="${tx+132}" y="${ty-8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${col}">${esc(lbl)}</text><g transform="translate(${tx},${ty})">${bg(v.terrain||'town',264,214)}${renderSide(side,264,214)}${compass(264)}</g>`;
-  return `<svg viewBox="0 0 600 524" style="width:100%;height:auto;background:#fff;border-radius:10px">
-   <text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'Three-Period Map Evolution')}</text>
-   ${panel3(v.before,18,48,v.beforeTitle||'PERIOD 1','#475569')}
-   ${panel3(v.mid,318,48,v.midTitle||'PERIOD 2','#2563eb')}
-   ${panel3(v.after,168,296,v.afterTitle||'PRESENT / FUTURE','#dc2626')}
+  const panel3=(side,tx,ty,lbl,col)=>`${mapPill(tx+132,ty-5,lbl,col)}<g transform="translate(${tx},${ty})">${bg(v.terrain||'town',264,214)}${renderSide(side,264,214)}${compass(264)}</g>`;
+  return `<svg viewBox="0 0 600 548" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">
+   ${svgDefs()}${svgBanner(600,v.title||'Three-Period Map Evolution')}
+   ${panel3(v.before,18,64,v.beforeTitle||'PERIOD 1','#475569')}
+   ${panel3(v.mid,318,64,v.midTitle||'PERIOD 2','#0284c7')}
+   ${panel3(v.after,168,314,v.afterTitle||'PRESENT / FUTURE','#dc2626')}
   </svg>`}
  /* Mode C: Standard 2-panel Comparison Map */
- const panel=(side,tx)=>`<g transform="translate(${tx},48)">${bg(v.terrain||'town',264,214)}${renderSide(side,264,214)}${compass(264)}${v.scale?scaleBar(264,214,v.scale):''}</g>`;
- return `<svg viewBox="0 0 600 278" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'Map Comparison')}</text><text x="150" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${esc(v.beforeTitle||'BEFORE')}</text><text x="450" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">${esc(v.afterTitle||'AFTER')}</text>${panel(v.before,18)}${panel(v.after,318)}</svg>`}
+ const panel=(side,tx)=>`<g transform="translate(${tx},64)">${bg(v.terrain||'town',264,214)}${renderSide(side,264,214)}${compass(264)}${v.scale?scaleBar(264,214,v.scale):''}</g>`;
+ return `<svg viewBox="0 0 600 296" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(600,v.title||'Map Comparison')}${mapPill(150,56,v.beforeTitle||'BEFORE','#334155')}${mapPill(450,56,v.afterTitle||'AFTER','#dc2626')}${panel(v.before,18)}${panel(v.after,318)}</svg>`}
 
 function svgMap(v){
  if(v&&((v.before&&v.before.shapes)||(v.single&&v.single.shapes)))return svgMapFree(v);
@@ -2429,44 +2666,220 @@ function svgMap(v){
   </g>
  </svg>`}
 
-/* Process Diagrams: 3 distinct layouts (Circular Cycle, Branching/Split, Linear Manufacturing) */
+/* Bộ biểu tượng minh họa kỹ thuật vector cho Process Diagrams (tự khớp từ khóa chuẩn sách Cambridge) */
+function procIcon(txt){
+ const s=String(txt||'').toLowerCase();
+ if(/\b(dig|digger|mine|excavat|quarry|extract)\b/.test(s))
+  return `<path d="M5 34 Q18 22 32 26 L43 34 Z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/><path d="M12 24 L22 10 L34 14" fill="none" stroke="#334155" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 14 L39 16 L36 23 L29 20 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1.3"/>`;
+ if(/kiln|oven|furnace|fire|roast|bake|burn|melt|thermal/.test(s))
+  return `<path d="M10 34 V18 A14 14 0 0 1 38 18 V34 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/><path d="M16 34 V22 A8 8 0 0 1 32 22 V34 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/><path d="M24 32 C20 28,21 24,24 20 C27 24,28 28,24 32 Z" fill="#ef4444"/><path d="M24 32 C22 29,22.5 26,24 24 C25.5 26,26 29,24 32 Z" fill="#f59e0b"/><path d="M18 9 Q20 6 18 3 M24 8 Q26 5 24 2 M30 9 Q32 6 30 3" fill="none" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round"/>`;
+ if(/dry|rack|sun|dehydrat|air-dr/.test(s))
+  return `<circle cx="35" cy="9" r="5" fill="#fbbf24" stroke="#d97706" stroke-width="1.2"/><path d="M35 2 V3.5 M42 9 H40.5 M40 4 L39 5 M30 4 L31 5" stroke="#f59e0b" stroke-width="1.3" stroke-linecap="round"/><rect x="8" y="17" width="32" height="3" rx="1.2" fill="#475569"/><rect x="8" y="28" width="32" height="3" rx="1.2" fill="#475569"/><line x1="11" y1="14" x2="11" y2="35" stroke="#334155" stroke-width="2"/><line x1="37" y1="14" x2="37" y2="35" stroke="#334155" stroke-width="2"/><rect x="14" y="12" width="7" height="5" rx="1.5" fill="#ea580c"/><rect x="24" y="12" width="7" height="5" rx="1.5" fill="#ea580c"/><rect x="14" y="23" width="7" height="5" rx="1.5" fill="#f97316"/><rect x="24" y="23" width="7" height="5" rx="1.5" fill="#f97316"/>`;
+ if(/\b(mix|mixing|blend|pulp|vat|tank|ferment|chemical|liquid|de-ink|stir|brew|boil|steam)\b/.test(s))
+  return `<rect x="11" y="13" width="26" height="21" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/><ellipse cx="24" cy="13" rx="13" ry="4" fill="#94a3b8" stroke="#334155" stroke-width="1.3"/><ellipse cx="24" cy="14" rx="10" ry="2.6" fill="#38bdf8"/><line x1="24" y1="4" x2="24" y2="25" stroke="#1e293b" stroke-width="2"/><line x1="17" y1="25" x2="31" y2="25" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><rect x="19" y="2" width="10" height="4" rx="1.5" fill="#0284c7"/>`;
+ if(/crush|grind|shred|roller|mill|chop|pulver|cut|slice/.test(s))
+  return `<polygon points="10,4 38,4 30,15 18,15" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/><circle cx="17" cy="24" r="7.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6"/><circle cx="17" cy="24" r="2.5" fill="#fff"/><circle cx="31" cy="24" r="7.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6"/><circle cx="31" cy="24" r="2.5" fill="#fff"/><circle cx="21" cy="34" r="2" fill="#d97706"/><circle cx="26" cy="35" r="1.8" fill="#b45309"/><circle cx="24" cy="32" r="1.6" fill="#92400e"/>`;
+ if(/mould|mold|press|shape|brick|pot|clay|form|roll|compress|extrud/.test(s))
+  return `<rect x="18" y="3" width="12" height="8" rx="1.5" fill="#334155"/><rect x="11" y="11" width="26" height="5" rx="1.5" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/><rect x="8" y="21" width="32" height="13" rx="2.5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/><rect x="12" y="24" width="10" height="7" rx="1" fill="#ea580c"/><rect x="26" y="24" width="10" height="7" rx="1" fill="#ea580c"/>`;
+ if(/sort|screen|filter|clean|wash|recycl|collect|sieve|separat/.test(s))
+  return `<rect x="6" y="24" width="36" height="7" rx="3.5" fill="#475569"/><circle cx="12" cy="27.5" r="2.2" fill="#e2e8f0"/><circle cx="24" cy="27.5" r="2.2" fill="#e2e8f0"/><circle cx="36" cy="27.5" r="2.2" fill="#e2e8f0"/><rect x="11" y="12" width="10" height="11" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3"/><rect x="25" y="10" width="11" height="13" rx="2" fill="#4ade80" stroke="#15803d" stroke-width="1.3"/><path d="M14 7 L16 10 L18 7 M28 5 L30.5 8 L33 5" fill="none" stroke="#0284c7" stroke-width="1.5"/>`;
+ if(/water|river|ocean|rain|cloud|evapor|hydro|reservoir|dam|desalin|cool|condens/.test(s))
+  return `<path d="M14 16 A6 6 0 0 1 25 12 A7 7 0 0 1 36 17 A4.5 4.5 0 0 1 35 24 H14 A4.5 4.5 0 0 1 14 16 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><path d="M6 31 Q13 27 20 31 T34 31 T44 31" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/><path d="M8 35 Q15 32 22 35 T36 35 T44 35" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>`;
+ if(/power|turbine|generat|electr|solar|wind|grid|energy|volt/.test(s))
+  return `<circle cx="24" cy="19" r="13" fill="#fef9c3" stroke="#d97706" stroke-width="1.6"/><polygon points="25,8 16,21 23,21 21,31 32,17 25,17" fill="#f59e0b" stroke="#b45309" stroke-width="1.1"/>`;
+ if(/harvest|pick|plant|tree|leaf|leaves|bean|cocoa|tea|coffee|bamboo|olive|grow|crop/.test(s))
+  return `<path d="M24 34 V14" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/><path d="M24 22 C14 21,10 13,14 8 C20 9,24 14,24 22 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3"/><path d="M24 18 C34 17,38 9,34 4 C28 5,24 10,24 18 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/><ellipse cx="16" cy="31" rx="4" ry="2.6" fill="#92400e"/><ellipse cx="32" cy="31" rx="4" ry="2.6" fill="#b45309"/>`;
+ if(/dig|mine|excavat|quarry|sand|raw|earth|soil|rock/.test(s))
+  return `<path d="M5 34 Q18 22 32 26 L43 34 Z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/><path d="M12 24 L22 10 L34 14" fill="none" stroke="#334155" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 14 L39 16 L36 23 L29 20 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1.3"/>`;
+ if(/pack|ship|deliver|truck|shop|store|finish|bottle|jar|market|sell|export/.test(s))
+  return `<rect x="6" y="13" width="22" height="16" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><path d="M28 18 H37 L42 23 V29 H28 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><circle cx="14" cy="30" r="4" fill="#1e293b"/><circle cx="35" cy="30" r="4" fill="#1e293b"/><circle cx="14" cy="30" r="1.5" fill="#fff"/><circle cx="35" cy="30" r="1.5" fill="#fff"/>`;
+ if(/egg|spawn|larva|cocoon|pupa/.test(s))
+  return `<ellipse cx="16" cy="23" rx="6" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><ellipse cx="28" cy="21" rx="6" ry="8" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><ellipse cx="22" cy="27" rx="5.5" ry="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>`;
+ if(/fish|salmon|fry|smolt|adult|migrat|frog|butterfly|bee|insect/.test(s))
+  return `<path d="M10 20 C16 11,30 11,36 20 C30 29,16 29,10 20 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><polygon points="35,20 43,13 43,27" fill="#0284c7"/><circle cx="16" cy="18" r="2" fill="#0f172a"/><path d="M22 14 Q25 20 22 26" fill="none" stroke="#e0f2fe" stroke-width="1.4"/>`;
+ return `<circle cx="18" cy="20" r="9" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="18" cy="20" r="3.5" fill="#fff" stroke="#334155" stroke-width="1.4"/><circle cx="33" cy="25" r="7" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="33" cy="25" r="2.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.3"/>`}
+
+/* Process Diagrams: 3 distinct studio layouts (Circular Life Cycle, Dual-Stream Branching, Serpentine Illustrated Manufacturing) */
 function svgProcess(v){
  /* 1) Circular Life Cycle */
  if(v.layout=='cycle'&&Array.isArray(v.steps)){
-  const W=600,H=348,cx=300,cy=188,R=122,n=v.steps.length;
-  let nodes=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 4"/><circle cx="${cx}" cy="${cy}" r="36" fill="#fef2f2" stroke="#fca5a5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">CYCLE</text>`;
+  const W=600,H=382,cx=300,cy=212,R=128,n=v.steps.length;
+  let nodes=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#93c5fd" stroke-width="4" stroke-dasharray="7 5"/>
+   <circle cx="${cx}" cy="${cy}" r="42" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#ielts_sh)"/>
+   <text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e40af">NATURAL</text>
+   <text x="${cx}" y="${cy+12}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0284c7">CYCLE</text>`;
   v.steps.forEach((st,i)=>{
    const a=-Math.PI/2+(i*2*Math.PI/n),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
    const am=a+Math.PI/n,ax=cx+R*Math.cos(am),ay=cy+R*Math.sin(am),deg=(am*180/Math.PI)+90;
-   nodes+=`<polygon points="-5,-4 6,0 -5,4" fill="#dc2626" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${deg.toFixed(1)})"/>`;
-   nodes+=`<g transform="translate(${(x-64).toFixed(1)},${(y-26).toFixed(1)})"><rect width="128" height="52" rx="12" fill="#fff" stroke="#0284c7" stroke-width="1.8"/><circle cx="15" cy="15" r="10" fill="#0284c7"/><text x="15" y="19" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${esc(st[0])}</text><text x="29" y="19" font-size="10.5" font-weight="800" fill="#0f172a">${esc(st[1])}</text><text x="10" y="39" font-size="9.5" fill="#475569">${esc(st[2]||'')}</text></g>`});
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${nodes}</svg>`}
+   nodes+=`<polygon points="-7,-5 8,0 -7,5" fill="#1d4ed8" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${deg.toFixed(1)})"/>`;
+   nodes+=`<g transform="translate(${(x-68).toFixed(1)},${(y-31).toFixed(1)})" filter="url(#ielts_sh)">
+    <rect width="136" height="62" rx="11" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
+    <g transform="translate(5,12) scale(0.75)">${procIcon((st[1]||'')+' '+(st[2]||''))}</g>
+    <circle cx="52" cy="16" r="9" fill="#1d4ed8"/><text x="52" y="19.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${esc(st[0])}</text>
+    <text x="65" y="19.5" font-size="10.2" font-weight="800" fill="#0f172a">${esc(String(st[1]||'').slice(0,14))}</text>
+    <foreignObject x="44" y="26" width="88" height="32"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 8.8px/1.22 Segoe UI,sans-serif;color:#475569">${esc(st[2]||'')}</div></foreignObject>
+   </g>`});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${nodes}</svg>`}
  /* 2) Branching / Dual-Stream System */
  if(v.layout=='branch'&&Array.isArray(v.branches)){
-  const W=580,H=276;
-  const brs=v.branches.slice(0,2).map((br,bi)=>{const y=bi==0?54:154,col=br.c||PAL[bi];
-   const sts=(br.steps||[]).map((s,si)=>{const x=156+si*96;return `<rect x="${x}" y="${y+20}" width="84" height="52" rx="8" fill="#fff" stroke="${col}" stroke-width="1.6"/><foreignObject x="${x+4}" y="${y+24}" width="76" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:600 9.5px/1.25 Segoe UI,sans-serif;color:#1e293b">${esc(s)}</div></foreignObject>${si<(br.steps.length-1)?`<text x="${x+90}" y="${y+50}" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">→</text>`:''}`}).join('');
-   return `<rect x="148" y="${y}" width="296" height="84" rx="10" fill="${col}" fill-opacity="0.08" stroke="${col}" stroke-dasharray="4 2"/><text x="158" y="${y+14}" font-size="10.5" font-weight="800" fill="${col}">${esc(br.t||'')}</text>${sts}`}).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>
-   <rect x="14" y="108" width="110" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="69" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">${esc((v.input&&v.input[0])||'Input')}</text><text x="69" y="156" text-anchor="middle" font-size="9.5" fill="#334155">${esc((v.input&&v.input[1])||'')}</text>
-   <path d="M124 134 L148 96 M124 156 L148 194" stroke="#64748b" stroke-width="2" fill="none"/>
+  const W=600,H=298;
+  const brs=v.branches.slice(0,2).map((br,bi)=>{const y=bi==0?54:166,col=br.c||PAL[bi];
+   const sts=(br.steps||[]).map((s,si)=>{const x=156+si*98;return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y+22}" width="86" height="66" rx="9" fill="#fff" stroke="${col}" stroke-width="1.6"/><g transform="translate(${x+24},${y+24}) scale(0.74)">${procIcon(s)}</g><foreignObject x="${x+4}" y="${y+54}" width="78" height="32"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:700 8.8px/1.18 Segoe UI,sans-serif;color:#1e293b">${esc(s)}</div></foreignObject></g>${si<(br.steps.length-1)?`<polygon points="${x+88},${y+52} ${x+95},${y+56} ${x+88},${y+60}" fill="${col}"/>`:''}`}).join('');
+   return `<rect x="148" y="${y}" width="302" height="96" rx="10" fill="${col}" fill-opacity="0.08" stroke="${col}" stroke-width="1.4" stroke-dasharray="4 2"/><rect x="156" y="${y+4}" width="180" height="14" rx="7" fill="${col}"/><text x="164" y="${y+14}" font-size="8.8" font-weight="800" fill="#fff">${esc(br.t||'')}</text>${sts}`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}
+   <g filter="url(#ielts_sh)"><rect x="14" y="116" width="112" height="84" rx="11" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><g transform="translate(46,122) scale(0.85)">${procIcon((v.input||[]).join(' '))}</g><text x="70" y="170" text-anchor="middle" font-size="10.2" font-weight="800" fill="#0c4a6e">${esc((v.input&&v.input[0])||'Input')}</text><text x="70" y="186" text-anchor="middle" font-size="8.8" fill="#334155">${esc((v.input&&v.input[1])||'')}</text></g>
+   <path d="M126 146 L148 104 M126 172 L148 214" stroke="#1d4ed8" stroke-width="2.4" fill="none"/>
    ${brs}
-   <path d="M444 96 L466 134 M444 194 L466 156" stroke="#64748b" stroke-width="2" fill="none"/>
-   <rect x="466" y="108" width="102" height="72" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="517" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">${esc((v.output&&v.output[0])||'Output')}</text><text x="517" y="156" text-anchor="middle" font-size="9.5" fill="#334155">${esc((v.output&&v.output[1])||'')}</text>
+   <path d="M450 104 L474 146 M450 214 L474 172" stroke="#16a34a" stroke-width="2.4" fill="none"/>
+   <g filter="url(#ielts_sh)"><rect x="474" y="116" width="112" height="84" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><g transform="translate(506,122) scale(0.85)">${procIcon((v.output||[]).join(' '))}</g><text x="530" y="170" text-anchor="middle" font-size="10.2" font-weight="800" fill="#14532d">${esc((v.output&&v.output[0])||'Output')}</text><text x="530" y="186" text-anchor="middle" font-size="8.8" fill="#334155">${esc((v.output&&v.output[1])||'')}</text></g>
   </svg>`}
- /* 3) Linear Manufacturing Flow */
+ /* 3) Serpentine S-Flow Illustrated Manufacturing Diagram */
  if(!Array.isArray(v.steps))return'';
- const steps=v.steps,cols=steps.length<=6?3:4,rows=Math.ceil(steps.length/cols),W=580,H=56+rows*104;
+ const steps=v.steps,cols=steps.length<=6?3:4,rows=Math.ceil(steps.length/cols),W=600,rowH=134,H=58+rows*rowH;
+ const gap=22,bw=Math.floor((W-36-(cols-1)*gap)/cols);
  let boxes='';
  steps.forEach((st,i)=>{
-  const r=Math.floor(i/cols),c=i%cols,bw=Math.floor((W-32-(cols-1)*18)/cols),x=16+c*(bw+18),y=46+r*102;
-  boxes+=`<rect x="${x}" y="${y}" width="${bw}" height="78" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="1.6"/>
-   <circle cx="${x+16}" cy="${y+16}" r="11" fill="#dc2626"/><text x="${x+16}" y="${y+20}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${esc(st[0])}</text>
-   <text x="${x+32}" y="${y+20}" font-size="11.5" font-weight="800" fill="#0f172a">${esc(st[1])}</text>
-   <foreignObject x="${x+8}" y="${y+30}" width="${bw-16}" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font:11px/1.35 Segoe UI,sans-serif;color:#475569">${esc(st[2]||'')}</div></foreignObject>`;
-  if(i<steps.length-1&&c<cols-1)boxes+=`<text x="${x+bw+9}" y="${y+44}" text-anchor="middle" font-size="16" font-weight="800" fill="#dc2626">→</text>`;
-  else if(i<steps.length-1&&c==cols-1)boxes+=`<path d="M${x+bw/2} ${y+79} V${y+90} H${16+bw/2} V${y+100}" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>`});
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${boxes}</svg>`}
+  const r=Math.floor(i/cols),rev=(r%2===1),cInRow=i%cols,c=rev?(cols-1-cInRow):cInRow;
+  const x=18+c*(bw+gap),y=48+r*rowH;
+  boxes+=`<g filter="url(#ielts_sh)">
+   <rect x="${x}" y="${y}" width="${bw}" height="106" rx="11" fill="#fff" stroke="#0284c7" stroke-width="1.6"/>
+   <rect x="${x}" y="${y}" width="${bw}" height="46" rx="10" fill="#f0f9ff"/>
+   <g transform="translate(${(x+bw/2-24).toFixed(1)},${y+4})">${procIcon((st[1]||'')+' '+(st[2]||''))}</g>
+   <circle cx="${x+14}" cy="${y+14}" r="10" fill="url(#ielts_hdr)"/><text x="${x+14}" y="${y+17.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${esc(st[0])}</text>
+   <text x="${x+bw/2}" y="${y+60}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f172a">${esc(st[1]||'')}</text>
+   <foreignObject x="${x+7}" y="${y+66}" width="${bw-14}" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font:600 9.8px/1.25 Segoe UI,sans-serif;color:#475569">${esc(st[2]||'')}</div></foreignObject>
+  </g>`;
+  if(i<steps.length-1){
+   if(cInRow<cols-1){
+    const ay=y+52;
+    if(!rev)boxes+=`<path d="M${x+bw+2} ${ay} H${x+bw+gap-8}" stroke="#1d4ed8" stroke-width="3"/><polygon points="${x+bw+gap-9},${ay-5.5} ${x+bw+gap-1},${ay} ${x+bw+gap-9},${ay+5.5}" fill="#1d4ed8"/>`;
+    else boxes+=`<path d="M${x-2} ${ay} H${x-gap+8}" stroke="#1d4ed8" stroke-width="3"/><polygon points="${x-gap+9},${ay-5.5} ${x-gap+1},${ay} ${x-gap+9},${ay+5.5}" fill="#1d4ed8"/>`}
+   else{
+    const ax=x+bw/2;
+    boxes+=`<path d="M${ax} ${y+107} V${y+rowH-8}" stroke="#1d4ed8" stroke-width="3"/><polygon points="${ax-5.5},${y+rowH-9} ${ax},${y+rowH-1} ${ax+5.5},${y+rowH-9}" fill="#1d4ed8"/>`}}});
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${boxes}</svg>`}
+
+/* ====================================================================
+   CUTAWAY APPARATUS & DUAL CROSS-SECTION RENDERER (IELMate Studio Style)
+   1) layout:'apparatus' -> Layered cylindrical tank/filter cutaway + pipes + collector + callout pills
+   2) layout:'cross_section' -> 2 stacked engineering/architectural cross-sections + spec cards
+   ==================================================================== */
+function svgCutaway(v){
+ if(!v)return'';
+ const pill=(x,y,txt,align='middle')=>{
+  const t=String(txt||''),w=Math.max(58,t.length*6.2+18);
+  const rx=align=='end'?x-w:align=='start'?x:x-w/2;
+  return `<g filter="url(#ielts_sh)"><rect x="${rx.toFixed(1)}" y="${(y-10).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="10" fill="#fff" stroke="#0369a1" stroke-width="1.3"/><text x="${(rx+w/2).toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">${esc(t)}</text></g>`};
+
+ /* Mode 1: Dual Engineering Cross-Section Comparison (Tunnels / Bridges / Houses / Turbines) */
+ if(v.layout=='cross_section'&&Array.isArray(v.panels)&&v.panels.length>=2){
+  const W=600,pH=154,H=46+pH*2+16;
+  const drawPanel=(p,oy)=>{
+   const sx=18,sy=oy,sw=372,sh=pH-12,cx=sx+sw+12,cw=W-cx-18;
+   const strata=(p.strata||[{n:'Sand',c:'#d97706'},{n:'Clay',c:'#64748b'}]);
+   const hasWater=/water|river|sea|bridge|bay/i.test((p.surface||'')+' '+(p.title||''));
+   const surfY=sy+48,gndH=sh-52,layerH=gndH/Math.max(1,strata.length);
+   let stSVG='';
+   strata.forEach((st,i)=>{
+    const ly=surfY+i*layerH,col=st.c||(i==0?'#d97706':'#64748b');
+    stSVG+=`<rect x="${sx+1}" y="${ly.toFixed(1)}" width="${sw-2}" height="${(layerH+1).toFixed(1)}" fill="${col}" fill-opacity="${i==0?'0.78':'0.88'}"/>`;
+    if(i===0)stSVG+=`<path d="M${sx+10} ${(ly+layerH*0.5).toFixed(1)} Q${sx+sw/2} ${(ly+layerH*0.3).toFixed(1)} ${sx+sw-10} ${(ly+layerH*0.5).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    stSVG+=`<text x="${sx+sw/2}" y="${(ly+layerH/2+3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" paint-order="stroke" stroke="#0f172a" stroke-width="2.2">${esc(st.n||'')}</text>`});
+   // Tunnel / underground passage curve
+   const tunY=surfY+gndH*0.64;
+   const tunnel=`<path d="M${sx+16} ${surfY+2} Q${sx+62} ${tunY} ${sx+125} ${tunY} L${sx+sw-125} ${tunY} Q${sx+sw-62} ${tunY} ${sx+sw-16} ${surfY+2}" fill="none" stroke="#1e293b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M${sx+16} ${surfY+2} Q${sx+62} ${tunY} ${sx+125} ${tunY} L${sx+sw-125} ${tunY} Q${sx+sw-62} ${tunY} ${sx+sw-16} ${surfY+2}" fill="none" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round"/>
+    <path d="M${sx+16} ${surfY+2} Q${sx+62} ${tunY} ${sx+125} ${tunY} L${sx+sw-125} ${tunY} Q${sx+sw-62} ${tunY} ${sx+sw-16} ${surfY+2}" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="6 5"/>
+    <rect x="${sx+154}" y="${tunY-6}" width="24" height="8" rx="2.5" fill="#dc2626"/><circle cx="${sx+159}" cy="${tunY+3}" r="2.2" fill="#0f172a"/><circle cx="${sx+173}" cy="${tunY+3}" r="2.2" fill="#0f172a"/>
+    <rect x="${sx+204}" y="${tunY-6}" width="26" height="8" rx="2.5" fill="#2563eb"/><circle cx="${sx+209}" cy="${tunY+3}" r="2.2" fill="#0f172a"/><circle cx="${sx+225}" cy="${tunY+3}" r="2.2" fill="#0f172a"/>`;
+   // Surface scene (either River + Bridge OR Busy Urban Road + Buildings)
+   const surf=hasWater
+    ?`<rect x="${sx+1}" y="${sy+1}" width="${sw-2}" height="${surfY-sy}" rx="8" fill="#e0f2fe"/>
+      <path d="M${sx+68} ${surfY-10} Q${sx+sw/2} ${surfY+16} ${sx+sw-68} ${surfY-10} L${sx+sw-68} ${surfY+4} L${sx+68} ${surfY+4} Z" fill="#38bdf8"/>
+      <rect x="${sx+70}" y="${surfY-22}" width="${sw-140}" height="5" fill="#64748b"/>
+      <rect x="${sx+116}" y="${surfY-40}" width="12" height="36" fill="#d97706" stroke="#78350f"/><rect x="${sx+sw-128}" y="${surfY-40}" width="12" height="36" fill="#d97706" stroke="#78350f"/>
+      <path d="M${sx+70} ${surfY-22} Q${sx+122} ${surfY-38} ${sx+sw/2} ${surfY-22} Q${sx+sw-122} ${surfY-38} ${sx+sw-70} ${surfY-22}" fill="none" stroke="#0369a1" stroke-width="2"/>
+      <ellipse cx="${sx+36}" cy="${surfY-10}" rx="18" ry="12" fill="#22c55e"/><ellipse cx="${sx+sw-36}" cy="${surfY-10}" rx="18" ry="12" fill="#22c55e"/>`
+    :`<rect x="${sx+1}" y="${sy+1}" width="${sw-2}" height="${surfY-sy}" rx="8" fill="#dbeafe"/>
+      <rect x="${sx+20}" y="${surfY-34}" width="34" height="34" fill="#94a3b8" stroke="#475569"/><rect x="${sx+62}" y="${surfY-26}" width="26" height="26" fill="#cbd5e1" stroke="#475569"/>
+      <rect x="${sx+sw-92}" y="${surfY-30}" width="32" height="30" fill="#cbd5e1" stroke="#475569"/><rect x="${sx+sw-52}" y="${surfY-38}" width="32" height="38" fill="#94a3b8" stroke="#475569"/>
+      <rect x="${sx+1}" y="${surfY-11}" width="${sw-2}" height="12" fill="#475569"/><line x1="${sx+8}" y1="${surfY-5}" x2="${sx+sw-8}" y2="${surfY-5}" stroke="#fef08a" stroke-width="1.3" stroke-dasharray="6 5"/>
+      <rect x="${sx+120}" y="${surfY-15}" width="22" height="7" rx="2" fill="#eab308"/><rect x="${sx+210}" y="${surfY-15}" width="26" height="7" rx="2" fill="#16a34a"/>`;
+   // Dimension annotations
+   const dims=`${p.depth?`<line x1="${sx+12}" y1="${surfY}" x2="${sx+12}" y2="${tunY}" stroke="#0f172a" stroke-width="1.2"/><text x="${sx+16}" y="${((surfY+tunY)/2+3).toFixed(1)}" font-size="8.5" font-weight="800" fill="#fff" paint-order="stroke" stroke="#0f172a" stroke-width="2.2">${esc(p.depth)}</text>`:''}
+    ${p.length?`<line x1="${sx+40}" y1="${sy+sh-7}" x2="${sx+sw-40}" y2="${sy+sh-7}" stroke="#fff" stroke-width="1.4"/><text x="${sx+sw/2}" y="${sy+sh-10}" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" paint-order="stroke" stroke="#0f172a" stroke-width="2.4">↔ ${esc(p.length)}</text>`:''}`;
+   // Right Spec Card + Dual-Bore Cross Section
+   const lanes=Number(p.lanes)||2;
+   const card=`<rect x="${cx}" y="${sy}" width="${cw}" height="${sh}" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.4" filter="url(#ielts_sh)"/>
+    <rect x="${cx+8}" y="${sy+8}" width="${cw-16}" height="34" rx="7" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/>
+    <text x="${cx+cw/2}" y="${sy+22}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0c4a6e">${esc(p.build||p.title||'')}</text>
+    <text x="${cx+cw/2}" y="${sy+35}" text-anchor="middle" font-size="9.5" font-weight="900" fill="#dc2626">${esc(p.cost||'')}</text>
+    <g transform="translate(${cx+12},${sy+52})">
+     <path d="M6 62 V28 A28 28 0 0 1 62 28 V62 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+     <path d="M12 62 V32 A22 22 0 0 1 56 32 V62 Z" fill="#475569"/>
+     <rect x="18" y="45" width="13" height="10" rx="2.5" fill="#2563eb"/><rect x="37" y="45" width="13" height="10" rx="2.5" fill="#dc2626"/>
+     <path d="M74 62 V28 A28 28 0 0 1 130 28 V62 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+     <path d="M80 62 V32 A22 22 0 0 1 124 32 V62 Z" fill="#475569"/>
+     <rect x="86" y="45" width="13" height="10" rx="2.5" fill="#16a34a"/><rect x="105" y="45" width="13" height="10" rx="2.5" fill="#f59e0b"/>
+     ${lanes>=3?`<rect x="27" y="34" width="13" height="9" rx="2" fill="#38bdf8"/><rect x="96" y="34" width="13" height="9" rx="2" fill="#a855f7"/>`:''}
+     <text x="68" y="78" text-anchor="middle" font-size="8.6" font-weight="800" fill="#334155">${esc(p.spec||(lanes+' lanes / bore'))}</text>
+    </g>`;
+   return `<g><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>${surf}${stSVG}${tunnel}${dims}${card}</g>`};
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title||'Engineering Cross-Section Comparison')}${drawPanel(v.panels[0],46)}${drawPanel(v.panels[1],46+pH+6)}</svg>`}
+
+ /* Mode 2: Layered Apparatus / Filter / Tank Cutaway (Water Filter, Compost Bin, Solar Heater, Biogas) */
+ const W=600,H=334;
+ const layers=Array.isArray(v.layers)&&v.layers.length?v.layers:[{n:'Water',c:'#38bdf8'},{n:'Sand',c:'#fbbf24'},{n:'Charcoal',c:'#334155'},{n:'Gravel',c:'#94a3b8'}];
+ const tx=192,ty=102,tw=126,th=196,innerTop=ty+18,innerH=th-34,lh=innerH/layers.length;
+ // Pouring / Intake at top-left
+ const intake=`<g>
+  <path d="M98 62 L134 78 L124 98 L88 82 Z" fill="#94a3b8" stroke="#334155" stroke-width="1.6"/>
+  <ellipse cx="129" cy="88" rx="6" ry="11" fill="#475569" stroke="#1e293b" stroke-width="1.2" transform="rotate(24 129 88)"/>
+  <path d="M132 88 Q174 96 196 122 L208 122 Q184 86 135 80 Z" fill="#d97706" fill-opacity="0.72"/>
+  <ellipse cx="${tx+tw/2}" cy="64" rx="54" ry="8" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/>
+  <rect x="${tx+tw/2-12}" y="53" width="24" height="7" rx="3" fill="#0369a1"/>
+ </g>`;
+ // Main Cutaway Cylindrical Vessel
+ let laySVG='',callouts='';
+ layers.forEach((ly,i)=>{
+  const y0=innerTop+i*lh,col=ly.c||PAL[i%PAL.length];
+  let tex='';
+  if(/sand|soil|compost|grain/i.test(ly.n||'')){for(let k=0;k<18;k++)tex+=`<circle cx="${tx+22+(k*19)%82}" cy="${(y0+6+(k*13)%Math.max(8,lh-10)).toFixed(1)}" r="1.2" fill="#92400e" opacity="0.55"/>`}
+  else if(/gravel|stone|pebble|rock/i.test(ly.n||'')){for(let k=0;k<12;k++)tex+=`<ellipse cx="${tx+24+(k*21)%78}" cy="${(y0+7+(k*11)%Math.max(8,lh-12)).toFixed(1)}" rx="5.5" ry="3.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.8"/>`}
+  else if(/charcoal|carbon|ash/i.test(ly.n||'')){for(let k=0;k<16;k++)tex+=`<rect x="${tx+22+(k*17)%80}" y="${(y0+5+(k*9)%Math.max(8,lh-10)).toFixed(1)}" width="4.5" height="3.5" rx="1" fill="#1e293b" opacity="0.65"/>`}
+  else{tex=`<path d="M${tx+20} ${(y0+lh*0.5).toFixed(1)} Q${tx+tw/2} ${(y0+lh*0.3).toFixed(1)} ${tx+tw-20} ${(y0+lh*0.5).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.8"/>`}
+  laySVG+=`<rect x="${tx+16}" y="${y0.toFixed(1)}" width="${tw-32}" height="${(lh+1).toFixed(1)}" fill="${col}" stroke="#334155" stroke-width="0.9"/>${tex}`;
+  const midY=y0+lh/2;
+  callouts+=`<line x1="138" y1="${midY.toFixed(1)}" x2="${tx+20}" y2="${midY.toFixed(1)}" stroke="#334155" stroke-width="1.3"/><circle cx="${tx+20}" cy="${midY.toFixed(1)}" r="2.6" fill="#0f172a"/>${pill(138,midY,ly.n,'end')}`});
+ // Curved Hose/Pipe + Secondary Storage Tank with Tap
+ const ox=426,oy=196,ow=106,oh=102;
+ const pipe=`<path d="M${tx+tw-28} ${innerTop+innerH-14} V${innerTop+lh*0.85} Q${tx+tw-28} ${innerTop+lh*0.4} ${tx+tw+16} ${innerTop+lh*0.45} Q${tx+tw+44} ${innerTop+lh*0.5} ${tx+tw+44} ${oy+34} Q${tx+tw+44} ${oy+58} ${ox+4} ${oy+58}" fill="none" stroke="#1e293b" stroke-width="9" stroke-linecap="round"/>
+  <path d="M${tx+tw-28} ${innerTop+innerH-14} V${innerTop+lh*0.85} Q${tx+tw-28} ${innerTop+lh*0.4} ${tx+tw+16} ${innerTop+lh*0.45} Q${tx+tw+44} ${innerTop+lh*0.5} ${tx+tw+44} ${oy+34} Q${tx+tw+44} ${oy+58} ${ox+4} ${oy+58}" fill="none" stroke="#38bdf8" stroke-width="3.2" stroke-dasharray="6 5" stroke-linecap="round"/>`;
+ const outTank=`<g filter="url(#ielts_sh)">
+  <rect x="${ox}" y="${oy}" width="${ow}" height="${oh}" rx="12" fill="url(#ielts_tank)" stroke="#0c4a6e" stroke-width="1.8"/>
+  <ellipse cx="${ox+ow/2}" cy="${oy+4}" rx="${ow/2}" ry="9" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.5"/>
+  <line x1="${ox+2}" y1="${oy+36}" x2="${ox+ow-2}" y2="${oy+36}" stroke="#0c4a6e" stroke-width="1.4" opacity="0.5"/>
+  <line x1="${ox+2}" y1="${oy+72}" x2="${ox+ow-2}" y2="${oy+72}" stroke="#0c4a6e" stroke-width="1.4" opacity="0.5"/>
+  <path d="M${ox+ow} ${oy+78} H${ox+ow+22} V${oy+90}" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>
+  <line x1="${ox+ow+12}" y1="${oy+71}" x2="${ox+ow+24}" y2="${oy+71}" stroke="#0c4a6e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M${ox+ow+22} ${oy+92} Q${ox+ow+25} ${oy+98} ${ox+ow+22} ${oy+103} Q${ox+ow+19} ${oy+98} ${ox+ow+22} ${oy+92} Z" fill="#38bdf8"/>
+ </g>`;
+ // Top callouts (input, pipe, output)
+ const topCalls=`
+  <line x1="255" y1="84" x2="225" y2="108" stroke="#334155" stroke-width="1.3"/>${pill(288,82,v.input||'Raw Input','middle')}
+  <line x1="398" y1="118" x2="364" y2="144" stroke="#334155" stroke-width="1.3"/>${pill(408,116,v.pipe||'Connecting Pipe','middle')}
+  <line x1="${ox+ow/2}" y1="168" x2="${ox+ow/2}" y2="${oy-4}" stroke="#334155" stroke-width="1.3"/>${pill(ox+ow/2,162,v.output||'Clean Storage Tank','middle')}`;
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">
+  ${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title||'Apparatus Cutaway Diagram')}
+  ${intake}
+  <g filter="url(#ielts_sh)">
+   <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="18" fill="url(#ielts_tank)" stroke="#0c4a6e" stroke-width="2"/>
+   <ellipse cx="${tx+tw/2}" cy="${ty+6}" rx="${tw/2}" ry="11" fill="#7dd3fc" stroke="#0c4a6e" stroke-width="1.6"/>
+   <rect x="${tx+16}" y="${innerTop}" width="${tw-32}" height="${innerH}" rx="4" fill="#fff" stroke="#0c4a6e" stroke-width="1.5"/>
+   ${laySVG}
+  </g>
+  ${pipe}${outTank}${callouts}${topCalls}
+ </svg>`}
 
 function renderT1Vis(vis){
  if(!vis)return'';
@@ -2478,6 +2891,7 @@ function renderT1Vis(vis){
  if(vis.kind=='map_free')return svgMapFree(vis);
  if(vis.kind=='map')return svgMap(vis);
  if(vis.kind=='process')return svgProcess(vis);
+ if(vis.kind=='cutaway')return svgCutaway(vis);
  return ''}
 
 const findRealT1=id=>REAL_T1.find(x=>x.id==id)||null;
@@ -2650,7 +3064,10 @@ const SEED_BAR=[
  ['coffee and cocoa export revenues of 5 producing nations (2010 vs 2024)','grouped'],
  ['graduate employment rates 6 months after graduation across 6 majors','horizontal'],
  ['museum and theatre attendance by income bracket across 4 countries','grouped'],
- ['plastic packaging recycling rates across 6 European nations','horizontal']
+ ['plastic packaging recycling rates across 6 European nations','horizontal'],
+ ['airline ticket prices across 7 days of the week in Week 1 vs Week 2 (dual stacked bar)','dual'],
+ ['average daily study hours across 5 universities on Weekdays vs Weekends (dual stacked bar)','dual'],
+ ['electricity demand by hour of day in Summer vs Winter (dual stacked bar)','dual']
 ];
 
 const SEED_PIE=[
@@ -2705,7 +3122,13 @@ const SEED_PROC=[
  ['geothermal power plant converting underground steam into grid electricity','linear'],
  ['manufacturing of solar panels from quartz sand to rooftop modules','linear'],
  ['bamboo fabric production from harvesting stalks to woven textiles','linear'],
- ['instant freeze-dried coffee production from cherries to jars','linear']
+ ['instant freeze-dried coffee production from cherries to jars','linear'],
+ ['simple layered sand-charcoal-gravel water filter apparatus cutaway','apparatus'],
+ ['household aerobic compost bin cutaway producing organic fertiliser','apparatus'],
+ ['domestic solar water heating tank cutaway system','apparatus'],
+ ['small-scale rural biogas digester cutaway converting organic waste to fuel','apparatus'],
+ ['two underground road tunnels comparison (construction era, cost, length, geological strata, lanes)','cross_section'],
+ ['two railway tunnels across river vs mountain rock strata comparison (build cost, depth, capacity)','cross_section']
 ];
 
 const SEED_MIX=[
@@ -2837,12 +3260,15 @@ QUY TẮC CHỐNG TRÙNG TUYỆT ĐỐI:
  if(sub=='horizontal')return `BẮT BUỘC dùng Bar Chart NGANG: {"kind":"bar","layout":"horizontal","title":"<Tiêu đề tiếng Anh>","unit":"%","cats":["<Mục 1>","<Mục 2>","<Mục 3>","<Mục 4>","<Mục 5>","<Mục 6>"],"series":[{"n":"<Nhóm A>","v":[...]},{"n":"<Nhóm B>","v":[...]}]}`;
  if(sub=='stacked')return `BẮT BUỘC dùng Bar Chart CHỒNG (Stacked): {"kind":"bar","layout":"stacked","title":"<Tiêu đề tiếng Anh>","unit":"%","cats":["<Mục 1>","<Mục 2>","<Mục 3>","<Mục 4>","<Mục 5>"],"series":[{"n":"<Thành phần 1>","v":[...]},{"n":"<Thành phần 2>","v":[...]},{"n":"<Thành phần 3>","v":[...]}]}`;
  if(sub=='grouped')return `Dùng Bar Chart CỤM dọc: {"kind":"bar","layout":"grouped","title":"<Tiêu đề tiếng Anh>","unit":"%","cats":["<Mục 1>","<Mục 2>","<Mục 3>","<Mục 4>","<Mục 5>"],"series":[{"n":"<Nhóm 1>","v":[...]},{"n":"<Nhóm 2>","v":[...]}]}`;
- if(sub=='forecast')return `BẮT BUỘC dùng Line Graph CÓ DỰ BÁO TƯƠNG LAI (splitAt là vị trí đường đứt nét chia quá khứ/dự báo): {"kind":"line","title":"<Tiêu đề>","unit":"","splitAt":3,"labels":["1990","2000","2010","2020","2030*","2040*"],"series":[{"n":"<Đường 1>","v":[...]},{"n":"<Đường 2>","v":[...]},{"n":"<Đường 3>","v":[...]}]}`;
+ if(sub=='dual')return `BẮT BUỘC dùng BIỂU ĐỒ CỘT KÉP 2 TẦNG (2 bảng xếp chồng theo 2 giai đoạn/nhóm): {"kind":"bar","layout":"dual","unit":"$","panels":[{"title":"<Tiêu đề bảng trên (vd: Week 1 / Weekdays)>","c":"#2563eb","cats":["<M1>","<M2>","<M3>","<M4>","<M5>","<M6>","<M7>"],"vals":[...]},{"title":"<Tiêu đề bảng dưới (vd: Week 2 / Weekends)>","c":"#0d9488","cats":["<M1>","<M2>","<M3>","<M4>","<M5>","<M6>","<M7>"],"vals":[...]}]}`;
+ if(sub=='apparatus')return `BẮT BUỘC dùng SƠ ĐỒ CẮT LỚP THIẾT BỊ (Cutaway Apparatus, gồm bình chính nhiều lớp vật liệu + ống dẫn + bình chứa đầu ra): {"kind":"cutaway","layout":"apparatus","title":"<Tiêu đề thiết bị>","input":"<Đầu vào (vd: Impure water / Organic waste)>","pipe":"<Tên ống dẫn>","output":"<Bình chứa đầu ra>","layers":[{"n":"<Lớp 1 trên cùng>","c":"#38bdf8"},{"n":"<Lớp 2>","c":"#fbbf24"},{"n":"<Lớp 3>","c":"#475569"},{"n":"<Lớp 4 dưới cùng>","c":"#cbd5e1"}]}`;
+ if(sub=='cross_section')return `BẮT BUỘC dùng SƠ ĐỒ MẶT CẮT SO SÁNH 2 CÔNG TRÌNH (Cross-Section Comparison): {"kind":"cutaway","layout":"cross_section","title":"<Tiêu đề so sánh 2 công trình>","panels":[{"title":"<Công trình 1>","surface":"water bridge","build":"Build: <năm>","cost":"Cost: <chi phí>","length":"<chiều dài>","depth":"<độ sâu>","lanes":2,"spec":"<thông số làn/cấu trúc>","strata":[{"n":"<Tầng địa chất 1>","c":"#d97706"}]},{"title":"<Công trình 2>","surface":"urban road","build":"Build: <năm>","cost":"Cost: <chi phí>","length":"<chiều dài>","depth":"<độ sâu>","lanes":3,"spec":"<thông số làn/cấu trúc>","strata":[{"n":"<Tầng địa chất 1>","c":"#64748b"},{"n":"<Tầng địa chất 2>","c":"#334155"}]}]}`;
+ if(sub=='forecast')return `BẮT BUỘC dùng Line Graph CÓ DỰ BÁO TƯƠNG LAI (splitAt là vị trí đường đứt nét chia quá khứ/dự báo): {"kind":"line","legendPos":"bottom","title":"<Tiêu đề>","unit":"","splitAt":3,"labels":["1990","2000","2010","2020","2030*","2040*"],"series":[{"n":"<Đường 1>","v":[...]},{"n":"<Đường 2>","v":[...]},{"n":"<Đường 3>","v":[...]}]}`;
  if(sub=='area')return `BẮT BUỘC dùng Line Area Chart: {"kind":"line","layout":"area","title":"<Tiêu đề>","unit":"","labels":["<Mốc 1>","<Mốc 2>","<Mốc 3>","<Mốc 4>","<Mốc 5>"],"series":[{"n":"<Nhóm 1>","v":[...]},{"n":"<Nhóm 2>","v":[...]}]}`;
  if(sub=='4pie')return `BẮT BUỘC dùng 4 BIỂU ĐỒ TRÒN (lưới 2x2): {"kind":"pies","title":"<Tiêu đề>","legend":["<Mục A>","<Mục B>","<Mục C>","<Mục D>"],"charts":[{"t":"<Nhóm 1 · Năm 1>","v":[...]},{"t":"<Nhóm 1 · Năm 2>","v":[...]},{"t":"<Nhóm 2 · Năm 1>","v":[...]},{"t":"<Nhóm 2 · Năm 2>","v":[...]}]}`;
  if(sub=='3pie')return `BẮT BUỘC dùng 3 BIỂU ĐỒ TRÒN: {"kind":"pies","title":"<Tiêu đề>","legend":["<Mục A>","<Mục B>","<Mục C>","<Mục D>"],"charts":[{"t":"<Biểu đồ 1>","v":[...]},{"t":"<Biểu đồ 2>","v":[...]},{"t":"<Biểu đồ 3>","v":[...]}]}`;
  if(sub=='donut')return `BẮT BUỘC dùng BIỂU ĐỒ DONUT (vòng tròn rỗng giữa): {"kind":"pies","donut":true,"title":"<Tiêu đề>","legend":["<A>","<B>","<C>","<D>","<E>"],"charts":[{"t":"<Mốc 1>","v":[...]},{"t":"<Mốc 2>","v":[...]}]}`;
- if(sub=='2pie')return `Dùng 2 BIỂU ĐỒ TRÒN so sánh: {"kind":"pies","title":"<Tiêu đề>","legend":["<A>","<B>","<C>","<D>","<E>"],"charts":[{"t":"<Mốc/Nhóm 1>","v":[...]},{"t":"<Mốc/Nhóm 2>","v":[...]}]}`;
+ if(sub=='2pie')return `Dùng 2 BIỂU ĐỒ TRÒN so sánh (chú thích kẹp giữa chuẩn IELMate): {"kind":"pies","centerLegend":true,"title":"<Tiêu đề>","legend":["<A>","<B>","<C>","<D>","<E>"],"charts":[{"t":"<Mốc/Nhóm 1>","v":[...]},{"t":"<Mốc/Nhóm 2>","v":[...]}]}`;
  if(sub=='cycle')return `BẮT BUỘC dùng SƠ ĐỒ VÒNG TRÒN KHÉP KÍN (6 bước): {"kind":"process","layout":"cycle","title":"<Tiêu đề vòng đời/chu trình>","steps":[["1","<Giai đoạn 1>","<Mô tả 4-6 từ>"],["2","...","..."],["3","...","..."],["4","...","..."],["5","...","..."],["6","...","..."]]}`;
  if(sub=='branch')return `BẮT BUỘC dùng SƠ ĐỒ PHÂN NHÁNH 2 LUỒNG: {"kind":"process","layout":"branch","title":"<Tiêu đề quy trình>","input":["<Đầu vào>","<Mô tả ngắn>"],"branches":[{"t":"<Nhánh 1>","c":"#d97706","steps":["<Bước 1A>","<Bước 2A>","<Bước 3A>"]},{"t":"<Nhánh 2>","c":"#2563eb","steps":["<Bước 1B>","<Bước 2B>","<Bước 3B>"]}],"output":["<Đầu ra>","<Sản phẩm cuối>"]}`;
  if(sub=='linear')return `Dùng SƠ ĐỒ QUY TRÌNH DÂY CHUYỀN (6-8 bước): {"kind":"process","layout":"linear","title":"<Tiêu đề>","steps":[["1","<Bước 1>","<Mô tả ngắn>"],["2","...","..."],["3","...","..."],["4","...","..."],["5","...","..."],["6","...","..."]]}`;
@@ -2862,6 +3288,18 @@ function unwrapAiItems(r){
  if(r&&Array.isArray(r.tasks))return r.tasks.filter(x=>x&&x.prompt);
  if(r&&r.prompt)return[r];
  return []}
+
+let AI_GALLERY=store.get('iel_ai_gallery_v1',[]);
+if(!Array.isArray(AI_GALLERY))AI_GALLERY=[];
+function saveAiGallery(items,task){
+ let added=0;
+ (items||[]).forEach(it=>{
+  if(!it||!it.prompt)return;
+  const key=String(it.prompt).trim().slice(0,80).toLowerCase();
+  if(AI_GALLERY.some(x=>String(x.q||'').trim().slice(0,80).toLowerCase()==key))return;
+  AI_GALLERY.unshift({id:'ai_'+uid(),_ai:true,task:String(task||'2'),src:it.source||'AI · Chuẩn IELTS',t:it.type||(task=='1'?'Task 1':'Task 2'),q:it.prompt,aiData:it.aiData||'',vis:it.vis||null,imgQuery:it.imageQuery||'',ts:Date.now()});
+  added++});
+ if(added){AI_GALLERY=AI_GALLERY.slice(0,40);store.set('iel_ai_gallery_v1',AI_GALLERY)}}
 
 function recordSeen(items){
  items.forEach(it=>{
@@ -2968,6 +3406,7 @@ Trả về CHỈ JSON object: {"items":[{"source":"Cambridge / IDP Style","type"
   if(!items.length)throw new Error('AI chưa trả về đề hợp lệ, hãy bấm thử lại.');
   items.forEach(it=>{if(it&&it.vis&&it.vis.kind=='map_free'&&!it.vis.terrain)it.vis.terrain=pairs1[0][1]});
   recordSeen(items);
+  saveAiGallery(items,AIF.task);
   const st=curStack();
   st.hist.push({res:needN==1?items[0]:items,cites:window._lastCite||[],type:AIF.type,kw:AIF.kw});
   st.pos=st.hist.length-1;
@@ -2990,6 +3429,7 @@ H.addimgurl=()=>{const u=($('#webimgurl').value||'').trim();if(!/^https?:\/\//.t
  S.imgUrls=[...(S.imgUrls||[]),u];saveS();closeModal();if((location.hash.replace(/^#\/?/,'').split('/')[0])!='write')nav('write');else drawLeft();toast('🖼️ Đã gắn ảnh từ link web!')};
 H.rmurlimg=d=>{S.imgUrls=(S.imgUrls||[]).filter((_,i)=>i!=+d.i);saveS();drawLeft()};
 H.zoomurl=d=>{const u=(S.imgUrls||[])[+d.i];if(!u)return;modal(`<div class="row between mb"><h3 style="margin:0">🖼️ Ảnh đề bài</h3><button class="iconbtn" data-a="close">✕</button></div><img src="${esc(u)}" style="width:100%;max-height:76vh;object-fit:contain;border-radius:12px">`)};
+
 
 /* ====================================================================
    TRANG CHỦ
@@ -3078,15 +3518,160 @@ H.gogames=()=>{VS.t='games';if(typeof VG!='undefined')VG.id=null;nav('vocab')};
 function histRow(h){const o=h.scores&&h.scores.overall;return `<div class="li" style="cursor:pointer" data-a="hview" data-id="${h.id}"><span class="score ${o==null?'na':bandCls(o)}">${o==null?'–':o.toFixed(1)}</span><div class="tx"><div>${esc(h.prompt||'(đề dạng ảnh)')}</div><span class="mut sm">${fmtDate(h.ts)} · Task ${h.task} · ${h.words} từ</span></div></div>`}
 
 /* ====================================================================
-   LUYỆN ĐỀ (100% AI TẠO ĐỀ CHUẨN THI THẬT + KHO Ý TƯỞNG / TỪ VỰNG)
+   LUYỆN ĐỀ (KHO ĐỀ ẢNH IELMATE STYLE + AI TẠO ĐỀ ĐA DẠNG + Ý TƯỞNG / TỪ VỰNG)
    ==================================================================== */
-const PS={tab:'ai',q:''};
+const PS={tab:'gallery',q:'',mode:'single',task:'1',type:'all',search:'',pick1:null,pick2:null,showAiBar:false};
 const IVP={prompt:'',busy:false,res:null};
 function pgPractice(){
- $('#m').innerHTML=`<div class="page-h"><div><h1>Luyện đề Writing (AI)</h1><div class="mut">Tạo đề thi Cambridge/IDP, luyện Idea 2 chiều, ghép mạch lập luận CC và kho 16 chủ đề đầy đủ.</div></div><div class="tabs"><button data-a="ptab" data-v="ai" class="${PS.tab=='ai'?'on':''}">🤖 AI Tạo đề thi</button><button data-a="ptab" data-v="idealab" class="${PS.tab=='idealab'?'on':''}">🧠 Luyện Idea</button><button data-a="ptab" data-v="puzzle" class="${PS.tab=='puzzle'?'on':''}">🧩 Ghép mạch CC</button><button data-a="ptab" data-v="ideas" class="${PS.tab=='ideas'?'on':''}">💡 Ý tưởng &amp; Từ vựng</button></div></div>
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Kho đề Writing &amp; Luyện thi</h1><div class="mut">Đề ảnh Task 1 đa dạng chuẩn Cambridge/IDP, AI tạo đề ảnh không trùng, luyện Idea 2 chiều &amp; kho 16 chủ đề.</div></div><div class="tabs"><button data-a="ptab" data-v="gallery" class="${PS.tab=='gallery'||PS.tab=='ai'?'on':''}">🖼️ Kho đề ảnh &amp; AI</button><button data-a="ptab" data-v="idealab" class="${PS.tab=='idealab'?'on':''}">🧠 Luyện Idea</button><button data-a="ptab" data-v="puzzle" class="${PS.tab=='puzzle'?'on':''}">🧩 Ghép mạch CC</button><button data-a="ptab" data-v="ideas" class="${PS.tab=='ideas'?'on':''}">💡 Ý tưởng &amp; Từ vựng</button></div></div>
  <div id="pb"></div>`;
  drawPB()}
 H.ptab=d=>{PS.tab=d.v;pgPractice()};
+
+function allGalleryItems(){
+ const ai=(typeof AI_GALLERY!='undefined'?AI_GALLERY:[]).map(x=>({...x,_srcType:'ai'}));
+ const t1=(typeof REAL_T1!='undefined'?REAL_T1:[]).map(x=>({id:x.id,task:'1',src:x.src,t:x.t,q:x.q,aiData:x.aiData||'',vis:x.vis||null,_srcType:'bank'}));
+ const t2=(typeof REAL_T2!='undefined'?REAL_T2:[]).map((x,i)=>({id:'t2_'+i,task:'2',src:x.src,t:x.t,q:x.q,aiData:'',vis:null,_srcType:'bank'}));
+ return [...ai,...t1,...t2]}
+
+function galTypeMatch(item,fType){
+ if(!fType||fType=='all')return true;
+ const s=((item.t||'')+' '+(item.vis&&item.vis.kind||'')+' '+(item.vis&&item.vis.layout||'')+' '+(item.src||'')).toLowerCase();
+ if(fType=='cutaway')return s.includes('cutaway')||s.includes('apparatus')||s.includes('cross_section');
+ if(fType=='process')return s.includes('process')||s.includes('cutaway')||s.includes('cycle')||s.includes('branch');
+ if(fType=='letter')return s.includes('thư')||s.includes('letter')||s.includes('general training');
+ return s.includes(fType.toLowerCase())}
+
+function galShortTag(it){
+ if(it.task=='2')return it.t||'Task 2 Essay';
+ if(it.vis){
+  if(it.vis.kind=='cutaway')return it.vis.layout=='cross_section'?'Cross-Section':'Cutaway Diagram';
+  if(it.vis.kind=='process')return it.vis.layout=='cycle'?'Life Cycle':it.vis.layout=='branch'?'Branching Process':'Process Diagram';
+  if(it.vis.kind=='map_free'||it.vis.kind=='map')return it.vis.terrain=='floorplan'?'Floor Plan':it.vis.mode=='two_sites'?'Sites S1 vs S2':'Map Comparison';
+  if(it.vis.kind=='mixed')return 'Mixed Charts';
+  if(it.vis.kind=='table')return 'Data Table';
+  if(it.vis.kind=='pies')return it.vis.donut?'Donut Charts':it.vis.charts&&it.vis.charts.length>=3?'3 Pie Charts':'Pie Charts';
+  if(it.vis.kind=='bar')return it.vis.layout=='dual'?'Dual Bar Chart':it.vis.layout=='stacked'?'Stacked Bar':it.vis.layout=='horizontal'?'Horizontal Bar':'Bar Chart';
+  if(it.vis.kind=='line')return it.vis.splitAt!=null?'Forecast Line':it.vis.layout=='area'?'Area Graph':'Line Graph'}
+ return (it.t||'Task 1').split(' (')[0]}
+
+function renderIelmateGallery(el){
+ const all=allGalleryItems();
+ const t1Cnt=all.filter(x=>x.task=='1').length,t2Cnt=all.filter(x=>x.task=='2').length;
+ const sq=(PS.search||'').trim().toLowerCase();
+ const list=all.filter(it=>{
+  if(PS.mode=='full'){
+   if(PS.task=='1'&&it.task!='1')return false;
+   if(PS.task=='2'&&it.task!='2')return false}
+  else if(PS.task!='all'&&it.task!=PS.task)return false;
+  if(!galTypeMatch(it,PS.type))return false;
+  if(sq&&!((it.q||'')+' '+(it.src||'')+' '+(it.t||'')+' '+(it.vis&&it.vis.title||'')).toLowerCase().includes(sq))return false;
+  return true});
+ const t1Pills=[['all','Tất cả'],['line','📈 Line graph'],['bar','📊 Bar chart'],['pie','🥧 Pie chart'],['table','📋 Table'],['map','🗺️ Map / Floorplan'],['process','⚙️ Process'],['cutaway','🔬 Cutaway / Mặt cắt'],['mixed','🔀 Mixed'],['letter','✉️ Thư GT']];
+ const t2Pills=[['all','Tất cả'],['opinion','Opinion'],['discussion','Discussion'],['outweigh','Outweigh'],['two-part','Two-part'],['pos','Pos/Neg'],['problem','Problem/Solution'],['causes','Causes & Effects']];
+ const pills=PS.task=='2'?t2Pills:t1Pills;
+ const aiOpen=PS.showAiBar||PS.tab=='ai'||AIF.loading;
+ const p1Obj=PS.pick1?all.find(x=>x.id==PS.pick1):null;
+ const p2Obj=PS.pick2?all.find(x=>x.id==PS.pick2):null;
+
+ el.innerHTML=`
+ <div class="im-toolbar">
+  <div class="im-top">
+   <div class="im-mode">
+    <button data-a="immode" data-v="single" class="${PS.mode!='full'?'on':''}">📝 Đơn lẻ (1 Task)</button>
+    <button data-a="immode" data-v="full" class="${PS.mode=='full'?'on':''}">🖥️ Thi 2 Task · 60 phút</button>
+   </div>
+   <input id="im_search" class="im-search" placeholder="🔍 Tìm tên đề, chủ đề, dạng biểu đồ (vd: water filter, tunnel, map, Cambridge)…" value="${esc(PS.search)}">
+   <button class="btn sm" data-a="imtoggleai">${aiOpen?'✕ Đóng trình tạo AI':'🤖 AI Tạo đề ảnh mới'}</button>
+   <button class="btn sm sec" data-a="newq">＋ Tự dán đề &amp; ảnh</button>
+  </div>
+  <div class="row between wrap gap">
+   <div class="im-pills">
+    <button class="im-pill ${PS.task=='1'?'on':''}" data-a="imtask" data-v="1">📊 Task 1 (${t1Cnt})</button>
+    <button class="im-pill ${PS.task=='2'?'on':''}" data-a="imtask" data-v="2">✍️ Task 2 (${t2Cnt})</button>
+    ${PS.mode!='full'?`<button class="im-pill ${PS.task=='all'?'on':''}" data-a="imtask" data-v="all">Tất cả (${all.length})</button>`:''}
+    <span style="width:1px;height:18px;background:var(--bd);margin:0 3px"></span>
+    ${pills.map(([k,lb])=>`<button class="im-pill ${PS.type==k?'on':''}" data-a="imtype" data-v="${k}">${lb}</button>`).join('')}
+   </div>
+   ${(PS.type!='all'||PS.search)?`<button class="btn sm ghost" data-a="imclr">✕ Xóa lọc</button>`:''}
+  </div>
+  ${PS.mode=='full'?`<div class="sm" style="color:var(--wr);font-weight:700">🎯 Chế độ Thi 2 Task · 60 phút: chọn <b>1 đề Task 1</b> (đang chọn: ${p1Obj?'✅ Đã chọn':'chưa'}) và <b>1 đề Task 2</b> (đang chọn: ${p2Obj?'✅ Đã chọn':'chưa'}), rồi bấm <b>Bắt đầu thi 60 phút</b> bên dưới!</div>`:''}
+ </div>
+
+ ${aiOpen?`<div class="mb">${renderAiFinderBody(false)}</div>`:''}
+
+ ${list.length?`<div class="im-grid">${list.map(it=>{
+  const is1=it.task=='1',tag=galShortTag(it),isPicked=(PS.mode=='full')&&(it.id==PS.pick1||it.id==PS.pick2);
+  let thumb='';
+  if(is1&&it.vis){
+   const inner=renderT1Vis(it.vis);
+   thumb=`<div class="im-thumb" data-a="imzoom" data-id="${esc(it.id)}" title="Bấm để xem phóng to ảnh đề">
+    ${it.vis.kind=='table'||it.vis.kind=='mixed'?`<div class="im-tbl-scale">${inner}</div>`:inner}
+    ${it._ai?`<span class="im-badge-ai">✨ AI mới tạo</span>`:''}
+    <span class="im-badge-l">• ${esc(tag)}</span>
+    <button class="im-zm" data-a="imzoom" data-id="${esc(it.id)}">🔍 Xem ảnh</button>
+   </div>`}
+  else if(is1){
+   thumb=`<div class="im-thumb" data-a="imstart" data-id="${esc(it.id)}"><div class="im-t2thumb" style="background:repeating-linear-gradient(180deg,#eff6ff 0 24px,#dbeafe 24px 25px);border-color:#93c5fd;color:#1e3a8a"><span class="t2tag" style="background:#1d4ed8">✉️ ${esc(tag)}</span><div class="t2txt" style="color:#1e3a8a">${esc(it.q)}</div></div>${it._ai?`<span class="im-badge-ai">✨ AI mới tạo</span>`:''}</div>`}
+  else{
+   thumb=`<div class="im-thumb" data-a="imstart" data-id="${esc(it.id)}"><div class="im-t2thumb"><span class="t2tag">✍️ ${esc(tag)}</span><div class="t2txt">${esc(it.q)}</div></div>${it._ai?`<span class="im-badge-ai">✨ AI mới tạo</span>`:''}</div>`}
+  return `<article class="im-card ${isPicked?'picked':''}">
+   ${thumb}
+   <div class="im-body">
+    <div>
+     <div class="im-title" title="${esc(it.q)}">${esc(it.q)}</div>
+     <div class="im-meta mt">
+      <span><span class="tag ${is1?'n':'o'}" style="font-size:11px;padding:2px 8px">Task ${it.task}</span> · ${is1?'20 phút':'40 phút'}</span>
+      <span class="mut" style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:165px">${esc(it.src||'Chuẩn IELTS')}</span>
+     </div>
+    </div>
+    <div class="row gap" style="gap:6px">
+     <button class="im-go ${isPicked?'picked':''}" data-a="${PS.mode=='full'?'impick':'imstart'}" data-id="${esc(it.id)}">${PS.mode=='full'?(isPicked?'✓ ĐÃ CHỌN':'＋ CHỌN VÀO BÀI THI'):'LÀM BÀI'}</button>
+     ${it._ai?`<button class="iconbtn" style="height:38px;min-width:36px" data-a="imdel" data-id="${esc(it.id)}" title="Xóa khỏi thư viện AI">🗑️</button>`:''}
+    </div>
+   </div>
+  </article>`}).join('')}</div>`
+ :`<div class="card pad" style="text-align:center;padding:34px 18px"><div style="font-size:38px">🔍</div><h3 style="margin:8px 0 4px">Chưa thấy đề khớp bộ lọc</h3><p class="mut sm">Hãy xóa bộ lọc hoặc bấm <b>🤖 AI Tạo đề ảnh mới</b> để AI tạo ngay đề chuẩn theo đúng dạng bạn muốn!</p><button class="btn sm mt" data-a="imgennow">🤖 AI Tạo đề ngay</button></div>`}
+
+ ${PS.mode=='full'?`<div class="im-pickbar">
+  <div class="row gap wrap sm">
+   <span><b>Task 1:</b> ${p1Obj?esc(galShortTag(p1Obj))+' ✅':'<span class="mut">Chưa chọn</span>'}</span>
+   <span>·</span>
+   <span><b>Task 2:</b> ${p2Obj?esc(p2Obj.t||'Task 2')+' ✅':'<span class="mut">Chưa chọn</span>'}</span>
+  </div>
+  <div class="row gap">
+   ${!p1Obj?`<button class="btn sm sec" data-a="imtask" data-v="1">Chọn Task 1</button>`:''}
+   ${!p2Obj?`<button class="btn sm sec" data-a="imtask" data-v="2">Chọn Task 2</button>`:''}
+   <button class="btn sm" data-a="imstartfull" ${(!p1Obj&&!p2Obj)?'disabled':''}>🖥️ Bắt đầu thi thật 60 phút ▶</button>
+  </div>
+ </div>`:''}`;
+
+ if($('#im_search'))$('#im_search').oninput=e=>{PS.search=e.target.value;renderIelmateGallery(el)};
+ if(aiOpen&&typeof bindAiFinderInputs=='function')bindAiFinderInputs()}
+
+H.immode=d=>{PS.mode=d.v;if(PS.mode=='full'&&PS.task=='all')PS.task='1';drawPB()};
+H.imtask=d=>{PS.task=d.v;PS.type='all';if(d.v=='1'||d.v=='2')AIF.task=d.v;drawPB()};
+H.imtype=d=>{PS.type=d.v;drawPB()};
+H.imclr=()=>{PS.type='all';PS.search='';drawPB()};
+H.imtoggleai=()=>{PS.showAiBar=!PS.showAiBar;if(PS.showAiBar&&(PS.task=='1'||PS.task=='2'))AIF.task=PS.task;drawPB()};
+H.imgennow=()=>{PS.showAiBar=true;if(PS.task=='1'||PS.task=='2')AIF.task=PS.task;drawPB();setTimeout(()=>H.aifind(),60)};
+H.imdel=d=>{if(typeof AI_GALLERY=='undefined')return;AI_GALLERY=AI_GALLERY.filter(x=>x.id!=d.id);store.set('iel_ai_gallery_v1',AI_GALLERY);toast('🗑️ Đã xóa đề khỏi thư viện');drawPB()};
+H.imzoom=d=>{const it=allGalleryItems().find(x=>x.id==d.id);if(!it||!it.vis)return;modal(`<div class="row between wrap gap mb"><h3 style="margin:0">📊 ${esc(it.vis.title||galShortTag(it))}</h3><div class="row gap"><button class="btn sm" data-a="imstart" data-id="${esc(it.id)}">✍️ Làm đề này ngay</button><button class="iconbtn" data-a="close">✕</button></div></div><div class="sm mb" style="color:var(--mut);line-height:1.5">${esc(it.q)}</div><div style="background:#fff;border-radius:12px;padding:6px">${renderT1Vis(it.vis)}</div>`)};
+H.imstart=d=>{const it=allGalleryItems().find(x=>x.id==d.id);if(!it)return;closeModal();setPrompt(it.q,{m:it.task,t:it.task=='1'?(it.t||''):'',visId:it._srcType=='bank'&&it.task=='1'?it.id:null,customVis:it._srcType=='ai'&&it.vis?it.vis:null,aiData:it.aiData||'',src:it.src||'IELTS Studio',imgQuery:it.imgQuery||''})};
+H.impick=d=>{const it=allGalleryItems().find(x=>x.id==d.id);if(!it)return;if(it.task=='1'){PS.pick1=PS.pick1==it.id?null:it.id;if(PS.pick1&&!PS.pick2){PS.task='2';PS.type='all';toast('✅ Đã chọn Task 1 — tiếp tục chọn 1 đề Task 2!')}}else{PS.pick2=PS.pick2==it.id?null:it.id;if(PS.pick2&&!PS.pick1){PS.task='1';PS.type='all';toast('✅ Đã chọn Task 2 — tiếp tục chọn 1 đề Task 1!')}}drawPB()};
+H.imstartfull=()=>{
+ const all=allGalleryItems();
+ const p1=all.find(x=>x.id==PS.pick1)||all.find(x=>x.task=='1'&&x.vis);
+ const p2=all.find(x=>x.id==PS.pick2)||all.find(x=>x.task=='2');
+ if(typeof CD!='undefined'&&typeof launchCDExam=='function'){
+  CD.mode='full';CD.track='academic';CD.part=1;CD.secs=3600;CD.exact=false;CD.hidden=false;CD.font=16;CD.contrast='light';CD.leftPct=48;
+  CD.candName=(typeof PROF!='undefined'&&PROF&&PROF.full_name)||(typeof USER!='undefined'&&USER&&USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'Candidate';
+  CD.candId='VN-'+String(Math.abs(((USER&&USER.id)||'2026').split('').reduce((a,c)=>a*31+c.charCodeAt(0),7))%900000+100000);
+  CD.p1={q:p1.q,t:p1.t||'Task 1',vis:p1.vis||null,aiData:p1.aiData||'',src:p1.src||'IELTS Studio',e:'',hlHtml:''};
+  CD.p2={q:p2.q,t:p2.t||'Task 2',e:'',src:p2.src||'IELTS Studio',hlHtml:''};
+  launchCDExam()}
+ else if(typeof H.cdopen=='function'){H.cdopen()}
+ else toast('Đang mở chế độ thi thật 60 phút…')};
 
 function renderCustomIdeaVocabBox(){
  const r=IVP.res;
@@ -3126,10 +3711,8 @@ function renderCustomIdeaVocabBox(){
 function drawPB(){const el=$('#pb');if(!el)return;
  if(PS.tab=='idealab'&&typeof renderIdeaLab=='function')return renderIdeaLab(el);
  if(PS.tab=='puzzle'&&typeof renderCCPuzzle=='function')return renderCCPuzzle(el);
- if(PS.tab=='ai'){
-  el.innerHTML=renderAiFinderBody(false);
-  bindAiFinderInputs();
-  return}
+ if(PS.tab=='gallery'||PS.tab=='ai'){
+  return renderIelmateGallery(el)}
  const q=(PS.q||'').toLowerCase().trim();
  const tk=Object.keys(IDX).filter(k=>!q||k.toLowerCase().includes(q)||(IDX[k]||'').toLowerCase().includes(q));
  const totV=Object.keys(IDX).reduce((a,k)=>a+(VB[k]||[]).length,0);
@@ -3289,6 +3872,7 @@ async function topV(b){b.disabled=true;const o=b.textContent;b.textContent='⏳ 
  saveV();toast('✓ AI đã thêm '+arr.length+' từ mới vào chủ đề & Sổ từ!');pgTopic(window._tk)}catch(e){toast('Lỗi: '+em(e).slice(0,80));b.textContent=o;b.disabled=false}}
 
 ROUTES.home=pgHome;ROUTES.practice=pgPractice;ROUTES.topic=pgTopic;
+
 
 /* ====================================================================
    PHÒNG VIẾT (Split-screen + Viết từng đoạn + Dán ảnh đề Task 1 & 2)
@@ -3559,6 +4143,7 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
    ${t1?`<select id="ws" class="inp mb" style="padding:8px 10px;font-size:14px"><option value="">Tự nhận diện dạng Task 1</option>${t1n.map(n=>`<option value="${esc(n)}" ${n==S.t?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
    ${(W_EDIT||!S.p.trim())?`<textarea id="wp" class="inp" rows="4" placeholder="Dán đề bài vào đây, hoặc bấm Ctrl+V để dán ảnh chụp đề…">${esc(S.p)}</textarea>`:`<div class="pbox" data-lookup="1">${esc(S.p).replace(/\n/g,'<br>')}</div>`}
    ${visData?`<div class="visbox" data-a="zoomvis" title="Bấm để phóng to biểu đồ">${renderT1Vis(visData)}<button class="vzoom" data-a="zoomvis">🔍 Phóng to</button></div>`:''}
+   ${S.p.trim()?(()=>{const {secs}=ensureParts();const doneN=secs.filter((_,i)=>wordsN((S.parts&&S.parts[i])||'')>=12).length;return `<details class="w-odrawer"><summary><span>▸ DÀN Ý NHANH (${secs.length} phần)</span><span class="tag ${doneN>=secs.length?'g':'n'}" style="font-size:11px">${doneN}/${secs.length} đoạn</span></summary><div class="mt">${secs.map(([h,b],i)=>{const filled=wordsN((S.parts&&S.parts[i])||'')>=12;return `<div class="w-ochk"><input type="checkbox" ${filled?'checked':''} onclick="event.preventDefault()"><div class="grow"><b>${esc(h)}</b> <span class="mut">(${wordsN((S.parts&&S.parts[i])||'')} từ)</span><div class="mut" style="font-size:11.5px;margin-top:2px">${esc(secRole(S.t,h,i)||b.slice(0,75))}</div></div><button class="btn sm ghost" style="padding:2px 7px;font-size:11px" data-a="pinsert" data-i="${i}" title="Chèn khung câu mẫu">＋ Chèn</button></div>`}).join('')}<div class="row gap mt"><button class="btn sm sec grow" data-a="ask" data-k="an">🤖 AI lập dàn ý chi tiết</button></div></div></details>`})():''}
    ${imgDropHTML('wi')}
    ${S.p.trim()?`<div class="row between wrap mt" style="gap:6px"><button class="tr-btn" style="margin:0" data-a="wtr">${W_TR?'▾':'▸'} Bản dịch tiếng Việt</button>${t1?`<a class="sm mut" style="text-decoration:none" href="${typeof gImgUrl=='function'?gImgUrl(gq1):'#'}" target="_blank" rel="noopener">🖼️ Ảnh gốc Google ↗</a>`:''}</div>
     <div id="trwrap" class="${W_TR?'':'hide'}"><div class="tr-box" id="trbox">${trTxt?esc(trTxt).replace(/\n/g,'<br>'):'<span class="mut">Chưa có bản dịch cho đề này.</span>'}<div class="row gap wrap mt"><button class="btn sm sec" data-a="aitr">🤖 AI dịch đề</button><button class="btn sm sec" data-a="edittr">✏️ Tự ghi chú</button></div></div></div>`:''}
@@ -3625,6 +4210,8 @@ function drawRight(){const el=$('#strb');if(!el)return;
     <span class="wc-pill" id="wcpill">0 / ${g==1?150:250} từ</span>
     ${guided?`<button class="iconbtn" style="height:32px;font-size:13px" data-a="wguide" title="Ẩn/Hiện câu mẫu gợi ý">${showGuide?'👁 Hiện mẫu':'🙈 Ẩn mẫu'}</button>`:''}
     <div class="seg"><button data-a="wmode" data-v="guided" class="${guided?'on':''}">🧩 Từng đoạn</button><button data-a="wmode" data-v="free" class="${!guided?'on':''}">📝 Tự do</button></div>
+    <button class="iconbtn" style="height:32px;min-width:32px;padding:0 6px" data-a="fmtpara" title="Tự căn đoạn gọn gàng (Auto-format)">¶</button>
+    <button class="iconbtn" style="height:32px;min-width:32px;padding:0 6px" data-a="wfocus" title="Bật/tắt chế độ tập trung (Focus Mode)">⛶</button>
     <button class="iconbtn" style="height:32px;min-width:32px;padding:0 6px" data-a="ocressay" title="Quét ảnh bài viết tay (OCR)">📷</button>
     <button class="iconbtn" style="height:32px;min-width:32px;padding:0 6px" data-a="cpessay" title="Copy toàn bộ bài viết">📋</button>
    </div>
@@ -3663,12 +4250,15 @@ H.aitr=async(d,b)=>{if(!S.p.trim())return;const box=$('#trbox');if(!box)return;b
 H.edittr=()=>{const cur=TRANS[S.p.trim()]||'';const v=prompt('Nhập bản dịch / tóm tắt tiếng Việt cho đề này:',cur);if(v!=null){TRANS[S.p.trim()]=v.trim();saveTr();drawLeft()}};
 H.wmode=d=>{if(d.v=='free'){syncPartsToEssay();S.mode='free'}else{syncEssayToParts();S.mode='guided'}saveS();drawRight()};
 H.wguide=()=>{S.guide=!(S.guide!==false);saveS();drawRight()};
-H.pinsert=d=>{const i=+d.i;const {secs}=ensureParts();if(!secs[i])return;const ta=$(`#psec_${i}`);if(!ta)return;
- ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+secs[i][1];ta.dispatchEvent(new Event('input'));ta.focus();toast('✓ Đã chèn khung câu mẫu')};
+H.pinsert=d=>{const i=+d.i;const {secs}=ensureParts();if(!secs[i])return;
+ const ta=(S.mode!='free')?$(`#psec_${i}`):$('#we');if(!ta)return;
+ ta.value=(ta.value.trim()?ta.value.trim()+(S.mode=='free'?'\n\n':' '):'')+secs[i][1];ta.dispatchEvent(new Event('input'));ta.focus();toast('✓ Đã chèn khung câu mẫu')};
 H.pnext=async(d,b)=>{if(!S.p.trim()&&!hasImg())return toast('Hãy nhập đề bài hoặc dán ảnh đề trước.');const i=+d.i;const {secs}=ensureParts();const secName=secs[i]?secs[i][0]:'đoạn này';const cur=S.parts[i]||'';
  CAT.aiTitle='✨ Gợi ý cho '+secName;CAT.aiHTML='';openCatStudio('ai');
  aiOut(`${T1s()}.\nĐề: ${promptRef()}\nNgười học đang viết phần "${secName}" (mục tiêu Band ${BAND}).\nNội dung đang có ở phần này: """${cur||'(chưa viết câu nào)'}"""\nToàn bài hiện tại (${wordsN(S.e)} từ): """${S.e||'(trống)'}"""\n1) Nêu ngắn phần "${secName}" còn thiếu gì để đạt chuẩn Band ${BAND} (theo 4 tiêu chí IELTS).\n2) Gợi ý **3 câu tiếng Anh hay chuẩn Band ${BAND}** để viết ${cur?'tiếp ngay sau câu cuối của':'mở đầu cho'} phần "${secName}", kèm giải thích ngắn bằng tiếng Việt (từ vựng/cấu trúc nào ăn điểm).`,$('#wo'),b,t=>{CAT.aiHTML=md(t);if(CAT.tab=='ai')drawCatStudio()})};
 H.insw=d=>{insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')};
+H.fmtpara=()=>{syncPartsToEssay();const clean=(S.e||'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).join('\n\n');if(!clean)return toast('Chưa có bài viết để căn đoạn.');S.e=clean;syncEssayToParts();saveS();drawRight();toast('¶ Đã căn chỉnh khoảng trắng & tách đoạn gọn gàng!')};
+H.wfocus=()=>{document.body.classList.toggle('focus');toast(document.body.classList.contains('focus')?'⛶ Đã bật chế độ tập trung (bấm lại để thoát)':'Đã thoát chế độ tập trung')};
 H.cpessay=()=>copyText(S.e,()=>toast(S.e.trim()?'✓ Đã copy toàn bộ bài viết':'Bài viết đang trống'));
 H.wm=d=>{S.m=d.v;S.t='';S.tplIdx=detectTplIdx(S.p,S.m,'');S.parts=null;TM.left=tmTotal();saveS();pgWrite()};
 H.rnd=async(d,b)=>{
@@ -3740,6 +4330,7 @@ H.cpb=(d,b)=>copyText(TT(TG)[TI].t[+d.j][1],()=>{b.textContent='✓';setTimeout(
 H.cpall=()=>copyText(TT(TG)[TI].t.map(x=>x[0]+'\n'+x[1]).join('\n\n'),()=>toast('✓ Đã copy toàn bộ template'));
 H.usetpl=()=>{const t=TT(TG)[TI];archiveDraft();S={id:uid(),p:'',e:'',m:String(TG),t:TG==1?t.n:'',secs:0,mode:'guided',guide:true,tplIdx:TI,parts:null};clearImgs();W_EDIT=true;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write');toast('Đã mở phòng viết với khung “'+t.n+'”')};
 ROUTES.templates=pgTemplates;
+
 
 /* ====================================================================
    CATHOVEN-STYLE IELTS WRITING ANALYZER:
@@ -4093,6 +4684,7 @@ H.ocressay=()=>{
    openCatStudio('cefr');
   }catch(e){IMGS=savedImgs;toast('⚠️ '+em(e).slice(0,100))}};
  inp.click()};
+
 
 /* ====================================================================
    BỘ 3 KỸ NĂNG TĂNG BAND CHUYÊN SÂU:
@@ -4806,6 +5398,7 @@ Trả về CHỈ JSON object hợp lệ:
  }catch(e){toast('⚠️ '+em(e).slice(0,95))}
  IL.busy=false;drawPB()};
 
+
 /* ====================================================================
    LỘ TRÌNH HỌC IELTS WRITING THEO TỪNG NGÀY (14 / 30 / 60 / 90 NGÀY)
    + CHIA THEO TUẦN GỌN MẮT + AI LÊN LỘ TRÌNH RIÊNG TỪNG NGÀY + THI THẬT CD-IELTS
@@ -5094,6 +5687,7 @@ H.rmgo=async(d,b)=>{
 
 ROUTES.roadmap=pgRoadmap;
 
+
 /* ====================================================================
    PHÒNG THI THẬT CD-IELTS 100% (COMPUTER-DELIVERED IELTS SIMULATOR)
    - Giao diện giống bài thi máy thật IDP / British Council (Inspera)
@@ -5370,6 +5964,7 @@ async function submitCDExam(auto){
    <div class="row gap wrap mt2"><button class="btn" data-a="cdopen">🔄 Thi thử đề mới</button><a class="btn sec" href="#/history" onclick="closeModal()">📈 Xem trong Lịch sử</a></div>`);
  }catch(e){
   modal(`<div class="row between mb"><h3 class="err" style="margin:0">Lỗi chấm bài thi thử</h3><button class="iconbtn" data-a="close">✕</button></div><p class="sm">${esc(em(e))}</p><button class="btn sm" data-a="close">Đóng</button>`)}}
+
 
 /* ====================================================================
    TÀI KHOẢN: ĐĂNG NHẬP, ĐĂNG KÝ, HỒ SƠ, ĐỔI MẬT KHẨU & ĐỒNG BỘ
@@ -5850,6 +6445,7 @@ H.admrole=async d=>{const u=ADM.list.find(x=>x.id==d.id);if(!u)return;const nv=u
  try{const sb=await getSB();const {error}=await sb.from('profiles').update({role:nv}).eq('id',u.id);if(error)throw error;u.role=nv;toast(nv=='admin'?'👑 Đã cấp quyền Admin':'👤 Đã đổi về Học viên');drawAdmin()}catch(e){toast('Lỗi: '+e.message)}};
 
 ROUTES.admin=pgAdmin;
+
 
 /* ====================================================================
    AI TẠO ẢNH TỪ VỰNG + KHO 6 TRÒ CHƠI HỌC TỪ VỰNG ĐA THỂ LOẠI
@@ -6582,6 +7178,7 @@ function startRain(el){
 
 H.rnshoot=()=>{if(VG.st&&VG.st.shoot)VG.st.shoot()};
 
+
 /* ====================================================================
    TỪ VỰNG
    ==================================================================== */
@@ -6797,6 +7394,8 @@ window.addEventListener('beforeunload',()=>{try{saveS()}catch(e){}});
 route();
 if(typeof initAuth=='function')initAuth();
 
+
 </script>
 </body>
 </html>
+
