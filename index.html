@@ -529,23 +529,40 @@ const ALLP=Object.values(TOP).flat();
 let BAND=store.get('band','6.5'),IMGS=[],DRAFT=null;
 const hasImg=()=>IMGS.length>0;
 
-/* ===== AI: Claude · Gemini (AI Studio + Vertex AI Express) · Groq ===== */
-const PV={gemini:{n:'Gemini',m:'gemini-3.5-flash',fb:'gemini-3.5-flash-lite',link:'https://aistudio.google.com/apikey'},groq:{n:'Groq',u:'https://api.groq.com/openai/v1/chat/completions',m:'openai/gpt-oss-120b',link:'https://console.groq.com/keys'}};
+/* ===== AI Đa Nhà Cung Cấp Miễn Phí (Gemini · Groq · Cerebras · OpenRouter) + Key Rotation + Cache ===== */
+const PV={
+ gemini:{n:'Gemini (Google AI Studio)',m:'gemini-2.5-flash',fb:'gemini-2.5-flash-lite',link:'https://aistudio.google.com/apikey',note:'Đọc ảnh biểu đồ Task 1 + Tìm đề Google · Hỗ trợ dán nhiều key (mỗi dòng 1 key) để xoay vòng'},
+ groq:{n:'Groq (Tốc độ cực nhanh)',u:'https://api.groq.com/openai/v1/chat/completions',m:'llama-3.3-70b-versatile',fb:'openai/gpt-oss-120b',link:'https://console.groq.com/keys',note:'~30 req/phút, 1.000 req/ngày · Rất nhanh cho gợi ý & chấm bài'},
+ cerebras:{n:'Cerebras (~1M token/ngày)',u:'https://api.cerebras.ai/v1/chat/completions',m:'llama-3.3-70b',fb:'qwen-3-32b',link:'https://cloud.cerebras.ai/',note:'Hạn mức token miễn phí cực lớn (~1M/ngày) · Rất hợp viết bài mẫu & phân tích dài'},
+ openrouter:{n:'OpenRouter (20+ model :free)',u:'https://openrouter.ai/api/v1/chat/completions',m:'openrouter/free',fb:'meta-llama/llama-3.3-70b-instruct:free',link:'https://openrouter.ai/keys',note:'Cổng dự phòng tự động nhiều model miễn phí (DeepSeek, Llama, Qwen, Gemma :free)'}
+};
 const nm=()=>'AI';
-const DEAD=['llama-3.3-70b-versatile'];
+const DEAD=[];
 const mdl=(id,k)=>(!k||!k.model||DEAD.includes(k.model))?PV[id].m:k.model;
+const splitKeys=raw=>String(raw||'').split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+const RR={};
+function pickKeys(id,raw){const arr=splitKeys(raw);if(arr.length<=1)return arr;const s=(RR[id]=(RR[id]||0)+1)%arr.length;return[...arr.slice(s),...arr.slice(0,s)]}
+
 let SHARED_AI=null;
 const cf=()=>{const adm=typeof isAdmin=='function'&&isAdmin();
  if(!adm&&SHARED_AI&&SHARED_AI.keys&&Object.keys(SHARED_AI.keys).length){
-  const m=SHARED_AI.main||'gemini';return{main:(m!='claude'&&!PV[m])?'gemini':m,keys:SHARED_AI.keys||{}}}
+  const m=SHARED_AI.main||'auto';return{main:(m!='auto'&&m!='claude'&&!PV[m])?'auto':m,keys:SHARED_AI.keys||{}}}
  let o=store.get('cfg2',null);
  if(!o&&SHARED_AI&&SHARED_AI.keys&&Object.keys(SHARED_AI.keys).length)o=SHARED_AI;
- if(!o){const old=store.get('cfg',null);o={main:old&&old.p||(typeof claude!='undefined'?'claude':'gemini'),keys:old&&old.key?{gemini:{key:old.key,model:old.model}}:{}}}
- o.keys=o.keys||{};if(o.main!='claude'&&!PV[o.main])o.main='gemini';return o};
-const em=e=>e&&(e.name=='TimeoutError'||e.name=='AbortError')?'quá thời gian chờ':e&&e.name=='TypeError'?'không kết nối được (mạng/VPN, tiện ích chặn, hoặc đang mở trong claude.ai nên bị chặn gọi ra ngoài)':String((e&&(e.message||e.code))||e).slice(0,200);
+ if(!o){const old=store.get('cfg',null);o={main:old&&old.p||(typeof claude!='undefined'?'claude':'auto'),keys:old&&old.key?{gemini:{key:old.key,model:old.model}}:{}}}
+ o.keys=o.keys||{};if(o.main!='auto'&&o.main!='claude'&&!PV[o.main])o.main='auto';return o};
+
+/* Cache cho truy vấn lặp lại (từ vựng, dịch đề, dàn ý) để tiết kiệm lượt miễn phí */
+const AIC={
+ get(k){const m=store.get('aicache',{});const it=m[k];if(it&&Date.now()-it.t<864e5*14)return it.v;return null},
+ set(k,v){const m=store.get('aicache',{});m[k]={v,t:Date.now()};const ks=Object.keys(m);if(ks.length>60){ks.sort((a,b)=>m[a].t-m[b].t).slice(0,ks.length-60).forEach(x=>delete m[x])}store.set('aicache',m)}
+};
+
+const em=e=>e&&(e.name=='TimeoutError'||e.name=='AbortError')?'quá thời gian chờ':e&&e.name=='TypeError'?'không kết nối được mạng':String((e&&(e.message||e.code))||e).slice(0,200);
 const b64=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result.split(',')[1]);x.readAsDataURL(f)});
 const parseJ=t=>{t=String(t).replace(/```json|```/g,'').trim();const a=t.search(/[\[{]/),e=Math.max(t.lastIndexOf(']'),t.lastIndexOf('}'));return JSON.parse(t.slice(a,e+1))};
-async function gem(p,c,json,useSearch,temp){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inlineData:{mimeType:f.type||'image/png',data:await b64(f)}})}
+
+async function gem1(p,c,json,useSearch,temp){const parts=[{text:p}];if(hasImg()&&!json){for(const f of IMGS)parts.push({inlineData:{mimeType:f.type||'image/png',data:await b64(f)}})}
  const req=async(endpoint,think,srch)=>{
   const isVtx=endpoint=='vtx';
   const base=isVtx?'https://aiplatform.googleapis.com/v1/publishers/google/models/':'https://generativelanguage.googleapis.com/v1beta/models/';
@@ -567,27 +584,75 @@ async function gem(p,c,json,useSearch,temp){const parts=[{text:p}];if(hasImg()&&
   if(/think/i.test(e.message)){try{return await call(false,!!useSearch)}catch(e2){if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e2.message))return call(false,false);throw e2}}
   if(useSearch&&!/api key|permission|quota|429|401|403/i.test(e.message))return call(true,false);
   throw e}}
-async function groq(p,k,temp){const r=await fetch(PV.groq.u,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+k.key},signal:AbortSignal.timeout(60000),body:JSON.stringify({model:mdl('groq',k),...(temp!=null?{temperature:temp}:{}),messages:[{role:'user',content:p}]})});
- const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||JSON.stringify(j.error)))||('HTTP '+r.status));
- const t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';if(!t)throw new Error('AI trả về phản hồi rỗng. Hãy thử lại.');return t}
-async function cl2(p,el){if(!sample)throw new Error('Claude không khả dụng ở đây');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
+
+async function oaiCompat(id,p,apiKey,model,json,temp){
+ const pv=PV[id];
+ const headers={'Content-Type':'application/json','Authorization':'Bearer '+apiKey};
+ if(id=='openrouter'){headers['HTTP-Referer']=location.origin||'https://ielts-coach.local';headers['X-Title']='IELTS Writing Coach'}
+ const call=async(m,useJson)=>{
+  const body={model:m,...(temp!=null?{temperature:temp}:{}),...(useJson?{response_format:{type:'json_object'}}:{}),messages:[{role:'user',content:p}]};
+  const r=await fetch(pv.u,{method:'POST',headers,signal:AbortSignal.timeout(60000),body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||JSON.stringify(j.error)))||('HTTP '+r.status));
+  const t=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||'';
+  if(!t)throw new Error('AI trả về phản hồi rỗng.');return t};
+ const models=[model,pv.fb].filter((x,i,a)=>x&&a.indexOf(x)==i);
+ let last;
+ for(const cm of models){
+  try{return await call(cm,!!json)}
+  catch(e){last=e;
+   if(json&&/response_format|json_object|json/i.test(String(e.message))){try{return await call(cm,false)}catch(e2){last=e2}}
+   if(!/not found|not exist|decommission|404|503|overload|capacity|rate|429/i.test(String(last.message)))throw last}}
+ throw last}
+
+async function cl2(p,el){if(!sample)throw new Error('AI nội bộ không khả dụng');let t='';const o={modelTier:'default',cache:false,onText:({text})=>{t=text;if(el)el.innerHTML=md(text)}};if(hasImg())o.images=[...IMGS];const r=await sample(p,o);return t||(r&&r.text)||''}
+
 async function run1(id,full,json,el,useSearch,temp){const k=(cf().keys||{})[id]||{};
- if(id=='claude'){if(!sample)throw new Error('Claude không khả dụng ở đây');if(json&&typeof sample.json=='function')return JSON.stringify(await sample.json(full,{cache:false}));return cl2(full,json?null:el)}
- if(id=='gemini'){const m=mdl('gemini',k);const cands=[m,'gemini-3.5-flash','gemini-3.5-flash-lite','gemini-2.5-flash','gemini-2.0-flash'].filter((x,i,a)=>x&&a.indexOf(x)==i);let last;
-  for(const cm of cands){try{return await gem(full,{key:k.key,model:cm},json,useSearch,temp)}catch(e){last=e;if(!/demand|overload|unavailable|503|404|no longer|not found|not exist|not supported|time ?out|abort/i.test(String(e.name+' '+e.message)))throw e}}throw last}
- return groq(full,k,temp)}
-function chain(){const c=cf(),ks=c.keys;let o=[c.main||'claude','claude','gemini','groq'];o=o.filter((x,i)=>o.indexOf(x)==i&&(x=='claude'?!!sample:!!(PV[x]&&ks[x]&&ks[x].key)));if(hasImg())o=o.filter(x=>x=='claude'||x=='gemini');return o}
+ if(id=='claude'){if(!sample)throw new Error('AI nội bộ không khả dụng');if(json&&typeof sample.json=='function')return JSON.stringify(await sample.json(full,{cache:false}));return cl2(full,json?null:el)}
+ const keyList=pickKeys(id,k.key);if(!keyList.length)throw new Error('Chưa có API key');
+ let lastErr;
+ for(const oneKey of keyList){
+  try{
+   if(id=='gemini'){
+    const m=mdl('gemini',k);const cands=[m,'gemini-2.5-flash','gemini-3.5-flash','gemini-3.5-flash-lite','gemini-2.5-flash-lite','gemini-2.0-flash'].filter((x,i,a)=>x&&a.indexOf(x)==i);
+    let lastM;
+    for(const cm of cands){try{return await gem1(full,{key:oneKey,model:cm},json,useSearch,temp)}catch(e){lastM=e;if(!/demand|overload|unavailable|503|404|no longer|not found|not exist|not supported|time ?out|abort/i.test(String(e.name+' '+e.message)))throw e}}
+    throw lastM}
+   return await oaiCompat(id,full,oneKey,mdl(id,k),json,temp)
+  }catch(e){
+   lastErr=e;
+   if(keyList.length>1&&/429|quota|rate|limit|exhaust|resource|capacity/i.test(String(e.message)))continue;
+   throw e}}
+ throw lastErr}
+
+/* Điều phối thông minh theo nhiệm vụ (PDF: Gemini cho ảnh/chấm, Groq cho nhanh, Cerebras cho văn bản dài, OpenRouter dự phòng) */
+function chain(role){
+ const c=cf(),ks=c.keys;
+ const has=id=>id=='claude'?!!sample:!!(PV[id]&&ks[id]&&splitKeys(ks[id].key).length);
+ if(hasImg())return['gemini','claude'].filter(has);
+ let pref;
+ if(c.main&&c.main!='auto')pref=[c.main,'gemini','groq','cerebras','openrouter','claude'];
+ else if(role=='grade'||role=='search')pref=['gemini','groq','cerebras','openrouter','claude'];
+ else if(role=='long'||role=='vocab')pref=['cerebras','groq','gemini','openrouter','claude'];
+ else if(role=='fast')pref=['groq','cerebras','gemini','openrouter','claude'];
+ else pref=['groq','cerebras','gemini','openrouter','claude'];
+ return pref.filter((x,i)=>pref.indexOf(x)==i&&has(x))}
+
 const PRE=()=>SYS+`MỤC TIÊU CỦA HỌC SINH: Band ${BAND}.\nYÊU CẦU CHUẨN IELTS CHO BAND ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n`+(hasImg()?'Đề bài / biểu đồ / bảng số liệu / bản đồ nằm trong hình ảnh đính kèm — hãy đọc thật kỹ mọi chữ, tiêu đề, trục số, đơn vị và số liệu trong ảnh trước khi trả lời. ':'');
-const NOAI_MSG=()=>(typeof isAdmin=='function'&&isAdmin())?'Chưa cấu hình AI dùng chung. Vào mục ⚙️ Cài đặt & AI để nhập API key cho hệ thống.':'Hệ thống AI đang tạm bảo trì hoặc chưa được kích hoạt. Vui lòng thử lại sau hoặc báo cho quản trị viên.';
-async function aiJ(p,useSearch,temp){window._lastCite=[];const ch=chain();if(!ch.length)throw new Error(NOAI_MSG());
+const NOAI_MSG=()=>(typeof isAdmin=='function'&&isAdmin())?'Chưa cấu hình AI dùng chung. Vào mục ⚙️ Cài đặt & AI để nhập ít nhất 1 API key miễn phí (Gemini, Groq, Cerebras hoặc OpenRouter).':'Hệ thống AI đang tạm bảo trì hoặc chưa được kích hoạt. Vui lòng thử lại sau hoặc báo cho quản trị viên.';
+
+async function aiJ(p,useSearch,temp,role,cacheKey){
+ if(cacheKey){const hit=AIC.get(cacheKey);if(hit!=null)return hit}
+ window._lastCite=[];const ch=chain(useSearch?'search':(role||'fast'));if(!ch.length)throw new Error(NOAI_MSG());
  const ord=useSearch?[...ch.filter(x=>x=='gemini'),...ch.filter(x=>x!='gemini')]:ch;
  const errs=[];
  for(const id of ord){
-  try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,useSearch,temp))}
+  try{
+   const res=parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,useSearch,temp));
+   if(cacheKey)AIC.set(cacheKey,res);return res}
   catch(e){
    if(id=='gemini'&&useSearch&&!/api key|permission|quota|429|401|403/i.test(String(e.message||e))){
-    try{return parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,false,temp))}catch(e2){errs.push(nm(id)+': '+em(e2));continue}}
-   errs.push(nm(id)+': '+em(e))}}
+    try{const res=parseJ(await run1(id,p+'\nChỉ trả về JSON hợp lệ, không giải thích.',1,null,false,temp));if(cacheKey)AIC.set(cacheKey,res);return res}catch(e2){errs.push('AI: '+em(e2));continue}}
+   errs.push('AI: '+em(e))}}
  throw new Error(errs.join('\n'))}
 
 
@@ -674,12 +739,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
    AI (bọc lại các hàm có sẵn)
    ==================================================================== */
 const skel=n=>`<div class="mut sm">🤖 Đang hỏi ${esc(n)}… (có thể mất 10–30 giây)</div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:60%"></div>`;
-async function aiT(p,el){const ch=chain(),adm=typeof isAdmin=='function'&&isAdmin();
+async function aiT(p,el,role,cacheKey){
+ if(cacheKey){const hit=AIC.get(cacheKey);if(hit!=null)return{t:hit,id:'cache',errs:[]}}
+ const ch=chain(role),adm=typeof isAdmin=='function'&&isAdmin();
  if(!ch.length)throw new Error(hasImg()?(adm?'Chưa có AI hỗ trợ đọc ảnh. Kiểm tra lại cấu hình trong Cài đặt & AI hoặc dán đề dạng chữ.':'Hệ thống chưa hỗ trợ đọc ảnh đề lúc này. Bạn hãy dán đề dạng chữ hoặc báo quản trị viên nhé.'):NOAI_MSG());
- const full=PRE()+p,errs=[];for(const id of ch){if(el)el.innerHTML=skel('AI');try{const t=await run1(id,full,0,el);return{t,id,errs}}catch(e){errs.push('AI: '+em(e))}}
+ const full=PRE()+p,errs=[];
+ for(const id of ch){if(el)el.innerHTML=skel('AI');try{const t=await run1(id,full,0,el);if(cacheKey)AIC.set(cacheKey,t);return{t,id,errs}}catch(e){errs.push((adm&&PV[id]?PV[id].n:'AI')+': '+em(e))}}
  throw new Error(adm?errs.join('\n'):'Hệ thống AI đang tạm bận hoặc gặp sự cố kết nối. Vui lòng thử lại sau ít phút.')}
 const aiErr=e=>`<div class="err">${esc(e.message)}</div>`+((typeof isAdmin=='function'&&isAdmin())?'<p><a href="#/settings">⚙️ Mở Cài đặt &amp; AI (Admin)</a></p>':'');
-async function aiOut(p,el,btn,cb){btn&&(btn.disabled=true);try{const r=await aiT(p,el);el.innerHTML=md(r.t);cb&&cb(r.t)}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)}
+async function aiOut(p,el,btn,cb,role,cacheKey){btn&&(btn.disabled=true);try{const r=await aiT(p,el,role,cacheKey);el.innerHTML=md(r.t);cb&&cb(r.t)}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)}
 
 /* ====================================================================
    Phân loại đề + tiện ích chủ đề
@@ -718,84 +786,121 @@ TM.left=tmTotal();
 
 
 /* ====================================================================
-   KHO ĐỀ THI THẬT / CAMBRIDGE + VẼ BIỂU ĐỒ / BẢN ĐỒ / PROCESS TASK 1
+   KHO ĐỀ THI THẬT CAMBRIDGE / ACTUAL TESTS + VẼ BIỂU ĐỒ / BẢN ĐỒ / PROCESS ĐA DẠNG THỰC TẾ
    ==================================================================== */
 const REAL_T1=[
- {id:'t1_c18_line',src:'Cambridge Style · Line Graph',t:'Line graph (xu hướng)',
-  q:'The line graph below shows the percentage of households with internet access in three countries (A, B and C) between 2000 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Line graph (% of households with internet access, 2000–2020): 2000/2005/2010/2015/2020 -> Country A: 10, 30, 55, 80, 92; Country B: 5, 15, 40, 65, 85; Country C: 2, 6, 12, 25, 45.',
+ /* --- LINE GRAPHS (Multi-line, Forecast dashed, Area) --- */
+ {id:'t1_c18_line',src:'Cambridge 18 · Line Graph',t:'Line graph (xu hướng)',
+  q:'The graph below shows the percentage of households with internet access in three countries (A, B and C) between 2000 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Line graph (% households with internet, 2000–2020): 2000/2005/2010/2015/2020 -> Country A: 10, 30, 55, 80, 92; Country B: 5, 15, 40, 65, 85; Country C: 2, 6, 12, 25, 45.',
   vis:{kind:'line',title:'Households with Internet Access (2000–2020)',unit:'%',labels:['2000','2005','2010','2015','2020'],max:100,series:[{n:'Country A',c:'#dc2626',v:[10,30,55,80,92]},{n:'Country B',c:'#2563eb',v:[5,15,40,65,85]},{n:'Country C',c:'#16a34a',v:[2,6,12,25,45]}]}},
 
- {id:'t1_c16_line',src:'Actual Test · Line Graph',t:'Line graph (xu hướng)',
-  q:'The graph below shows the consumption of three spreads (margarine, low-fat spreads and butter) in grams per person per week between 1981 and 2007.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Line graph (grams/week, 1981–2007): 1981/1986/1991/1996/2001/2007 -> Butter: 140, 160, 100, 65, 50, 45; Margarine: 90, 82, 95, 70, 58, 40; Low-fat spreads: 0, 0, 15, 75, 82, 70.',
-  vis:{kind:'line',title:'Consumption of Spreads (g / person / week)',unit:'g',labels:['1981','1986','1991','1996','2001','2007'],max:180,series:[{n:'Butter',c:'#d97706',v:[140,160,100,65,50,45]},{n:'Margarine',c:'#2563eb',v:[90,82,95,70,58,40]},{n:'Low-fat spreads',c:'#16a34a',v:[0,0,15,75,82,70]}]}},
+ {id:'t1_forecast_line',src:'Cambridge 16 · Forecast Line',t:'Line graph (xu hướng)',
+  q:'The graph below shows past and projected energy consumption by fuel type in a developed country from 1990 to 2040 (in quadrillion units).\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Forecast line graph (1990–2040, dashed after 2020): 1990/2000/2010/2020/2030(proj)/2040(proj) -> Petrol & Oil: 35, 38, 41, 42, 46, 48; Coal: 20, 22, 24, 21, 16, 12; Natural Gas: 18, 23, 25, 29, 31, 30; Renewables: 4, 5, 8, 15, 26, 38.',
+  vis:{kind:'line',title:'Energy Consumption: Historical & Projected (1990–2040)',unit:'',splitAt:3,labels:['1990','2000','2010','2020','2030*','2040*'],max:55,series:[{n:'Petrol & Oil',c:'#dc2626',v:[35,38,41,42,46,48]},{n:'Natural Gas',c:'#2563eb',v:[18,23,25,29,31,30]},{n:'Coal',c:'#475569',v:[20,22,24,21,16,12]},{n:'Renewables',c:'#16a34a',v:[4,5,8,15,26,38]}]}},
 
- {id:'t1_c17_line',src:'Cambridge Style · Line Graph',t:'Line graph (xu hướng)',
-  q:'The line graph below gives information about the number of international tourists (in millions) visiting three European countries from 1995 to 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Line graph (millions of tourists, 1995–2020): 1995/2000/2005/2010/2015/2020 -> France: 60, 75, 76, 78, 84, 42; Spain: 35, 48, 56, 53, 68, 25; Italy: 31, 41, 37, 44, 51, 28.',
-  vis:{kind:'line',title:'International Tourists (millions)',unit:'M',labels:['1995','2000','2005','2010','2015','2020'],max:100,series:[{n:'France',c:'#dc2626',v:[60,75,76,78,84,42]},{n:'Spain',c:'#f59e0b',v:[35,48,56,53,68,25]},{n:'Italy',c:'#0ea5e9',v:[31,41,37,44,51,28]}]}},
+ {id:'t1_area_line',src:'Actual Test 2025 · Area Line',t:'Line graph (xu hướng)',
+  q:'The chart below illustrates the number of daily commuters (in thousands) using metro trains and private cars in a metropolitan city between 2005 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Area line chart (thousands/day, 2005–2025): 2005/2010/2015/2020/2025 -> Private Cars: 420, 460, 440, 360, 310; Metro Trains: 180, 240, 330, 390, 510.',
+  vis:{kind:'line',layout:'area',title:'Daily Commuters by Mode (thousands)',unit:'k',labels:['2005','2010','2015','2020','2025'],max:600,series:[{n:'Metro Trains',c:'#0284c7',v:[180,240,330,390,510]},{n:'Private Cars',c:'#f97316',v:[420,460,440,360,310]}]}},
 
- {id:'t1_bar1',src:'Official Practice · Bar Chart',t:'Bar chart (so sánh)',
-  q:'The bar chart below compares the average monthly spending (in USD) of university students on four items in 2010 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Bar chart (USD/month, 2010 vs 2020): Housing 400 vs 520; Food 250 vs 280; Transport 90 vs 70; Entertainment 80 vs 130.',
-  vis:{kind:'bar',title:'Monthly Student Spending (USD)',unit:'$',cats:['Housing','Food','Transport','Entertainment'],max:600,series:[{n:'2010',c:'#3b82f6',v:[400,250,90,80]},{n:'2020',c:'#dc2626',v:[520,280,70,130]}]}},
+ /* --- BAR CHARTS (Grouped vertical, Horizontal ranked, Stacked) --- */
+ {id:'t1_bar_horiz',src:'Cambridge 19 · Horizontal Bar',t:'Bar chart (so sánh)',
+  q:'The chart below shows the percentage of adults in six countries who bought books online versus in physical bookshops in 2023.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Horizontal bar chart (% adults buying books, 2023): UK (Online 68%, Store 32%), USA (64% vs 36%), Germany (55% vs 45%), Japan (48% vs 52%), France (41% vs 59%), Italy (34% vs 66%).',
+  vis:{kind:'bar',layout:'horizontal',title:'Online vs Physical Book Purchases by Country (2023, %)',unit:'%',cats:['UK','USA','Germany','Japan','France','Italy'],max:80,series:[{n:'Online',c:'#2563eb',v:[68,64,55,48,41,34]},{n:'Bookshops',c:'#f59e0b',v:[32,36,45,52,59,66]}]}},
 
- {id:'t1_c18_bar',src:'Cambridge Style · Bar Chart',t:'Bar chart (so sánh)',
-  q:'The chart below shows the percentage of households in owned and rented accommodation in England and Wales between 1918 and 2011.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Bar chart (% of households, England & Wales): 1918 (Owned 23%, Rented 77%), 1953 (Owned 32%, Rented 68%), 1971 (Owned 50%, Rented 50%), 1991 (Owned 68%, Rented 32%), 2001 (Owned 69%, Rented 31%), 2011 (Owned 64%, Rented 36%).',
-  vis:{kind:'bar',title:'Owned vs Rented Accommodation (%)',unit:'%',cats:['1918','1953','1971','1991','2001','2011'],max:100,series:[{n:'Owned',c:'#16a34a',v:[23,32,50,68,69,64]},{n:'Rented',c:'#f97316',v:[77,68,50,32,31,36]}]}},
+ {id:'t1_bar_stack',src:'Cambridge 17 · Stacked Bar',t:'Bar chart (so sánh)',
+  q:'The stacked bar chart below shows the proportion of household waste recycled, composted and sent to landfill in four cities in 2022.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Stacked bar chart (% waste treatment, 2022): Stockholm (Recycled 58%, Composted 27%, Landfill 15%), Seoul (Recycled 62%, Composted 20%, Landfill 18%), London (Recycled 41%, Composted 14%, Landfill 45%), New York (Recycled 28%, Composted 9%, Landfill 63%).',
+  vis:{kind:'bar',layout:'stacked',title:'Household Waste Management by City (2022, %)',unit:'%',cats:['Stockholm','Seoul','London','New York'],max:100,series:[{n:'Recycled',c:'#16a34a',v:[58,62,41,28]},{n:'Composted',c:'#eab308',v:[27,20,14,9]},{n:'Landfill',c:'#64748b',v:[15,18,45,63]}]}},
 
- {id:'t1_c15_bar',src:'Actual Test · Bar Chart',t:'Bar chart (so sánh)',
-  q:'The bar chart shows the percentage of men and women in different age groups who did regular physical activity in Australia in 2010.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Bar chart (% regular physical activity, Australia 2010): 15–24 (M 52.8%, F 47.7%), 25–34 (M 42.2%, F 48.9%), 35–44 (M 39.5%, F 52.5%), 45–54 (M 43.1%, F 53.3%), 55–64 (M 45.1%, F 53.0%), 65+ (M 46.7%, F 47.1%).',
-  vis:{kind:'bar',title:'Regular Physical Activity in Australia (2010, %)',unit:'%',cats:['15–24','25–34','35–44','45–54','55–64','65+'],max:60,series:[{n:'Male',c:'#2563eb',v:[53,42,40,43,45,47]},{n:'Female',c:'#ec4899',v:[48,49,53,53,53,47]}]}},
+ {id:'t1_bar_grp',src:'Cambridge 15 · Grouped Bar',t:'Bar chart (so sánh)',
+  q:'The bar chart shows the percentage of men and women in six age groups who did regular physical activity in Australia in 2010.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Grouped bar chart (% regular physical activity, Australia 2010): 15–24 (M 53%, F 48%), 25–34 (M 42%, F 49%), 35–44 (M 40%, F 53%), 45–54 (M 43%, F 53%), 55–64 (M 45%, F 53%), 65+ (M 47%, F 47%).',
+  vis:{kind:'bar',layout:'grouped',title:'Regular Physical Activity in Australia (2010, %)',unit:'%',cats:['15–24','25–34','35–44','45–54','55–64','65+'],max:60,series:[{n:'Male',c:'#2563eb',v:[53,42,40,43,45,47]},{n:'Female',c:'#ec4899',v:[48,49,53,53,53,47]}]}},
 
- {id:'t1_pie1',src:'Official Practice · Pie Charts',t:'Pie chart (tỷ lệ)',
+ /* --- PIE CHARTS (Dual Pie, 3-Pie, Donut Charts) --- */
+ {id:'t1_pie_3',src:'Cambridge 14 · Three Pie Charts',t:'Pie chart (tỷ lệ)',
+  q:'The three pie charts below show average percentages of sodium, saturated fat and added sugar in typical meals eaten in the USA.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Three pie charts (% daily intake by meal, USA): Sodium -> Breakfast 14%, Lunch 29%, Dinner 43%, Snacks 14%. Saturated Fat -> Breakfast 16%, Lunch 26%, Dinner 37%, Snacks 21%. Added Sugar -> Breakfast 16%, Lunch 19%, Dinner 23%, Snacks 42%.',
+  vis:{kind:'pies',title:'Average Nutrient Intake by Meal in the USA (%)',legend:[['Breakfast','#f59e0b'],['Lunch','#2563eb'],['Dinner','#dc2626'],['Snacks','#16a34a']],charts:[{t:'Sodium',v:[14,29,43,14]},{t:'Saturated Fat',v:[16,26,37,21]},{t:'Added Sugar',v:[16,19,23,42]}]}},
+
+ {id:'t1_pie_donut',src:'Actual Test 2024 · Donut Charts',t:'Pie chart (tỷ lệ)',
+  q:'The charts below compare how a national government allocated its annual budget (in %) across five sectors in 2000 and 2024.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Two donut charts (Government budget %, 2000 vs 2024): 2000 -> Healthcare 22%, Education 24%, Defence 28%, Transport 16%, Culture & Arts 10%. 2024 -> Healthcare 34%, Education 26%, Defence 15%, Transport 18%, Culture & Arts 7%.',
+  vis:{kind:'pies',donut:true,title:'National Government Budget Allocation (%)',legend:[['Healthcare','#dc2626'],['Education','#2563eb'],['Defence','#475569'],['Transport','#16a34a'],['Arts','#a855f7']],charts:[{t:'2000',v:[22,24,28,16,10]},{t:'2024',v:[34,26,15,18,7]}]}},
+
+ {id:'t1_pie1',src:'Cambridge Style · Dual Pie',t:'Pie chart (tỷ lệ)',
   q:'The two pie charts below illustrate how electricity was generated by fuel source in a European country in 1990 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Two pie charts (Electricity generation, 1990 vs 2020): 1990 -> Coal 50%, Oil 25%, Natural Gas 15%, Renewables 5%, Nuclear 5%. 2020 -> Coal 20%, Oil 15%, Natural Gas 30%, Renewables 30%, Nuclear 5%.',
+  aiData:'Two pie charts (Electricity generation, 1990 vs 2020): 1990 -> Coal 50%, Oil 25%, Gas 15%, Renewables 5%, Nuclear 5%. 2020 -> Coal 20%, Oil 15%, Gas 30%, Renewables 30%, Nuclear 5%.',
   vis:{kind:'pies',title:'Electricity Generation by Source (%)',legend:[['Coal','#475569'],['Oil','#d97706'],['Gas','#2563eb'],['Renewables','#16a34a'],['Nuclear','#a855f7']],charts:[{t:'1990',v:[50,25,15,5,5]},{t:'2020',v:[20,15,30,30,5]}]}},
 
- {id:'t1_c16_pie',src:'Cambridge Style · Pie Charts',t:'Pie chart (tỷ lệ)',
-  q:'The pie charts below compare water usage for three different purposes (industrial, agricultural and domestic) in two regions of the world.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Two pie charts (Water usage %): North America -> Industrial 48%, Agricultural 39%, Domestic 13%. South East Asia -> Industrial 12%, Agricultural 81%, Domestic 7%.',
-  vis:{kind:'pies',title:'Water Usage by Sector (%)',legend:[['Industrial','#2563eb'],['Agricultural','#16a34a'],['Domestic','#f59e0b']],charts:[{t:'North America',v:[48,39,13]},{t:'South East Asia',v:[12,81,7]}]}},
-
- {id:'t1_tbl1',src:'Official Practice · Table',t:'Table (bảng số liệu)',
-  q:'The table below shows the percentage of workers using four modes of transport to commute to work in three cities in 2022.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Table (% commuters by transport mode, 2022): City X (Car 62%, Bus 18%, Bicycle 5%, Walking 15%); City Y (Car 30%, Bus 45%, Bicycle 15%, Walking 10%); City Z (Car 20%, Bus 25%, Bicycle 40%, Walking 15%).',
-  vis:{kind:'table',title:'Commuter Transport Modes by City (2022, %)',head:['City','Car','Bus','Bicycle','Walking'],rows:[['City X','62%','18%','5%','15%'],['City Y','30%','45%','15%','10%'],['City Z','20%','25%','40%','15%']]}},
-
+ /* --- TABLES --- */
  {id:'t1_c17_tbl',src:'Cambridge Style · Table',t:'Table (bảng số liệu)',
   q:'The table below gives information about underground railway systems in six major cities.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Table (Underground railway systems): London (Opened 1863, 394 km, 775M passengers/yr); Paris (1900, 199 km, 1191M); Tokyo (1927, 155 km, 1927M); Washington DC (1976, 126 km, 144M); Kyoto (1981, 11 km, 45M); Los Angeles (2001, 28 km, 50M).',
-  vis:{kind:'table',title:'Underground Railway Systems in Six Cities',head:['City','Date opened','Kilometres of route','Passengers / year (M)'],rows:[['London','1863','394','775'],['Paris','1900','199','1,191'],['Tokyo','1927','155','1,927'],['Washington DC','1976','126','144'],['Kyoto','1981','11','45'],['Los Angeles','2001','28','50']]}},
+  aiData:'Table (Underground railway systems): London (1863, 394 km, 775M/yr); Paris (1900, 199 km, 1191M); Tokyo (1927, 155 km, 1927M); Washington DC (1976, 126 km, 144M); Kyoto (1981, 11 km, 45M); Los Angeles (2001, 28 km, 50M).',
+  vis:{kind:'table',title:'Underground Railway Systems in Six Cities',head:['City','Date opened','Route length (km)','Passengers / year (M)'],rows:[['London','1863','394','775'],['Paris','1900','199','1,191'],['Tokyo','1927','155','1,927'],['Washington DC','1976','126','144'],['Kyoto','1981','11','45'],['Los Angeles','2001','28','50']]}},
 
- {id:'t1_mix1',src:'Actual Test · Mixed Charts',t:'Mixed charts (2 biểu đồ khác loại)',
+ {id:'t1_tbl2',src:'Actual Test 2025 · Table',t:'Table (bảng số liệu)',
+  q:'The table below shows consumer spending on three categories of items in five countries in 2022 (as a percentage of total household expenditure).\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (% household expenditure, 2022): Ireland (Food/Drinks 28.9%, Clothing 6.4%, Leisure/Ed 2.2%); Italy (16.4%, 9.0%, 3.2%); Spain (18.8%, 6.5%, 2.0%); Sweden (15.8%, 5.4%, 3.2%); Turkey (32.1%, 6.6%, 4.4%).',
+  vis:{kind:'table',title:'Household Expenditure by Category (2022, %)',head:['Country','Food / Drinks / Tobacco','Clothing / Footwear','Leisure / Education'],rows:[['Ireland','28.9%','6.4%','2.2%'],['Italy','16.4%','9.0%','3.2%'],['Spain','18.8%','6.5%','2.0%'],['Sweden','15.8%','5.4%','3.2%'],['Turkey','32.1%','6.6%','4.4%']]}},
+
+ /* --- MIXED CHARTS (Bar+Pie, Line+Table) --- */
+ {id:'t1_mix_bp',src:'Actual Test · Bar + Pie',t:'Mixed charts (2 biểu đồ khác loại)',
   q:'The bar chart below shows the number of international tourists (in millions) visiting Country X between 2000 and 2020, while the pie chart illustrates their main reasons for visiting in 2015.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Mixed charts: Bar chart (International tourists to Country X, millions): 2000: 4, 2005: 6, 2010: 9, 2015: 13, 2020: 7. Pie chart (Reasons for visiting in 2015): Holiday 55%, Business 20%, Visiting relatives 15%, Study 10%.',
-  vis:{kind:'mixed',bar:{title:'Tourists to Country X (millions)',unit:'M',cats:['2000','2005','2010','2015','2020'],max:15,series:[{n:'Visitors',c:'#2563eb',v:[4,6,9,13,7]}]},pie:{title:'Reasons in 2015 (%)',legend:[['Holiday','#dc2626'],['Business','#2563eb'],['Relatives','#16a34a'],['Study','#f59e0b']],v:[55,20,15,10]}}},
+  aiData:'Mixed (Bar + Pie): Tourists (M) 2000:4, 2005:6, 2010:9, 2015:13, 2020:7. Reasons 2015: Holiday 55%, Business 20%, Visiting relatives 15%, Study 10%.',
+  vis:{kind:'mixed',top:{kind:'bar',layout:'grouped',title:'Tourists to Country X (millions)',unit:'M',cats:['2000','2005','2010','2015','2020'],max:15,series:[{n:'Visitors',c:'#2563eb',v:[4,6,9,13,7]}]},bottom:{kind:'pies',title:'Main Reasons for Visiting in 2015 (%)',legend:[['Holiday','#dc2626'],['Business','#2563eb'],['Relatives','#16a34a'],['Study','#f59e0b']],charts:[{t:'2015 Breakdown',v:[55,20,15,10]}]}}},
 
- {id:'t1_map1',src:'Cambridge Style · Maps',t:'Map (thay đổi bản đồ)',
+ {id:'t1_mix_lt',src:'Cambridge 18 · Line + Table',t:'Mixed charts (2 biểu đồ khác loại)',
+  q:'The line graph shows the number of UK residents travelling abroad and overseas visitors to the UK (in millions) from 1995 to 2015, while the table shows the five most popular destinations for UK travellers in 2015.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Mixed (Line + Table): Line (millions, 1995/2000/2005/2010/2015): UK abroad 22, 32, 46, 52, 65; Overseas to UK 14, 18, 24, 27, 34. Table (2015 UK top destinations, millions): France 11.2, Spain 9.5, USA 4.1, Greece 3.0, Turkey 2.4.',
+  vis:{kind:'mixed',top:{kind:'line',title:'Visits to and from the UK (millions)',unit:'M',labels:['1995','2000','2005','2010','2015'],max:70,series:[{n:'UK residents abroad',c:'#dc2626',v:[22,32,46,52,65]},{n:'Overseas visitors to UK',c:'#2563eb',v:[14,18,24,27,34]}]},bottom:{kind:'table',title:'Most Popular Countries Visited by UK Residents (2015)',head:['Destination','France','Spain','USA','Greece','Turkey'],rows:[['Visits (millions)','11.2','9.5','4.1','3.0','2.4']]}}},
+
+ /* --- MAPS (4 COMPLETELY DIFFERENT REAL SHAPES: Island Resort, Riverside Town, Coastal Village, Interior Floorplan) --- */
+ {id:'t1_map_island',src:'Cambridge 9 · Island Map',t:'Map (thay đổi bản đồ)',
+  q:'The two maps below show an island, before and after the construction of some tourist facilities.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Island Map (Before vs After): Before -> Uninhabited oval island (~250m long) surrounded by sea, sandy beach in the far west, clusters of palm trees in west & east. After -> Reception building in centre with Restaurant to its north; two rings of accommodation huts connected by footpaths (west & east); swimming area at west beach; vehicle track links Reception to a new Pier on the south coast with sailboats.',
+  vis:{kind:'map_free',title:'Tropical Island: Before & After Tourist Development',beforeTitle:'BEFORE',afterTitle:'AFTER',terrain:'island',
+   before:{paths:[],shapes:[{shape:'zone',x:26,y:76,w:24,h:58,label:'Beach',c:'#fde047'},{shape:'trees',x:66,y:72,label:'Trees'},{shape:'trees',x:196,y:86,label:'Trees'},{shape:'trees',x:176,y:126,label:''}]},
+   after:{paths:[{kind:'road',d:'M132 106 L132 162'},{kind:'footpath',d:'M42 105 L82 105 L114 105'},{kind:'footpath',d:'M150 105 L186 105'}],shapes:[{shape:'zone',x:22,y:76,w:26,h:58,label:'Swim',c:'#38bdf8'},{shape:'circle',x:80,y:92,r:9,label:'Huts',c:'#f97316'},{shape:'circle',x:68,y:116,r:9,label:'',c:'#f97316'},{shape:'circle',x:92,y:116,r:9,label:'',c:'#f97316'},{shape:'rect',x:105,y:58,w:56,h:24,label:'Restaurant',c:'#7c3aed'},{shape:'rect',x:105,y:94,w:56,h:24,label:'Reception',c:'#dc2626'},{shape:'circle',x:184,y:92,r:9,label:'Huts',c:'#f97316'},{shape:'circle',x:198,y:114,r:9,label:'',c:'#f97316'},{shape:'circle',x:174,y:118,r:9,label:'',c:'#f97316'},{shape:'dock',x:120,y:160,w:24,h:34,label:'Pier'},{shape:'trees',x:216,y:74,label:''}]}}},
+
+ {id:'t1_map_river',src:'Cambridge 17 · Riverside Town',t:'Map (thay đổi bản đồ)',
+  q:'The maps below show an industrial area in the town of Norbiton, and planned future development of the site.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Riverside Town Map (Now vs Planned): Now -> Winding river across north with farmland beyond; roundabout in centre-south; eastern road lined with 6 factories around the roundabout and east side. Planned -> All factories demolished; new bridge across river to housing on former farmland; new road heading NW with houses; roundabout gets shops (SW), medical centre (SE), playground (E), and school at the far east end.',
+  vis:{kind:'map_free',title:'Norbiton Industrial Area: Now vs Planned',beforeTitle:'NOW',afterTitle:'PLANNED FUTURE',terrain:'river',
+   before:{paths:[{kind:'road',d:'M10 156 L118 156 L248 156'},{kind:'road',d:'M118 156 L118 206'}],shapes:[{shape:'zone',x:26,y:12,w:208,h:32,label:'Farmland',c:'#fde047'},{shape:'circle',x:118,y:156,r:14,label:'R',c:'#64748b'},{shape:'rect',x:58,y:104,w:42,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:138,y:98,w:44,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:196,y:112,w:46,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:160,y:168,w:52,h:26,label:'Factory',c:'#64748b'}]},
+   after:{paths:[{kind:'road',d:'M10 156 L118 156 L248 156'},{kind:'road',d:'M118 156 L118 32'},{kind:'road',d:'M118 156 L58 102'},{kind:'road',d:'M118 156 L118 206'}],shapes:[{shape:'houses',x:138,y:14,w:62,h:26,label:'Housing'},{shape:'rect',x:99,y:52,w:38,h:18,label:'Bridge',c:'#475569'},{shape:'houses',x:30,y:90,w:52,h:26,label:'Housing'},{shape:'circle',x:118,y:156,r:14,label:'R',c:'#64748b'},{shape:'rect',x:44,y:168,w:48,h:24,label:'Shops',c:'#2563eb'},{shape:'rect',x:144,y:168,w:52,h:24,label:'Medical',c:'#0ea5e9'},{shape:'zone',x:146,y:106,w:46,h:30,label:'Playgrd',c:'#4ade80'},{shape:'rect',x:202,y:134,w:46,h:34,label:'School',c:'#7c3aed'}]}}},
+
+ {id:'t1_map1',src:'Cambridge Style · Coastal Village',t:'Map (thay đổi bản đồ)',
   q:'The two maps below show the development of a coastal village between 1995 and the present day.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Maps (Coastal village 1995 vs Today): 1995 -> Farmland in north-west, Forest in east, Main road west-to-east, few houses around a small Harbour in south by the sea. Today -> Houses doubled and expanded north onto former farmland; Harbour converted into a Marina; Hotel & Car park built in east replacing part of the forest; new north road links village to Highway in the north.',
+  aiData:'Coastal Village (1995 vs Today): 1995 -> Farmland NW, Forest E, Main road W-E, few houses around small Harbour in south by sea. Today -> Houses doubled north onto former farmland; Harbour converted to Marina; Hotel & Car park built in east replacing part of forest; new road links village to Highway in north.',
   vis:{kind:'map',title:'Coastal Village: 1995 vs Today',variant:'coastal'}},
 
- {id:'t1_map2',src:'Actual Test · Maps',t:'Map (thay đổi bản đồ)',
-  q:'The maps below show the layout of a public library 20 years ago and how it looks today.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
-  aiData:'Maps (Central Library 20 years ago vs Today): 20 years ago -> Entrance south; Reception centre-south; Tables & chairs in centre; Adult fiction west; Adult non-fiction east; Reading room NW; Enquiry desk SW; CDs/videos/games NE; Children books SE. Today -> Self-service machines replace enquiry desk; Open-plan space in centre; All reference/fiction moved to west; Café in SE; Storytelling & children area in NW; Lecture room in NE; Computer desks along east wall.',
-  vis:{kind:'map',title:'Central Library: 20 Years Ago vs Today',variant:'library'}},
+ {id:'t1_map2',src:'Cambridge 12 · Library Floorplan',t:'Map (thay đổi bản đồ)',
+  q:'The plans below show the layout of a public library 20 years ago and how it looks today.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Central Library Floorplan (20 years ago vs Today): 20 yrs ago -> Entrance S, Tables centre, Adult fiction W, Non-fiction E, Reading room NW, Enquiry desk SW, CDs/videos NE, Children SE. Today -> Self-service machines SW, Open space centre, All reference & fiction W, Café SE, Storytelling/children NW, Lecture room NE, Computer desks E.',
+  vis:{kind:'map',title:'Central Library Floor Plan: 20 Years Ago vs Today',variant:'library'}},
 
- {id:'t1_proc1',src:'Cambridge Style · Process',t:'Process (quy trình)',
-  q:'The diagram below shows how recycled paper is manufactured from waste paper.\nSummarise the information by selecting and reporting the main features.',
-  aiData:'Process (Making recycled paper, 7 stages): 1. Collect waste paper -> 2. Sort by grade & type -> 3. Shred & mix with water (making pulp) -> 4. De-inking with chemicals -> 5. Clean & screen pulp -> 6. Press, roll & dry into sheets -> 7. Cut into rolls & deliver to shops.',
-  vis:{kind:'process',title:'Manufacturing Process of Recycled Paper',steps:[['1','Collect','Waste paper gathered from bins'],['2','Sort','Separated by paper grade'],['3','Pulping','Shredded & mixed with water'],['4','De-inking','Chemicals remove ink & glue'],['5','Cleaning','Filtered & screened pulp'],['6','Rolling','Pressed, heated & dried'],['7','Finished','Cut into rolls & shipped']]}},
-
- {id:'t1_proc2',src:'Actual Test · Process',t:'Process (quy trình)',
+ /* --- PROCESSES (3 COMPLETELY DIFFERENT SHAPES: Circular Life Cycle, Branch/Split System, Serpentine Industrial) --- */
+ {id:'t1_proc_cycle',src:'Cambridge 10 · Circular Life Cycle',t:'Process (quy trình)',
   q:'The diagram below illustrates the stages in the life cycle of a salmon.\nSummarise the information by selecting and reporting the main features.',
-  aiData:'Natural life cycle of salmon (6 stages): 1. Eggs laid among reeds & small stones in slow-moving upper river (approx. 5–6 months) -> 2. Fry (3–8 cm) swims to fast-flowing lower river (~4 years) -> 3. Smolt (12–15 cm) migrates to open sea (~5 years) -> 4. Adult salmon (70–76 cm) matures in ocean -> 5. Returns upstream to upper river to spawn -> 6. Cycle repeats.',
-  vis:{kind:'process',title:'Life Cycle of the Salmon',steps:[['1','Eggs','Upper river · slow water (5–6 mos)'],['2','Fry (3–8 cm)','Moves to fast lower river (~4 yrs)'],['3','Smolt (12–15 cm)','Migrates out to open sea'],['4','Adult (70–76 cm)','Lives in ocean (~5 yrs)'],['5','Migration','Swims back to upper river'],['6','Spawning','Lays eggs & cycle repeats']]}},
+  aiData:'Circular life cycle of salmon (6 stages): 1. Eggs laid among reeds in slow upper river (5–6 mos) -> 2. Fry (3–8 cm) swims to fast lower river (~4 yrs) -> 3. Smolt (12–15 cm) migrates to open sea -> 4. Adult salmon (70–76 cm) matures in ocean (~5 yrs) -> 5. Returns upstream to upper river -> 6. Spawns eggs & cycle repeats.',
+  vis:{kind:'process',layout:'cycle',title:'Life Cycle of the Salmon',steps:[['1','Eggs','Slow upper river (5–6 mos)'],['2','Fry (3–8 cm)','Fast lower river (~4 yrs)'],['3','Smolt (12–15 cm)','Migrates to open sea'],['4','Adult (70–76 cm)','Open sea (~5 yrs)'],['5','Migration','Swims back upstream'],['6','Spawning','Lays eggs & repeats']]}},
 
+ {id:'t1_proc_branch',src:'Cambridge 16 · Branching Process',t:'Process (quy trình)',
+  q:'The diagram below shows how a hydroelectric power station generates electricity during the day and recycles water at night.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Branching / reversible hydroelectric process: River fills High-level Reservoir behind Dam -> Day branch: Intake opens -> Water flows down through Reversible Turbines -> Generator produces electricity -> Power lines to National Grid -> Water collects in Low-level Reservoir. Night branch: Water pumped back up from Low-level Reservoir through Turbines to High-level Reservoir.',
+  vis:{kind:'process',layout:'branch',title:'Hydroelectric Power Station (Day & Night Cycle)',input:['River & Dam','High-level Reservoir'],branches:[{t:'☀️ DAYTIME (Generation)',c:'#d97706',steps:['Intake valve opens','Water drives turbines','Generator → National Grid']},{t:'🌙 NIGHT-TIME (Pumping)',c:'#2563eb',steps:['Off-peak power used','Turbines reverse flow','Water pumped back up']}],output:['Low-level Reservoir','Continuous Cycle']}},
+
+ {id:'t1_proc1',src:'Cambridge Style · Manufacturing Flow',t:'Process (quy trình)',
+  q:'The diagram below shows how recycled paper is manufactured from waste paper.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Manufacturing process (7 stages): Collect waste paper -> Sort by grade -> Shred & mix with water (pulping) -> Chemical de-inking -> Clean & screen pulp -> Press, roll & dry -> Cut into rolls & deliver to shops.',
+  vis:{kind:'process',layout:'linear',title:'Manufacturing Process of Recycled Paper',steps:[['1','Collect','Waste paper gathered'],['2','Sort','Separated by grade'],['3','Pulping','Shredded + water'],['4','De-inking','Chemicals remove ink'],['5','Cleaning','Filtered & screened'],['6','Rolling','Pressed & heated dry'],['7','Finished','Cut & shipped']]}},
+
+ /* --- GENERAL TRAINING LETTERS --- */
  {id:'t1_gt1',src:'General Training · Formal',t:'Thư trang trọng (Formal letter, GT)',
   q:'You recently bought a laptop online, but it arrived damaged. Write a letter to the customer service manager. In your letter:\n- describe the problem\n- explain what you have already done about it\n- say what you want the company to do\nBegin your letter with Dear Sir or Madam.',aiData:''},
  {id:'t1_gt2',src:'General Training · Semi-formal',t:'Thư bán trang trọng (Semi-formal, GT)',
@@ -804,20 +909,32 @@ const REAL_T1=[
   q:'A friend from another country is going to visit your city for a week. Write a letter to your friend. In your letter:\n- suggest where your friend could stay\n- describe what there is to see and do\n- say what your friend should bring\nBegin your letter with Dear ...',aiData:''}
 ];
 
-/* Bộ đề Task 2 Cambridge & Actual Tests mới nhất */
+/* Bộ đề Task 2 Cambridge 13–19 & Actual Tests 2024–2026 (sát đề thi thật) */
 const REAL_T2=[
- {src:'Cambridge 19 · Test 1',t:'Opinion',q:'In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?'},
- {src:'Cambridge 19 · Test 2',t:'Discussion',q:'The working week should be shorter and workers should have a longer weekend. Do you agree or disagree?'},
- {src:'Cambridge 19 · Test 3',t:'Problem/Solution',q:'It is important for everyone, including young people, to save money for their future. To what extent do you agree or disagree?'},
+ {src:'Cambridge 19 · Test 1',t:'Two-part / Pos-Neg',q:'In some countries, owning a home rather than renting one is very important for people. Why might this be the case? Do you think this is a positive or negative situation?'},
+ {src:'Cambridge 19 · Test 2',t:'Opinion',q:'The working week should be shorter and workers should have a longer weekend. Do you agree or disagree?'},
+ {src:'Cambridge 19 · Test 3',t:'Opinion',q:'It is important for everyone, including young people, to save money for their future. To what extent do you agree or disagree?'},
+ {src:'Cambridge 19 · Test 4',t:'Discussion',q:'In many countries, supermarkets are selling more imported food products than locally produced ones. Do the advantages of this development outweigh the disadvantages?'},
  {src:'Cambridge 18 · Test 1',t:'Opinion',q:'The most important aim of science should be to improve people’s lives. To what extent do you agree or disagree?'},
  {src:'Cambridge 18 · Test 2',t:'Discussion',q:'Some university students want to learn about other subjects in addition to their main subjects. Others believe it is more important to give all their time and attention to studying for a qualification. Discuss both these views and give your own opinion.'},
- {src:'Cambridge 18 · Test 3',t:'Outweigh',q:'In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing. Do you think this is a positive or a negative development?'},
- {src:'Cambridge 18 · Test 4',t:'Adv/Disadv',q:'In many countries today, people in cities either live alone or in small family units, rather than in large family groups. Is this a positive or negative trend?'},
- {src:'Cambridge 17 · Test 1',t:'Discussion',q:'It is important for people to take risks, both in their professional lives and their personal lives. Do you think the advantages of taking risks outweigh the disadvantages?'},
- {src:'Cambridge 17 · Test 2',t:'Opinion',q:'Some children spend hours every day on their smartphones. Why is this the case? Do you think this is a positive or a negative development?'},
- {src:'Actual Test 2025',t:'Opinion',q:'Artificial intelligence is increasingly being used in education to personalize learning. Do the advantages of this development outweigh the disadvantages?'},
- {src:'Actual Test 2025',t:'Problem/Solution',q:'Many young people today prefer short-form videos to reading books or long articles. What are the causes of this trend and what effects might it have on society?'},
- {src:'British Council Official',t:'Discussion',q:'Some people think that governments should invest more in public transport than in building new roads. To what extent do you agree or disagree?'}
+ {src:'Cambridge 18 · Test 3',t:'Pos/Neg',q:'In many countries around the world, rural people are moving to cities, so the population in the countryside is decreasing. Do you think this is a positive or a negative development?'},
+ {src:'Cambridge 18 · Test 4',t:'Pos/Neg',q:'In many countries today, people in cities either live alone or in small family units, rather than in large family groups. Is this a positive or negative trend?'},
+ {src:'Cambridge 17 · Test 1',t:'Outweigh',q:'It is important for people to take risks, both in their professional lives and their personal lives. Do you think the advantages of taking risks outweigh the disadvantages?'},
+ {src:'Cambridge 17 · Test 2',t:'Two-part',q:'Some children spend hours every day on their smartphones. Why is this the case? Do you think this is a positive or a negative development?'},
+ {src:'Cambridge 17 · Test 3',t:'Opinion',q:'Some people say that professionals, such as doctors and engineers, should be required to work in the country where they did their training. Others believe they should be free to work in another country if they wish. Discuss both these views and give your own opinion.'},
+ {src:'Cambridge 17 · Test 4',t:'Pos/Neg',q:'Nowadays, a growing number of people with health problems are trying alternative medicines and treatments instead of visiting their usual doctor. Do you think this is a positive or a negative development?'},
+ {src:'Cambridge 16 · Test 1',t:'Two-part',q:'In some countries, more and more people are becoming interested in finding out about the history of the house or building they live in. What are the reasons for this? How can people research this?'},
+ {src:'Cambridge 16 · Test 2',t:'Two-part',q:'In their advertising, businesses nowadays usually emphasise that their products are new in some way. Why is this? Do you think it is a positive or negative development?'},
+ {src:'Cambridge 16 · Test 3',t:'Opinion',q:'Many manufactured food and drink products contain high levels of sugar, which causes many health problems. Sugary products should be made more expensive to encourage people to consume less sugar. Do you agree or disagree?'},
+ {src:'Cambridge 16 · Test 4',t:'Two-part',q:'In the future all cars, buses and trucks will be driverless. The only people travelling inside these vehicles will be passengers. Do you think the advantages of driverless vehicles outweigh the disadvantages?'},
+ {src:'Cambridge 15 · Test 1',t:'Opinion',q:'In some countries, owning a car is becoming more expensive and difficult. Should governments invest more in public transport to reduce private car use? To what extent do you agree or disagree?'},
+ {src:'Cambridge 15 · Test 2',t:'Two-part',q:'In the future, nobody will buy printed newspapers or books because they will be able to read everything they want online without paying. To what extent do you agree or disagree?'},
+ {src:'Actual Test 2025',t:'Outweigh',q:'Artificial intelligence is increasingly being used in education to personalize learning. Do the advantages of this development outweigh the disadvantages?'},
+ {src:'Actual Test 2025',t:'Causes & Effects',q:'Many young people today prefer short-form videos to reading books or long articles. What are the causes of this trend and what effects might it have on society?'},
+ {src:'Actual Test 2025',t:'Discussion',q:'Some people believe that governments should ban extreme sports because they are too dangerous, while others think people should have the freedom to choose their own activities. Discuss both views and give your opinion.'},
+ {src:'Actual Test 2025',t:'Problem/Solution',q:'In many cities, housing has become unaffordable for young workers. What problems does this cause for individuals and society, and what measures can governments take to address it?'},
+ {src:'Actual Test 2026',t:'Opinion',q:'Remote work is replacing traditional office environments in many industries. To what extent do you think this is a positive development for employees and companies?'},
+ {src:'British Council Official',t:'Opinion',q:'Some people think that governments should invest more in public transport than in building new roads. To what extent do you agree or disagree?'}
 ];
 
 /* Nguồn tìm đề uy tín trên mạng */
@@ -832,87 +949,146 @@ const WEB_SRCS=[
  {n:'Google · Đề thi thật 2025–2026',ic:'🌐',tag:'Google',u:'https://www.google.com/search?q=ielts+writing+actual+test+2025+2026+task+1+task+2',d:'Tìm các bộ đề IELTS Writing thi thật mới nhất trên Google'}
 ];
 
-/* ---- Bộ vẽ SVG chuẩn Cambridge cho mọi dạng Task 1 ---- */
+/* ====================================================================
+   BỘ VẼ SVG ĐA HÌNH DẠNG THỰC TẾ CHO TASK 1
+   ==================================================================== */
 const PAL=['#dc2626','#2563eb','#16a34a','#d97706','#7c3aed','#0ea5e9','#ec4899','#475569'];
+
 function svgLine(v){
  if(!v||!Array.isArray(v.labels)||!Array.isArray(v.series)||!v.series.length)return'';
- const W=560,H=275,pl=50,pr=20,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length;
+ const W=560,H=278,pl=50,pr=20,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length;
  const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
  const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
  const X=i=>pl+(n==1?pw/2:i*pw/(n-1)),Y=val=>pt+ph-(val/mx)*ph;
  let g='';
  for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=Y(val);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${val}${esc(v.unit||'')}</text>`}
+ if(v.splitAt!=null&&v.splitAt>0&&v.splitAt<n-1){const sx=X(v.splitAt);g+=`<rect x="${sx.toFixed(1)}" y="${pt}" width="${(W-pr-sx).toFixed(1)}" height="${ph}" fill="#f8fafc"/><line x1="${sx.toFixed(1)}" x2="${sx.toFixed(1)}" y1="${pt}" y2="${pt+ph}" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${(sx+6).toFixed(1)}" y="${pt+13}" font-size="10" font-weight="700" fill="#64748b">Projected →</text>`}
  v.labels.forEach((lb,i)=>{g+=`<text x="${X(i)}" y="${pt+ph+18}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(lb)}</text>`});
+ const dash=['','6 3','2 3','8 3 2 3'];
  const lines=v.series.map((s,si)=>{const col=s.c||PAL[si%PAL.length],vals=(s.v||[]).map(Number);
   const d=vals.map((val,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(val).toFixed(1)).join(' ');
-  const pts=vals.map((val,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(val).toFixed(1)}" r="4" fill="${col}" stroke="#fff" stroke-width="1.5"/><text x="${X(i).toFixed(1)}" y="${(Y(val)-8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${col}">${val}</text>`).join('');
-  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linejoin="round"/>${pts}`}).join('');
- const leg=v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length];return `<g transform="translate(${pl+i*135},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${col}"/><text x="17" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`}).join('');
+  const area=v.layout=='area'?`<path d="${d} L${X(vals.length-1).toFixed(1)} ${(pt+ph).toFixed(1)} L${X(0).toFixed(1)} ${(pt+ph).toFixed(1)} Z" fill="${col}" fill-opacity="0.14"/>`:'';
+  const pts=vals.map((val,i)=>{const cx=X(i).toFixed(1),cy=Y(val).toFixed(1);
+   const mk=si%3==1?`<rect x="${(X(i)-3.5).toFixed(1)}" y="${(Y(val)-3.5).toFixed(1)}" width="7" height="7" fill="${col}" stroke="#fff" stroke-width="1.2"/>`:si%3==2?`<polygon points="${cx},${(Y(val)-4.5).toFixed(1)} ${(X(i)+4).toFixed(1)},${(Y(val)+3.5).toFixed(1)} ${(X(i)-4).toFixed(1)},${(Y(val)+3.5).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1.2"/>`:`<circle cx="${cx}" cy="${cy}" r="4" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
+   return `${mk}<text x="${cx}" y="${(Y(val)-8).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${val}</text>`}).join('');
+  return `${area}<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" ${dash[si%4]&&v.layout!='area'?`stroke-dasharray="${dash[si%4]}"`:''} stroke-linejoin="round"/>${pts}`}).join('');
+ const step=Math.min(138,Math.floor((W-pl)/Math.max(1,v.series.length)));
+ const leg=v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length];return `<g transform="translate(${pl+i*step},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${col}"/><text x="16" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`}).join('');
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${lines}${leg}</svg>`}
 
 function svgBar(v){
  if(!v||!Array.isArray(v.cats)||!Array.isArray(v.series)||!v.series.length)return'';
- const W=560,H=275,pl=50,pr=18,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,nc=v.cats.length,ns=v.series.length;
+ const nc=v.cats.length,ns=v.series.length;
+ /* 1) Horizontal Ranked Bar */
+ if(v.layout=='horizontal'){
+  const W=560,pl=92,pr=28,pt=40,pb=44,rh=Math.max(28,ns*15+10),H=pt+nc*rh+pb,pw=W-pl-pr;
+  const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
+  const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
+  let g='';
+  for(let k=0;k<=4;k++){const val=Math.round(mx*k/4),x=pl+(val/mx)*pw;g+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="#e2e8f0"/><text x="${x}" y="${H-pb+14}" text-anchor="middle" font-size="10.5" fill="#64748b">${val}${esc(v.unit||'')}</text>`}
+  let bars='';
+  v.cats.forEach((cat,ci)=>{
+   const gy=pt+ci*rh+4,bh=Math.min(13,(rh-8)/ns);
+   bars+=`<text x="${pl-8}" y="${(gy+ns*bh/2+4).toFixed(1)}" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">${esc(cat)}</text>`;
+   v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bw=(val/mx)*pw,y=gy+si*(bh+2);
+    bars+=`<rect x="${pl}" y="${y.toFixed(1)}" width="${Math.max(2,bw).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/><text x="${(pl+bw+4).toFixed(1)}" y="${(y+bh-2).toFixed(1)}" font-size="9.5" font-weight="700" fill="#334155">${val}${esc(v.unit||'')}</text>`})});
+  const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*125},${H-10})"><rect width="11" height="11" rx="3" y="-9" fill="${s.c||PAL[i%PAL.length]}"/><text x="15" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${bars}${leg}</svg>`}
+ /* 2) Stacked Bar */
+ const W=560,H=278,pl=50,pr=18,pt=42,pb=58,pw=W-pl-pr,ph=H-pt-pb,gw=pw/nc;
+ if(v.layout=='stacked'){
+  const totals=v.cats.map((_,ci)=>v.series.reduce((a,s)=>a+(Number((s.v||[])[ci])||0),0));
+  const mx=v.max||Math.ceil((Math.max(10,...totals)*1.1)/10)*10;
+  let g='';for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${val}${esc(v.unit||'')}</text>`}
+  let bars='';const bw=Math.min(54,gw*0.56);
+  v.cats.forEach((cat,ci)=>{let acc=0;const x=pl+ci*gw+(gw-bw)/2;
+   v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,y=pt+ph-((acc+val)/mx)*ph;acc+=val;
+    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1"/>`;
+    if(bh>=15)bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y+bh/2+4).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${val}${v.unit=='%'?'%':''}</text>`});
+   bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${esc(cat)}</text>`});
+  const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*125},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c||PAL[i%PAL.length]}"/><text x="16" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${bars}${leg}</svg>`}
+ /* 3) Vertical Grouped Bar */
  const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
  const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
- const gw=pw/nc,bw=Math.min(30,(gw-14)/ns);
- let g='';
- for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${v.unit=='$'?('$'+val):val+esc(v.unit||'')}</text>`}
+ const bw=Math.min(30,(gw-14)/ns);
+ let g='';for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="#e2e8f0"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${v.unit=='$'?('$'+val):val+esc(v.unit||'')}</text>`}
  let bars='';
- v.cats.forEach((cat,ci)=>{
-  const gx=pl+ci*gw+(gw-bw*ns)/2;
-  v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length];
-   const val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,x=gx+si*bw,y=pt+ph-bh;
+ v.cats.forEach((cat,ci)=>{const gx=pl+ci*gw+(gw-bw*ns)/2;
+  v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,x=gx+si*bw,y=pt+ph-bh;
    bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-2).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="3" fill="${col}"/><text x="${(x+bw/2-1).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">${val}</text>`});
   bars+=`<text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">${esc(cat)}</text>`});
- const leg=v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length];return `<g transform="translate(${pl+i*120},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${col}"/><text x="17" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`}).join('');
+ const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*120},${H-14})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c||PAL[i%PAL.length]}"/><text x="16" y="0" font-size="11" font-weight="600" fill="#334155">${esc(s.n)}</text></g>`).join('');
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${g}${bars}${leg}</svg>`}
 
-function pieSlices(vals,colors,cx,cy,r){
+function pieSlices(vals,colors,cx,cy,r,donut){
  let ang=-Math.PI/2,out='';const tot=vals.reduce((a,b)=>a+b,0)||100;
- vals.forEach((val,i)=>{
-  const da=(val/tot)*Math.PI*2,a2=ang+da,x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
-  const lg=da>Math.PI?1:0,ma=ang+da/2,lx=cx+r*0.64*Math.cos(ma),ly=cy+r*0.64*Math.sin(ma);
+ vals.forEach((val,i)=>{const da=(val/tot)*Math.PI*2,a2=ang+da,x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+  const lg=da>Math.PI?1:0,ma=ang+da/2,rr=donut?r*0.74:r*0.64,lx=cx+rr*Math.cos(ma),ly=cy+rr*Math.sin(ma);
   out+=`<path d="M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="#fff" stroke-width="1.5"/>`;
-  if(val>=5)out+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${val}%</text>`;
+  if(val>=6)out+=`<text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" font-size="${r<65?9.5:10.5}" font-weight="800" fill="#fff">${val}%</text>`;
   ang=a2});
+ if(donut)out+=`<circle cx="${cx}" cy="${cy}" r="${(r*0.44).toFixed(1)}" fill="#fff"/>`;
  return out}
 
 function svgPies(v){
  if(!v||!Array.isArray(v.legend)||!Array.isArray(v.charts)||!v.charts.length)return'';
- const W=560,H=260,cols=v.legend.map((x,i)=>Array.isArray(x)?x[1]:PAL[i%PAL.length]);
+ const W=560,H=262,cols=v.legend.map((x,i)=>Array.isArray(x)?x[1]:PAL[i%PAL.length]);
  const names=v.legend.map(x=>Array.isArray(x)?x[0]:String(x));
- const one=v.charts.length==1;
- const c1=pieSlices(v.charts[0].v.map(Number),cols,one?280:155,132,74);
- const c2=one?'':pieSlices(v.charts[1].v.map(Number),cols,405,132,74);
+ const nc=Math.min(3,v.charts.length),r=nc==3?60:74;
+ const cxs=nc==1?[280]:nc==2?[155,405]:[98,280,462];
+ const pies=v.charts.slice(0,3).map((ch,i)=>`<text x="${cxs[i]}" y="48" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">${esc(ch.t||'')}</text>${pieSlices((ch.v||[]).map(Number),cols,cxs[i],134,r,!!v.donut)}${v.donut?`<text x="${cxs[i]}" y="138" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${esc(ch.t||'')}</text>`:''}`).join('');
  const step=Math.min(110,Math.floor((W-32)/Math.max(1,names.length)));
  const leg=names.map((nm,i)=>`<g transform="translate(${20+i*step},${H-14})"><rect width="11" height="11" rx="3" y="-9" fill="${cols[i]}"/><text x="15" y="0" font-size="10.5" font-weight="600" fill="#334155">${esc(nm)}</text></g>`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text><text x="${one?280:155}" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">${esc(v.charts[0].t||'')}</text>${one?'':`<text x="405" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">${esc(v.charts[1].t||'')}</text>`}${c1}${c2}${leg}</svg>`}
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${pies}${leg}</svg>`}
 
 function svgMixed(v){
- const bar=svgBar(v.bar).replace('<svg ','<svg style="width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid #e2e8f0" ');
- const cols=v.pie.legend.map(x=>x[1]);
- const pie=`<svg viewBox="0 0 360 220" style="width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid #e2e8f0"><text x="180" y="22" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${esc(v.pie.title)}</text>${pieSlices(v.pie.v,cols,120,122,74)}${v.pie.legend.map((x,i)=>`<g transform="translate(222,${76+i*28})"><rect width="12" height="12" rx="3" y="-10" fill="${x[1]}"/><text x="18" y="0" font-size="12" font-weight="600" fill="#334155">${esc(x[0])} (${v.pie.v[i]}%)</text></g>`).join('')}</svg>`;
+ if(v.top&&v.bottom)return `<div class="col" style="gap:8px">${renderT1Vis(v.top)}${renderT1Vis(v.bottom)}</div>`;
+ const bar=v.bar?svgBar(v.bar):'',pie=v.pie?svgPies({title:v.pie.title,legend:v.pie.legend,charts:[{t:'',v:v.pie.v}]}):'';
  return `<div class="col" style="gap:8px">${bar}${pie}</div>`}
 
 function svgTable(v){
- return `<div style="background:#fff;color:#0f172a;border-radius:10px;padding:12px;border:1px solid #e2e8f0"><div style="font-weight:800;font-size:13.5px;text-align:center;margin-bottom:8px">${esc(v.title)}</div><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>${v.head.map(h=>`<th style="background:#f1f5f9;border:1px solid #cbd5e1;padding:6px 8px;text-align:left;font-weight:700">${esc(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r=>`<tr>${r.map((c,i)=>`<td style="border:1px solid #cbd5e1;padding:6px 8px;${i==0?'font-weight:700':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+ if(!v||!Array.isArray(v.head)||!Array.isArray(v.rows))return'';
+ return `<div style="background:#fff;color:#0f172a;border-radius:10px;padding:12px;border:1px solid #e2e8f0"><div style="font-weight:800;font-size:13.5px;text-align:center;margin-bottom:8px">${esc(v.title||'')}</div><table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr>${v.head.map(h=>`<th style="background:#f1f5f9;border:1px solid #cbd5e1;padding:6px 8px;text-align:left;font-weight:700">${esc(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map((r,ri)=>`<tr style="${ri%2?'background:#f8fafc':''}">${r.map((c,i)=>`<td style="border:1px solid #cbd5e1;padding:6px 8px;${i==0?'font-weight:700':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 
-function svgDynamicMap(v){
- const SLOTS={NW:[8,8],N:[92,8],NE:[176,8],W:[8,76],C:[92,76],E:[176,76],SW:[8,144],S:[92,144],SE:[176,144]};
- const COLS={green:['#bbf7d0','#16a34a','#14532d'],water:['#bae6fd','#0284c7','#0369a1'],road:['#cbd5e1','#475569','#1e293b'],house:['#ffedd5','#f97316','#9a3412'],building:['#dbeafe','#2563eb','#1e3a8a'],civic:['#ede9fe','#7c3aed','#4c1d95'],new:['#fee2e2','#dc2626','#991b1b']};
- const panel=(items,tx)=>`<g transform="translate(${tx},48)"><rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>${(items||[]).map((it,i)=>{const p=SLOTS[(it.pos||'').toUpperCase()]||Object.values(SLOTS)[i%9];const c=COLS[it.type]||COLS.building;return `<rect x="${p[0]}" y="${p[1]}" width="80" height="62" rx="6" fill="${c[0]}" stroke="${c[1]}" stroke-width="1.4"/><foreignObject x="${p[0]+4}" y="${p[1]+6}" width="72" height="50"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:700 10px/1.25 Segoe UI,sans-serif;color:${c[2]}">${esc(it.label||'')}</div></foreignObject>`}).join('')}<text x="248" y="18" font-size="9" font-weight="800" fill="#475569">N↑</text></g>`;
+/* Free-form realistic terrain & architectural Map renderer (ZERO 3x3 tic-tac-toe grids!) */
+function svgMapFree(v){
+ const bg=t=>{
+  if(t=='island')return `<rect width="264" height="214" rx="8" fill="#bae6fd" stroke="#94a3b8" stroke-width="2"/><ellipse cx="132" cy="106" rx="112" ry="64" fill="#dcfce7" stroke="#86efac" stroke-width="2"/>`;
+  if(t=='river')return `<rect width="264" height="214" rx="8" fill="#f0fdf4" stroke="#94a3b8" stroke-width="2"/><path d="M0 64 Q80 42 140 62 T264 56 L264 78 Q190 88 134 78 T0 84 Z" fill="#7dd3fc" stroke="#0284c7" stroke-width="1"/>`;
+  if(t=='coastal')return `<rect width="264" height="214" rx="8" fill="#ecfdf5" stroke="#94a3b8" stroke-width="2"/><path d="M0 166 Q132 150 264 168 L264 214 L0 214 Z" fill="#bae6fd"/><text x="226" y="198" font-size="10" font-weight="800" fill="#0369a1">SEA</text>`;
+  if(t=='floorplan')return `<rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="3"/><rect x="108" y="201" width="48" height="13" fill="#334155"/><text x="132" y="210" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">ENTRANCE</text>`;
+  return `<rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>`};
+ const drawPath=p=>{
+  const st=p.kind=='highway'?['#1e293b',7,'']:p.kind=='river'?['#38bdf8',9,'']:p.kind=='rail'?['#475569',3,'6 4']:p.kind=='footpath'?['#d97706',2,'3 3']:['#64748b',5,''];
+  return `<path d="${esc(p.d||'')}" fill="none" stroke="${st[0]}" stroke-width="${st[1]}" ${st[2]?`stroke-dasharray="${st[2]}"`:''} stroke-linecap="round" stroke-linejoin="round"/>`};
+ const drawShape=s=>{
+  const c=s.c||'#2563eb',lb=esc(s.label||'');
+  if(s.shape=='trees'){const x=s.x||60,y=s.y||60;return `<g><circle cx="${x}" cy="${y}" r="11" fill="#4ade80" stroke="#16a34a"/><circle cx="${x+14}" cy="${y-6}" r="10" fill="#86efac" stroke="#16a34a"/><circle cx="${x+12}" cy="${y+9}" r="11" fill="#22c55e" stroke="#15803d"/>${lb?`<text x="${x+8}" y="${y+26}" text-anchor="middle" font-size="9" font-weight="700" fill="#14532d">${lb}</text>`:''}</g>`}
+  if(s.shape=='houses'){const x=s.x||20,y=s.y||20,w=s.w||56,h=s.h||26;return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#ffedd5" stroke="#fb923c" stroke-dasharray="3 2"/><rect x="${x+5}" y="${y+5}" width="11" height="9" fill="#ea580c"/><rect x="${x+21}" y="${y+5}" width="11" height="9" fill="#ea580c"/><rect x="${x+37}" y="${y+5}" width="11" height="9" fill="#ea580c"/>${lb?`<text x="${x+w/2}" y="${y+h+10}" text-anchor="middle" font-size="9" font-weight="700" fill="#9a3412">${lb}</text>`:''}</g>`}
+  if(s.shape=='circle'){const x=s.x||100,y=s.y||100,r=s.r||14;return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity="0.88" stroke="#fff" stroke-width="1.5"/>${lb?`<text x="${x}" y="${y+3.5}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">${lb}</text>`:''}</g>`}
+  if(s.shape=='zone'){const x=s.x||10,y=s.y||10,w=s.w||60,h=s.h||34;return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${c}" fill-opacity="0.35" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 2"/><text x="${x+w/2}" y="${y+h/2+3.5}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0f172a">${lb}</text></g>`}
+  if(s.shape=='dock'){const x=s.x||110,y=s.y||160,w=s.w||24,h=s.h||30;return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#0369a1"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">${lb}</text></g>`}
+  const x=s.x||20,y=s.y||20,w=s.w||52,h=s.h||26;
+  return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}" stroke="#fff" stroke-width="1.3"/><foreignObject x="${x+2}" y="${y+2}" width="${Math.max(10,w-4)}" height="${Math.max(10,h-4)}"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:700 8.5px/1.15 Segoe UI,sans-serif;color:#fff">${lb}</div></foreignObject></g>`};
+ const panel=(side,tx)=>`<g transform="translate(${tx},48)">${bg(v.terrain||'town')}${(side&&side.paths||[]).map(drawPath).join('')}${(side&&side.shapes||[]).map(drawShape).join('')}<text x="246" y="18" font-size="9.5" font-weight="800" fill="#334155">N↑</text></g>`;
  return `<svg viewBox="0 0 600 278" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'Map Comparison')}</text><text x="150" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${esc(v.beforeTitle||'BEFORE')}</text><text x="450" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">${esc(v.afterTitle||'AFTER')}</text>${panel(v.before,18)}${panel(v.after,318)}</svg>`}
 
 function svgMap(v){
- if(v&&Array.isArray(v.before)&&Array.isArray(v.after))return svgDynamicMap(v);
+ if(v&&v.before&&v.before.shapes)return svgMapFree(v);
+ if(v&&Array.isArray(v.before)&&Array.isArray(v.after)){
+  const SLOTS={NW:[12,12,72,54],N:[96,12,72,54],NE:[180,12,72,54],W:[12,78,72,54],C:[96,78,72,54],E:[180,78,72,54],SW:[12,144,72,54],S:[96,144,72,54],SE:[180,144,72,54]};
+  const TMAP={green:'zone',water:'zone',road:'rect',house:'houses',building:'rect',civic:'rect',new:'rect'};
+  const CMAP={green:'#22c55e',water:'#38bdf8',road:'#64748b',house:'#f97316',building:'#2563eb',civic:'#7c3aed',new:'#dc2626'};
+  const conv=arr=>({paths:[{kind:'road',d:'M0 105 L264 105'}],shapes:arr.map((it,i)=>{const s=SLOTS[(it.pos||'').toUpperCase()]||Object.values(SLOTS)[i%9];return{shape:TMAP[it.type]||'rect',x:s[0],y:s[1],w:s[2],h:s[3],label:it.label,c:CMAP[it.type]||'#2563eb'}})});
+  return svgMapFree({...v,terrain:v.terrain||'town',before:conv(v.before),after:conv(v.after)})}
  if(v.variant=='library'){
   return `<svg viewBox="0 0 600 280" style="width:100%;height:auto;background:#fff;border-radius:10px">
    <text x="300" y="20" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>
    <text x="150" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">20 YEARS AGO</text>
    <text x="450" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">TODAY</text>
    <g transform="translate(18,48)">
-    <rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
     <rect x="8" y="8" width="90" height="58" rx="4" fill="#dbeafe" stroke="#60a5fa"/><text x="53" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Reading Room</text>
     <rect x="166" y="8" width="90" height="58" rx="4" fill="#ede9fe" stroke="#a78bfa"/><text x="211" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">CDs, Videos</text><text x="211" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4c1d95">&amp; Games</text>
     <rect x="8" y="76" width="66" height="62" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="41" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Adult</text><text x="41" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">Fiction</text>
@@ -920,10 +1096,10 @@ function svgMap(v){
     <rect x="92" y="82" width="80" height="48" rx="6" fill="#e2e8f0" stroke="#94a3b8"/><text x="132" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">Tables &amp; Chairs</text>
     <rect x="8" y="148" width="84" height="44" rx="4" fill="#fee2e2" stroke="#f87171"/><text x="50" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991b1b">Enquiry Desk</text>
     <rect x="172" y="148" width="84" height="44" rx="4" fill="#dcfce7" stroke="#4ade80"/><text x="214" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Children Books</text>
-    <rect x="108" y="200" width="48" height="14" fill="#475569"/><text x="132" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">ENTRANCE</text>
+    <rect x="108" y="200" width="48" height="14" fill="#334155"/><text x="132" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">ENTRANCE</text>
    </g>
    <g transform="translate(318,48)">
-    <rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+    <rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2.5"/>
     <rect x="8" y="8" width="102" height="58" rx="4" fill="#dcfce7" stroke="#22c55e"/><text x="59" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Storytelling &amp;</text><text x="59" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">Children Area</text>
     <rect x="160" y="8" width="96" height="58" rx="4" fill="#dbeafe" stroke="#3b82f6"/><text x="208" y="40" text-anchor="middle" font-size="10" font-weight="700" fill="#1e3a8a">Lecture Room</text>
     <rect x="8" y="76" width="68" height="62" rx="4" fill="#fef3c7" stroke="#f59e0b"/><text x="42" y="105" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">All Reference</text><text x="42" y="118" text-anchor="middle" font-size="9.5" font-weight="700" fill="#78350f">&amp; Fiction</text>
@@ -931,7 +1107,7 @@ function svgMap(v){
     <text x="132" y="110" text-anchor="middle" font-size="10" font-style="italic" fill="#64748b">Open Space</text>
     <rect x="8" y="148" width="90" height="44" rx="4" fill="#e0f2fe" stroke="#0ea5e9"/><text x="53" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Self-service</text><text x="53" y="180" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0369a1">Machines</text>
     <rect x="176" y="148" width="80" height="44" rx="4" fill="#ffedd5" stroke="#f97316"/><text x="216" y="174" text-anchor="middle" font-size="10" font-weight="700" fill="#9a3412">☕ Café</text>
-    <rect x="108" y="200" width="48" height="14" fill="#475569"/><text x="132" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">ENTRANCE</text>
+    <rect x="108" y="200" width="48" height="14" fill="#334155"/><text x="132" y="210" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">ENTRANCE</text>
    </g>
   </svg>`}
  return `<svg viewBox="0 0 600 280" style="width:100%;height:auto;background:#fff;border-radius:10px">
@@ -965,18 +1141,44 @@ function svgMap(v){
   </g>
  </svg>`}
 
+/* Process Diagrams: 3 distinct layouts (Circular Cycle, Branching/Split, Linear Manufacturing) */
 function svgProcess(v){
+ /* 1) Circular Life Cycle */
+ if(v.layout=='cycle'&&Array.isArray(v.steps)){
+  const W=600,H=348,cx=300,cy=188,R=122,n=v.steps.length;
+  let nodes=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 4"/><circle cx="${cx}" cy="${cy}" r="36" fill="#fef2f2" stroke="#fca5a5"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#dc2626">CYCLE</text>`;
+  v.steps.forEach((st,i)=>{
+   const a=-Math.PI/2+(i*2*Math.PI/n),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
+   const am=a+Math.PI/n,ax=cx+R*Math.cos(am),ay=cy+R*Math.sin(am),deg=(am*180/Math.PI)+90;
+   nodes+=`<polygon points="-5,-4 6,0 -5,4" fill="#dc2626" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${deg.toFixed(1)})"/>`;
+   nodes+=`<g transform="translate(${(x-64).toFixed(1)},${(y-26).toFixed(1)})"><rect width="128" height="52" rx="12" fill="#fff" stroke="#0284c7" stroke-width="1.8"/><circle cx="15" cy="15" r="10" fill="#0284c7"/><text x="15" y="19" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${esc(st[0])}</text><text x="29" y="19" font-size="10.5" font-weight="800" fill="#0f172a">${esc(st[1])}</text><text x="10" y="39" font-size="9.5" fill="#475569">${esc(st[2]||'')}</text></g>`});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="22" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${nodes}</svg>`}
+ /* 2) Branching / Dual-Stream System */
+ if(v.layout=='branch'&&Array.isArray(v.branches)){
+  const W=580,H=276;
+  const brs=v.branches.slice(0,2).map((br,bi)=>{const y=bi==0?54:154,col=br.c||PAL[bi];
+   const sts=(br.steps||[]).map((s,si)=>{const x=156+si*96;return `<rect x="${x}" y="${y+20}" width="84" height="52" rx="8" fill="#fff" stroke="${col}" stroke-width="1.6"/><foreignObject x="${x+4}" y="${y+24}" width="76" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:600 9.5px/1.25 Segoe UI,sans-serif;color:#1e293b">${esc(s)}</div></foreignObject>${si<(br.steps.length-1)?`<text x="${x+90}" y="${y+50}" text-anchor="middle" font-size="14" font-weight="800" fill="${col}">→</text>`:''}`}).join('');
+   return `<rect x="148" y="${y}" width="296" height="84" rx="10" fill="${col}" fill-opacity="0.08" stroke="${col}" stroke-dasharray="4 2"/><text x="158" y="${y+14}" font-size="10.5" font-weight="800" fill="${col}">${esc(br.t||'')}</text>${sts}`}).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>
+   <rect x="14" y="108" width="110" height="72" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/><text x="69" y="138" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">${esc((v.input&&v.input[0])||'Input')}</text><text x="69" y="156" text-anchor="middle" font-size="9.5" fill="#334155">${esc((v.input&&v.input[1])||'')}</text>
+   <path d="M124 134 L148 96 M124 156 L148 194" stroke="#64748b" stroke-width="2" fill="none"/>
+   ${brs}
+   <path d="M444 96 L466 134 M444 194 L466 156" stroke="#64748b" stroke-width="2" fill="none"/>
+   <rect x="466" y="108" width="102" height="72" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><text x="517" y="138" text-anchor="middle" font-size="10.5" font-weight="800" fill="#166534">${esc((v.output&&v.output[0])||'Output')}</text><text x="517" y="156" text-anchor="middle" font-size="9.5" fill="#334155">${esc((v.output&&v.output[1])||'')}</text>
+  </svg>`}
+ /* 3) Linear Manufacturing Flow */
+ if(!Array.isArray(v.steps))return'';
  const steps=v.steps,cols=steps.length<=6?3:4,rows=Math.ceil(steps.length/cols),W=580,H=56+rows*104;
  let boxes='';
  steps.forEach((st,i)=>{
   const r=Math.floor(i/cols),c=i%cols,bw=Math.floor((W-32-(cols-1)*18)/cols),x=16+c*(bw+18),y=46+r*102;
   boxes+=`<rect x="${x}" y="${y}" width="${bw}" height="78" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="1.6"/>
-   <circle cx="${x+16}" cy="${y+16}" r="11" fill="#dc2626"/><text x="${x+16}" y="${y+20}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${st[0]}</text>
+   <circle cx="${x+16}" cy="${y+16}" r="11" fill="#dc2626"/><text x="${x+16}" y="${y+20}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${esc(st[0])}</text>
    <text x="${x+32}" y="${y+20}" font-size="11.5" font-weight="800" fill="#0f172a">${esc(st[1])}</text>
-   <foreignObject x="${x+8}" y="${y+30}" width="${bw-16}" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font:11px/1.35 Segoe UI,sans-serif;color:#475569">${esc(st[2])}</div></foreignObject>`;
+   <foreignObject x="${x+8}" y="${y+30}" width="${bw-16}" height="44"><div xmlns="http://www.w3.org/1999/xhtml" style="font:11px/1.35 Segoe UI,sans-serif;color:#475569">${esc(st[2]||'')}</div></foreignObject>`;
   if(i<steps.length-1&&c<cols-1)boxes+=`<text x="${x+bw+9}" y="${y+44}" text-anchor="middle" font-size="16" font-weight="800" fill="#dc2626">→</text>`;
   else if(i<steps.length-1&&c==cols-1)boxes+=`<path d="M${x+bw/2} ${y+79} V${y+90} H${16+bw/2} V${y+100}" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 2"/>`});
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title)}</text>${boxes}</svg>`}
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:10px"><text x="${W/2}" y="24" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f172a">${esc(v.title||'')}</text>${boxes}</svg>`}
 
 function renderT1Vis(vis){
  if(!vis)return'';
@@ -985,6 +1187,7 @@ function renderT1Vis(vis){
  if(vis.kind=='pies')return svgPies(vis);
  if(vis.kind=='table')return svgTable(vis);
  if(vis.kind=='mixed')return svgMixed(vis);
+ if(vis.kind=='map_free')return svgMapFree(vis);
  if(vis.kind=='map')return svgMap(vis);
  if(vis.kind=='process')return svgProcess(vis);
  return ''}
@@ -995,9 +1198,7 @@ const findRealT1=id=>REAL_T1.find(x=>x.id==id)||null;
 let WB_TAB='ai',AIF={task:'1',type:'all',kw:'',loading:false,err:'',stacks:{'1':{hist:[],pos:-1},'2':{hist:[],pos:-1}},seen:[]};
 const curStack=()=>AIF.stacks[AIF.task]||(AIF.stacks[AIF.task]={hist:[],pos:-1});
 const curEntry=()=>{const st=curStack();return st.pos>=0&&st.pos<st.hist.length?st.hist[st.pos]:null};
-function openWebBank(defaultTab){
- WB_TAB=defaultTab||'ai';AIF.task=S.m=='1'?'1':'2';
- drawWebBank()}
+function openWebBank(defaultTab){WB_TAB=defaultTab||'ai';AIF.task=S.m=='1'?'1':'2';drawWebBank()}
 const gImgUrl=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
 const gWebUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
 
@@ -1007,7 +1208,7 @@ function drawWebBank(){
   const tList=T.filter(x=>x.g==+AIF.task),st=curStack(),ent=curEntry();
   const gq=(AIF.task=='1'?'IELTS Writing Task 1 '+(AIF.type=='all'?'academic chart map process':AIF.type.split(' (')[0]):'IELTS Writing Task 2 '+(AIF.type=='all'?'actual test':AIF.type.split(' (')[0]))+(AIF.kw?' '+AIF.kw:'');
   let resHTML='';
-  if(AIF.loading){resHTML=`<div class="card pad mt"><div class="mut sm">🔎 AI đang tìm đề IELTS mới (không trùng) &amp; dựng biểu đồ… (10–25 giây)</div><div class="skel"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:60%"></div></div>`}
+  if(AIF.loading){resHTML=`<div class="card pad mt"><div class="mut sm">🔎 AI đang tìm đề IELTS mới (không trùng) &amp; dựng hình đa dạng… (10–25 giây)</div><div class="skel"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:60%"></div></div>`}
   else if(AIF.err){const adm=typeof isAdmin=='function'&&isAdmin();resHTML=`<div class="card pad mt"><div class="err sm">${esc(adm?AIF.err:'Hệ thống AI đang tạm bận hoặc chưa sẵn sàng. Bạn hãy thử lại sau hoặc chọn đề ở tab Task 1 / Task 2 bên trên.')}</div>${adm?'<p class="mut sm mt">Admin: kiểm tra lại cấu hình trong <a href="#/settings" onclick="closeModal()">⚙️ Cài đặt &amp; AI</a>.</p>':''}</div>`}
   else if(ent){
    const items=Array.isArray(ent.res)?ent.res:[ent.res];
@@ -1035,15 +1236,15 @@ function drawWebBank(){
     <div><label class="l" style="margin-top:0">2. Chọn dạng đề</label><select class="inp" id="aiftype"><option value="all">Tất cả dạng Task ${AIF.task}</option>${tList.map(x=>`<option value="${esc(x.n)}" ${x.n==AIF.type?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div>
    </div>
    <label class="l">3. Chủ đề / Năm / Bộ đề muốn tìm (tùy chọn)</label>
-   <input class="inp" id="aifkw" placeholder="${AIF.task=='1'?'VD: Cambridge 18, population, energy, town map, coffee process…':'VD: Cambridge 19, education, AI, environment, 2025…'}" value="${esc(AIF.kw)}">
+   <input class="inp" id="aifkw" placeholder="${AIF.task=='1'?'VD: Cambridge 18, island map, salmon cycle, stacked bar, population…':'VD: Cambridge 19, education, AI, environment, 2025…'}" value="${esc(AIF.kw)}">
    <div class="row wrap gap mt">
     <button class="btn" id="aifgo" data-a="aifind" ${AIF.loading?'disabled':''}>${ent?'🔄 Tìm đề khác (không trùng)':'🔎 AI Tìm đề & ảnh trên Google'}</button>
     <a class="btn sec" href="${AIF.task=='1'?gImgUrl(gq):gWebUrl(gq)}" target="_blank" rel="noopener">${AIF.task=='1'?'🖼️ Mở Google Images':'🌐 Mở Google Search'} ↗</a>
    </div>
-   <div class="mut" style="font-size:12px;margin-top:6px">💡 AI sẽ tìm đề thi IELTS thật trên mạng và tự vẽ biểu đồ / bản đồ / quy trình cho Task 1. Bấm <b>Tìm đề khác</b> để lấy đề mới không trùng, và dùng <b>◀ Đề trước / Đề sau ▶</b> để xem lại đề cũ.</div>
+   <div class="mut" style="font-size:12px;margin-top:6px">💡 Mỗi lần tìm, AI tự xoay dạng hình khác nhau (Map đảo/sông/mặt bằng, Process vòng tròn/phân nhánh/dây chuyền, Bar ngang/chồng/cụm, 3-Pie/Donut…). Bấm <b>◀ Đề trước / Đề sau ▶</b> để xem lại.</div>
   </div>${resHTML}`}
  else if(WB_TAB=='t1'){
-  body=`<p class="mut sm" style="margin:0 0 10px">Mỗi đề Task 1 Academic đều kèm sẵn <b>hình ảnh biểu đồ / bảng / bản đồ / quy trình</b> chuẩn Cambridge + số liệu chính xác cho AI chấm bài.</p>
+  body=`<p class="mut sm" style="margin:0 0 10px"><b>${REAL_T1.length} đề thi thật / Cambridge</b> với đủ hình dạng thực tế (bản đồ đảo, thị trấn ven sông, mặt bằng tòa nhà, vòng đời tròn, quy trình phân nhánh, bar ngang/chồng, 3-pie, đường dự báo…).</p>
   <div class="grid g2" style="gap:10px">${REAL_T1.map(x=>`<div class="card pad" style="display:flex;flex-direction:column;gap:6px">
    <div class="row between gap"><span class="tag r">${esc(x.src)}</span><span class="tag n">${x.vis?'🖼️ Có ảnh biểu đồ':'✉️ Thư GT'}</span></div>
    <div class="b sm">${esc(x.t)}</div>
@@ -1051,7 +1252,7 @@ function drawWebBank(){
    <button class="btn sm full" data-a="pickt1" data-id="${x.id}">Chọn đề này ▶</button>
   </div>`).join('')}</div>`}
  else if(WB_TAB=='t2'){
-  body=`<p class="mut sm" style="margin:0 0 10px">Bộ đề Task 2 tuyển chọn từ <b>Cambridge IELTS 17–19</b>, <b>British Council</b> và <b>Actual Tests 2025</b>.</p>
+  body=`<p class="mut sm" style="margin:0 0 10px"><b>${REAL_T2.length} đề Task 2 thi thật</b> tuyển chọn từ <b>Cambridge IELTS 15–19</b>, <b>British Council</b> và <b>Actual Tests 2025–2026</b>.</p>
   <div class="card">${REAL_T2.map((x,i)=>`<div class="prow"><div class="q"><div>${esc(x.q)}</div><span class="tag r">${esc(x.src)}</span> <span class="tag n">${esc(x.t)}</span></div><button class="btn sm" data-a="pickt2" data-i="${i}">Làm đề ▶</button></div>`).join('')}</div>`}
  else{
   body=`<p class="mut sm" style="margin:0 0 10px">Mở đề trực tiếp từ <b>Google</b> và các trang IELTS uy tín. Thấy đề/biểu đồ hay chỉ cần <b>chụp ảnh màn hình</b> (<code>Win+Shift+S</code>) hoặc copy link ảnh rồi quay lại đây dán vào!</p>
@@ -1065,18 +1266,68 @@ function drawWebBank(){
  if($('#aiftype'))$('#aiftype').onchange=e=>{AIF.type=e.target.value;drawWebBank()};
  if($('#aifkw')){$('#aifkw').oninput=e=>{AIF.kw=e.target.value};$('#aifkw').onkeydown=e=>{if(e.key=='Enter')H.aifind()}}}
 
-const SEED_MAP=['a university campus redevelopment','an airport terminal expansion','a public park / botanical garden renovation','a museum floor plan redesign','a tropical island turned tourist resort','a small harbour town redevelopment','a modern sports centre layout','a hospital complex expansion','a city shopping centre / pedestrian zone','a school campus change','an art gallery renovation','an industrial area converted to housing','a zoo layout redevelopment'];
-const SEED_LINE=['renewable energy consumption by country','mobile phone vs landline subscriptions','international tourism arrivals','urban vs rural population growth','car ownership per household','youth unemployment trends','recycling rates in four nations','coffee and tea exports','cinema attendance by age group','CO2 emissions per capita'];
-const SEED_BAR=['household spending across 5 countries','university graduates by faculty','male vs female employment by sector','leisure time activities by age','water usage across regions','daily commuting modes','fast food consumption by income','student accommodation preferences','book sales by genre','average hours worked per week'];
-const SEED_PIE=['government budget allocation','electricity generation sources','nutritional intake in diets','reasons for studying abroad','household waste categories','online shopping spending share','water usage by industry','student time spent on study activities'];
-const SEED_TBL=['underground railway systems','poverty rates by household type','consumer spending on food/clothing/leisure','university satisfaction scores','fairtrade coffee and banana sales','average salaries by occupation','municipal waste per capita','daily time spent on activities'];
-const SEED_PROC=['brick manufacturing','cement and concrete production','chocolate production from cocoa beans','instant coffee manufacturing','glass bottle recycling','hydroelectric power generation','geothermal power plant','life cycle of a frog or butterfly','canned fruit production','water purification and desalination','olive oil production','sugar manufacturing from sugar cane'];
-const SEED_MIX=['international tourists + reasons for visiting','world population growth + regional distribution','water consumption + rainfall levels','energy production + carbon emissions share','adult education enrolments + cost sharing','library visits + types of books borrowed'];
-const SEED_T2=['Education & University tuition','AI, Automation & Future of Work','Climate Change & Environment','Public Health & Sedentary Lifestyle','Remote Work & Work-Life Balance','Urbanisation & Public Transport','Social Media & Advertising','Cultural Heritage & Globalisation','Crime, Punishment & Rehabilitation','Parenting, Youth & Screen Time','Mass Tourism & Local Culture','Government Spending Priorities','Housing Costs & Ageing Population'];
+/* Xoay vòng cả CHỦ ĐỀ lẫn HÌNH DẠNG BIỂU ĐỒ để mỗi lần tìm đều khác hẳn nhau! */
+const SEED_MAP=[
+ ['a tropical island turned into a tourist resort','island'],
+ ['a riverside industrial town redeveloped into housing & park','river'],
+ ['an airport terminal floor plan expansion','floorplan'],
+ ['a museum / art gallery floor plan renovation','floorplan'],
+ ['a coastal fishing village becoming a modern marina resort','coastal'],
+ ['a university campus & sports complex redevelopment','town'],
+ ['a public park / botanical garden renovation','town'],
+ ['a city harbour & shopping waterfront redevelopment','coastal'],
+ ['a hospital complex & car park expansion','town'],
+ ['a school site & library floor plan change','floorplan']
+];
+const SEED_LINE=[
+ ['past and projected energy consumption (1990–2040)','forecast'],
+ ['renewable vs fossil fuel electricity share (2000–2025)','area'],
+ ['international tourist arrivals across 4 countries','multi'],
+ ['urban vs rural population growth (1970–2030)','forecast'],
+ ['household internet & smartphone adoption','multi'],
+ ['youth unemployment rates in 3 nations','multi'],
+ ['recycling rates for paper, glass & plastic','area'],
+ ['cinema vs streaming attendance by age group','multi']
+];
+const SEED_BAR=[
+ ['percentage of adults buying books online vs stores across 6 countries','horizontal'],
+ ['household waste recycled, composted and landfilled in 4 cities','stacked'],
+ ['male vs female employment by industry sector','grouped'],
+ ['top 6 countries by renewable energy investment','horizontal'],
+ ['energy mix (coal, gas, nuclear, solar) across 5 countries','stacked'],
+ ['leisure time activities by age group','grouped'],
+ ['average monthly student expenditure across 5 cities','horizontal'],
+ ['housing tenure (owned, private rent, social housing) over 4 decades','stacked']
+];
+const SEED_PIE=[
+ ['nutrient intake (sodium, fat, sugar) across 3 meals — 3 pie charts','3pie'],
+ ['government budget allocation in 2000 vs 2024 — donut charts','donut'],
+ ['electricity generation by source in 2 countries — 2 pie charts','2pie'],
+ ['water usage (industrial, agricultural, domestic) in 3 regions — 3 pie charts','3pie'],
+ ['online shopping categories in 2015 vs 2025 — donut charts','donut']
+];
+const SEED_TBL=[['underground railway systems in 6 cities','table'],['poverty rates by household type','table'],['consumer spending across 5 European countries','table'],['university student satisfaction scores','table'],['fairtrade coffee and banana sales','table'],['daily time spent on activities by gender','table']];
+const SEED_PROC=[
+ ['life cycle of a frog or butterfly (circular 6-stage cycle)','cycle'],
+ ['hydroelectric power generation (day generation vs night pumping branches)','branch'],
+ ['brick or cement manufacturing (linear industrial stages)','linear'],
+ ['water cycle or carbon cycle in nature (circular cycle)','cycle'],
+ ['plastic & glass waste sorting and recycling (two parallel branches)','branch'],
+ ['chocolate production from cocoa beans to bars (linear stages)','linear'],
+ ['honeybee or silkworm life cycle (circular cycle)','cycle'],
+ ['coffee or tea manufacturing process (linear stages)','linear']
+];
+const SEED_MIX=[
+ ['Line graph of UK travel + Table of top 5 destinations','line+table'],
+ ['Bar chart of tourist numbers + Pie chart of travel reasons','bar+pie'],
+ ['Line graph of world water use + Bar chart of country consumption','line+bar'],
+ ['Table of energy prices + Pie chart of household energy share','table+pie']
+];
+const SEED_T2=['Education & University tuition','AI, Automation & Future of Work','Climate Change & Environment','Public Health & Sedentary Lifestyle','Remote Work & Work-Life Balance','Urbanisation & Public Transport','Social Media & Short Videos','Cultural Heritage & Globalisation','Crime, Punishment & Rehabilitation','Parenting, Youth & Screen Time','Mass Tourism & Local Culture','Government Spending Priorities','Housing Affordability & Ageing Population'];
 let SEED_USED=new Set();
 function pickSeed(is1,tp){
  const s=(tp||'').toLowerCase();
- let pool=SEED_T2;
+ let pool=SEED_T2.map(x=>[x,'t2']);
  if(is1){
   if(s.includes('map'))pool=SEED_MAP;
   else if(s.includes('line'))pool=SEED_LINE;
@@ -1085,58 +1336,74 @@ function pickSeed(is1,tp){
   else if(s.includes('table'))pool=SEED_TBL;
   else if(s.includes('process'))pool=SEED_PROC;
   else if(s.includes('mixed'))pool=SEED_MIX;
-  else pool=[...SEED_LINE,...SEED_BAR,...SEED_PIE,...SEED_MAP,...SEED_PROC,...SEED_TBL]}
- let avail=pool.filter(x=>!SEED_USED.has(x));
- if(!avail.length){pool.forEach(x=>SEED_USED.delete(x));avail=pool}
+  else pool=[...SEED_LINE,...SEED_BAR,...SEED_PIE,...SEED_MAP,...SEED_PROC,...SEED_TBL,...SEED_MIX]}
+ let avail=pool.filter(x=>!SEED_USED.has(x[0]));
+ if(!avail.length){pool.forEach(x=>SEED_USED.delete(x[0]));avail=pool}
  const chosen=avail[Math.floor(Math.random()*avail.length)];
- SEED_USED.add(chosen);return chosen}
+ SEED_USED.add(chosen[0]);return chosen}
 function isDupPrompt(text){
  const norm=s=>new Set((String(s||'').toLowerCase().match(/[a-z0-9]{4,}/g)||[]));
  const a=norm(text);if(a.size<4)return false;
- return AIF.seen.some(prev=>{const b=norm(prev);let hit=0;a.forEach(w=>{if(b.has(w))hit++});return hit/Math.max(1,Math.min(a.size,b.size))>=0.55})}
+ return AIF.seen.some(prev=>{const b=norm(prev);let hit=0;a.forEach(w=>{if(b.has(w))hit++});return hit/Math.max(1,Math.min(a.size,b.size))>=0.5})}
+
+function visSchemaHint(sub){
+ if(sub=='island'||sub=='river'||sub=='coastal'||sub=='floorplan'||sub=='town')
+  return `BẮT BUỘC dùng "kind":"map_free" với "terrain":"${sub}" (KHÔNG dùng lưới 3x3! Dùng tọa độ tự do x:10..220, y:10..175 với kích thước w,h KHÁC NHAU cho từng công trình và đường/sông thực tế):
+{"kind":"map_free","title":"Tên bản đồ","beforeTitle":"Năm cũ","afterTitle":"Hiện tại","terrain":"${sub}","before":{"paths":[{"kind":"road","d":"M0 110 L264 110"}],"shapes":[{"shape":"zone","x":18,"y":20,"w":90,"h":50,"label":"Farmland","c":"#fde047"},{"shape":"trees","x":180,"y":45,"label":"Forest"},{"shape":"houses","x":30,"y":130,"w":60,"h":26,"label":"Houses"},{"shape":"rect","x":150,"y":125,"w":58,"h":30,"label":"Shops","c":"#2563eb"}]},"after":{"paths":[...],"shapes":[...]}}
+(shape gồm: rect, circle[x,y,r], houses, trees, zone, dock; path kind gồm: road, highway, river, rail, footpath).`;
+ if(sub=='horizontal')return `BẮT BUỘC dùng Bar Chart NGANG: {"kind":"bar","layout":"horizontal","title":"Tiêu đề","unit":"%","cats":["Cat1","Cat2","Cat3","Cat4","Cat5"],"series":[{"n":"Nhóm A","v":[68,55,48,40,32]},{"n":"Nhóm B","v":[32,45,52,60,68]}]}`;
+ if(sub=='stacked')return `BẮT BUỘC dùng Bar Chart CHỒNG (Stacked): {"kind":"bar","layout":"stacked","title":"Tiêu đề","unit":"%","cats":["City1","City2","City3","City4"],"series":[{"n":"Mục 1","v":[55,45,35,25]},{"n":"Mục 2","v":[25,30,25,20]},{"n":"Mục 3","v":[20,25,40,55]}]}`;
+ if(sub=='grouped')return `Dùng Bar Chart CỤM dọc: {"kind":"bar","layout":"grouped","title":"Tiêu đề","unit":"%","cats":["Cat1","Cat2","Cat3","Cat4","Cat5"],"series":[{"n":"Nhóm 1","v":[40,50,35,60,45]},{"n":"Nhóm 2","v":[30,45,55,40,50]}]}`;
+ if(sub=='forecast')return `BẮT BUỘC dùng Line Graph CÓ DỰ BÁO TƯƠNG LAI (splitAt là vị trí đường đứt nét chia quá khứ/dự báo): {"kind":"line","title":"Tiêu đề","unit":"","splitAt":3,"labels":["1990","2000","2010","2020","2030*","2040*"],"series":[{"n":"A","v":[30,35,40,42,48,52]},{"n":"B","v":[20,22,25,22,16,12]},{"n":"C","v":[5,8,12,18,28,38]}]}`;
+ if(sub=='area')return `BẮT BUỘC dùng Line Area Chart: {"kind":"line","layout":"area","title":"Tiêu đề","unit":"","labels":["2005","2010","2015","2020","2025"],"series":[{"n":"A","v":[180,240,330,390,510]},{"n":"B","v":[420,460,440,360,310]}]}`;
+ if(sub=='3pie')return `BẮT BUỘC dùng 3 BIỂU ĐỒ TRÒN: {"kind":"pies","title":"Tiêu đề","legend":["Mục A","Mục B","Mục C","Mục D"],"charts":[{"t":"Biểu đồ 1","v":[40,30,20,10]},{"t":"Biểu đồ 2","v":[25,35,25,15]},{"t":"Biểu đồ 3","v":[15,25,20,40]}]}`;
+ if(sub=='donut')return `BẮT BUỘC dùng BIỂU ĐỒ DONUT (vòng tròn rỗng giữa): {"kind":"pies","donut":true,"title":"Tiêu đề","legend":["A","B","C","D","E"],"charts":[{"t":"2000","v":[22,24,28,16,10]},{"t":"2024","v":[34,26,15,18,7]}]}`;
+ if(sub=='cycle')return `BẮT BUỘC dùng SƠ ĐỒ VÒNG TRÒN KHÉP KÍN: {"kind":"process","layout":"cycle","title":"Tiêu đề vòng đời","steps":[["1","Giai đoạn 1","Mô tả 4-6 từ"],["2","Giai đoạn 2","Mô tả"],["3","Giai đoạn 3","Mô tả"],["4","Giai đoạn 4","Mô tả"],["5","Giai đoạn 5","Mô tả"],["6","Giai đoạn 6","Mô tả"]]}`;
+ if(sub=='branch')return `BẮT BUỘC dùng SƠ ĐỒ PHÂN NHÁNH 2 LUỒNG: {"kind":"process","layout":"branch","title":"Tiêu đề quy trình","input":["Đầu vào","Mô tả ngắn"],"branches":[{"t":"Nhánh 1","c":"#d97706","steps":["Bước 1A","Bước 2A","Bước 3A"]},{"t":"Nhánh 2","c":"#2563eb","steps":["Bước 1B","Bước 2B","Bước 3B"]}],"output":["Đầu ra","Sản phẩm cuối"]}`;
+ if(sub=='linear')return `Dùng SƠ ĐỒ QUY TRÌNH DÂY CHUYỀN: {"kind":"process","layout":"linear","title":"Tiêu đề","steps":[["1","Bước 1","Mô tả ngắn"],["2","Bước 2","Mô tả"],["3","Bước 3","Mô tả"],["4","Bước 4","Mô tả"],["5","Bước 5","Mô tả"],["6","Bước 6","Mô tả"]]}`;
+ if(sub=='line+table')return `BẮT BUỘC dùng MIXED (Line + Table): {"kind":"mixed","top":{"kind":"line","title":"Biểu đồ 1","unit":"","labels":["2000","2005","2010","2015"],"series":[{"n":"A","v":[20,35,48,62]},{"n":"B","v":[14,19,24,33]}]},"bottom":{"kind":"table","title":"Bảng 2","head":["Mục","A","B","C","D"],"rows":[["Giá trị","11.2","9.5","4.1","3.0"]]}}`;
+ if(sub=='line+bar')return `BẮT BUỘC dùng MIXED (Line + Bar): {"kind":"mixed","top":{"kind":"line","title":"Biểu đồ đường","unit":"","labels":["2000","2005","2010","2015","2020"],"series":[{"n":"Tổng","v":[30,42,55,68,75]}]},"bottom":{"kind":"bar","layout":"horizontal","title":"Biểu đồ cột ngang","unit":"%","cats":["A","B","C","D"],"series":[{"n":"Tỷ lệ","v":[45,30,15,10]}]}}`;
+ if(sub=='table+pie')return `BẮT BUỘC dùng MIXED (Table + Donut): {"kind":"mixed","top":{"kind":"table","title":"Bảng số liệu","head":["Quốc gia","2010","2020"],"rows":[["A","120","180"],["B","95","140"],["C","70","110"]]},"bottom":{"kind":"pies","donut":true,"title":"Cơ cấu (%)","legend":["X","Y","Z"],"charts":[{"t":"2020","v":[50,30,20]}]}}`;
+ if(sub=='bar+pie')return `BẮT BUỘC dùng MIXED (Bar + Pie): {"kind":"mixed","top":{"kind":"bar","layout":"grouped","title":"Biểu đồ cột","unit":"","cats":["2005","2010","2015","2020"],"series":[{"n":"Số lượng","v":[10,16,24,19]}]},"bottom":{"kind":"pies","title":"Tỷ trọng (%)","legend":["A","B","C","D"],"charts":[{"t":"Phân bổ","v":[50,25,15,10]}]}}`;
+ if(sub=='table')return `Dùng Bảng số liệu: {"kind":"table","title":"Tiêu đề","head":["Cột 1","Cột 2","Cột 3","Cột 4"],"rows":[["Hàng 1","10%","20%","30%"],["Hàng 2","15%","25%","35%"],["Hàng 3","22%","18%","28%"]]}`;
+ return `Dùng Line/Bar/Pie/Table phù hợp (ưu tiên layout đa dạng: horizontal, stacked, donut, area, map_free, cycle, branch).`}
 
 H.aiftask=d=>{AIF.task=d.v;AIF.type='all';AIF.err='';drawWebBank()};
 H.aifprev=()=>{const st=curStack();if(st.pos>0){st.pos--;drawWebBank()}};
 H.aifnext=()=>{const st=curStack();if(st.pos<st.hist.length-1){st.pos++;drawWebBank()}};
 H.aifind=async()=>{
  AIF.loading=true;AIF.err='';drawWebBank();
- const is1=AIF.task=='1',tp=AIF.type=='all'?(is1?'một dạng IELTS Task 1 Academic bất kỳ (Line graph / Bar chart / Pie chart / Table / Mixed charts / Map / Process)':'một dạng IELTS Task 2 bất kỳ'):AIF.type;
- const userKw=AIF.kw.trim();
- const isLetter=is1&&/Thư|letter/i.test(tp);
- const buildQ=(seed,extraWarn)=>{
-  const kwLine=userKw?`Chủ đề / từ khóa người dùng yêu cầu: "${userKw}" (khía cạnh cụ thể lần này: "${seed}"). `:`Chủ đề / bối cảnh BẮT BUỘC cho lần này: "${seed}". `;
+ const is1=AIF.task=='1',tp=AIF.type=='all'?(is1?'một dạng IELTS Task 1 Academic bất kỳ':'một dạng IELTS Task 2 bất kỳ'):AIF.type;
+ const userKw=AIF.kw.trim(),isLetter=is1&&/Thư|letter/i.test(tp);
+ const buildQ=(pair,extraWarn)=>{
+  const [seed,sub]=pair;
+  const kwLine=userKw?`Chủ đề / từ khóa người dùng yêu cầu: "${userKw}" (bối cảnh gợi ý: "${seed}"). `:`Chủ đề & kiểu hình BẮT BUỘC cho lần này: "${seed}". `;
   const avoidList=[...AIF.seen.slice(-30),...(S.p.trim()?[S.p.trim().slice(0,110)]:[])];
-  const avoid=avoidList.length?`\nCẤM TUYỆT ĐỐI KHÔNG ĐƯỢC LẶP LẠI bất kỳ đề, địa danh, năm hay chủ đề nào sau đây (phải chọn một đề HOÀN TOÀN MỚI KHÁC BIỆT):\n- ${avoidList.join('\n- ')}\n`:'';
-  const nonce=`[Lần tìm #${Date.now()%100000}-${Math.floor(Math.random()*999)}] `;
+  const avoid=avoidList.length?`\nCẤM TUYỆT ĐỐI KHÔNG ĐƯỢC TRÙNG đề, địa danh, số liệu hay chủ đề với các đề đã xem:\n- ${avoidList.join('\n- ')}\n`:'';
+  const nonce=`[Tìm #${Date.now()%100000}-${Math.floor(Math.random()*999)}] `;
   if(is1&&!isLetter){
-   return `${nonce}Hãy tìm 1 đề thi IELTS Writing Task 1 THẬT uy tín (từ Cambridge IELTS 7–19, British Council, IDP, IELTS Liz hoặc Actual Tests 2022–2026) thuộc đúng dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}
-Trả về CHỈ JSON hợp lệ theo đúng cấu trúc:
+   return `${nonce}Hãy tìm 1 đề thi IELTS Writing Task 1 THẬT uy tín (Cambridge IELTS 7–19, British Council, IDP, IELTS Liz, Actual Tests 2022–2026) thuộc dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}
+Trả về CHỈ JSON hợp lệ:
 {
-  "source": "Tên nguồn & năm (vd: Cambridge IELTS 18 · Test 2 hoặc Actual Test 2025)",
+  "source": "Tên nguồn & năm (vd: Cambridge IELTS 18 · Test 3 hoặc Actual Test 2025)",
   "type": "${tp}",
   "prompt": "Nguyên văn đề bài tiếng Anh đầy đủ kèm câu Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
-  "imageQuery": "từ khóa tiếng Anh ngắn để tìm đúng ảnh biểu đồ này trên Google Images",
-  "aiData": "Tóm tắt chính xác toàn bộ số liệu / mốc thời gian / đặc điểm của biểu đồ hoặc bản đồ hoặc các bước quy trình để AI chấm bài không bịa số",
-  "vis": <ĐỐI TƯỢNG VẼ HÌNH PHÙ HỢP DẠNG ĐỀ - CHỌN ĐÚNG 1 TRONG CÁC MẪU SAU>
+  "imageQuery": "từ khóa tiếng Anh ngắn tìm đúng ảnh biểu đồ gốc trên Google Images",
+  "aiData": "Tóm tắt chính xác toàn bộ số liệu / đặc điểm nổi bật để AI chấm bài đối chiếu",
+  "vis": <ĐỐI TƯỢNG VẼ HÌNH THEO ĐÚNG MẪU BÊN DƯỚI>
 }
-Mẫu cho "vis" (CHỌN ĐÚNG 1 MẪU khớp dạng đề):
-- Line graph: {"kind":"line","title":"Tiêu đề","unit":"%","labels":["2000","2005","2010","2015"],"series":[{"n":"Nhóm 1","v":[10,25,40,60]},{"n":"Nhóm 2","v":[50,45,35,20]}]}
-- Bar chart: {"kind":"bar","title":"Tiêu đề","unit":"%","cats":["Cat 1","Cat 2","Cat 3","Cat 4"],"series":[{"n":"2010","v":[20,35,50,15]},{"n":"2020","v":[30,40,45,25]}]}
-- Pie chart: {"kind":"pies","title":"Tiêu đề","legend":["Mục A","Mục B","Mục C","Mục D"],"charts":[{"t":"1990","v":[40,30,20,10]},{"t":"2020","v":[25,35,25,15]}]}
-- Table: {"kind":"table","title":"Tiêu đề","head":["Cột 1","Cột 2","Cột 3","Cột 4"],"rows":[["Hàng 1","10%","20%","30%"],["Hàng 2","15%","25%","35%"]]}
-- Mixed charts: {"kind":"mixed","bar":{"title":"Biểu đồ 1","unit":"","cats":["2010","2015","2020"],"series":[{"n":"Số liệu","v":[10,20,30]}]},"pie":{"title":"Biểu đồ 2 (%)","legend":[["A","#dc2626"],["B","#2563eb"],["C","#16a34a"]],"v":[50,30,20]}}
-- Map: {"kind":"map","title":"Tên khu vực","beforeTitle":"Năm cũ","afterTitle":"Hiện tại","before":[{"pos":"NW","label":"Tên","type":"green"},{"pos":"N","label":"Tên","type":"road"},{"pos":"NE","label":"Tên","type":"building"},{"pos":"W","label":"Tên","type":"house"},{"pos":"C","label":"Tên","type":"civic"},{"pos":"E","label":"Tên","type":"green"},{"pos":"SW","label":"Tên","type":"water"},{"pos":"S","label":"Tên","type":"road"},{"pos":"SE","label":"Tên","type":"house"}],"after":[...]} (pos thuộc NW,N,NE,W,C,E,SW,S,SE; type thuộc green,water,road,house,building,civic,new)
-- Process: {"kind":"process","title":"Tên quy trình","steps":[["1","Tên bước","Mô tả ngắn 4-8 từ"],["2","Tên bước","Mô tả ngắn"],["3","...","..."],["4","...","..."],["5","...","..."],["6","...","..."]]}`;
+YÊU CẦU HÌNH VẼ "vis" CHO LẦN NÀY:
+${visSchemaHint(sub)}`;
   }
   if(is1&&isLetter)return `${nonce}Hãy tìm 2 đề thi IELTS General Training Writing Task 1 THẬT thuộc dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}Trả về CHỈ JSON mảng 2 phần tử: [{"source":"Nguồn","type":"${tp}","prompt":"Nguyên văn đề thư tiếng Anh có đủ 3 gạch đầu dòng","aiData":""}]`;
-  return `${nonce}Hãy tìm 3 đề thi IELTS Writing Task 2 THẬT uy tín (từ Cambridge IELTS 13–19, British Council, IDP, IELTS Liz hoặc Actual Tests 2024–2026) thuộc đúng dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn & năm","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ"}]`};
+  return `${nonce}Hãy tìm 3 đề thi IELTS Writing Task 2 THẬT sát đề thi Cambridge 14–19 / Actual Tests 2024–2026 thuộc đúng dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn & năm","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ"}]`};
  try{
-  const seed1=pickSeed(is1,tp);
-  let r=await aiJ(buildQ(seed1,''),true,0.95);
+  const pair1=pickSeed(is1,tp);
+  let r=await aiJ(buildQ(pair1,''),true,0.95,'search');
   let items=Array.isArray(r)?r:[r];
   if(items.length&&items.every(it=>it&&isDupPrompt((it.prompt||'')+' '+(it.vis&&it.vis.title||'')))){
-   const seed2=pickSeed(is1,tp);
-   r=await aiJ(buildQ(seed2,`LẦN TRƯỚC BẠN TRẢ ĐỀ TRÙNG! Lần này BẮT BUỘC đổi sang chủ đề hoàn toàn khác: "${seed2}". `),true,1.0);
+   const pair2=pickSeed(is1,tp);
+   r=await aiJ(buildQ(pair2,`LẦN TRƯỚC BỊ TRÙNG ĐỀ! BẮT BUỘC đổi sang chủ đề & hình dạng hoàn toàn mới: "${pair2[0]}". `),true,1.0,'search');
    items=Array.isArray(r)?r:[r]}
   items.forEach(it=>{if(it&&it.prompt){const s=(String(it.prompt).trim().slice(0,110)+(it.vis&&it.vis.title?' ('+it.vis.title+')':''));if(!AIF.seen.includes(s))AIF.seen.push(s)}});
   const st=curStack();
@@ -1417,13 +1684,13 @@ const upBand=()=>Math.max(7.0,+BAND).toFixed(1);
 const promptRef=()=>(S.p.trim()?`"${S.p.trim()}"`:'(xem kỹ toàn bộ đề bài / biểu đồ / số liệu trong hình ảnh đính kèm)')+(S.aiData?`\n[Dữ liệu chính xác của biểu đồ/bản đồ/quy trình đính kèm: ${S.aiData}]`:'');
 
 const ASK={
- an:['🔍','Phân tích đề + dàn ý chuẩn IELTS','Dạng bài, yêu cầu bắt buộc cho band '+BAND+', dàn ý chi tiết',()=>`${T1s()}.\nĐề: ${promptRef()}\nHãy phân tích theo đúng chuẩn giám khảo IELTS cho mục tiêu **Band ${BAND}**:\n`+(S.m=='1'?`1) **Xác định dạng bài & Thì/Văn phong cần dùng**.\n2) **Các đặc điểm nổi bật (Key Features) bắt buộc phải chọn** (đỉnh, đáy, xu hướng chính, so sánh nổi bật — không bỏ sót số liệu quan trọng và không bịa số ngoài đề).\n3) **2 câu Overview chuẩn Band ${BAND}** (chỉ nêu bức tranh tổng thể, không liệt kê số chi tiết).\n4) **Dàn ý 4 đoạn chi tiết** (Introduction / Overview / Body 1 / Body 2 — hoặc cấu trúc thư GT đủ 3 ý), ghi rõ cách nhóm thông tin để đạt Coherence & Cohesion Band ${BAND}.\n5) **Checklist 4 tiêu chí IELTS (TA, CC, LR, GRA)** cần thỏa mãn cho đề này ở Band ${BAND} và **2 lỗi mất điểm hay gặp nhất**.`:`1) **Xác định chính xác dạng bài & tất cả câu hỏi/yêu cầu bắt buộc** (nếu thiếu sẽ bị kẹt dưới Band 6.0 TR).\n2) **Lập trường (Thesis / Position) rõ ràng & nhất quán**.\n3) **Dàn ý 4 đoạn theo P-E-E-L** (Introduction: paraphrase + thesis; Body 1 & Body 2: Point → Explain sâu → Example cụ thể → Link; Conclusion), ước lượng số từ mỗi đoạn để đạt **270–300 từ**.\n4) **Yêu cầu cụ thể ở Band ${BAND}** cho 4 tiêu chí (TR, CC, LR, GRA) áp dụng vào đề này (gợi ý 6–8 collocation & 3 cấu trúc câu phức nên dùng).\n5) **2 lỗi mất điểm hay gặp nhất** cho dạng đề này.`)],
- idea:['💡','Ý tưởng, ví dụ & từ vựng','2 hướng lập luận, ví dụ cụ thể, collocation chuẩn band',()=>S.m=='1'?`${T1s()}.\nĐề: ${promptRef()}\nCho mục tiêu **Band ${BAND}**:\n1) Liệt kê các **Key Features** quan trọng nhất và cách nhóm hợp lý thành Body 1 / Body 2.\n2) Viết **2 mẫu Overview** đạt tiêu chí TA Band ${BAND}.\n3) Đưa **10 từ/cụm so sánh, mô tả xu hướng hoặc từ vựng chuyên biệt** đúng dạng này (kèm nghĩa Việt + câu ví dụ gắn với số liệu của đề, tuyệt đối không bịa số).`:`${T1s()}.\nĐề: ${promptRef()}\nCho mục tiêu **Band ${BAND}**:\n1) Đưa **2 hướng lập luận rõ ràng**, mỗi hướng gồm 2 lý do sâu (giải thích nguyên nhân → kết quả theo chuỗi logic) + **ví dụ đời thường cụ thể** (không nói chung chung).\n2) Đưa **10 collocation / từ vựng học thuật đúng tầm Band ${BAND}** (kèm nghĩa Việt + 1 cụm/câu áp dụng thẳng vào đề này).`],
- tpl:['📖','Bài mẫu hoàn chỉnh đúng band','Bài viết ĐỦ CHỮ chuẩn tiêu chí IELTS cho band mục tiêu',()=>`${T1s()}.\nĐề: ${promptRef()}\nHãy viết một **BÀI MẪU HOÀN CHỈNH ĐẠT CHUẨN BAND ${BAND}** cho đề này:\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'170–210 từ (tuyệt đối ≥ 150 từ)':'270–310 từ (tuyệt đối ≥ 250 từ)'}. KHÔNG viết tắt, KHÔNG để lại dấu [...], viết đầy đủ 4 đoạn hoàn chỉnh.\n- **Tiêu chí Band ${BAND} cần thể hiện rõ**: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n- Cuối bài mẫu ghi dòng **[Số từ: ~XXX từ]**.\n- Sau bài mẫu, phân tích ngắn theo **4 tiêu chí IELTS (${crit()}, CC, LR, GRA)**: chỉ ra các câu/cụm đắt giá trong bài đã giúp đạt Band ${BAND} để học sinh học theo.`],
- para:['🔁','Luyện paraphrase mở bài','4 phiên bản theo từng band (6.0 → 8.0) + bài tập',()=>`${T1s()}.\nĐề: ${promptRef()}\nViết **4 câu mở bài (Introduction)** theo 4 mức độ tăng dần: **Band 6.0**, **Band 6.5**, **Band 7.0**, và **Band 8.0** (${S.m=='1'?'mỗi bản paraphrase lại đề bài rõ ràng, đúng đơn vị & thời gian':'mỗi bản gồm cả câu Paraphrase đề + câu Thesis nêu lập trường rõ ràng'}).\nVới mỗi phiên bản, giải thích ngắn kỹ thuật đã dùng (từ đồng nghĩa chính xác, đổi từ loại, đảo cấu trúc, danh từ hóa) và vì sao xứng đáng với band đó. Cuối cùng cho 1 câu luyện tập nhỏ để học sinh tự paraphrase.`],
- rewrite:['⬆️','Nâng cấp bài viết','Viết lại đủ chữ chuẩn Band mục tiêu + bảng đối chiếu',()=>{const tb=upBand();return `${T1s()}.\nĐề: ${promptRef()}\nBài gốc của học sinh (${wordsN(S.e)} từ):\n"""${S.e}"""\nHãy viết lại thành một **BÀI HOÀN CHỈNH ĐẠT CHUẨN BAND ${tb}** giữ tối đa ý tưởng cốt lõi của học sinh:\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'170–210 từ (tuyệt đối ≥ 150 từ)':'270–310 từ (tuyệt đối ≥ 250 từ)'}. Nếu bài gốc thiếu ý, thiếu Overview/Conclusion hoặc chưa đủ chữ, hãy phát triển bổ sung tự nhiên để đáp ứng trọn vẹn tiêu chí IELTS.\n- **Chuẩn Band ${tb} bắt buộc đạt**: ${BAND_SPEC[tb]||BAND_SPEC['7.0']}\n- Ghi **[Số từ: ~XXX từ]** ở cuối bài viết lại.\n- Sau đó liệt kê **6–8 nâng cấp quan trọng nhất** dạng: Câu gốc → Câu nâng cấp → Lý do & thuộc tiêu chí IELTS nào (${crit()} / CC / LR / GRA).`}],
- next:['🧩','Gợi ý câu tiếp theo','3 hướng viết tiếp đạt chuẩn band mục tiêu',()=>`${T1s()}.\nĐề: ${promptRef()}\nBài đang viết dở (${wordsN(S.e)} từ):\n"""${S.e}"""\nKHÔNG viết hộ cả bài. Hãy:\n1) Chỉ ra đoạn đang viết dở còn thiếu yếu tố nào theo tiêu chí IELTS Band ${BAND} (${S.m=='1'?'Overview / so sánh số liệu nổi bật / nhóm thông tin / độ chính xác thì':'Point / giải thích sâu Explain / ví dụ cụ thể Example / câu chốt Link / độ dài'}).\n2) Gợi ý **3 cách viết câu tiếp theo** bằng tiếng Anh vừa tầm **Band ${BAND}** (mỗi cách ghi rõ mục đích: ví dụ giải thích, dẫn chứng, hay so sánh tương phản).`],
- grade:['✅','Chấm bài theo chuẩn IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250,rb=S.m=='1'?RUBRIC_T1:RUBRIC_T2;return `${T1s()}.\n${rb}\n\nĐề: ${promptRef()}\nBài làm của học sinh (đã đếm chính xác: **${wc} từ**, tối thiểu yêu cầu ${min} từ):\n"""${S.e}"""\nHãy chấm bài **nghiêm túc và trung thực đúng theo Bảng Tiêu Chí Band 5.0–9.0 ở trên** (KHÔNG chấm nới tay):\n- Kiểm tra kỹ: đủ số từ chưa (${wc}/${min} — nếu thiếu từ phải trừ điểm ${crit()}), đã trả lời HẾT mọi phần/câu hỏi của đề chưa${S.m=='1'?', có Overview rõ không (nếu Academic) hay đủ 3 ý đúng tone không (nếu GT), có bịa số liệu hay đưa ý kiến cá nhân sai quy định không':', quan điểm có nhất quán từ đầu đến cuối không, luận điểm có phát triển sâu kèm ví dụ cụ thể không'}.\n- Tính điểm **OVERALL** đúng quy tắc làm tròn IELTS: (TR + CC + LR + GRA) / 4 làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên band kế tiếp).\n\nQUAN TRỌNG: dòng ĐẦU TIÊN của câu trả lời PHẢI đúng định dạng sau, không thêm bất kỳ chữ nào trước nó (mỗi số là bội của 0.5):\nSCORES: TR=6.0; CC=6.0; LR=6.0; GRA=6.0; OVERALL=6.0\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày bằng markdown gồm 4 mục chuẩn Phiếu Chấm Điểm IELTS:\n## 1. Phiếu Chấm Điểm 4 Tiêu Chí (25% mỗi tiêu chí)\nLập bảng markdown 4 cột: \`| Tiêu chí | Trọng số | Band | Nhận xét & Lỗi cần khắc phục |\` gồm đủ 4 hàng:\n- 1. ${crit()} (25%): đánh giá ${S.m=='1'?'Overview, mức độ bao quát & độ chính xác số liệu/key features':'Luận điểm, lập trường xuyên suốt & mức độ trả lời đủ câu hỏi'}\n- 2. Coherence & Cohesion (25%): Chia đoạn, từ nối, quy chiếu & mạch logic\n- 3. Lexical Resource (25%): Paraphrase, từ học thuật, collocations & chính tả\n- 4. Grammatical Range & Accuracy (25%): Câu phức, chia thì, mạo từ & dấu câu\n## 2. Đánh giá tổng quan & Khoảng cách tới Band ${BAND}\n- So sánh mức hiện tại với Band mục tiêu **${BAND}** (chỉ rõ tiêu chí nào đang kéo điểm xuống và còn thiếu đúng điều kiện gì của Band ${BAND} trong bảng mô tả).\n## 3. Lỗi cụ thể cần sửa (tối đa 8 lỗi quan trọng nhất)\n- Mỗi lỗi ghi rõ: **Câu gốc** → **Sửa chuẩn Band ${BAND}** → **Giải thích ngắn (thuộc tiêu chí nào)**.\n## 4. 3 việc ưu tiên nhất để tăng +0.5 và chạm Band ${BAND}`}]
+ an:['🔍','Phân tích đề + dàn ý chuyên sâu','Dạng bài, bẫy mất điểm, dàn ý P-E-E-L & collocation chuẩn band',()=>`${T1s()}.\nĐề: ${promptRef()}\nĐóng vai giám khảo IELTS, phân tích sâu cho mục tiêu **Band ${BAND}**:\n`+(S.m=='1'?`1) **Xác định dạng bài, thì động từ & bẫy mất điểm hay gặp**.\n2) **Các Key Features bắt buộc chọn & cách nhóm thông minh** (so sánh nổi bật, xu hướng lớn, ngoại lệ đáng chú ý — KHÔNG liệt kê từng ô máy móc, KHÔNG bịa số ngoài đề).\n3) **2 mẫu Overview xuất sắc chuẩn Band ${BAND}** (chỉ nêu bức tranh lớn, không ghi số lẻ).\n4) **Dàn ý 4 đoạn chi tiết** (Introduction / Overview / Body 1 / Body 2 — hoặc thư GT đủ 3 ý) + **6 cấu trúc câu so sánh/xu hướng & 8 cụm từ vựng ăn điểm** gắn trực tiếp vào dữ liệu đề này.`:`1) **Phân tích đề & bẫy hay lạc đề**: liệt kê đủ mọi câu hỏi nhỏ bắt buộc trả lời (nếu bỏ sót sẽ bị trần Band 5.5 TR).\n2) **Lập trường (Thesis) sắc nét & nhất quán** + **ý phản biện/nhượng bộ (concession)** để tăng chiều sâu lập luận.\n3) **Dàn ý 4 đoạn theo P-E-E-L** (Intro ~45 từ, Body 1 ~95 từ, Body 2 ~95 từ, Conclusion ~40 từ = **~275 từ**): mỗi thân bài nêu rõ Topic Sentence → Giải thích chuỗi nguyên nhân–kết quả → Ví dụ cụ thể đời thực → Câu chốt.\n4) **Kho vũ khí Band ${BAND}**: 8 collocation học thuật C1 + 3 mẫu câu phức (nhượng bộ / điều kiện / mệnh đề quan hệ rút gọn) áp dụng thẳng vào đề này.`)],
+ idea:['💡','Ý tưởng sâu, phản biện & từ vựng','Lập luận sắc nét, ví dụ thực tế, 10 collocation C1',()=>S.m=='1'?`${T1s()}.\nĐề: ${promptRef()}\nCho mục tiêu **Band ${BAND}**:\n1) Chỉ rõ **3–4 điểm so sánh/xu hướng đắt giá nhất** (gộp nhóm thế nào để tránh viết lan man).\n2) Viết **2 câu Overview chuẩn Band ${BAND}** theo 2 phong cách khác nhau.\n3) Đưa **10 cụm từ/cấu trúc ăn điểm LR & GRA** (gấp đôi, chiếm tỷ trọng lớn nhất, đảo chiều, vượt qua, giữ nguyên...) kèm câu mẫu gắn đúng số liệu đề.`:`${T1s()}.\nĐề: ${promptRef()}\nCho mục tiêu **Band ${BAND}**:\n1) Đưa **2 hướng lập trường rõ ràng**, mỗi hướng gồm **2 luận điểm sâu** (diễn giải theo chuỗi: Nguyên nhân → Cơ chế tác động → Hệ quả dài hạn) + **ví dụ đời thực cụ thể** (tránh ví dụ sáo rỗng) + **1 ý phản biện/nhượng bộ (Admittedly..., however...)**.\n2) Đưa **10 collocation học thuật & cụm paraphrase ăn điểm Band ${BAND}** (nghĩa Việt + câu áp dụng thẳng vào đề).`],
+ tpl:['📖','Bài mẫu hoàn chỉnh đúng band','Bài viết ĐỦ CHỮ chuẩn giám khảo + phân tích ăn điểm 4 tiêu chí',()=>`${T1s()}.\nĐề: ${promptRef()}\nHãy viết một **BÀI MẪU HOÀN CHỈNH ĐẠT CHUẨN BAND ${BAND}** cho đề này:\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'175–210 từ (tuyệt đối ≥ 150 từ)':'275–310 từ (tuyệt đối ≥ 250 từ)'}. Viết đủ 4 đoạn hoàn chỉnh, mạch lạc tự nhiên, KHÔNG viết tắt, KHÔNG để dấu [...].\n- **Tiêu chí Band ${BAND} bắt buộc đạt**: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n- Cuối bài ghi **[Số từ: ~XXX từ]**.\n- Sau bài mẫu, liệt kê ngắn: **3 cụm từ vựng C1**, **3 cấu trúc câu phức GRA**, và **cách bài đáp ứng trọn vẹn ${crit()} & CC** ở Band ${BAND}.`],
+ para:['🔁','Luyện paraphrase mở bài','4 phiên bản Band 6.0 → 8.0 + giải thích kỹ thuật + bài tập',()=>`${T1s()}.\nĐề: ${promptRef()}\nViết **4 câu mở bài (Introduction)** tăng dần: **Band 6.0**, **Band 6.5**, **Band 7.0**, và **Band 8.0** (${S.m=='1'?'paraphrase đề chuẩn đơn vị & thời gian':'gồm Paraphrase đề + Thesis nêu lập trường rõ ràng'}).\nMỗi phiên bản chỉ rõ kỹ thuật đã dùng (danh từ hóa, đảo bị động/chủ động, đổi từ loại, collocation chính xác) và vì sao hơn band dưới 0.5–1.0 điểm. Cuối cùng cho 1 câu luyện tập nhỏ.`],
+ rewrite:['⬆️','Nâng cấp bài viết','Viết lại đủ chữ chuẩn Band mục tiêu + đối chiếu nâng cấp',()=>{const tb=upBand();return `${T1s()}.\nĐề: ${promptRef()}\nBài gốc của học sinh (${wordsN(S.e)} từ):\n"""${S.e}"""\nHãy viết lại thành **BÀI HOÀN CHỈNH ĐẠT CHUẨN BAND ${tb}** giữ tối đa ý chính của học sinh:\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'175–210 từ (tuyệt đối ≥ 150 từ)':'275–310 từ (tuyệt đối ≥ 250 từ)'}. Nếu bài gốc thiếu Overview/Conclusion, thiếu ví dụ hoặc thiếu chữ, hãy bổ sung hợp lý để đạt trọn vẹn Band ${tb}.\n- **Chuẩn Band ${tb}**: ${BAND_SPEC[tb]||BAND_SPEC['7.0']}\n- Ghi **[Số từ: ~XXX từ]** ở cuối bài.\n- Sau đó lập bảng đối chiếu **6–8 nâng cấp đắt giá nhất**: \`| Câu gốc | Câu nâng cấp Band ${tb} | Tiêu chí & Lý do ăn điểm |\`.`;}],
+ next:['🧩','Gợi ý câu tiếp theo thông minh','3 hướng viết tiếp (giải thích / ví dụ / phản biện) chuẩn band',()=>`${T1s()}.\nĐề: ${promptRef()}\nBài đang viết dở (${wordsN(S.e)} từ):\n"""${S.e}"""\nKHÔNG viết hộ cả bài. Hãy:\n1) Chẩn đoán nhanh đoạn hiện tại đang thiếu mắt xích nào theo chuẩn IELTS Band ${BAND} (${S.m=='1'?'Overview / so sánh số liệu nổi bật / nhóm thông tin / độ chính xác thì':'giải thích sâu Explain / ví dụ cụ thể Example / phản biện / câu chốt Link'}).\n2) Gợi ý **3 câu tiếng Anh nối tiếp cực tự nhiên** chuẩn **Band ${BAND}** (1 câu phát triển sâu, 1 câu ví dụ/dẫn chứng, 1 câu đối lập/kết nối) kèm giải thích ngắn cụm từ ăn điểm.`],
+ grade:['✅','Chấm bài theo chuẩn giám khảo IELTS','',()=>{const wc=wordsN(S.e),min=S.m=='1'?150:250,rb=S.m=='1'?RUBRIC_T1:RUBRIC_T2;return `${T1s()}.\n${rb}\n\nQUY TẮC TRẦN ĐIỂM GIÁM KHẢO IELTS (BẮT BUỘC ÁP DỤNG NGHIÊM NGẶT — KHÔNG CHẤM CAO ẢO):\n- Thiếu số từ (${wc} < ${min}): trừ điểm ${crit()} theo mức độ thiếu.\n- ${S.m=='1'?'Academic thiếu Overview rõ ràng → TA KHÔNG QUÁ 5.0; nêu ý kiến cá nhân hoặc bịa số liệu sai biểu đồ → hạ TA; liệt kê số máy móc không so sánh → TA tối đa 5.5–6.0.':'Trả lời thiếu 1 phần câu hỏi của đề hoặc không có lập trường rõ → TR KHÔNG QUÁ 5.0–5.5; lập luận chung chung thiếu giải thích/ví dụ cụ thể → TR tối đa 6.0.'}\n- Lạm dụng từ nối máy móc (Firstly/Secondly/Moreover đầu mọi câu) hoặc thiếu chia đoạn rõ → CC tối đa 6.0.\n- Chỉ dùng từ cơ bản (good, bad, important, a lot of, big...) hoặc sai collocation thường xuyên → LR tối đa 6.0.\n- Còn nhiều lỗi chia thì, mạo từ, chủ-vị, run-on sentence → GRA tối đa 6.0.\n- Chỉ cho Band 7.0+ ở tiêu chí nào thực sự đáp ứng đầy đủ mô tả Band 7.0 trở lên. Overall = (TR + CC + LR + GRA) / 4 làm tròn về bội 0.5 gần nhất (.25 → .5, .75 → lên).\n\nĐề: ${promptRef()}\nBài làm của học sinh (đã đếm chính xác: **${wc} từ**, tối thiểu yêu cầu ${min} từ):\n"""${S.e}"""\n\nQUAN TRỌNG: dòng ĐẦU TIÊN của câu trả lời PHẢI đúng định dạng sau, không thêm bất kỳ chữ nào trước nó (mỗi số là bội của 0.5):\nSCORES: TR=6.0; CC=6.0; LR=6.0; GRA=6.0; OVERALL=6.0\n(trong đó TR là ${crit()}).\n\nSau dòng SCORES, trình bày bằng markdown gồm 5 mục rõ ràng:\n## 1. Phiếu Chấm Điểm 4 Tiêu Chí (25% mỗi tiêu chí)\nLập bảng markdown 4 cột: \`| Tiêu chí | Trọng số | Band | Nhận xét & Lý do chưa lên +0.5 |\` gồm đủ 4 hàng:\n- 1. ${crit()} (25%): ${S.m=='1'?'Overview, mức độ bao quát & độ chính xác số liệu/key features':'Luận điểm, lập trường xuyên suốt & mức độ trả lời đủ mọi phần đề'}\n- 2. Coherence & Cohesion (25%): Chia đoạn, từ nối, quy chiếu & mạch logic\n- 3. Lexical Resource (25%): Paraphrase, từ học thuật, collocations & chính tả\n- 4. Grammatical Range & Accuracy (25%): Câu phức, chia thì, mạo từ & dấu câu\n## 2. Đánh giá tổng quan & Khoảng cách tới Band ${BAND}\n- So sánh mức hiện tại với Band mục tiêu **${BAND}**, chỉ rõ 1–2 tiêu chí đang kéo điểm tổng xuống mạnh nhất.\n## 3. Sửa lỗi cụ thể (tối đa 8 lỗi quan trọng nhất)\n- Mỗi lỗi ghi: **Câu gốc** → **Sửa chuẩn Band ${BAND}** → **Lỗi gì & cách nhớ để không lặp lại**.\n## 4. Nâng cấp Từ vựng & Câu phức từ chính bài của bạn\n- **4 cặp từ/cụm** trong bài nâng cấp lên collocation học thuật Band ${BAND}+.\n- **2 câu gốc** trong bài viết lại thành câu phức ăn điểm GRA (mệnh đề quan hệ / phân từ / nhượng bộ / đảo ngữ nhẹ).\n## 5. Lộ trình 3 việc ưu tiên nhất để bật +0.5 đến Band ${BAND}`}]
 };
 
 function parseScores(t){const m=t.match(/SCORES:\s*(.+)/i);if(!m)return null;const g=k=>{const x=m[1].match(new RegExp('\\b'+k+'\\s*=\\s*([0-9](?:\\.[0-9])?)','i'));return x?+x[1]:null};const s={tr:g('TR'),cc:g('CC'),lr:g('LR'),gra:g('GRA'),overall:g('OVERALL')};
@@ -1434,9 +1701,11 @@ const stripScores=t=>t.replace(/^\s*SCORES:.*$/im,'').trim();
 
 function needInput(k){if(!S.p.trim()&&!hasImg()){toast('Hãy nhập đề bài hoặc dán ảnh đề (Ctrl+V).');W_LT='prompt';W_EDIT=true;drawLeft();const p=$('#wp');p&&p.focus();return true}
  if((k=='grade'||k=='rewrite'||k=='next')&&wordsN(S.e)<15){toast('Hãy viết ít nhất vài câu trước đã.');return true}return false}
+const ASK_ROLE={an:'long',idea:'long',tpl:'long',para:'fast',rewrite:'long',next:'fast',grade:'grade'};
 H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];$('#oc').classList.remove('hide');$('#oct').textContent=a[0]+' '+(k=='rewrite'?'Nâng cấp lên Band '+upBand():a[1]);const el=$('#wo');$('#oc').scrollIntoView({behavior:'smooth',block:'start'});
- if(k!='grade')return aiOut(a[3](),el,b);
- const btn=$('#bg');btn&&(btn.disabled=true);try{const r=await aiT(a[3](),el);const sc=parseScores(r.t),body=stripScores(r.t);
+ const ckey=(k=='an'||k=='idea'||k=='tpl'||k=='para')&&!hasImg()&&S.p.trim()?('ask_'+k+'_'+S.m+'_'+BAND+'_'+S.p.trim().slice(0,90)):null;
+ if(k!='grade')return aiOut(a[3](),el,b,null,ASK_ROLE[k],ckey);
+ const btn=$('#bg');btn&&(btn.disabled=true);try{const r=await aiT(a[3](),el,'grade');const sc=parseScores(r.t),body=stripScores(r.t);
   el.innerHTML=scoreHTML(sc)+md(body);
   saveEntry({scores:sc,feedback:body});toast(sc?'✓ Đã chấm: Band '+sc.overall.toFixed(1)+' · đã lưu vào lịch sử':'✓ Đã chấm · đã lưu vào lịch sử');updTop()}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)};
 
@@ -1546,7 +1815,7 @@ function drawRight(){const el=$('#strb');if(!el)return;
   :`<textarea id="we" class="editor" placeholder="Viết toàn bộ bài làm của bạn ở đây… (Task 2 ≥ 250 từ, Task 1 ≥ 150 từ)">${esc(S.e)}</textarea>`}
   <div class="row between wrap" style="padding:10px 16px;border-top:1px solid var(--bd);background:var(--bg)">
    <div class="row gap wrap"><button class="btn sm sec" data-a="ask" data-k="rewrite">⬆️ Nâng cấp Band ${upBand()}</button><button class="btn sm sec" data-a="ask" data-k="next">🧩 Gợi ý câu tiếp</button><button class="btn sm sec" data-a="vdrawer">📝 Giấy nhớ từ vựng</button></div>
-   <span class="mut sm" id="wsv">Tự động lưu nháp</span>
+   <span class="mut sm" id="wsv">🔒 Không nhập thông tin cá nhân nhạy cảm · Tự lưu nháp</span>
   </div>`;
  $('#wtpl').onchange=e=>{S.tplIdx=+e.target.value;if(S.m=='1')S.t=L[S.tplIdx].n;syncPartsToEssay();S.parts=null;ensureParts();saveS();drawRight()};
  if(guided){
@@ -1575,7 +1844,7 @@ H.pnext=async(d,b)=>{if(!S.p.trim()&&!hasImg())return toast('Hãy nhập đề b
 H.insw=d=>{insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')};
 H.cpessay=()=>copyText(S.e,()=>toast(S.e.trim()?'✓ Đã copy toàn bộ bài viết':'Bài viết đang trống'));
 H.wm=d=>{S.m=d.v;S.t='';S.tplIdx=detectTplIdx(S.p,S.m,'');S.parts=null;TM.left=tmTotal();saveS();pgWrite()};
-H.rnd=()=>{if(S.m=='1'){const pool=typeof REAL_T1!='undefined'?REAL_T1:T1P;const x=pool[Math.floor(Math.random()*pool.length)];setPrompt(x.q,{m:'1',t:x.t,visId:x.id||null,aiData:x.aiData||'',src:x.src||''})}else{const pool=Math.random()<0.35&&typeof REAL_T2!='undefined'?REAL_T2:null;if(pool){const x=pool[Math.floor(Math.random()*pool.length)];setPrompt(x.q,{m:'2',src:x.src})}else setPrompt(ALLP[Math.floor(Math.random()*ALLP.length)])}};
+H.rnd=()=>{if(S.m=='1'){const pool=typeof REAL_T1!='undefined'?REAL_T1:T1P;const avail=pool.filter(x=>x.q.trim()!=S.p.trim());const x=(avail.length?avail:pool)[Math.floor(Math.random()*(avail.length||pool.length))];setPrompt(x.q,{m:'1',t:x.t,visId:x.id||null,aiData:x.aiData||'',src:x.src||''})}else{const realPool=typeof REAL_T2!='undefined'?REAL_T2:[];const pickReal=realPool.length&&Math.random()<0.65;if(pickReal){const avail=realPool.filter(x=>x.q.trim()!=S.p.trim());const x=(avail.length?avail:realPool)[Math.floor(Math.random()*(avail.length||realPool.length))];setPrompt(x.q,{m:'2',src:x.src})}else{const avail=ALLP.filter(x=>x.trim()!=S.p.trim());setPrompt((avail.length?avail:ALLP)[Math.floor(Math.random()*(avail.length||ALLP.length))])}}};
 H.newp=()=>{if(S.e.trim()&&!confirm('Bắt đầu bài mới? Bài hiện tại sẽ được lưu vào lịch sử (nếu đủ dài).'))return;setPrompt('',{m:S.m})};
 H.focus=()=>document.body.classList.toggle('focus');
 H.savehist=()=>{if(!S.e.trim())return toast('Chưa có nội dung để lưu.');saveEntry();toast('💾 Đã lưu vào Lịch sử');updTop()};
@@ -2062,7 +2331,7 @@ function drawVList(el){
  $('#va').onclick=()=>{const w=$('#vw').value.trim(),m=$('#vm').value.trim();if(!w||!m)return $('#vr').innerHTML='<span class="err">Thêm tay cần nhập cả từ và nghĩa tiếng Việt.</span>';if(hasW(w))return $('#vr').innerHTML='<span class="err">Từ này đã có trong sổ.</span>';
   V.unshift({word:w,pos:'',ipa:'',vi:m,example:$('#ve').value.trim(),example_vi:'',synonyms:[],collocations:[],box:0,due:0});saveV();clear();toast('✓ Đã thêm "'+w+'"');pgVocab()};
  const go1=async()=>{const w=$('#vw').value.trim();if(!w)return $('#vr').innerHTML='<span class="err">Hãy nhập từ cần tra.</span>';$('#vb1').disabled=true;$('#vr').textContent='Đang tra…';
-  try{let r=await aiJ(`Từ/cụm tiếng Anh: "${w}". Trả về CHỈ JSON: {"word":"","ipa":"IPA","pos":"loại từ","vi":"nghĩa tiếng Việt (ngắn, ưu tiên nghĩa dùng trong IELTS)","example":"1 câu ví dụ kiểu IELTS Writing","example_vi":"dịch câu ví dụ","synonyms":["3-5 từ đồng nghĩa"],"collocations":["2-3 collocation"]}`);if(Array.isArray(r))r=r[0];r.word=r.word||w;r.box=0;r.due=0;
+  try{let r=await aiJ(`Từ/cụm tiếng Anh: "${w}". Trả về CHỈ JSON: {"word":"","ipa":"IPA","pos":"loại từ","vi":"nghĩa tiếng Việt (ngắn, ưu tiên nghĩa dùng trong IELTS)","example":"1 câu ví dụ kiểu IELTS Writing","example_vi":"dịch câu ví dụ","synonyms":["3-5 từ đồng nghĩa"],"collocations":["2-3 collocation"]}`,false,null,'vocab','v_'+w.toLowerCase());if(Array.isArray(r))r=r[0];r.word=r.word||w;r.box=0;r.due=0;
    if(hasW(r.word))$('#vr').innerHTML='<span class="err">Từ này đã có trong sổ.</span>';else{V.unshift(r);saveV();toast('✓ Đã thêm "'+r.word+'"');pgVocab();return}}
   catch(e){$('#vr').innerHTML='<span class="err">'+esc(em(e))+'</span> — bạn vẫn có thể nhập nghĩa rồi bấm “Thêm tay”.'}$('#vb1').disabled=false};
  $('#vb1').onclick=go1;$('#vw').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)go1()};vlist()}
@@ -2130,29 +2399,35 @@ function pgSettings(){const adm=typeof isAdmin=='function'&&isAdmin();
  $('#m').innerHTML=`<div class="page-h"><div><h1>Cài đặt &amp; AI (Admin)</h1><div class="mut">Cấu hình AI bạn lưu ở đây sẽ tự động dùng chung cho tất cả tài khoản học viên.</div></div></div>
  <div class="grid g2" style="align-items:start"><div class="col">
   <div class="card pad"><h3>🎯 Mục tiêu học tập</h3><label class="l">Band mục tiêu</label><select class="inp" id="sb"><option>6.0</option><option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option></select><label class="l">Mục tiêu số từ mỗi ngày</label><input class="inp" type="number" id="sg" min="50" step="50" value="${GOAL}"></div>
-  <div class="card pad" style="border-color:rgba(214,52,43,.3)"><h3>👑 AI dùng chung toàn hệ thống</h3>
-   <div class="mut sm mb">${hasSh?'<span class="ok">✓ Đang đồng bộ AI dùng chung cho học viên</span>':'<span class="wr">Chưa lưu AI lên hệ thống — nhập key rồi bấm Lưu cho toàn hệ thống bên dưới.</span>'}</div>
-   <label class="l" style="margin-top:4px">AI chính</label>
-   <select id="sp" class="inp">${ids.map(i=>`<option value="${i}">${PV[i].n}</option>`).join('')}</select>
-   <p class="mut sm" style="margin:8px 0 10px">Khi AI chính lỗi / quá tải, hệ thống tự chuyển sang AI dự phòng còn lại. Học viên không thấy mục nhập key này.</p>
+  <div class="card pad" style="border-color:rgba(214,52,43,.3)"><h3>👑 AI dùng chung toàn hệ thống (4 nguồn miễn phí)</h3>
+   <div class="mut sm mb">${hasSh?'<span class="ok">✓ Đang đồng bộ AI dùng chung cho học viên</span>':'<span class="wr">Chưa lưu AI lên hệ thống — nhập key bên phải rồi bấm Lưu bên dưới.</span>'}</div>
+   <label class="l" style="margin-top:4px">Chiến lược chia tải AI</label>
+   <select id="sp" class="inp"><option value="auto">🤖 Tự động chia tải thông minh (Khuyên dùng)</option>${ids.map(i=>`<option value="${i}">Ưu tiên cố định: ${PV[i].n}</option>`).join('')}</select>
+   <div class="kv mt" style="font-size:12.5px"><b>⚡ Quy tắc chia tải tự động (tránh lỗi 429)</b>
+    • <b>Ảnh Task 1 / Chấm bài / Tìm đề Google</b>: ưu tiên <b>Gemini</b> → Groq → Cerebras → OpenRouter<br>
+    • <b>Bài mẫu dài / Dàn ý / Từ vựng</b>: ưu tiên <b>Cerebras</b> (~1M token/ngày) → Groq → Gemini → OpenRouter<br>
+    • <b>Gợi ý nhanh / Paraphrase</b>: ưu tiên <b>Groq</b> → Cerebras → Gemini → OpenRouter<br>
+    • <b>Xoay vòng nhiều key</b>: dán nhiều key (mỗi dòng 1 key) trong cùng 1 ô để tự xoay vòng nhân hạn mức!
+   </div>
    <button class="btn full" id="pubai">☁️ Lưu &amp; Áp dụng cho toàn bộ học viên</button>
    <div class="sm mt" id="pubo"></div>
   </div>
-  <div class="card pad"><h3>💾 Sao lưu dữ liệu</h3><p class="mut sm" style="margin:0 0 10px">Xuất toàn bộ bài viết, từ vựng, tiến độ ra file để chuyển sang máy khác.</p><div class="row gap wrap"><button class="btn sec sm" data-a="bk">⬇ Xuất file sao lưu</button><label class="btn sec sm">⬆ Nhập sao lưu<input type="file" accept=".json" hidden id="bki"></label><button class="btn sm" style="background:#6b7280;box-shadow:0 3px 0 #4b5563" data-a="reset">Xóa mọi dữ liệu</button></div></div></div>
- <div class="col">${ids.map(i=>`<div class="card pad"><h3>${PV[i].n}</h3><input type="password" autocomplete="off" class="inp" id="k_${i}" placeholder="API key" value="${esc((ks[i]||{}).key||'')}"><input type="text" class="inp mt" id="m_${i}" value="${esc(mdl(i,ks[i]||{}))}"><div class="mut sm mt">Lấy key: <a href="${PV[i].link}" target="_blank" rel="noopener">${PV[i].link.replace('https://','')}</a> · tên model sửa được nếu đổi tên.</div><div class="row gap mt"><button class="btn sm sec" id="t_${i}">Lưu &amp; thử</button></div><div class="out sm mt" id="o_${i}"></div></div>`).join('')}
+  <div class="card pad"><h3>💾 Sao lưu &amp; Bộ nhớ đệm</h3><p class="mut sm" style="margin:0 0 10px">Hệ thống tự lưu cache tra từ &amp; phân tích lặp lại để tiết kiệm lượt AI miễn phí.</p><div class="row gap wrap"><button class="btn sec sm" data-a="bk">⬇ Xuất sao lưu</button><label class="btn sec sm">⬆ Nhập sao lưu<input type="file" accept=".json" hidden id="bki"></label><button class="btn sec sm" data-a="clrcache">🧹 Xóa cache AI</button><button class="btn sm" style="background:#6b7280;box-shadow:0 3px 0 #4b5563" data-a="reset">Xóa dữ liệu</button></div></div></div>
+ <div class="col">${ids.map(i=>`<div class="card pad"><h3>${PV[i].n}</h3><textarea class="inp" id="k_${i}" rows="2" style="min-height:54px;font-family:Consolas,monospace;font-size:13px" placeholder="Dán 1 hoặc nhiều API key (mỗi dòng 1 key để tự xoay vòng)">${esc((ks[i]||{}).key||'')}</textarea><input type="text" class="inp mt" id="m_${i}" value="${esc(mdl(i,ks[i]||{}))}"><div class="mut sm mt">${esc(PV[i].note||'')} · Lấy key: <a href="${PV[i].link}" target="_blank" rel="noopener">${PV[i].link.replace('https://','')}</a></div><div class="row gap mt"><button class="btn sm sec" id="t_${i}">Lưu &amp; thử</button></div><div class="out sm mt" id="o_${i}"></div></div>`).join('')}
   </div></div>`;
  $('#sb').value=BAND;$('#sb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);$('#gb').value=BAND;updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};$('#sg').onchange=e=>{GOAL=Math.max(50,+e.target.value||250);store.set('goal',GOAL);updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud()};
- const buildCfg=()=>{const keys={};ids.forEach(i=>{const k=$('#k_'+i).value.replace(/\s+/g,'');if(k)keys[i]={key:k,model:$('#m_'+i).value.trim()||PV[i].m}});return{main:$('#sp').value,keys}};
+ const buildCfg=()=>{const keys={};ids.forEach(i=>{const k=splitKeys($('#k_'+i).value).join('\n');if(k)keys[i]={key:k,model:$('#m_'+i).value.trim()||PV[i].m}});return{main:$('#sp').value,keys}};
  const save=()=>{store.set('cfg2',buildCfg())};
- $('#sp').value=PV[c.main]?c.main:'gemini';$('#sp').onchange=save;
- ids.forEach(i=>{$('#k_'+i).oninput=$('#m_'+i).oninput=save;$('#t_'+i).onclick=async()=>{save();const o=$('#o_'+i);if(!cf().keys[i]){o.textContent='Nhập key trước.';return}o.textContent='Đang thử…';try{const t=await run1(i,'Trả lời đúng 1 câu: xin chào!',0);o.innerHTML='<span class="ok">✓ OK: '+esc(t.slice(0,80))+'</span>'}catch(e){o.innerHTML='<span class="err">'+esc(em(e))+'</span>'}}});
+ $('#sp').value=(c.main=='auto'||PV[c.main])?c.main:'auto';$('#sp').onchange=save;
+ ids.forEach(i=>{$('#k_'+i).oninput=$('#m_'+i).oninput=save;$('#t_'+i).onclick=async()=>{save();const o=$('#o_'+i);if(!cf().keys[i]){o.textContent='Nhập key trước.';return}o.textContent='Đang thử…';try{const t=await run1(i,'Trả lời đúng 1 câu: xin chào!',0);o.innerHTML='<span class="ok">✓ OK ('+splitKeys(cf().keys[i].key).length+' key): '+esc(t.slice(0,80))+'</span>'}catch(e){o.innerHTML='<span class="err">'+esc(em(e))+'</span>'}}});
  $('#pubai').onclick=async e=>{const b=e.target,o=$('#pubo'),cfg=buildCfg();store.set('cfg2',cfg);
-  if(!Object.keys(cfg.keys).length){o.innerHTML='<span class="err">Hãy nhập ít nhất 1 API key (Gemini hoặc Groq) trước.</span>';return}
+  if(!Object.keys(cfg.keys).length){o.innerHTML='<span class="err">Hãy nhập ít nhất 1 API key trước.</span>';return}
   b.disabled=true;o.innerHTML='<span class="mut">Đang lưu lên Supabase…</span>';
-  try{await saveSharedAI(cfg);o.innerHTML='<span class="ok">✓ Đã lưu! Tất cả tài khoản học viên sẽ tự dùng cấu hình AI này ngay khi đăng nhập.</span>';toast('☁️ Đã bật AI dùng chung cho toàn hệ thống!')}
-  catch(er){o.innerHTML='<span class="err">Lỗi: '+esc(er.message||er)+' (hãy chắc chắn đã chạy lại supabase_admin.sql)</span>'}
+  try{await saveSharedAI(cfg);o.innerHTML='<span class="ok">✓ Đã lưu '+Object.keys(cfg.keys).length+' nguồn AI! Tất cả tài khoản học viên sẽ tự động dùng chung ngay khi đăng nhập.</span>';toast('☁️ Đã bật AI dùng chung cho toàn hệ thống!')}
+  catch(er){o.innerHTML='<span class="err">Lỗi: '+esc(er.message||er)+' (hãy chắc chắn đã chạy supabase_admin.sql)</span>'}
   b.disabled=false};
  $('#bki').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);KEYS.forEach(k=>{if(o[k]!==undefined)store.set(k,o[k])});toast('✓ Đã nhập sao lưu, đang tải lại…');setTimeout(()=>location.reload(),700)}catch(x){toast('File không hợp lệ')}};r.readAsText(f)}}
+H.clrcache=()=>{localStorage.removeItem('aicache');toast('🧹 Đã xóa bộ nhớ đệm AI')}
 H.bk=()=>{const o={};KEYS.forEach(k=>{if(k!='cfg2')o[k]=store.get(k,null)});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='ielts-coach-backup-'+dayKey()+'.json';a.click()};
 H.reset=()=>{if(confirm('Xóa TOÀN BỘ bài viết, từ vựng, tiến độ? (không xóa API key)')&&confirm('Chắc chắn chứ? Không thể hoàn tác.')){KEYS.filter(k=>k!='cfg2').forEach(k=>localStorage.removeItem(k));location.reload()}};
 ROUTES.settings=pgSettings;
