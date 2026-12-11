@@ -6598,7 +6598,7 @@ async function getSB(){
   const prev=USER&&USER.id;USER=sess&&sess.user||null;AUTH_READY=true;
   if(ev=='PASSWORD_RECOVERY'){RECOVERY=true;updUserPill();nav('account');toast('🔐 Hãy đặt mật khẩu mới bên dưới');return}
   if(USER&&USER.id!=prev){await loadCloudAndMerge(false);updUserPill();const hk=location.hash.replace(/^#\/?/,'').split('/')[0];if((hk=='account'||/access_token=|type=/.test(location.hash))&&!RECOVERY)nav('home');else route()}
-  else if(!USER){PROF=null;SYNC_ST='idle';updUserPill();route()}
+  else if(!USER){if(prev)resetLocalUserData();PROF=null;SYNC_ST='idle';updUserPill();route()}
   else updUserPill()});
  return SB}
 
@@ -6617,10 +6617,29 @@ function mergeHist(a,b){const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if
 function mergeVocab(a,b){const m=new Map();[...(a||[]),...(b||[])].forEach(x=>{if(!x||!x.word)return;const k=String(x.word).toLowerCase();const p=m.get(k);if(!p)m.set(k,{box:0,due:0,...x});else{const win=(x.box||0)>(p.box||0)?x:p,los=win===x?p:x;m.set(k,{box:0,due:0,...win,img:win.img||los.img||'',imgPrompt:win.imgPrompt||los.imgPrompt||''})}});return[...m.values()]}
 function mergeActv(a,b){const out={...(a||{})};Object.entries(b||{}).forEach(([d,o])=>{const p=out[d]||{};out[d]={words:Math.max(p.words||0,o.words||0),essays:Math.max(p.essays||0,o.essays||0),vocab:Math.max(p.vocab||0,o.vocab||0),secs:Math.max(p.secs||0,o.secs||0)}});return out}
 
+function resetLocalUserData(){
+ SYNC_LOCK=true;
+ HIST=[];V=[];ACTV={};TRANS={};
+ S={id:uid(),p:'',e:'',m:'2',t:'',secs:0,mode:'guided',guide:true,tplIdx:0,parts:null};
+ if(typeof RM!='undefined'){RM={cur:'5.5',tgt:'6.5',days:30,track:'academic',done:{},aiDays:{},started:dayKey()};store.set('roadmap',RM)}
+ if(typeof SPK_HIST!='undefined'){SPK_HIST=[];store.set('spk_hist_v1',[])}
+ if(typeof SPK_AI_TOPICS!='undefined'){SPK_AI_TOPICS=[];store.set('spk_ai_v1',[])}
+ if(typeof AI_GALLERY!='undefined'){AI_GALLERY=[];store.set('iel_ai_gallery_v1',[])}
+ if(typeof AI_DAILY!='undefined'){AI_DAILY=null;store.set('ai_daily',null)}
+ BAND='6.5';GOAL=250;
+ store.set('hist',[]);store.set('vocab',[]);store.set('activity',{});store.set('trans',{});
+ store.set('draft',S);store.set('band',BAND);store.set('goal',GOAL);
+ store.set('uid_owner','');
+ if($('#gb'))$('#gb').value=BAND;
+ SYNC_LOCK=false}
+
 async function loadCloudAndMerge(showToast){
  if(!SB||!USER)return;
  SYNC_ST='syncing';updUserPill();
  try{
+  const prevOwner=store.get('uid_owner','');
+  const isDiffUser=(prevOwner!==USER.id);
+  if(isDiffUser){resetLocalUserData();store.set('uid_owner',USER.id)}
   const [{data:pr,error:pe},{data:ud,error:ue}]=await Promise.all([
    SB.from('profiles').select('*').eq('id',USER.id).maybeSingle(),
    SB.from('user_data').select('*').eq('user_id',USER.id).maybeSingle()]);
@@ -6631,7 +6650,7 @@ async function loadCloudAndMerge(showToast){
   const defName=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'';
   if(pr){PROF=pr;
    if(pr.locked&&pr.role!='admin'){
-    await SB.auth.signOut().catch(()=>{});USER=null;PROF=null;SYNC_ST='idle';updUserPill();route();
+    await SB.auth.signOut().catch(()=>{});resetLocalUserData();USER=null;PROF=null;SYNC_ST='idle';updUserPill();route();
     toast('🔒 Tài khoản của bạn đã bị quản trị viên khóa.');return}
    if(!pr.email&&USER.email){PROF.email=USER.email;SB.from('profiles').update({email:USER.email}).eq('id',USER.id).then(()=>{})}
    if(pr.target_band){BAND=String(pr.target_band);store.set('band',BAND);if($('#gb'))$('#gb').value=BAND}
@@ -6640,14 +6659,19 @@ async function loadCloudAndMerge(showToast){
    await SB.from('profiles').upsert({id:USER.id,full_name:defName,email:USER.email||'',avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL})}
   if(ud){
    SYNC_LOCK=true;
-   HIST=mergeHist(HIST,ud.hist);store.set('hist',HIST);
-   V=mergeVocab(V,ud.vocab);store.set('vocab',V);
-   ACTV=mergeActv(ACTV,ud.activity);store.set('activity',ACTV);
-   TRANS={...(ud.trans||{}),...TRANS};store.set('trans',TRANS);
+   HIST=isDiffUser?(Array.isArray(ud.hist)?ud.hist:[]):mergeHist(HIST,ud.hist);store.set('hist',HIST);
+   V=isDiffUser?(Array.isArray(ud.vocab)?ud.vocab:[]):mergeVocab(V,ud.vocab);store.set('vocab',V);
+   ACTV=isDiffUser?(ud.activity&&typeof ud.activity=='object'?ud.activity:{}):mergeActv(ACTV,ud.activity);store.set('activity',ACTV);
+   TRANS=isDiffUser?(ud.trans&&typeof ud.trans=='object'?ud.trans:{}):{...(ud.trans||{}),...TRANS};store.set('trans',TRANS);
    if(ud.draft){
-    if(ud.draft._rm&&typeof RM!='undefined'){RM={...ud.draft._rm,...RM,done:{...(ud.draft._rm.done||{}),...(RM.done||{})},aiDays:{...(ud.draft._rm.aiDays||{}),...(RM.aiDays||{})}};store.set('roadmap',RM)}
-    if(!wordsN(S.e)&&wordsN(ud.draft.e)){const d2={...ud.draft};delete d2._rm;S={...S,...d2};store.set('draft',S)}}
+    if(ud.draft._rm&&typeof RM!='undefined'){
+     RM=isDiffUser?{cur:'5.5',tgt:BAND,days:30,track:'academic',done:{},aiDays:{},started:dayKey(),...ud.draft._rm}:{...ud.draft._rm,...RM,done:{...(ud.draft._rm.done||{}),...(RM.done||{})},aiDays:{...(ud.draft._rm.aiDays||{}),...(RM.aiDays||{})}};
+     store.set('roadmap',RM)}
+    if(Array.isArray(ud.draft._spk)&&typeof SPK_HIST!='undefined'){
+     SPK_HIST=isDiffUser?ud.draft._spk:mergeHist(SPK_HIST,ud.draft._spk);store.set('spk_hist_v1',SPK_HIST)}
+    if(isDiffUser||(!wordsN(S.e)&&wordsN(ud.draft.e))){const d2={...ud.draft};delete d2._rm;delete d2._spk;S={...S,...d2};store.set('draft',S)}}
    SYNC_LOCK=false}
+  store.set('uid_owner',USER.id);
   await pushCloud(false);
   LAST_SYNC=Date.now();SYNC_ST='ok';updTop();updUserPill();drawNav((location.hash.replace(/^#\/?/,'').split('/')[0])||'home');
   startPresence();
@@ -6660,7 +6684,7 @@ async function pushCloud(showToast){
  if(!SB||!USER)return;
  SYNC_ST='syncing';updUserPill();
  try{
-  const draftPayload={...S,_rm:typeof RM!='undefined'?RM:null};
+  const draftPayload={...S,_rm:typeof RM!='undefined'?RM:null,_spk:typeof SPK_HIST!='undefined'?SPK_HIST.slice(0,60):[]};
   const {error}=await SB.from('user_data').upsert({user_id:USER.id,hist:HIST,vocab:V,activity:ACTV,trans:TRANS,draft:draftPayload,updated_at:new Date().toISOString()});
   if(error)throw error;
   LAST_SYNC=Date.now();SYNC_ST='ok';updUserPill();
@@ -6742,8 +6766,11 @@ function pgAccount(){
    </div>
    <div class="card pad"><h3>☁️ Đồng bộ tài khoản</h3>
     <div class="mini"><div><b>${HIST.length}</b>bài viết</div><div><b>${V.length}</b>từ vựng</div></div>
-    <p class="mut sm" style="margin:0 0 10px">Bài viết, điểm chấm, sổ từ vựng và tiến độ tự động lưu theo tài khoản của bạn.</p>
-    <button class="btn sm sec" data-a="syncnow">☁️ Đồng bộ ngay</button>
+    <p class="mut sm" style="margin:0 0 10px">Bài viết, điểm chấm, sổ từ vựng và tiến độ tự động lưu riêng cho tài khoản của bạn.</p>
+    <div class="row gap wrap">
+     <button class="btn sm sec" data-a="syncnow">☁️ Đồng bộ ngay</button>
+     <button class="btn sm ghost" style="color:var(--pr)" data-a="wipeacc">🧹 Xóa trắng dữ liệu tài khoản này</button>
+    </div>
    </div>
   </div>
  </div>`;
@@ -6816,9 +6843,15 @@ H.chpass=async(d,b)=>{
  b.disabled=false};
 
 H.syncnow=()=>loadCloudAndMerge(true);
+H.wipeacc=async()=>{
+ if(!USER)return;
+ if(!confirm('Xóa trắng toàn bộ bài viết, điểm band, sổ từ vựng và lịch sử Speaking của tài khoản '+esc(USER.email||'')+' về 0? (Không ảnh hưởng các tài khoản khác)'))return;
+ resetLocalUserData();store.set('uid_owner',USER.id);
+ await pushCloud(false);updTop();toast('🧹 Đã làm sạch dữ liệu tài khoản về 0!');route()};
 H.logout=async()=>{if(!confirm('Đăng xuất khỏi tài khoản này?'))return;
  stopPresence();
  try{const sb=await getSB();if(sb)await sb.auth.signOut()}catch(e){}
+ resetLocalUserData();
  USER=null;PROF=null;SHARED_AI=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;ONLINE_MAP.clear();updUserPill();toast('Đã đăng xuất');route()};
 
 ROUTES.account=pgAccount;
