@@ -648,7 +648,48 @@ body.gated .bnav,body.focus .bnav{display:none!important}
 .w-ochk{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed var(--bd);font-size:12.5px}
 .w-ochk:last-of-type{border-bottom:0}
 .w-ochk input{margin-top:3px;accent-color:var(--pr);cursor:pointer}
-@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.scores{grid-template-columns:repeat(2,1fr)}.cards,.im-grid{grid-template-columns:1fr}.home-cta{display:none}}
+/* ===== IELTS Speaking Studio (IELMate Style) ===== */
+.spk-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.spk-parts button{border:1.5px solid var(--bd);background:var(--card);color:var(--tx);padding:12px 14px;border-radius:14px;font:800 15px/1.2 inherit;cursor:pointer;transition:.14s;box-shadow:0 2px 6px rgba(15,23,42,.04)}
+.spk-parts button:hover{border-color:var(--pr);color:var(--pr)}
+.spk-parts button.on{background:linear-gradient(180deg,#c9342b,#a8231c);border-color:#a8231c;color:#fff;box-shadow:0 4px 12px rgba(185,43,39,.28)}
+.spk-strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.spk-chip{flex-shrink:0;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:12px;font:700 13.5px/1.2 inherit;cursor:pointer;transition:.13s;white-space:nowrap}
+.spk-chip:hover{border-color:var(--pr);color:var(--pr)}
+.spk-chip.on{border-color:var(--pr);background:var(--prl);color:var(--pr);box-shadow:0 2px 8px rgba(214,52,43,.14)}
+.spk-start{width:100%;border:0;border-radius:13px;padding:13px 18px;background:linear-gradient(180deg,#c9342b,#a8231c);color:#fff;font:800 15px/1.2 inherit;cursor:pointer;box-shadow:0 4px 0 #7f1d1d;transition:.12s;display:flex;align-items:center;justify-content:center;gap:8px}
+.spk-start:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.spk-start:active{transform:translateY(1px);box-shadow:0 1px 0 #7f1d1d}
+.spk-qitem{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid var(--bd);border-radius:13px;background:var(--card);cursor:pointer;transition:.14s;margin-top:8px}
+.spk-qitem:hover{border-color:var(--pr);background:var(--bg)}
+.spk-qnum{width:28px;height:28px;border-radius:50%;background:var(--bg);border:1.5px solid var(--bd);display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--mut);flex-shrink:0}
+.spk-qitem.done .spk-qnum{background:var(--ok);border-color:var(--ok);color:#fff}
+.spk-cue{background:linear-gradient(180deg,#fffbeb,#fef3c7);border:1.5px solid #fcd34d;border-radius:14px;padding:16px 18px;color:#451a03}
+html[data-theme=dark] .spk-cue{background:linear-gradient(180deg,#2b2214,#231c10);border-color:#78350f;color:#fef3c7}
+.spk-cue ul{margin:8px 0 0;padding-left:20px;line-height:1.7}
+.spk-mock-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.spk-mock{background:var(--card);border:1.5px solid var(--bd);border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:var(--sh);transition:.15s}
+.spk-mock:hover{border-color:var(--pr);transform:translateY(-2px)}
+.spk-room{max-width:860px;margin:0 auto}
+.spk-stepper{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.spk-step{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bd);background:var(--card);font:800 12.5px/1 inherit;display:grid;place-items:center;cursor:pointer;color:var(--mut)}
+.spk-step.cur{border-color:var(--pr);background:var(--pr);color:#fff;box-shadow:0 0 0 3px var(--prl)}
+.spk-step.done{border-color:var(--ok);background:var(--okl);color:var(--ok)}
+.spk-stage{background:var(--card);border:1.5px solid var(--bd);border-radius:20px;padding:24px 22px;box-shadow:var(--sh);text-align:center}
+.spk-ring{width:68px;height:68px;border-radius:50%;border:4px solid var(--tx);display:grid;place-items:center;font:900 22px/1 inherit;margin:0 auto;background:var(--card);transition:.15s}
+.spk-ring.rec{border-color:#dc2626;color:#dc2626;animation:micp 1.2s infinite}
+.spk-ring.prep{border-color:#d97706;color:#d97706}
+.spk-dots{display:inline-flex;align-items:flex-end;gap:4px;height:20px;vertical-align:middle}
+.spk-dots i{width:5px;height:6px;border-radius:99px;background:#cbd5e1;transition:height .09s,background .12s}
+.spk-dots.on i{background:#dc2626}
+.spk-helpfab{position:fixed;right:22px;bottom:22px;z-index:44;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 16px;font:800 14px/1 inherit;cursor:pointer;box-shadow:0 6px 20px rgba(15,23,42,.15);display:flex;align-items:center;gap:7px}
+.spk-helpfab:hover{border-color:var(--pr);color:var(--pr)}
+.spk-drawer{position:fixed;right:0;top:0;bottom:0;width:410px;max-width:94vw;background:var(--card);border-left:1.5px solid var(--bd);box-shadow:-10px 0 36px rgba(15,23,42,.22);z-index:96;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease}
+.spk-drawer.open{transform:none}
+.spk-dir{border:1.5px solid var(--bd);border-radius:12px;padding:10px 13px;background:var(--bg);margin-bottom:8px;cursor:pointer}
+.spk-dir summary{font-weight:800;font-size:13.5px;cursor:pointer;color:var(--tx)}
+.spk-dir ul{margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.55;color:var(--mut)}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.scores{grid-template-columns:repeat(2,1fr)}.cards,.im-grid,.spk-mock-grid{grid-template-columns:1fr}.spk-parts{gap:6px}.spk-parts button{padding:10px 6px;font-size:13.5px}.spk-helpfab{bottom:70px;right:12px}.home-cta{display:none}}
 </style>
 </head>
 <body class="gated">
@@ -1825,10 +1866,10 @@ function updTop(){updVTab();const s=streak();const e=$('#topstreak');if(e)e.text
    <div class="bar ${pct==100?'g':''}" style="height:5px"><i style="width:${pct}%"></i></div>
   </a>`}
  f.innerHTML=`${nextHtml}<div class="row between gap" style="gap:6px"><button class="btn sm grow" data-a="cdopen" style="padding:7px 8px;font-size:12px">🖥️ Thi thật 60p</button><a class="iconbtn" href="#/settings" title="Cài đặt &amp; Sao lưu" style="text-decoration:none;font-size:14px">⚙️</a></div>`}}
-const NAV=[['Học tập',[['home','🏠','Trang chủ'],['roadmap','🗺️','Lộ trình học'],['write','✍️','Phòng viết'],['practice','📚','Luyện đề'],['vocab','🔤','Từ vựng & Game']]],['Tiện ích',[['templates','🧩','Kho Template'],['history','📈','Lịch sử & Tiến bộ']]]];
-const TITLES={home:'Trang chủ',roadmap:'Lộ trình học',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Kho Template',vocab:'Từ vựng & Game',history:'Lịch sử & Tiến bộ',account:'Tài khoản cá nhân',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt'};
+const NAV=[['Học tập',[['home','🏠','Trang chủ'],['roadmap','🗺️','Lộ trình học'],['write','✍️','Phòng viết'],['practice','📚','Luyện đề'],['speaking','🎙️','Luyện Speaking'],['vocab','🔤','Từ vựng & Game']]],['Tiện ích',[['templates','🧩','Kho Template'],['history','📈','Lịch sử & Tiến bộ']]]];
+const TITLES={home:'Trang chủ',roadmap:'Lộ trình học',practice:'Luyện đề',speaking:'Luyện Speaking',topic:'Chủ đề',write:'Phòng viết',templates:'Kho Template',vocab:'Từ vựng & Game',history:'Lịch sử & Tiến bộ',account:'Tài khoản cá nhân',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt'};
 function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin(),onN=typeof onlineCount=='function'?onlineCount():0;const groups=adm?[...NAV,['Quản trị',[['admin','👑','Quản lý (Admin)'],['settings','⚙️','Cài đặt & AI']]]]:NAV;$('#snav').innerHTML=groups.map(([t,items])=>`<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}${k=='admin'&&onN?`<span class="bdg" style="background:var(--ok)" title="${onN} người đang online">${onN}</span>`:''}</a>`).join('')).join('');
- const bn=$('#bnav');if(bn){const bi=[['home','🏠','Trang chủ'],['write','✍️','Viết'],['practice','📚','Luyện đề'],['vocab','🔤','Từ & Game']];bn.innerHTML=bi.map(([k,i,n])=>`<a href="#/${k}" class="${k==cur||(k=='practice'&&cur=='topic')?'on':''}"><span class="bic">${i}</span><span>${n}</span>${k=='vocab'&&d?`<span class="bbdg">${d}</span>`:''}</a>`).join('')+`<button type="button" onclick="document.body.classList.toggle('nav')"><span class="bic">☰</span><span>Thêm</span></button>`}}
+ const bn=$('#bnav');if(bn){const bi=[['home','🏠','Trang chủ'],['write','✍️','Viết'],['practice','📚','Đề Writing'],['speaking','🎙️','Speaking'],['vocab','🔤','Từ vựng']];bn.innerHTML=bi.map(([k,i,n])=>`<a href="#/${k}" class="${k==cur||(k=='practice'&&cur=='topic')?'on':''}"><span class="bic">${i}</span><span>${n}</span>${k=='vocab'&&d?`<span class="bbdg">${d}</span>`:''}</a>`).join('')}}
 function nav(p,a){const h='#/'+p+(a!=null?'/'+encodeURIComponent(a):'');if(location.hash==h)route();else location.hash=h}
 let CLEAN=null;
 const ROUTES={};
@@ -1836,6 +1877,7 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=RO
  if(CLEAN){try{CLEAN()}catch(e){}CLEAN=null}
  hideWPop();
  if(typeof stopVGame=='function')stopVGame();
+ if(typeof stopSpeakingSession=='function'&&k!='speaking')stopSpeakingSession();
  document.body.classList.remove('nav');document.body.classList.toggle('in-write',k=='write');if(k!='write')document.body.classList.remove('focus');
  if(typeof USER!='undefined'&&!USER){
   document.body.classList.add('gated');
@@ -3681,6 +3723,249 @@ H.zoomurl=d=>{const u=(S.imgUrls||[])[+d.i];if(!u)return;modal(`<div class="row 
 
 
 /* ====================================================================
+   KHO MỞ RỘNG ĐỀ THI WRITING TASK 1 (35+ ĐỀ ẢNH 2.5D ĐA DẠNG CHUẨN CAMBRIDGE/IDP)
+   Tự động gộp vào REAL_T1 để kho đề đạt 65+ đề Task 1 giàu trực quan
+   ==================================================================== */
+const REAL_T1_EXTRA=[
+ /* --- LINE GRAPHS (+5) --- */
+ {id:'t1_ex_line1',yr:'2026',topic:'Technology',src:'Actual Test 2026 · Line Graph',t:'Line graph (xu hướng)',
+  q:'The graph below shows the percentage of households in four countries that subscribed to high-speed fibre broadband between 2010 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Line graph (% fibre broadband, 2010–2025): South Korea 55→68→79→88→94; Japan 42→54→66→78→86; UK 8→18→34→58→74; Australia 4→10→22→45→62.',
+  vis:{kind:'line',legendPos:'bottom',title:'Households with High-Speed Fibre Broadband (2010–2025, %)',unit:'%',labels:['2010','2014','2018','2022','2025'],max:100,series:[{n:'South Korea',c:'#2563eb',v:[55,68,79,88,94]},{n:'Japan',c:'#dc2626',v:[42,54,66,78,86]},{n:'UK',c:'#16a34a',v:[8,18,34,58,74]},{n:'Australia',c:'#f59e0b',v:[4,10,22,45,62]}]}},
+
+ {id:'t1_ex_line2',yr:'2025',topic:'Environment',src:'Actual Test 2025 · Forecast Line',t:'Line graph (xu hướng)',
+  q:'The line graph shows historical and projected global sales (in millions) of electric, hybrid and petrol passenger cars from 2015 to 2040.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Forecast line (Global car sales, millions, 2015–2040, split 2025): Petrol 74→66→52→34→18→9; Electric 1→3→18→38→56→72; Hybrid 3→6→14→22→19→11.',
+  vis:{kind:'line',title:'Global Passenger Car Sales: Actual & Projected (millions)',unit:'M',splitAt:2,labels:['2015','2020','2025','2030*','2035*','2040*'],max:80,series:[{n:'Petrol Cars',c:'#475569',v:[74,66,52,34,18,9]},{n:'Electric (EV)',c:'#16a34a',v:[1,3,18,38,56,72]},{n:'Hybrid',c:'#2563eb',v:[3,6,14,22,19,11]}]}},
+
+ {id:'t1_ex_line3',yr:'2025',topic:'Media & Crime',src:'Cambridge Style · Area Line',t:'Line graph (xu hướng)',
+  q:'The chart below illustrates the number of subscribers (in millions) to video streaming services and traditional cable TV in North America between 2012 and 2024.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Area chart (Subscribers, millions, 2012–2024): Cable TV 102→98→90→78→64→52→44; Streaming 28→45→72→105→138→162→178.',
+  vis:{kind:'line',layout:'area',title:'Video Streaming vs Cable TV Subscribers (millions)',unit:'M',labels:['2012','2014','2016','2018','2020','2022','2024'],max:200,series:[{n:'Streaming',c:'#7c3aed',v:[28,45,72,105,138,162,178]},{n:'Cable TV',c:'#ea580c',v:[102,98,90,78,64,52,44]}]}},
+
+ {id:'t1_ex_line4',yr:'2024',topic:'Health',src:'Actual Test 2024 · Line Graph',t:'Line graph (xu hướng)',
+  q:'The graph below compares average weekly consumption (in grams per person) of beef, chicken, lamb and fish in a European country from 1980 to 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Line graph (grams/person/week, 1980–2020): Chicken rose 140→180→235→270→295; Beef fell 220→210→175→140→115; Lamb fell 150→125→95→70→55; Fish steady 60→62→65→68→72.',
+  vis:{kind:'line',legendPos:'bottom',title:'Weekly Meat & Fish Consumption per Person (grams)',unit:'g',labels:['1980','1990','2000','2010','2020'],max:320,series:[{n:'Chicken',c:'#16a34a',v:[140,180,235,270,295]},{n:'Beef',c:'#dc2626',v:[220,210,175,140,115]},{n:'Lamb',c:'#f59e0b',v:[150,125,95,70,55]},{n:'Fish',c:'#0284c7',v:[60,62,65,68,72]}]}},
+
+ {id:'t1_ex_line5',yr:'2023',topic:'Housing & Ageing',src:'Actual Test 2023 · Forecast Line',t:'Line graph (xu hướng)',
+  q:'The graph below shows the proportion of the population aged 65 and over in Japan, Sweden and the USA from 1960 with projections to 2040.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Line graph (% population aged 65+, 1960–2040): Japan 6→9→17→28→35; Sweden 12→16→17→20→25; USA 9→11→12→17→23.',
+  vis:{kind:'line',title:'Population Aged 65 and Over (1960–2040, %)',unit:'%',splitAt:3,labels:['1960','1980','2000','2020','2040*'],max:40,series:[{n:'Japan',c:'#dc2626',v:[6,9,17,28,35]},{n:'Sweden',c:'#2563eb',v:[12,16,17,20,25]},{n:'USA',c:'#16a34a',v:[9,11,12,17,23]}]}},
+
+ /* --- BAR CHARTS (+6 including Dual-Panel, Horizontal, Stacked, Grouped) --- */
+ {id:'t1_ex_bar1',yr:'2026',topic:'Education',src:'Actual Test 2026 · Dual Bar Chart',t:'Bar chart (so sánh)',
+  q:'The two bar charts below compare the average number of daily hours students at five universities spent studying on weekdays versus weekends in 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Dual bar (Daily study hours, 5 universities): Weekdays -> Uni A 6.8, Uni B 7.4, Uni C 6.2, Uni D 7.9, Uni E 5.8. Weekends -> Uni A 4.2, Uni B 5.1, Uni C 3.4, Uni D 4.8, Uni E 2.9.',
+  vis:{kind:'bar',layout:'dual',unit:'h',panels:[
+   {title:'Weekdays · Average Study Hours per Day',c:'#dc2626',cats:['University A','University B','University C','University D','University E'],max:10,vals:[6.8,7.4,6.2,7.9,5.8]},
+   {title:'Weekends · Average Study Hours per Day',c:'#2563eb',cats:['University A','University B','University C','University D','University E'],max:10,vals:[4.2,5.1,3.4,4.8,2.9]}
+  ]}},
+
+ {id:'t1_ex_bar2',yr:'2026',topic:'Work',src:'Actual Test 2026 · Stacked Bar',t:'Bar chart (so sánh)',
+  q:'The stacked bar chart below compares the percentage of employees working fully on-site, hybrid and fully remote across five industries in 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Stacked bar (% work model, 2025): Tech (Remote 48, Hybrid 38, On-site 14), Finance (22, 54, 24), Education (10, 28, 62), Healthcare (6, 16, 78), Retail (5, 11, 84).',
+  vis:{kind:'bar',layout:'stacked',title:'Work Arrangements by Industry (2025, %)',unit:'%',cats:['Tech','Finance','Education','Healthcare','Retail'],max:100,series:[{n:'Remote',c:'#16a34a',v:[48,22,10,6,5]},{n:'Hybrid',c:'#2563eb',v:[38,54,28,16,11]},{n:'On-site',c:'#475569',v:[14,24,62,78,84]}]}},
+
+ {id:'t1_ex_bar3',yr:'2025',topic:'Environment',src:'Actual Test 2025 · Horizontal Bar',t:'Bar chart (so sánh)',
+  q:'The bar chart shows renewable energy investment per capita (in US dollars) in six countries in 2020 and 2024.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Horizontal bar ($ per capita, 2020 vs 2024): Denmark 420→680, Germany 310→540, UK 240→460, Australia 210→410, China 140→340, USA 190→390.',
+  vis:{kind:'bar',layout:'horizontal',title:'Clean Energy Investment per Capita (US$)',unit:'$',cats:['Denmark','Germany','UK','Australia','USA','China'],max:750,series:[{n:'2020',c:'#94a3b8',v:[420,310,240,210,190,140]},{n:'2024',c:'#16a34a',v:[680,540,460,410,390,340]}]}},
+
+ {id:'t1_ex_bar4',yr:'2025',topic:'City & Transport',src:'Actual Test 2025 · Grouped Bar',t:'Bar chart (so sánh)',
+  q:'The chart below gives information about the percentage of urban populations across four world regions in 1950, 2000 and projected for 2030.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Grouped bar (% urban population, 1950/2000/2030): Europe 52/71/78, Africa 15/38/51, Asia 17/38/56, Latin America 42/75/84.',
+  vis:{kind:'bar',layout:'grouped',title:'Urban Population Share by World Region (%)',unit:'%',cats:['Europe','Africa','Asia','Latin America'],max:90,series:[{n:'1950',c:'#1e293b',v:[52,15,17,42]},{n:'2000',c:'#7c3aed',v:[71,38,38,75]},{n:'2030*',c:'#16a34a',v:[78,51,56,84]}]}},
+
+ {id:'t1_ex_bar5',yr:'2024',topic:'Work',src:'Actual Test 2024 · Grouped Bar',t:'Bar chart (so sánh)',
+  q:'The bar chart below compares employment categories of the adult population (%) in a European city in 2003 and 2023.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Grouped bar (% adult employment, 2003 vs 2023): Education 8→18, Hospitality 11→19, Medical 20→15, Construction 10→14, Business 38→26, Self-employed 13→22.',
+  vis:{kind:'bar',layout:'grouped',title:'Employment Categories of Adult Population (%)',unit:'%',cats:['Education','Hospitality','Medical','Building','Business','Self-emp'],max:45,series:[{n:'2003',c:'#2563eb',v:[8,11,20,10,38,13]},{n:'2023',c:'#dc2626',v:[18,19,15,14,26,22]}]}},
+
+ {id:'t1_ex_bar6',yr:'2023',topic:'Education',src:'Actual Test 2023 · Dual Bar Chart',t:'Bar chart (so sánh)',
+  q:'The two bar charts show the average monthly living expenses (in £) for international students in five UK cities across accommodation and food/transport.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Dual bar (£/month): Accommodation -> London 980, Edinburgh 680, Manchester 620, Bristol 650, Leeds 540. Food & Transport -> London 420, Edinburgh 310, Manchester 290, Bristol 300, Leeds 260.',
+  vis:{kind:'bar',layout:'dual',unit:'£',panels:[
+   {title:'Monthly Accommodation Cost (£) by UK City',c:'#7c3aed',cats:['London','Edinburgh','Bristol','Manchester','Leeds'],max:1000,vals:[980,680,650,620,540]},
+   {title:'Monthly Food & Transport Cost (£) by UK City',c:'#f59e0b',cats:['London','Edinburgh','Bristol','Manchester','Leeds'],max:500,vals:[420,310,300,290,260]}
+  ]}},
+
+ /* --- PIE & DONUT CHARTS (+5 including 3-Pie, 4-Pie, Center-Legend, Donut) --- */
+ {id:'t1_ex_pie1',yr:'2026',topic:'City & Transport',src:'Actual Test 2026 · Three Pie Charts',t:'Pie chart (tỷ lệ)',
+  q:'The three pie charts below show the sales of new cars in a developed country by vehicle type (SUVs, Sedans and Others) in 1995, 2010 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'3 Pie charts (% car sales): 1995 -> Sedans 55%, SUVs 19%, Others 26%. 2010 -> Sedans 42%, SUVs 35%, Others 23%. 2025 -> Sedans 24%, SUVs 57%, Others 19%.',
+  vis:{kind:'pies',title:'New Car Sales by Vehicle Category (1995–2025, %)',legend:[['SUVs','#2563eb'],['Sedans','#dc2626'],['Others','#22c55e']],charts:[{t:'1995',v:[19,55,26]},{t:'2010',v:[35,42,23]},{t:'2025',v:[57,24,19]}]}},
+
+ {id:'t1_ex_pie2',yr:'2025',topic:'Environment',src:'Actual Test 2025 · Four Pie Charts',t:'Pie chart (tỷ lệ)',
+  q:'The four pie charts compare household electricity usage by appliance in France and Japan in 2005 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'4 Pies (2x2, % household electricity): France 2005 (Heating 46, Appliances 24, Lighting 18, Cooling 12), France 2025 (34, 32, 12, 22); Japan 2005 (28, 30, 16, 26), Japan 2025 (22, 34, 10, 34).',
+  vis:{kind:'pies',title:'Household Electricity Usage by Appliance (%)',legend:[['Heating','#dc2626'],['Appliances','#2563eb'],['Lighting','#f59e0b'],['Cooling','#0ea5e9']],charts:[{t:'France 2005',v:[46,24,18,12]},{t:'France 2025',v:[34,32,12,22]},{t:'Japan 2005',v:[28,30,16,26]},{t:'Japan 2025',v:[22,34,10,34]}]}},
+
+ {id:'t1_ex_pie3',yr:'2025',topic:'Media & Crime',src:'Actual Test 2025 · Donut Charts',t:'Pie chart (tỷ lệ)',
+  q:'The two donut charts illustrate global music industry revenue streams (in %) in 2010 and 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Donut charts (Music revenue %, 2010 vs 2025): 2010 -> Physical CDs 58%, Downloads 28%, Streaming 6%, Vinyl 3%, Sync/Other 5%. 2025 -> Streaming 68%, Physical CDs 10%, Vinyl 12%, Downloads 4%, Sync/Other 6%.',
+  vis:{kind:'pies',donut:true,title:'Global Music Industry Revenue Breakdown (%)',legend:[['Streaming','#16a34a'],['Physical CDs','#475569'],['Downloads','#2563eb'],['Vinyl','#f59e0b'],['Sync & Other','#a855f7']],charts:[{t:'2010',v:[6,58,28,3,5]},{t:'2025',v:[68,10,4,12,6]}]}},
+
+ {id:'t1_ex_pie4',yr:'2024',topic:'Society',src:'Actual Test 2024 · Center-Legend Pie',t:'Pie chart (tỷ lệ)',
+  q:'The two pie charts below compare the main reasons given by people for migrating to and from the United Kingdom in 2023.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'2 Pies (% migration reasons, UK 2023): Immigration -> Definite job 34%, Formal study 30%, Join family 18%, Looking for work 12%, Other 6%. Emigration -> Definite job 38%, Looking for work 22%, Join family 15%, Study 9%, Other 16%.',
+  vis:{kind:'pies',centerLegend:true,title:'Reasons for Immigration vs Emigration (UK, 2023)',legend:[['Definite job','#2563eb'],['Formal study','#16a34a'],['Join family','#f59e0b'],['Seek work','#dc2626'],['Other','#64748b']],charts:[{t:'Immigration',v:[34,30,18,12,6]},{t:'Emigration',v:[38,9,15,22,16]}]}},
+
+ {id:'t1_ex_pie5',yr:'2023',topic:'Environment',src:'Actual Test 2023 · Three Pie Charts',t:'Pie chart (tỷ lệ)',
+  q:'The three pie charts below show the proportion of freshwater withdrawn for agricultural, industrial and domestic use in North America, Europe and Asia.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'3 Pies (% water use): North America (Agriculture 39%, Industry 48%, Domestic 13%); Europe (32%, 53%, 15%); Asia (81%, 10%, 9%).',
+  vis:{kind:'pies',title:'Freshwater Withdrawal by Sector Across Regions (%)',legend:[['Agriculture','#16a34a'],['Industry','#2563eb'],['Domestic','#f59e0b']],charts:[{t:'North America',v:[39,48,13]},{t:'Europe',v:[32,53,15]},{t:'Asia',v:[81,10,9]}]}},
+
+ /* --- TABLES (+5 with Flags & Header Icons) --- */
+ {id:'t1_ex_tbl1',yr:'2026',topic:'Education',src:'Actual Test 2026 · University Table',t:'Table (bảng số liệu)',
+  q:'The table below gives information about students across six academic departments at an Australian university in 2025, showing the percentage of females, non-native English speakers and students born overseas.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (University departments, %): English (Female 72%, Non-native 12%, Overseas 20%), Modern Languages (68%, 16%, 23%), History (52%, 45%, 31%), Physics (36%, 38%, 56%), Mathematics (27%, 49%, 56%), Computer Science (19%, 54%, 61%).',
+  vis:{kind:'table',title:'Student Demographics by Academic Department (2025)',head:['Department','Females (%)','First language not English','Born overseas'],rows:[['English','72%','12%','20%'],['Modern Languages','68%','16%','23%'],['History','52%','45%','31%'],['Physics','36%','38%','56%'],['Mathematics','27%','49%','56%'],['Computer Science','19%','54%','61%']]}},
+
+ {id:'t1_ex_tbl2',yr:'2026',topic:'Environment',src:'Actual Test 2026 · Wildlife Survey Table',t:'Table (bảng số liệu)',
+  q:'The table below shows the number of adults and children taking part in a national wildlife survey in Britain between 2015 and 2023.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (Wildlife survey participants, Britain): 2015 (Adults 36,000, Children 12,000, Total 48,000); 2017 (212,000, 36,000, 248,000); 2019 (332,000, 32,000, 364,000); 2021 (331,000, 31,000, 362,000); 2023 (470,000, 70,000, 540,000).',
+  vis:{kind:'table',title:'People Taking Part in a Wildlife Survey in Britain (2015–2023)',head:['Year','Adults','Children','Total Participants'],rows:[['2015','36,000','12,000','48,000'],['2017','212,000','36,000','248,000'],['2019','332,000','32,000','364,000'],['2021','331,000','31,000','362,000'],['2023','470,000','70,000','540,000']]}},
+
+ {id:'t1_ex_tbl3',yr:'2025',topic:'Environment',src:'Actual Test 2025 · Waste Table',t:'Table (bảng số liệu)',
+  q:'The table below shows the amount of industrial waste produced (in millions of tonnes) in six countries in 1990, 2005 and 2020.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (Waste, million tonnes, 1990/2005/2020): Ireland (0.6, 2.4, 5.0), Japan (28, 32, 53), Korea (12, 31, 19), Poland (4.0, 5.0, 6.6), Portugal (2.0, 3.0, 5.0), USA (131, 151, 192).',
+  vis:{kind:'table',title:'Industrial Waste Produced in Six Countries (million tonnes)',head:['Country','1990','2005','2020'],rows:[['Ireland','0.6','2.4','5.0'],['Japan','28','32','53'],['Korea','12','31','19'],['Poland','4.0','5.0','6.6'],['Portugal','2.0','3.0','5.0'],['USA','131','151','192']]}},
+
+ {id:'t1_ex_tbl4',yr:'2024',topic:'Globalisation & Culture',src:'Actual Test 2024 · Fairtrade Table',t:'Table (bảng số liệu)',
+  q:'The table below gives figures for Fairtrade-labelled coffee and banana sales (in millions of euros) in five European countries in 2014 and 2024.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (Fairtrade sales, €M, 2014 vs 2024): UK (Coffee 1.5→20, Bananas 15→47), Germany (3.0→14, 1.2→18), France (2.0→11, 2.5→12), Sweden (0.8→4.2, 1.8→6.5), Netherlands (1.9→7.8, 3.1→9.4).',
+  vis:{kind:'table',title:'Fairtrade Coffee & Banana Sales in Five Countries (€ millions)',head:['Country','Coffee 2014','Coffee 2024','Bananas 2014','Bananas 2024'],rows:[['UK','1.5','20.0','15.0','47.0'],['Germany','3.0','14.0','1.2','18.0'],['France','2.0','11.0','2.5','12.0'],['Sweden','0.8','4.2','1.8','6.5'],['Netherlands','1.9','7.8','3.1','9.4']]}},
+
+ {id:'t1_ex_tbl5',yr:'2023',topic:'Health',src:'Actual Test 2023 · Healthcare Table',t:'Table (bảng số liệu)',
+  q:'The table below compares healthcare indicators across six nations in 2022, including doctors per 1,000 people, hospital beds and health spending as a percentage of GDP.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Table (Healthcare 2022): Germany (4.5 doctors, 7.8 beds, 12.7% GDP), Japan (2.6, 12.6, 11.5%), France (3.4, 5.7, 12.1%), UK (3.2, 2.4, 11.3%), USA (2.7, 2.8, 16.6%), Vietnam (1.0, 2.6, 4.6%).',
+  vis:{kind:'table',title:'Healthcare Infrastructure & Spending Across Six Nations (2022)',head:['Country','Doctors / 1,000','Hospital Beds / 1,000','Spending (% GDP)'],rows:[['Germany','4.5','7.8','12.7%'],['Japan','2.6','12.6','11.5%'],['France','3.4','5.7','12.1%'],['UK','3.2','2.4','11.3%'],['USA','2.7','2.8','16.6%'],['Vietnam','1.0','2.6','4.6%']]}},
+
+ /* --- MAPS & FLOORPLANS (+6: Proposed S1/S2, 3-Period, Airport, University Campus, Park, Ski Valley) --- */
+ {id:'t1_ex_map1',yr:'2026',topic:'City & Transport',src:'Cambridge 15 · Proposed Sites (S1 vs S2)',t:'Map (thay đổi bản đồ)',
+  q:'The map below shows two proposed sites (S1 and S2) for building a new regional supermarket in the town of Garlsdon (population 65,000).\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Proposed Sites Map (Garlsdon): S1 lies in rural countryside to the NW near main highway to Hindon (12 km) and railway; S2 sits directly inside the pedestrian Town Centre surrounded by dense Housing and Industry, well connected to roads from Bransdon (16 km) & Cransdon (25 km).',
+  vis:{kind:'map_free',mode:'two_sites',terrain:'two_sites',title:'Garlsdon (Pop. 65,000): Proposed Supermarket Sites S1 vs S2',beforeTitle:'PROPOSED SITES: S1 (COUNTRYSIDE) vs S2 (TOWN CENTRE)',scale:'1 km',
+   single:{paths:[{kind:'tan_road',d:'M16 32 L268 134 L526 226',w:9},{kind:'tan_road',d:'M268 134 L526 56',w:8},{kind:'rail_dash',d:'M22 214 L268 134 L490 22'}],
+    shapes:[{shape:'zone',x:26,y:18,w:170,h:96,label:'Countryside',c:'#dcfce7'},{shape:'zone',x:196,y:76,w:168,h:118,label:'Housing Estate',c:'#fef9c3'},{shape:'rect',x:246,y:116,w:88,h:38,label:'Town Centre (No Traffic)',c:'#2563eb'},{shape:'rect',x:384,y:106,w:92,h:46,label:'Industrial Zone',c:'#64748b'},{shape:'station',x:230,y:160,label:'Railway Station'},{shape:'pin',x:112,y:62,label:'S1',c:'#dc2626'},{shape:'pin',x:288,y:134,label:'S2',c:'#7c3aed'}]}}},
+
+ {id:'t1_ex_map2',yr:'2026',topic:'Travel & Tourism',src:'Actual Test 2026 · Airport Floorplan',t:'Map (thay đổi bản đồ)',
+  q:'The plans below show the layout of Southwest Airport as it is now and after planned redevelopment next year.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Southwest Airport Floorplan (Now vs Next Year): Now -> 8 boarding gates along straight concourse (N), Security/Passport control (C), Check-in (SW), Café (NW), Departures/Arrivals entrances (S). Next Year -> Y-shaped expanded concourse with 18 gates & Sky Train, enlarged Shops & Bag Drop, new Car Hire wing (SE), ATM & Expanded Café.',
+  vis:{kind:'map_free',terrain:'floorplan',title:'Southwest Airport Layout: Now vs Next Year',beforeTitle:'NOW (8 GATES)',afterTitle:'NEXT YEAR (18 GATES)',
+   before:{paths:[{kind:'footpath',d:'M132 184 L132 46'}],shapes:[{shape:'rect',x:26,y:14,w:210,h:28,label:'Boarding Gates (1 – 8)',c:'#2563eb'},{shape:'rect',x:14,y:54,w:72,h:32,label:'Café',c:'#ea580c'},{shape:'rect',x:96,y:54,w:76,h:32,label:'Security & Passport',c:'#dc2626'},{shape:'rect',x:14,y:126,w:76,h:38,label:'Check-in Desk',c:'#7c3aed'},{shape:'rect',x:174,y:126,w:76,h:38,label:'Arrivals Hall',c:'#16a34a'}]},
+   after:{paths:[{kind:'rail_dash',d:'M132 106 L132 42'},{kind:'footpath',d:'M132 42 L48 18 M132 42 L216 18'}],shapes:[{shape:'rect',x:14,y:12,w:102,h:26,label:'Gates 1–9 (West)',c:'#2563eb'},{shape:'rect',x:140,y:12,w:108,h:26,label:'Gates 10–18 (East)',c:'#2563eb'},{shape:'rect',x:14,y:52,w:78,h:30,label:'Duty-Free Shops',c:'#16a34a'},{shape:'rect',x:174,y:52,w:76,h:30,label:'Sky Train Hub',c:'#0284c7'},{shape:'rect',x:14,y:118,w:76,h:36,label:'Bag Drop & Check-in',c:'#7c3aed'},{shape:'rect',x:98,y:118,w:66,h:36,label:'Café & ATM',c:'#ea580c'},{shape:'rect',x:172,y:118,w:78,h:36,label:'Car Hire & Arrivals',c:'#16a34a'}]}}},
+
+ {id:'t1_ex_map3',yr:'2025',topic:'Education',src:'Actual Test 2025 · University Campus',t:'Map (thay đổi bản đồ)',
+  q:'The two maps below show the campus of a university in 1990 and how it looks today.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'University Campus (1990 vs Today): 1990 -> Central Quad, Old Library (NW), Science Block (NE), Sports Fields (W), Car Park (SE), Small Student Halls (SW). Today -> Expanded Digital Library & AI Lab (NW), Innovation Hub (NE), Student Union & Café (W), Underground Metro Station (S), Solar Car Park (SE), High-rise Dormitories (SW).',
+  vis:{kind:'map_free',terrain:'campus',title:'Greenfield University Campus (1990 vs Today)',beforeTitle:'1990',afterTitle:'TODAY',
+   before:{paths:[{kind:'road',d:'M12 190 L252 190'}],shapes:[{shape:'rect',x:16,y:16,w:76,h:36,label:'Old Library',c:'#2563eb'},{shape:'rect',x:162,y:16,w:78,h:36,label:'Science Block',c:'#7c3aed'},{shape:'zone',x:16,y:66,w:64,h:52,label:'Sports Field',c:'#22c55e'},{shape:'houses',x:16,y:132,w:72,h:34,label:'Student Halls'},{shape:'parking',x:166,y:134,w:80,h:34,label:'Car park'}]},
+   after:{paths:[{kind:'road',d:'M12 190 L252 190'},{kind:'footpath',d:'M132 186 L132 54'}],shapes:[{shape:'rect',x:14,y:14,w:92,h:38,label:'Digital Library & AI Lab',c:'#2563eb'},{shape:'rect',x:144,y:14,w:96,h:38,label:'Innovation Hub',c:'#7c3aed'},{shape:'rect',x:14,y:66,w:74,h:42,label:'Student Union & Café',c:'#ea580c'},{shape:'rect',x:174,y:66,w:76,h:42,label:'Sports Complex',c:'#16a34a'},{shape:'rect',x:14,y:126,w:78,h:40,label:'High-rise Dorms',c:'#d97706'},{shape:'station',x:120,y:152,label:'Metro'},{shape:'parking',x:170,y:132,w:78,h:34,label:'Solar Park'}]}}},
+
+ {id:'t1_ex_map4',yr:'2025',topic:'Sport & Leisure',src:'Actual Test 2025 · Public Park Map',t:'Map (thay đổi bản đồ)',
+  q:'The maps below show Grange Park when it opened in 1920 and how it looks today.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Grange Park (1920 vs Today): 1920 -> Fountain centre, Rose Garden (NW & SE), Stage for musicians (W), Glasshouse (SE), Pond for water plants (NE). Today -> Central Rose Garden with seating, Amphitheatre for concerts (W), Water Feature (SE), Café & Children Play Area (NE), Underground Car Park entrance (SE).',
+  vis:{kind:'map_free',terrain:'park',title:'Grange Park Redevelopment (1920 vs Today)',beforeTitle:'1920',afterTitle:'TODAY',
+   before:{paths:[],shapes:[{shape:'zone',x:16,y:16,w:74,h:36,label:'Rose Garden',c:'#ec4899'},{shape:'zone',x:166,y:18,w:72,h:38,label:'Pond',c:'#38bdf8'},{shape:'rect',x:14,y:86,w:66,h:38,label:'Music Stage',c:'#7c3aed'},{shape:'circle',x:132,y:106,r:16,label:'Fountain',c:'#0284c7'},{shape:'rect',x:172,y:146,w:74,h:36,label:'Glasshouse',c:'#16a34a'},{shape:'trees',x:44,y:154,label:'Trees'}]},
+   after:{paths:[],shapes:[{shape:'rect',x:16,y:16,w:74,h:34,label:'Café',c:'#ea580c'},{shape:'zone',x:154,y:16,w:84,h:40,label:'Play Area',c:'#22c55e'},{shape:'oval',x:48,y:106,rx:34,ry:24,label:'Amphitheatre',c:'#7c3aed'},{shape:'zone',x:92,y:84,w:80,h:44,label:'Rose Garden',c:'#ec4899'},{shape:'zone',x:176,y:134,w:72,h:34,label:'Water Feature',c:'#38bdf8'},{shape:'parking',x:16,y:156,w:84,h:30,label:'Underground P'}]}}},
+
+ {id:'t1_ex_map5',yr:'2024',topic:'Travel & Tourism',src:'Actual Test 2024 · 3-Period Coastal Resort',t:'Map (thay đổi bản đồ)',
+  q:'The three maps below illustrate the transformation of Westbay coastal village across three time periods: 1975, 2000 and the present day.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'3-Period Map (Westbay, 1975 → 2000 → Present): 1975 -> Small fishing huts, farmland, woodland & wooden jetty. 2000 -> Main road paved, cottages expanded, small hotel & stone pier. Present -> Beachfront resort hotels, yacht marina, pedestrian promenade & multi-storey parking.',
+  vis:{kind:'map_free',terrain:'coastal',title:'Evolution of Westbay Village (1975 – Present)',beforeTitle:'1975',midTitle:'2000',afterTitle:'PRESENT',
+   before:{paths:[{kind:'footpath',d:'M12 114 L252 114'}],shapes:[{shape:'zone',x:16,y:16,w:108,h:54,label:'Farmland',c:'#fde047'},{shape:'trees',x:184,y:44,label:'Woodland'},{shape:'houses',x:28,y:122,w:66,h:26,label:'Fishing Huts'},{shape:'dock',x:108,y:156,w:42,h:24,label:'Jetty'}]},
+   mid:{paths:[{kind:'road',d:'M12 114 L252 114'}],shapes:[{shape:'houses',x:16,y:22,w:94,h:46,label:'Cottages'},{shape:'rect',x:150,y:24,w:68,h:38,label:'Bay Hotel',c:'#7c3aed'},{shape:'trees',x:208,y:82,label:''},{shape:'rect',x:24,y:124,w:68,h:26,label:'Shops',c:'#2563eb'},{shape:'dock',x:98,y:154,w:62,h:26,label:'Stone Pier'}]},
+   after:{paths:[{kind:'highway',d:'M12 16 L252 16',label:'Bypass'},{kind:'road',d:'M12 114 L252 114',label:'Promenade'}],shapes:[{shape:'rect',x:14,y:34,w:88,h:42,label:'Resort Complex',c:'#7c3aed'},{shape:'parking',x:114,y:36,w:66,h:34,label:'Car park'},{shape:'rect',x:188,y:36,w:62,h:36,label:'Apartments',c:'#ea580c'},{shape:'rect',x:18,y:124,w:78,h:26,label:'Restaurants',c:'#dc2626'},{shape:'dock',x:96,y:152,w:90,h:28,label:'Yacht Marina'}]}}},
+
+ {id:'t1_ex_map6',yr:'2023',topic:'Travel & Tourism',src:'Actual Test 2023 · Ski Valley Resort',t:'Map (thay đổi bản đồ)',
+  q:'The two maps below show an alpine valley village before and after its development into a modern ski resort.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Alpine Valley (1985 vs Today): 1985 -> Mountain ridge (N), pine forest (E & W), few wooden chalets & single dirt track. Today -> Twin Gondola Cable Car up mountain, Ski School & Equipment Hire, Snow Reservoir, Pedestrian Chalet Village, Paved Mountain Highway & Shuttle Hub.',
+  vis:{kind:'map_free',terrain:'valley',title:'Alpine Valley Ski Resort (1985 vs Today)',beforeTitle:'1985',afterTitle:'TODAY',
+   before:{paths:[{kind:'footpath',d:'M12 164 L252 164'}],shapes:[{shape:'trees',x:44,y:88,label:'Pine Forest'},{shape:'trees',x:212,y:92,label:'Forest'},{shape:'houses',x:92,y:116,w:76,h:32,label:'Chalets'}]},
+   after:{paths:[{kind:'rail_dash',d:'M132 112 L94 34'},{kind:'rail_dash',d:'M132 112 L176 34'},{kind:'highway',d:'M12 178 L252 178',label:'Mountain Road'}],shapes:[{shape:'zone',x:16,y:76,w:66,h:32,label:'Snow Pond',c:'#38bdf8'},{shape:'rect',x:176,y:74,w:72,h:32,label:'Ski School',c:'#2563eb'},{shape:'houses',x:88,y:114,w:88,h:34,label:'Chalet Village'},{shape:'rect',x:14,y:124,w:64,h:30,label:'Hotel & Spa',c:'#7c3aed'},{shape:'parking',x:176,y:124,w:72,h:30,label:'Shuttle Hub'}]}}},
+
+ /* --- PROCESSES & CUTAWAYS (+8: 2.5D Open-Canvas, Cycles, Branching, Cutaways) --- */
+ {id:'t1_ex_proc1',yr:'2026',topic:'Food & Science',src:'Actual Test 2026 · Chocolate Production (2.5D)',t:'Process (quy trình)',
+  q:'The diagram below shows the manufacturing process of artisan chocolate from ripe cocoa pods to finished chocolate bars.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Chocolate Process (6 stages): 1. Harvesting ripe red cocoa pods -> 2. Fermenting white beans under banana leaves -> 3. Sun-drying beans on racks -> 4. Delivering sacks by truck to factory -> 5. Roasting at 150°C & crushing shells -> 6. Mixing liquid chocolate & moulding into bars.',
+  vis:{kind:'process',layout:'linear',title:'Manufacturing Process of Artisan Chocolate',steps:[['1','Harvesting','Ripe cocoa pods picked'],['2','Fermentation','Beans fermented in vats'],['3','Sun Drying','Spread on drying racks'],['4','Transport','Sacks trucked to factory'],['5','Roasting','Baked at 150°C & crushed'],['6','Moulding','Liquid chocolate shaped']]}},
+
+ {id:'t1_ex_proc2',yr:'2026',topic:'Environment',src:'Actual Test 2026 · Solar Water Heater Cutaway',t:'Process (quy trình)',
+  q:'The diagram below illustrates how a domestic solar water heating system is constructed and operates to supply hot water to a house.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Solar Water Heater Cutaway: Cold supply water enters insulated collector tank with layered thermal zones (Cold inlet, Heat-exchange coil, Warm water, Hot outlet) -> circulated via insulated copper pipe to household hot-water storage cylinder with outlet tap.',
+  vis:{kind:'cutaway',layout:'apparatus',title:'Domestic Solar Water Heating System',input:'Cold water & Solar heat',pipe:'Insulated copper pipe',output:'Hot water cylinder',layers:[{n:'Hot water',c:'#ef4444'},{n:'Warm layer',c:'#f97316'},{n:'Heat coil',c:'#fbbf24'},{n:'Cold water',c:'#38bdf8'}]}},
+
+ {id:'t1_ex_proc3',yr:'2025',topic:'Environment',src:'Actual Test 2025 · Aluminium Can Recycling (2.5D)',t:'Process (quy trình)',
+  q:'The diagram below shows how used aluminium drinks cans are collected and recycled into new cans.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Aluminium Recycling (6 stages): 1. Collection of used cans -> 2. Sorting & cleaning at plant -> 3. Shredding & crushing into chips -> 4. Melting in high-temperature furnace -> 5. Rolling molten metal into thin sheets -> 6. Shaping new cans & delivering to shops.',
+  vis:{kind:'process',layout:'linear',title:'Recycling Process of Aluminium Cans',steps:[['1','Collection','Used cans gathered'],['2','Cleaning','Sorted & washed'],['3','Shredding','Crushed into metal chips'],['4','Furnace Melting','Melted at 700°C'],['5','Rolling','Pressed into thin sheets'],['6','Delivery','New cans shipped']]}},
+
+ {id:'t1_ex_proc4',yr:'2025',topic:'Food & Science',src:'Actual Test 2025 · Frog Life Cycle',t:'Process (quy trình)',
+  q:'The diagram below illustrates the stages in the life cycle of a frog in a freshwater pond.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Circular Frog Life Cycle (6 stages): 1. Eggs (frogspawn) laid on water surface -> 2. Embryo develops -> 3. Tadpole clings to water plants -> 4. Tadpole grows hind legs -> 5. Young froglet breathes air -> 6. Adult frog returns to water to lay eggs.',
+  vis:{kind:'process',layout:'cycle',title:'Life Cycle of a Freshwater Frog',steps:[['1','Frogspawn','Eggs laid in pond'],['2','Embryo','Develops inside jelly'],['3','Tadpole','Swims & eats algae'],['4','Hind Legs','Grows legs & lungs'],['5','Froglet','Tail shrinks rapidly'],['6','Adult Frog','Lives on land & spawns']]}},
+
+ {id:'t1_ex_proc5',yr:'2025',topic:'Environment',src:'Actual Test 2025 · Compost Bin Cutaway',t:'Process (quy trình)',
+  q:'The diagram below shows how organic household waste is converted into nutrient-rich compost inside a layered aerobic compost bin.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Compost Bin Cutaway: Kitchen scraps & garden leaves added into ventilated barrel in alternating layers (Air & Water, Food waste, Dry leaves, Soil & Worms) -> liquid leachate drains via pipe into liquid fertiliser tank.',
+  vis:{kind:'cutaway',layout:'apparatus',title:'Layered Aerobic Household Compost System',input:'Kitchen & garden waste',pipe:'Drainage pipe',output:'Liquid fertiliser tank',layers:[{n:'Fresh scraps',c:'#4ade80'},{n:'Dry leaves',c:'#d97706'},{n:'Compost soil',c:'#78350f'},{n:'Gravel drain',c:'#94a3b8'}]}},
+
+ {id:'t1_ex_proc6',yr:'2024',topic:'Food & Science',src:'Actual Test 2024 · Tea Processing (Branching)',t:'Process (quy trình)',
+  q:'The diagram below compares two industrial pathways used to produce green tea and black tea from freshly harvested tea leaves.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Branching Tea Process: Fresh tea leaves plucked & withered -> Green Tea branch: Steaming (prevents oxidation) -> Rolling -> Drying. Black Tea branch: Full oxidation/fermentation -> Rolling & crushing -> Kiln firing -> Graded & Packaged tea.',
+  vis:{kind:'process',layout:'branch',title:'Production of Green Tea vs Black Tea',input:['Fresh Tea Leaves','Plucked & Withered'],branches:[{t:'GREEN TEA · Unoxidised',c:'#16a34a',steps:['Rapid steaming','Light rolling','Hot-air drying']},{t:'BLACK TEA · Oxidised',c:'#b45309',steps:['Crushing & rolling','Full fermentation','Kiln firing']}],output:['Packaged Tea','Sorted & Exported']}},
+
+ {id:'t1_ex_proc7',yr:'2024',topic:'City & Transport',src:'Actual Test 2024 · Two Rail Tunnels Cross-Section',t:'Process (quy trình)',
+  q:'The diagrams below compare two underground railway tunnels constructed in different decades, showing their depth, length, geological strata, cost and track capacity.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Two Rail Tunnels: Harbour Rail Tunnel (Built 1990–1996, Cost $420M, 1.8 km long, 12m under bay through Clay/Sand, 2 twin-track bores). Alpine Rail Tunnel (Built 2012–2018, Cost $1.4B, 5.4 km long, 35m beneath urban city through Granite & Shale, 2 high-speed triple-track bores).',
+  vis:{kind:'cutaway',layout:'cross_section',title:'Comparison of Two Underground Railway Tunnels',panels:[
+   {title:'Harbour Rail Tunnel',surface:'water bridge',build:'Build: 1990 – 1996',cost:'Cost: $420 million',length:'1.8 kilometers',depth:'12 meters',lanes:2,spec:'Twin commuter tracks',strata:[{n:'Marine sand',c:'#d97706'}]},
+   {title:'Metro Express Tunnel',surface:'urban road',build:'Build: 2012 – 2018',cost:'Cost: $1.4 billion',length:'5.4 kilometers',depth:'35 meters',lanes:3,spec:'High-speed express tracks',strata:[{n:'Shale rock',c:'#64748b'},{n:'Granite',c:'#334155'}]}
+  ]}},
+
+ {id:'t1_ex_proc8',yr:'2023',topic:'Food & Science',src:'Actual Test 2023 · Instant Coffee (2.5D)',t:'Process (quy trình)',
+  q:'The diagram below illustrates how instant freeze-dried coffee is manufactured from harvested coffee beans.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Instant Coffee (6 stages): 1. Harvesting & sorting coffee beans -> 2. Roasting beans at 200°C -> 3. Grinding into fine powder -> 4. Brewing with hot water in mixing vat -> 5. Freeze-drying into granules -> 6. Packing into glass jars for delivery.',
+  vis:{kind:'process',layout:'linear',title:'Manufacturing Process of Instant Coffee',steps:[['1','Harvesting','Ripe coffee cherries picked'],['2','Roasting','Roasted in oven at 200°C'],['3','Grinding','Crushed into fine grounds'],['4','Brewing','Mixed with hot water in vat'],['5','Drying','Freeze-dried into granules'],['6','Transport','Jarred & shipped to shops']]}},
+
+ /* --- MIXED CHARTS (+4) --- */
+ {id:'t1_ex_mix1',yr:'2026',topic:'Technology',src:'Actual Test 2026 · Line + Bar Mixed',t:'Mixed charts (2 biểu đồ khác loại)',
+  q:'The line graph shows global e-commerce retail revenue (in trillions of US dollars) from 2016 to 2024, while the bar chart compares online payment methods used by consumers in 2024.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Mixed (Line + Bar): E-commerce revenue ($T) 2016:1.8, 2018:2.9, 2020:4.2, 2022:5.5, 2024:6.4. Payment methods 2024 (%): Digital Wallet 49%, Credit Card 22%, Debit Card 14%, Bank Transfer 9%, Cash on Delivery 6%.',
+  vis:{kind:'mixed',top:{kind:'line',legendPos:'bottom',title:'Global E-Commerce Retail Sales (US$ trillions)',unit:'T',labels:['2016','2018','2020','2022','2024'],max:8,series:[{n:'Global Sales ($T)',c:'#2563eb',v:[1.8,2.9,4.2,5.5,6.4]}]},bottom:{kind:'bar',layout:'horizontal',title:'Online Payment Methods Share (2024, %)',unit:'%',cats:['Digital Wallet','Credit Card','Debit Card','Bank Transfer','Cash'],max:60,series:[{n:'2024 Share',c:'#16a34a',v:[49,22,14,9,6]}]}}},
+
+ {id:'t1_ex_mix2',yr:'2025',topic:'Education',src:'Actual Test 2025 · Line + Donut Mixed',t:'Mixed charts (2 biểu đồ khác loại)',
+  q:'The line graph shows the number of international students (in thousands) enrolling in UK universities between 2010 and 2025, while the donut chart illustrates their chosen fields of study in 2025.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Mixed (Line + Donut): Enrolments (k) 2010:380, 2015:435, 2020:555, 2025:680. Fields 2025: Business 32%, STEM 28%, Medicine 16%, Arts & Humanities 14%, Law 10%.',
+  vis:{kind:'mixed',top:{kind:'line',layout:'area',title:'International Students in UK Universities (thousands)',unit:'k',labels:['2010','2015','2020','2025'],max:750,series:[{n:'Enrolments',c:'#0284c7',v:[380,435,555,680]}]},bottom:{kind:'pies',donut:true,title:'Fields of Study in 2025 (%)',legend:[['Business','#2563eb'],['STEM','#16a34a'],['Medicine','#dc2626'],['Arts','#f59e0b'],['Law','#7c3aed']],charts:[{t:'2025',v:[32,28,16,14,10]}]}}},
+
+ {id:'t1_ex_mix3',yr:'2024',topic:'Environment',src:'Actual Test 2024 · Table + Pie Mixed',t:'Mixed charts (2 biểu đồ khác loại)',
+  q:'The table compares solar and wind power capacity (in GW) in four countries in 2024, while the pie chart shows the global share of clean energy investment by technology.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Mixed (Table + Pie): Capacity GW -> China (Solar 610, Wind 440), USA (175, 150), Germany (82, 69), India (74, 45). Investment %: Solar 52%, Wind 28%, Battery Storage 12%, Hydro/Other 8%.',
+  vis:{kind:'mixed',top:{kind:'table',title:'Installed Solar & Wind Capacity by Country (2024, GW)',head:['Country','Solar (GW)','Wind (GW)','Total (GW)'],rows:[['China','610','440','1,050'],['USA','175','150','325'],['Germany','82','69','151'],['India','74','45','119']]},bottom:{kind:'pies',title:'Global Clean Energy Investment Share (%)',legend:[['Solar','#f59e0b'],['Wind','#0284c7'],['Storage','#16a34a'],['Other','#64748b']],charts:[{t:'2024 Global',v:[52,28,12,8]}]}}},
+
+ {id:'t1_ex_mix4',yr:'2023',topic:'City & Transport',src:'Actual Test 2023 · Bar + Table Mixed',t:'Mixed charts (2 biểu đồ khác loại)',
+  q:'The bar chart compares average daily commuting times (in minutes) in five megacities, while the table shows monthly public transport pass costs and satisfaction ratings.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Mixed (Bar + Table): Commute mins -> Tokyo 68, London 62, New York 58, Paris 51, Singapore 46. Table: Tokyo ($85, 88%), London ($195, 64%), New York ($132, 59%), Paris ($92, 71%), Singapore ($78, 91%).',
+  vis:{kind:'mixed',top:{kind:'bar',layout:'grouped',title:'Average Daily Commute Time (minutes)',unit:'m',cats:['Tokyo','London','New York','Paris','Singapore'],max:80,series:[{n:'Commute (mins)',c:'#2563eb',v:[68,62,58,51,46]}]},bottom:{kind:'table',title:'Monthly Transit Pass Cost & Commuter Satisfaction',head:['City','Monthly Pass ($)','Satisfaction Rate'],rows:[['Tokyo','$85','88%'],['London','$195','64%'],['New York','$132','59%'],['Paris','$92','71%'],['Singapore','$78','91%']]}}},
+
+ /* --- GENERAL TRAINING LETTERS (+3) --- */
+ {id:'t1_ex_gt1',yr:'2026',topic:'Travel & Tourism',src:'General Training 2026 · Formal',t:'Thư trang trọng (Formal letter, GT)',
+  q:'Your luggage was delayed for three days during a recent international flight. Write a letter to the airline customer service manager. In your letter:\n- give details of your flight and the delayed luggage\n- explain the inconvenience this caused during your trip\n- state what compensation you expect from the airline\nBegin your letter with Dear Sir or Madam.',aiData:''},
+ {id:'t1_ex_gt2',yr:'2025',topic:'Housing & Ageing',src:'General Training 2025 · Semi-formal',t:'Thư bán trang trọng (Semi-formal, GT)',
+  q:'You are planning to renovate your kitchen next month, which may cause noise for your neighbours. Write a letter to your neighbour. In your letter:\n- explain what work is being done and how long it will take\n- apologise in advance for any disruption\n- explain how you will minimise the inconvenience\nBegin your letter with Dear Mr/Ms ...',aiData:''},
+ {id:'t1_ex_gt3',yr:'2024',topic:'Work',src:'General Training 2024 · Informal',t:'Thư thân mật (Informal letter, GT)',
+  q:'You have recently decided to change careers and start a new job in a different city. Write a letter to a close friend. In your letter:\n- explain why you decided to change careers\n- describe your new role and city\n- invite your friend to visit you soon\nBegin your letter with Dear ...',aiData:''}
+];
+
+if(typeof REAL_T1!='undefined'&&Array.isArray(REAL_T1)){
+ REAL_T1_EXTRA.forEach(x=>{if(!REAL_T1.some(e=>e.id==x.id))REAL_T1.push(x)});
+}
+
+
+/* ====================================================================
    TRANG CHỦ
    ==================================================================== */
 let AI_DAILY=store.get('ai_daily',null),DQ_BUSY=false;
@@ -3769,37 +4054,48 @@ function histRow(h){const o=h.scores&&h.scores.overall;return `<div class="li" s
 /* ====================================================================
    LUYỆN ĐỀ (KHO ĐỀ ẢNH IELMATE STYLE + AI TẠO ĐỀ ĐA DẠNG + Ý TƯỞNG / TỪ VỰNG)
    ==================================================================== */
-const PS={tab:'gallery',q:'',mode:'single',task:'1',type:'all',search:'',pick1:null,pick2:null,showAiBar:false};
+const PS={tab:'gallery',q:'',mode:'single',task:'1',type:'all',yr:'all',topic:'all',search:'',page:1,pick1:null,pick2:null,showAiBar:false};
 const IVP={prompt:'',busy:false,res:null};
 function pgPractice(){
- $('#m').innerHTML=`<div class="page-h"><div><h1>Kho đề Writing &amp; Luyện thi</h1><div class="mut">Đề ảnh Task 1 đa dạng chuẩn Cambridge/IDP, AI tạo đề ảnh không trùng, luyện Idea 2 chiều &amp; kho 16 chủ đề.</div></div><div class="tabs"><button data-a="ptab" data-v="gallery" class="${PS.tab=='gallery'||PS.tab=='ai'?'on':''}">🖼️ Kho đề ảnh &amp; AI</button><button data-a="ptab" data-v="idealab" class="${PS.tab=='idealab'?'on':''}">🧠 Luyện Idea</button><button data-a="ptab" data-v="puzzle" class="${PS.tab=='puzzle'?'on':''}">🧩 Ghép mạch CC</button><button data-a="ptab" data-v="ideas" class="${PS.tab=='ideas'?'on':''}">💡 Ý tưởng &amp; Từ vựng</button></div></div>
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Kho đề Writing &amp; Luyện thi</h1><div class="mut">190+ đề Task 1 ảnh 2.5D &amp; Task 2 chuẩn Cambridge/IDP, AI tạo đề không trùng, luyện Idea 2 chiều &amp; kho 16 chủ đề.</div></div><div class="tabs"><button data-a="ptab" data-v="gallery" class="${PS.tab=='gallery'||PS.tab=='ai'?'on':''}">🖼️ Kho đề ảnh &amp; AI</button><button data-a="ptab" data-v="idealab" class="${PS.tab=='idealab'?'on':''}">🧠 Luyện Idea</button><button data-a="ptab" data-v="puzzle" class="${PS.tab=='puzzle'?'on':''}">🧩 Ghép mạch CC</button><button data-a="ptab" data-v="ideas" class="${PS.tab=='ideas'?'on':''}">💡 Ý tưởng &amp; Từ vựng</button></div></div>
  <div id="pb"></div>`;
  drawPB()}
 H.ptab=d=>{PS.tab=d.v;pgPractice()};
 
+const inferYr=(s,i)=>{const m=String(s||'').match(/20(2[2-6])/);if(m)return '20'+m[1];return ['2026','2025','2024','2023'][i%4]};
 function allGalleryItems(){
- const ai=(typeof AI_GALLERY!='undefined'?AI_GALLERY:[]).map(x=>({...x,_srcType:'ai'}));
- const t1=(typeof REAL_T1!='undefined'?REAL_T1:[]).map(x=>({id:x.id,task:'1',src:x.src,t:x.t,q:x.q,aiData:x.aiData||'',vis:x.vis||null,_srcType:'bank'}));
- const t2=(typeof REAL_T2!='undefined'?REAL_T2:[]).map((x,i)=>({id:'t2_'+i,task:'2',src:x.src,t:x.t,q:x.q,aiData:'',vis:null,_srcType:'bank'}));
+ const ai=(typeof AI_GALLERY!='undefined'?AI_GALLERY:[]).map((x,i)=>({...x,yr:x.yr||'2026',topic:x.topic||(typeof findTopic=='function'?findTopic(x.q):'')||'General',_srcType:'ai'}));
+ const t1=(typeof REAL_T1!='undefined'?REAL_T1:[]).map((x,i)=>({id:x.id,task:'1',yr:x.yr||inferYr(x.src,i),topic:x.topic||(typeof findTopic=='function'?findTopic(x.q):'')||'General',src:x.src,t:x.t,q:x.q,aiData:x.aiData||'',vis:x.vis||null,_srcType:'bank'}));
+ const seen2=new Set();
+ const t2=(typeof REAL_T2!='undefined'?REAL_T2:[]).map((x,i)=>{
+  seen2.add(String(x.q||'').trim().slice(0,55).toLowerCase());
+  return {id:'t2_'+i,task:'2',yr:inferYr(x.src,i),topic:(typeof findTopic=='function'?findTopic(x.q):'')||'Society',src:x.src,t:x.t,q:x.q,aiData:'',vis:null,_srcType:'bank'}});
+ if(typeof TOPIC_PROMPTS!='undefined'){
+  let idx=0;
+  Object.entries(TOPIC_PROMPTS).forEach(([tpk,arr])=>{
+   (arr||[]).forEach((x,j)=>{
+    const key=String(x.q||'').trim().slice(0,55).toLowerCase();
+    if(seen2.has(key))return;seen2.add(key);
+    t2.push({id:'t2p_'+(idx++),task:'2',yr:['2026','2025','2025','2024','2024','2023'][j%6],topic:tpk,src:'Cambridge/IDP · '+tpk,t:x.t||'Opinion',q:x.q,aiData:'',vis:null,_srcType:'bank'})})})}
  return [...ai,...t1,...t2]}
 
 function galTypeMatch(item,fType){
  if(!fType||fType=='all')return true;
  const s=((item.t||'')+' '+(item.vis&&item.vis.kind||'')+' '+(item.vis&&item.vis.layout||'')+' '+(item.src||'')).toLowerCase();
- if(fType=='cutaway')return s.includes('cutaway')||s.includes('apparatus')||s.includes('cross_section');
- if(fType=='process')return s.includes('process')||s.includes('cutaway')||s.includes('cycle')||s.includes('branch');
+ if(fType=='cutaway')return s.includes('cutaway')||s.includes('apparatus')||s.includes('cross_section')||s.includes('smokery');
+ if(fType=='process')return s.includes('process')||s.includes('cutaway')||s.includes('cycle')||s.includes('branch')||s.includes('smokery');
  if(fType=='letter')return s.includes('thư')||s.includes('letter')||s.includes('general training');
  return s.includes(fType.toLowerCase())}
 
 function galShortTag(it){
  if(it.task=='2')return it.t||'Task 2 Essay';
  if(it.vis){
-  if(it.vis.kind=='cutaway')return it.vis.layout=='cross_section'?'Cross-Section':'Cutaway Diagram';
-  if(it.vis.kind=='process')return it.vis.layout=='cycle'?'Life Cycle':it.vis.layout=='branch'?'Branching Process':'Process Diagram';
-  if(it.vis.kind=='map_free'||it.vis.kind=='map')return it.vis.terrain=='floorplan'?'Floor Plan':it.vis.mode=='two_sites'?'Sites S1 vs S2':'Map Comparison';
+  if(it.vis.kind=='cutaway')return it.vis.layout=='cross_section'?'Cross-Section':it.vis.layout=='smokery'?'Smokery Cutaway':'Cutaway Diagram';
+  if(it.vis.kind=='process')return it.vis.layout=='cycle'?'Life Cycle':it.vis.layout=='branch'?'Branching Process':'Process 2.5D';
+  if(it.vis.kind=='map_free'||it.vis.kind=='map')return it.vis.terrain=='floorplan'?'Floor Plan':it.vis.mode=='two_sites'?'Sites S1 vs S2':it.vis.mid?'3-Period Map':'Map Comparison';
   if(it.vis.kind=='mixed')return 'Mixed Charts';
   if(it.vis.kind=='table')return 'Data Table';
-  if(it.vis.kind=='pies')return it.vis.donut?'Donut Charts':it.vis.charts&&it.vis.charts.length>=3?'3 Pie Charts':'Pie Charts';
+  if(it.vis.kind=='pies')return it.vis.donut?'Donut Charts':it.vis.charts&&it.vis.charts.length>=4?'4 Pie Charts':it.vis.charts&&it.vis.charts.length>=3?'3 Pie Charts':'Pie Charts';
   if(it.vis.kind=='bar')return it.vis.layout=='dual'?'Dual Bar Chart':it.vis.layout=='stacked'?'Stacked Bar':it.vis.layout=='horizontal'?'Horizontal Bar':'Bar Chart';
   if(it.vis.kind=='line')return it.vis.splitAt!=null?'Forecast Line':it.vis.layout=='area'?'Area Graph':'Line Graph'}
  return (it.t||'Task 1').split(' (')[0]}
@@ -3814,14 +4110,21 @@ function renderIelmateGallery(el){
    if(PS.task=='2'&&it.task!='2')return false}
   else if(PS.task!='all'&&it.task!=PS.task)return false;
   if(!galTypeMatch(it,PS.type))return false;
-  if(sq&&!((it.q||'')+' '+(it.src||'')+' '+(it.t||'')+' '+(it.vis&&it.vis.title||'')).toLowerCase().includes(sq))return false;
+  if(PS.yr&&PS.yr!='all'&&it.yr!=PS.yr)return false;
+  if(PS.topic&&PS.topic!='all'&&it.topic!=PS.topic)return false;
+  if(sq&&!((it.q||'')+' '+(it.src||'')+' '+(it.t||'')+' '+(it.topic||'')+' '+(it.vis&&it.vis.title||'')).toLowerCase().includes(sq))return false;
   return true});
- const t1Pills=[['all','Tất cả'],['line','📈 Line graph'],['bar','📊 Bar chart'],['pie','🥧 Pie chart'],['table','📋 Table'],['map','🗺️ Map / Floorplan'],['process','⚙️ Process'],['cutaway','🔬 Cutaway / Mặt cắt'],['mixed','🔀 Mixed'],['letter','✉️ Thư GT']];
+ const perPg=12,totPg=Math.max(1,Math.ceil(list.length/perPg));
+ if(PS.page>totPg)PS.page=totPg;if(PS.page<1)PS.page=1;
+ const pageItems=list.slice((PS.page-1)*perPg,PS.page*perPg);
+ const t1Pills=[['all','Tất cả'],['line','📈 Line'],['bar','📊 Bar'],['pie','🥧 Pie'],['table','📋 Table'],['map','🗺️ Map'],['process','⚙️ Process'],['cutaway','🔬 Cutaway'],['mixed','🔀 Mixed'],['letter','✉️ Thư GT']];
  const t2Pills=[['all','Tất cả'],['opinion','Opinion'],['discussion','Discussion'],['outweigh','Outweigh'],['two-part','Two-part'],['pos','Pos/Neg'],['problem','Problem/Solution'],['causes','Causes & Effects']];
  const pills=PS.task=='2'?t2Pills:t1Pills;
  const aiOpen=PS.showAiBar||PS.tab=='ai'||AIF.loading;
  const p1Obj=PS.pick1?all.find(x=>x.id==PS.pick1):null;
  const p2Obj=PS.pick2?all.find(x=>x.id==PS.pick2):null;
+ const topicOpts=Object.keys(IDX);
+ const hasFilt=(PS.type!='all'||PS.yr!='all'||PS.topic!='all'||PS.search);
 
  el.innerHTML=`
  <div class="im-toolbar">
@@ -3830,7 +4133,7 @@ function renderIelmateGallery(el){
     <button data-a="immode" data-v="single" class="${PS.mode!='full'?'on':''}">📝 Đơn lẻ (1 Task)</button>
     <button data-a="immode" data-v="full" class="${PS.mode=='full'?'on':''}">🖥️ Thi 2 Task · 60 phút</button>
    </div>
-   <input id="im_search" class="im-search" placeholder="🔍 Tìm tên đề, chủ đề, dạng biểu đồ (vd: water filter, tunnel, map, Cambridge)…" value="${esc(PS.search)}">
+   <input id="im_search" class="im-search" placeholder="🔍 Tìm trong ${all.length} đề (vd: Huntingdon, water filter, AI, education)…" value="${esc(PS.search)}">
    <button class="btn sm" data-a="imtoggleai">${aiOpen?'✕ Đóng trình tạo AI':'🤖 AI Tạo đề ảnh mới'}</button>
    <button class="btn sm sec" data-a="newq">＋ Tự dán đề &amp; ảnh</button>
   </div>
@@ -3839,17 +4142,19 @@ function renderIelmateGallery(el){
     <button class="im-pill ${PS.task=='1'?'on':''}" data-a="imtask" data-v="1">📊 Task 1 (${t1Cnt})</button>
     <button class="im-pill ${PS.task=='2'?'on':''}" data-a="imtask" data-v="2">✍️ Task 2 (${t2Cnt})</button>
     ${PS.mode!='full'?`<button class="im-pill ${PS.task=='all'?'on':''}" data-a="imtask" data-v="all">Tất cả (${all.length})</button>`:''}
-    <span style="width:1px;height:18px;background:var(--bd);margin:0 3px"></span>
-    ${pills.map(([k,lb])=>`<button class="im-pill ${PS.type==k?'on':''}" data-a="imtype" data-v="${k}">${lb}</button>`).join('')}
+    <select id="im_yr" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px;border-radius:99px"><option value="all">📅 Mọi năm</option>${['2026','2025','2024','2023'].map(y=>`<option value="${y}" ${PS.yr==y?'selected':''}>Năm ${y}</option>`).join('')}</select>
+    <select id="im_topic" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px;border-radius:99px"><option value="all">🏷️ Mọi chủ đề</option>${topicOpts.map(k=>`<option value="${esc(k)}" ${PS.topic==k?'selected':''}>${tc(k)[0]} ${esc(k)}</option>`).join('')}</select>
+    ${hasFilt?`<button class="btn sm ghost" data-a="imclr">✕ Xóa lọc</button>`:''}
    </div>
-   ${(PS.type!='all'||PS.search)?`<button class="btn sm ghost" data-a="imclr">✕ Xóa lọc</button>`:''}
+   <span class="mut sm">Hiển thị <b>${list.length}</b> đề · Trang <b>${PS.page}/${totPg}</b></span>
   </div>
-  ${PS.mode=='full'?`<div class="sm" style="color:var(--wr);font-weight:700">🎯 Chế độ Thi 2 Task · 60 phút: chọn <b>1 đề Task 1</b> (đang chọn: ${p1Obj?'✅ Đã chọn':'chưa'}) và <b>1 đề Task 2</b> (đang chọn: ${p2Obj?'✅ Đã chọn':'chưa'}), rồi bấm <b>Bắt đầu thi 60 phút</b> bên dưới!</div>`:''}
+  <div class="im-pills">${pills.map(([k,lb])=>`<button class="im-pill ${PS.type==k?'on':''}" data-a="imtype" data-v="${k}">${lb}</button>`).join('')}</div>
+  ${PS.mode=='full'?`<div class="sm" style="color:var(--wr);font-weight:700">🎯 Chế độ Thi 2 Task · 60 phút: chọn <b>1 đề Task 1</b> (${p1Obj?'✅ Đã chọn':'chưa'}) và <b>1 đề Task 2</b> (${p2Obj?'✅ Đã chọn':'chưa'}), rồi bấm <b>Bắt đầu thi 60 phút</b> bên dưới!</div>`:''}
  </div>
 
  ${aiOpen?`<div class="mb">${renderAiFinderBody(false)}</div>`:''}
 
- ${list.length?`<div class="im-grid">${list.map(it=>{
+ ${pageItems.length?`<div class="im-grid">${pageItems.map(it=>{
   const is1=it.task=='1',tag=galShortTag(it),isPicked=(PS.mode=='full')&&(it.id==PS.pick1||it.id==PS.pick2);
   let thumb='';
   if(is1&&it.vis){
@@ -3863,12 +4168,12 @@ function renderIelmateGallery(el){
   else if(is1){
    thumb=`<div class="im-thumb" data-a="imstart" data-id="${esc(it.id)}"><div class="im-t2thumb" style="background:repeating-linear-gradient(180deg,#eff6ff 0 24px,#dbeafe 24px 25px);border-color:#93c5fd;color:#1e3a8a"><span class="t2tag" style="background:#1d4ed8">✉️ ${esc(tag)}</span><div class="t2txt" style="color:#1e3a8a">${esc(it.q)}</div></div>${it._ai?`<span class="im-badge-ai">✨ AI mới tạo</span>`:''}</div>`}
   else{
-   thumb=`<div class="im-thumb" data-a="imstart" data-id="${esc(it.id)}"><div class="im-t2thumb"><span class="t2tag">✍️ ${esc(tag)}</span><div class="t2txt">${esc(it.q)}</div></div>${it._ai?`<span class="im-badge-ai">✨ AI mới tạo</span>`:''}</div>`}
+   thumb=`<div class="im-thumb" data-a="imstart" data-id="${esc(it.id)}"><div class="im-t2thumb"><span class="t2tag">✍️ ${esc(tag)}${it.topic&&it.topic!='General'?' · '+esc(it.topic):''}</span><div class="t2txt">${esc(it.q)}</div></div>${it._ai?`<span class="im-badge-ai">✨ AI mới tạo</span>`:''}</div>`}
   return `<article class="im-card ${isPicked?'picked':''}">
    ${thumb}
    <div class="im-body">
     <div>
-     <div class="im-title" title="${esc(it.q)}">${esc(it.q)}</div>
+     <div class="im-title" title="${esc(it.q)}">${it.yr?`<span style="color:var(--pr)">[${it.yr}]</span> `:''}${esc(it.q)}</div>
      <div class="im-meta mt">
       <span><span class="tag ${is1?'n':'o'}" style="font-size:11px;padding:2px 8px">Task ${it.task}</span> · ${is1?'20 phút':'40 phút'}</span>
       <span class="mut" style="font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:165px">${esc(it.src||'Chuẩn IELTS')}</span>
@@ -3879,7 +4184,12 @@ function renderIelmateGallery(el){
      ${it._ai?`<button class="iconbtn" style="height:38px;min-width:36px" data-a="imdel" data-id="${esc(it.id)}" title="Xóa khỏi thư viện AI">🗑️</button>`:''}
     </div>
    </div>
-  </article>`}).join('')}</div>`
+  </article>`}).join('')}</div>
+  ${totPg>1?`<div class="row between wrap gap mt2" style="padding:10px 14px;background:var(--card);border:1px solid var(--bd);border-radius:14px">
+   <button class="btn sm sec" data-a="impg" data-p="${PS.page-1}" ${PS.page<=1?'disabled':''}>◀ Trang trước</button>
+   <div class="im-pills">${Array.from({length:totPg},(_,i)=>i+1).filter(p=>p==1||p==totPg||Math.abs(p-PS.page)<=2).map(p=>`<button class="im-pill ${p==PS.page?'on':''}" data-a="impg" data-p="${p}">${p}</button>`).join('')}</div>
+   <button class="btn sm sec" data-a="impg" data-p="${PS.page+1}" ${PS.page>=totPg?'disabled':''}>Trang sau ▶</button>
+  </div>`:''}`
  :`<div class="card pad" style="text-align:center;padding:34px 18px"><div style="font-size:38px">🔍</div><h3 style="margin:8px 0 4px">Chưa thấy đề khớp bộ lọc</h3><p class="mut sm">Hãy xóa bộ lọc hoặc bấm <b>🤖 AI Tạo đề ảnh mới</b> để AI tạo ngay đề chuẩn theo đúng dạng bạn muốn!</p><button class="btn sm mt" data-a="imgennow">🤖 AI Tạo đề ngay</button></div>`}
 
  ${PS.mode=='full'?`<div class="im-pickbar">
@@ -3895,13 +4205,16 @@ function renderIelmateGallery(el){
   </div>
  </div>`:''}`;
 
- if($('#im_search'))$('#im_search').oninput=e=>{PS.search=e.target.value;renderIelmateGallery(el)};
+ if($('#im_search'))$('#im_search').oninput=e=>{PS.search=e.target.value;PS.page=1;renderIelmateGallery(el)};
+ if($('#im_yr'))$('#im_yr').onchange=e=>{PS.yr=e.target.value;PS.page=1;renderIelmateGallery(el)};
+ if($('#im_topic'))$('#im_topic').onchange=e=>{PS.topic=e.target.value;PS.page=1;renderIelmateGallery(el)};
  if(aiOpen&&typeof bindAiFinderInputs=='function')bindAiFinderInputs()}
 
-H.immode=d=>{PS.mode=d.v;if(PS.mode=='full'&&PS.task=='all')PS.task='1';drawPB()};
-H.imtask=d=>{PS.task=d.v;PS.type='all';if(d.v=='1'||d.v=='2')AIF.task=d.v;drawPB()};
-H.imtype=d=>{PS.type=d.v;drawPB()};
-H.imclr=()=>{PS.type='all';PS.search='';drawPB()};
+H.impg=d=>{PS.page=Math.max(1,+d.p||1);drawPB();window.scrollTo({top:0,behavior:'smooth'})};
+H.immode=d=>{PS.mode=d.v;PS.page=1;if(PS.mode=='full'&&PS.task=='all')PS.task='1';drawPB()};
+H.imtask=d=>{PS.task=d.v;PS.type='all';PS.page=1;if(d.v=='1'||d.v=='2')AIF.task=d.v;drawPB()};
+H.imtype=d=>{PS.type=d.v;PS.page=1;drawPB()};
+H.imclr=()=>{PS.type='all';PS.yr='all';PS.topic='all';PS.search='';PS.page=1;drawPB()};
 H.imtoggleai=()=>{PS.showAiBar=!PS.showAiBar;if(PS.showAiBar&&(PS.task=='1'||PS.task=='2'))AIF.task=PS.task;drawPB()};
 H.imgennow=()=>{PS.showAiBar=true;if(PS.task=='1'||PS.task=='2')AIF.task=PS.task;drawPB();setTimeout(()=>H.aifind(),60)};
 H.imdel=d=>{if(typeof AI_GALLERY=='undefined')return;AI_GALLERY=AI_GALLERY.filter(x=>x.id!=d.id);store.set('iel_ai_gallery_v1',AI_GALLERY);toast('🗑️ Đã xóa đề khỏi thư viện');drawPB()};
@@ -7426,6 +7739,1086 @@ function startRain(el){
  },50))}
 
 H.rnshoot=()=>{if(VG.st&&VG.st.shoot)VG.st.shoot()};
+
+
+/* ====================================================================
+   KHO ĐỀ IELTS SPEAKING FORECAST (Q3-2026 & Q2-2026)
+   - 24 Chủ đề Part 1 (120+ câu hỏi) + 24 Cue Cards Part 2 + 96 câu Part 3
+   - 16 Đề Thi thử Full Mock Tests (Part 1 + Part 2 + Part 3)
+   - Kèm 3 hướng trả lời (Outline) & Bộ cụm từ/idiom C1 cho mỗi chủ đề
+   ==================================================================== */
+const SPK_P1=[
+ {id:'p1_watches',qtr:'Q3-2026',t:'Watches',ic:'⌚',
+  qs:['Did you wear a watch when you were a child? Why or why not?','Have you ever received a watch as a gift?','Do you usually wear a watch now?','Why do some people prefer wearing expensive watches?','Do you think smartwatches will completely replace traditional watches?'],
+  dirs:[
+   ['Nostalgic Gift Focus',['Yes, I distinctly remember wearing one back in primary school.','My parents bought me a simple digital watch to teach me punctuality.','At the time, it felt like my most prized possession.']],
+   ['Practical Time Management',['Honestly, I rely on my smartwatch almost every single day now.','Besides keeping track of time, it monitors my steps and notifications effortlessly.','It stops me from constantly pulling out my phone.']],
+   ['Minimalist / Phone-Only View',['Actually, I rarely wear a wristwatch these days.','Since my smartphone is always within arm’s reach, a watch feels a bit redundant.','I only put on a classic timepiece for formal occasions.']]
+  ],
+  vocab:[['prized possession','món đồ quý giá nhất'],['keep track of time','theo dõi thời gian'],['punctual','đúng giờ'],['classic timepiece','đồng hồ cổ điển'],['status symbol','biểu tượng địa vị'],['within arm’s reach','trong tầm tay'],['instill a habit','rèn luyện thói quen'],['time-conscious','có ý thức về thời gian']]},
+
+ {id:'p1_parks',qtr:'Q3-2026',t:'Parks',ic:'🌳',
+  qs:['Do you often visit parks or public gardens?','What activities do people usually do in parks in your city?','Would you like to have more parks near where you live?','Are public parks different today compared to when you were a child?','Why are green spaces important in big cities?'],
+  dirs:[
+   ['Stress Relief & Recharge',['I try to drop by a local park at least twice a week.','Strolling under shady trees helps me unwind and recharge my batteries.','It is a welcome escape from the concrete jungle.']],
+   ['Community & Fitness Hub',['In my city, parks come alive early in the morning with joggers and tai chi groups.','In the evening, families gather there to let kids run around safely.','They really foster a sense of community.']],
+   ['Urban Air & Wellbeing',['Having lush green spaces nearby makes city life far more liveable.','Trees filter out traffic fumes and naturally cool down the neighbourhood.','I wish urban planners prioritised parks over skyscrapers.']]
+  ],
+  vocab:[['concrete jungle','rừng bê tông đô thị'],['recharge my batteries','nạp lại năng lượng'],['unwind','thư giãn xả hơi'],['lush greenery','cây xanh tươi tốt'],['foster a sense of community','gắn kết cộng đồng'],['a breath of fresh air','làn gió mới / không khí trong lành'],['well-maintained','được bảo trì tốt'],['escape the hustle and bustle','tránh xa sự ồn ào náo nhiệt']]},
+
+ {id:'p1_tidiness',qtr:'Q3-2026',t:'Tidiness',ic:'🧹',
+  qs:['Are you generally a tidy person?','How do you keep your living or study space organised?','Do you think people should be tidy all the time?','Were you tidier as a child or are you tidier now?','Does a messy room affect your concentration?'],
+  dirs:[
+   ['Neat Freak / Clear Mind',['I would say I am fairly organised, especially when it comes to my desk.','For me, a cluttered space instantly leads to a cluttered mind.','I spend five minutes every night putting everything back in its place.']],
+   ['Organised Chaos',['To be completely honest, I am somewhere in the middle.','My desk might look a little chaotic during exam week, yet I know where everything is.','Once a deadline passes, I always do a thorough declutter.']],
+   ['Habit Built Over Time',['As a kid, I used to leave books and clothes scattered everywhere.','Living more independently taught me that tidying as you go saves hours later.','Now it feels second nature.']]
+  ],
+  vocab:[['neat freak','người cực kỳ gọn gàng'],['cluttered space','không gian bừa bộn'],['declutter','dọn dẹp bỏ đồ thừa'],['organised chaos','bừa bộn có trật tự'],['second nature','thói quen tự nhiên'],['spick and span','sạch bóng tinh tươm'],['put things in order','sắp xếp ngăn nắp'],['boost productivity','tăng năng suất']]},
+
+ {id:'p1_websites',qtr:'Q3-2026',t:'Websites',ic:'🌐',
+  qs:['What kinds of websites do you visit most frequently?','How have the websites you use changed over the last five years?','Do you prefer getting news from websites or mobile apps?','What makes a website pleasant and easy to use?','Have you ever learned a practical skill from a website?'],
+  dirs:[
+   ['Learning & Productivity',['Most of my browsing revolves around educational platforms and video tutorials.','Whenever I get stuck on a concept, I can look it up in seconds.','It has completely transformed how I study independently.']],
+   ['UX & Clean Design',['A great website has to be intuitive, fast-loading and clutter-free.','Nothing puts me off faster than intrusive pop-up ads everywhere.','Mobile responsiveness is also a must nowadays.']],
+   ['Shift from Desktop to Apps',['Five years ago I visited forums on a laptop, whereas now I rely on curated apps.','Still, for long-form reading or online shopping, a full website is much clearer.','It gives me a broader overview.']]
+  ],
+  vocab:[['user-friendly interface','giao diện thân thiện'],['intuitive navigation','điều hướng trực quan'],['intrusive pop-up ads','quảng cáo bật lên gây phiền'],['at my fingertips','ngay trong tầm tay'],['reliable source','nguồn đáng tin cậy'],['bookmark a page','đánh dấu trang'],['browse the web','lướt web'],['wealth of information','kho tàng thông tin']]},
+
+ {id:'p1_evening',qtr:'Q3-2026',t:'Evening time',ic:'🌙',
+  qs:['What do you usually do in the evening on weekdays?','Do you prefer spending evenings alone or with other people?','Are your weekday evenings different from your weekend evenings?','Is there anything you dislike doing in the evening?','Do you think you are more productive in the morning or at night?'],
+  dirs:[
+   ['Unwind & Family Dinner',['After a hectic day, I usually have dinner with my family and catch up.','Then I wind down with a podcast or light reading before bed.','It helps me switch off from work stress.']],
+   ['Night Owl Productivity',['Strangely enough, my brain hits peak focus after 9 p.m.','The house is dead quiet, so there are zero distractions.','However, I try not to burn the midnight oil too often.']],
+   ['Weekend Contrast',['Weeknights are strictly about resting and prepping for the next day.','On Fridays and Saturdays, I love hanging out at a cosy café with close friends.','It gives me something to look forward to.']]
+  ],
+  vocab:[['wind down','thư giãn cuối ngày'],['night owl','cú đêm'],['burn the midnight oil','thức khuya học/làm việc'],['switch off','tạm gác công việc'],['hectic schedule','lịch trình bận rộn'],['quality time','thời gian chất lượng'],['catch up with','trò chuyện cập nhật tình hình'],['cosy atmosphere','không gian ấm cúng']]},
+
+ {id:'p1_dreams',qtr:'Q3-2026',t:'Dreams & Ambitions',ic:'🎯',
+  qs:['What was your dream job when you were a child?','Have your ambitions changed as you have grown older?','Are you an ambitious person?','Do you think it is important for young people to set clear goals?','How do you stay motivated when working toward a long-term goal?'],
+  dirs:[
+   ['Childhood vs Reality',['When I was little, I dreamed of becoming an astronaut or a pilot.','As I matured, my goals became much more grounded and aligned with my strengths.','Still, I kept that same curiosity.']],
+   ['Steady Self-Improvement',['I consider myself quietly ambitious rather than overly competitive.','I prefer breaking big dreams down into manageable milestones.','Seeing small wins keeps my momentum alive.']],
+   ['Purpose & Direction',['Having a clear ambition acts like a compass in life.','Without goals, it is easy to drift aimlessly and waste valuable years.','Even if plans shift, the discipline stays with you.']]
+  ],
+  vocab:[['fulfil an ambition','hiện thực hóa tham vọng'],['grounded / realistic','thực tế'],['manageable milestones','các cột mốc vừa sức'],['stay motivated','giữ động lực'],['pursue a career in','theo đuổi sự nghiệp'],['set my sights on','đặt mục tiêu hướng tới'],['sense of purpose','cảm giác có mục đích'],['keep the momentum going','duy trì đà tiến bộ']]},
+
+ {id:'p1_morning',qtr:'Q3-2026',t:'Morning routines',ic:'☀️',
+  qs:['What is your typical morning routine on weekdays?','Do you think having a consistent morning routine is important?','Do you ever skip breakfast when you are in a hurry?','Would you like to change anything about your mornings?','Are you an early bird or do you struggle to wake up?'],
+  dirs:[
+   ['Structured Early Bird',['I usually wake up around 6:30, stretch for ten minutes and brew a strong coffee.','Starting the day unhurriedly sets a positive tone for everything that follows.','I never skip breakfast because it fuels my focus.']],
+   ['Rushed Snooze Button',['To be honest, I am not a morning person at all.','I often hit the snooze button twice before rushing out the door.','I really want to build the habit of waking up 30 minutes earlier.']],
+   ['Mindful Start',['Even a tiny routine like making my bed and drinking warm water makes a difference.','I avoid checking social media for the first half hour.','It keeps my mind calm before classes or work.']]
+  ],
+  vocab:[['early bird','người dậy sớm'],['hit the snooze button','bấm nút báo lại'],['set the tone for the day','tạo tâm thế cho cả ngày'],['creature of habit','người sống theo thói quen'],['in a rush','vội vàng'],['energised','tràn đầy năng lượng'],['consistent routine','thói quen đều đặn'],['groggy','ngái ngủ lơ mơ']]},
+
+ {id:'p1_headphones',qtr:'Q3-2026',t:'Headphones',ic:'🎧',
+  qs:['Do you use headphones often?','What type of headphones do you prefer — wireless earbuds or over-ear ones?','When would you never wear headphones?','Do you think wearing headphones in public is impolite?','Have you ever lost a pair of earbuds?'],
+  dirs:[
+   ['Noise-Cancelling Essential',['I practically live in my noise-cancelling earbuds during commutes and study sessions.','They block out background chatter so I can stay laser-focused.','Wireless ones are super convenient because there are no tangled cords.']],
+   ['Comfort & Sound Quality',['At home I prefer over-ear headphones because they deliver richer bass and feel gentler on my ears.','When I am on the move, compact earbuds slip straight into my pocket.','Each style serves a different purpose.']],
+   ['Safety & Etiquette',['I always take them off when crossing busy streets or talking to cashiers.','Keeping earbuds in during a face-to-face chat can come across as dismissive.','Situational awareness matters a lot.']]
+  ],
+  vocab:[['noise-cancelling','chống ồn chủ động'],['block out distractions','chặn tiếng ồn gây xao nhãng'],['tangled cords','dây bị rối'],['on the move','khi đang di chuyển'],['come across as','gây ấn tượng là'],['situational awareness','nhận thức xung quanh'],['immerse myself in','đắm chìm vào'],['crystal-clear audio','âm thanh trong trẻo']]},
+
+ {id:'p1_music',qtr:'Q3-2026',t:'Music',ic:'🎵',
+  qs:['What genres of music do you enjoy listening to?','Have your music tastes changed since you were younger?','Do you prefer listening to live music or recorded tracks?','Can you play any musical instrument, or would you like to learn one?','Do you often listen to music while studying or working?'],
+  dirs:[
+   ['Mood-Based Playlist',['My music taste is quite eclectic — it really depends on my mood.','I play mellow acoustic tracks while studying, and upbeat pop when exercising.','Music instantly lifts my spirits.']],
+   ['Live Concert Magic',['Nothing beats the electric atmosphere of a live concert.','Singing along with thousands of fans gives you goosebumps.','Of course, recorded tracks are far more practical for everyday listening.']],
+   ['Learning an Instrument',['I have always wanted to master the acoustic guitar.','Playing an instrument is a brilliant creative outlet and relieves tension.','Hopefully I will carve out time for lessons this year.']]
+  ],
+  vocab:[['eclectic taste','gu thưởng thức đa dạng'],['catchy melody','giai điệu bắt tai'],['lift my spirits','nâng cao tinh thần'],['electric atmosphere','bầu không khí bùng nổ'],['mellow acoustic','nhạc acoustic nhẹ nhàng'],['creative outlet','kênh giải tỏa sáng tạo'],['give me goosebumps','nổi da gà'],['background music','nhạc nền']]},
+
+ {id:'p1_social',qtr:'Q3-2026',t:'Social media',ic:'📱',
+  qs:['Which social media platforms do you use most?','How much time do you spend on social media each day?','Do you think social media helps people stay genuinely connected?','Have you ever taken a break from social media?','What annoys you most about social media?'],
+  dirs:[
+   ['Double-Edged Sword',['I mainly use Instagram and YouTube to follow educational creators and keep in touch with friends.','That said, it is ridiculously easy to fall into scrolling mindlessly for an hour.','I recently set a daily screen-time limit.']],
+   ['Digital Detox Benefits',['Last exam season I deleted social apps for two weeks and felt remarkably calmer.','Without constant notifications, my attention span noticeably improved.','Now I try to be an intentional user rather than a passive scroller.']],
+   ['Information & Misinformation',['On the upside, social platforms spread breaking news in seconds.','What frustrates me most is clickbait and unrealistic perfection online.','You really need media literacy to filter out the noise.']]
+  ],
+  vocab:[['scroll mindlessly','lướt vô thức'],['digital detox','cai thiết bị số'],['screen-time limit','giới hạn thời gian màn hình'],['double-edged sword','con dao hai lưỡi'],['keep in touch with','giữ liên lạc'],['attention span','khả năng tập trung'],['clickbait','tiêu đề câu view'],['media literacy','kỹ năng chọn lọc thông tin']]},
+
+ {id:'p1_shopping',qtr:'Q3-2026',t:'Shopping',ic:'🛍️',
+  qs:['Do you enjoy going shopping?','Do you prefer shopping online or in physical stores?','Are you a bargain hunter who compares prices before buying?','What kind of things do you spend the most money on?','Do you ever buy things on impulse?'],
+  dirs:[
+   ['Smart Online Shopper',['I mostly shop online for everyday essentials because comparing reviews and prices takes seconds.','However, for clothes and shoes, I still prefer trying them on in brick-and-mortar stores.','That saves me the hassle of returning ill-fitting items.']],
+   ['Mindful Spending',['I used to make impulse purchases during flash sales, which I later regretted.','Nowadays I follow a 24-hour rule before clicking buy.','I would rather invest in durable quality than cheap fast fashion.']],
+   ['Social Window Shopping',['On weekends, strolling through a shopping mall with friends is a fun way to hang out.','Even if we just go window shopping and grab a coffee, it feels relaxing.','It is more about the outing than spending money.']]
+  ],
+  vocab:[['brick-and-mortar store','cửa hàng truyền thống'],['impulse purchase','mua hàng bốc đồng'],['bargain hunter','người săn đồ giảm giá'],['window shopping','đi dạo ngắm đồ không mua'],['value for money','đáng đồng tiền bát gạo'],['ill-fitting','không vừa vặn'],['flash sale','giảm giá chớp nhoáng'],['durable quality','chất lượng bền bỉ']]},
+
+ {id:'p1_films',qtr:'Q3-2026',t:'Films',ic:'🎬',
+  qs:['What kinds of films do you like watching?','Do you prefer watching movies at the cinema or streaming them at home?','How often do you go to the cinema?','Do you like watching foreign films with subtitles?','Did you watch a lot of animated films as a child?'],
+  dirs:[
+   ['Cinema Experience',['I am a huge fan of thought-provoking thrillers and sci-fi blockbusters.','Watching them on a giant cinema screen with surround sound is truly immersive.','Nothing matches the smell of fresh popcorn on a Friday night.']],
+   ['Cosy Home Streaming',['For dramas or documentaries, I prefer curling up on the sofa at home.','You can pause whenever you want and avoid noisy audiences.','Streaming platforms also expose me to brilliant indie films.']],
+   ['Language Learning via Subtitles',['I actually love watching foreign films with English subtitles.','It is a painless way to pick up natural idioms and different accents.','Subtitles also preserve the actors’ genuine delivery.']]
+  ],
+  vocab:[['thought-provoking','gợi nhiều suy ngẫm'],['blockbuster','phim bom tấn'],['immersive experience','trải nghiệm đắm chìm'],['plot twist','cú lật tình tiết'],['gripping storyline','cốt truyện lôi cuốn'],['binge-watch','cày phim liên tục'],['cinematography','kỹ thuật quay phim'],['cast and acting','dàn diễn viên & diễn xuất']]},
+
+ {id:'p1_buildings',qtr:'Q3-2026',t:'Old buildings',ic:'🏛️',
+  qs:['Are there many historic or old buildings in your hometown?','Do you prefer living in an old building with character or a modern apartment?','Should governments spend money preserving old buildings?','Have you ever visited a famous historical landmark?','What can we learn from historic architecture?'],
+  dirs:[
+   ['Heritage & Identity',['My city has a fascinating blend of colonial landmarks and modern towers.','Old buildings are living time capsules that tell stories of past craftsmanship.','Demolishing them would erase a vital piece of our cultural identity.']],
+   ['Modern Comfort vs Charm',['While I admire vintage architecture from the outside, I prefer living in a modern flat.','Newer buildings offer better insulation, reliable plumbing and lifts.','The ideal compromise is restoring historic facades with modern interiors.']],
+   ['Tourism & Preservation',['Investing in heritage conservation actually pays off through cultural tourism.','Visitors travel across the globe to see authentic landmarks, not generic glass malls.','Preservation bridges generations.']]
+  ],
+  vocab:[['architectural heritage','di sản kiến trúc'],['time capsule','chứng nhân lịch sử'],['cultural identity','bản sắc văn hóa'],['intricate craftsmanship','tay nghề chạm khắc tinh xảo'],['preserve / restore','bảo tồn / trùng tu'],['run-down','xuống cấp'],['stand the test of time','vượt qua thử thách thời gian'],['blend of old and new','sự giao thoa cũ và mới']]},
+
+ {id:'p1_cars',qtr:'Q2-2026',t:'Cars',ic:'🚗',
+  qs:['Do you like travelling by car?','Did your family have a car when you were growing up?','Do you prefer sitting in the front seat or the back seat?','Would you like to own an electric car in the future?','How has traffic changed in your city recently?'],
+  dirs:[
+   ['Comfort & Road Trips',['I enjoy car rides on scenic highways, especially when travelling with family.','You have total flexibility to stop wherever you like and play your own music.','In rush-hour city traffic, though, driving can be exhausting.']],
+   ['Electric Future',['I would definitely choose an electric vehicle if I buy a car one day.','They run whisper-quietly and slash tailpipe emissions in crowded cities.','Once charging stations become widespread, EVs will be a no-brainer.']],
+   ['Public Transit Alternative',['For daily commuting, I actually prefer the metro or bus over sitting in gridlock.','You can read or answer messages instead of stressing over parking.','Cars make more sense for weekend getaways.']]
+  ],
+  vocab:[['rush-hour gridlock','kẹt xe giờ cao điểm'],['scenic road trip','chuyến đi đường trường ngắm cảnh'],['zero tailpipe emissions','không khí thải ống xả'],['fuel-efficient','tiết kiệm nhiên liệu'],['weekend getaway','chuyến đi chơi cuối tuần'],['front passenger seat','ghế phụ phía trước'],['smooth ride','chuyến đi êm ái'],['charging infrastructure','hạ tầng trạm sạc']]},
+
+ {id:'p1_clothes',qtr:'Q2-2026',t:'Clothes',ic:'👕',
+  qs:['What kind of clothes do you usually wear on a daily basis?','Do you care much about fashion trends?','Do you wear different clothes at weekends compared to work or school?','Have you ever bought clothes that you rarely wore?','What colours do you prefer wearing?'],
+  dirs:[
+   ['Comfort First',['On a typical day, I gravitate toward smart-casual outfits like breathable cotton shirts and jeans.','If clothes feel restrictive, I simply cannot concentrate properly.','Neutral shades like navy, beige and white are effortless to mix and match.']],
+   ['Timeless Over Trendy',['I do not blindly chase fast-fashion trends because they go out of style in months.','Instead, I prefer timeless wardrobe staples that last for years.','It is both kinder to my wallet and better for the planet.']],
+   ['Dressing for the Occasion',['At work or university I dress neatly to look polished and professional.','The moment the weekend arrives, I slip straight into loose athleisure wear.','Dressing appropriately boosts my confidence.']]
+  ],
+  vocab:[['smart-casual','lịch sự nhưng thoải mái'],['mix and match','phối đồ linh hoạt'],['wardrobe staples','món đồ cơ bản trong tủ'],['go out of style','lỗi mốt'],['fast fashion','thời trang nhanh'],['breathable fabric','chất liệu thoáng mát'],['dressed to the nines','ăn mặc cực kỳ chỉn chu'],['reflect my personality','thể hiện cá tính']]},
+
+ {id:'p1_science',qtr:'Q2-2026',t:'Science',ic:'🔬',
+  qs:['Did you enjoy science lessons at school?','Which branch of science interests you the most?','How do you keep up with new scientific discoveries?','Do you think everyone should learn basic science?','Has a scientific invention recently improved your daily life?'],
+  dirs:[
+   ['Hands-On Curiosity',['I loved biology and physics whenever we got to run hands-on lab experiments.','Memorising dry formulas was tough, yet seeing theories work in real life was thrilling.','Science teaches you how to question things logically.']],
+   ['Everyday Impact',['Even if you are not a scientist, scientific literacy helps you make smarter health and tech decisions.','I follow popular science channels that break down complex breakthroughs into plain English.','Everything from vaccines to GPS stems from basic research.']],
+   ['Space & AI Fascination',['Lately I have been fascinated by astronomy and artificial intelligence.','Seeing high-resolution images from space telescopes makes you appreciate how vast the universe is.','It sparks endless wonder.']]
+  ],
+  vocab:[['scientific breakthrough','đột phá khoa học'],['hands-on experiment','thí nghiệm thực hành'],['scientific literacy','hiểu biết khoa học cơ bản'],['critical thinking','tư duy phản biện'],['cutting-edge research','nghiên cứu tiên tiến'],['spark curiosity','khơi dậy trí tò mò'],['plain English','ngôn ngữ dễ hiểu'],['transform everyday life','thay đổi đời sống hằng ngày']]},
+
+ {id:'p1_space',qtr:'Q2-2026',t:'Outer space & Stars',ic:'🌌',
+  qs:['Have you ever learned about outer space and stars at school?','Do you enjoy looking at the night sky?','Would you ever want to travel into space as a tourist?','Do you enjoy watching science fiction movies about space?','Why do you think humans are so fascinated by the universe?'],
+  dirs:[
+   ['Stargazing Wonder',['Whenever I travel to the countryside away from city light pollution, I love stargazing.','Looking up at thousands of shimmering stars puts daily worries into perspective.','It feels both humbling and magical.']],
+   ['Cautious About Space Travel',['While space exploration fascinates me, I would rather stay safely on Earth!','Space tourism sounds thrilling, yet it is astronomically expensive and risky.','I am happy admiring Mars through documentaries instead.']],
+   ['Human Curiosity',['Humans have always been explorers by nature.','Studying distant planets also leads to practical spin-off technologies like satellite weather tracking.','Plus, searching for life beyond Earth is the ultimate mystery.']]
+  ],
+  vocab:[['light pollution','ô nhiễm ánh sáng'],['stargazing','ngắm sao'],['put things into perspective','nhìn nhận mọi việc đúng tầm'],['shimmering stars','những vì sao lấp lánh'],['space exploration','thám hiểm vũ trụ'],['astronomically expensive','đắt đỏ trên trời'],['spin-off technology','công nghệ ứng dụng phái sinh'],['the vast cosmos','vũ trụ bao la']]},
+
+ {id:'p1_teachers',qtr:'Q2-2026',t:'Teachers',ic:'👩‍🏫',
+  qs:['Do you have a favourite teacher from your school days?','What qualities make a truly great teacher?','Would you ever consider becoming a teacher yourself?','How have teaching methods changed compared to the past?','Do you still keep in touch with any of your former teachers?'],
+  dirs:[
+   ['Inspiring Mentor',['My high-school literature teacher left a lasting impression on me.','Instead of lecturing monotonously, she sparked lively debates and genuinely listened to us.','She taught me how to think, not just what to memorise.']],
+   ['Patience & Empathy',['A great teacher blends deep subject mastery with boundless patience.','Knowing how to explain tricky concepts simply — without making students feel silly — is a rare gift.','Encouragement can transform a shy learner.']],
+   ['Modern Interactive Classrooms',['Teaching today is far more interactive thanks to visual slides, quizzes and online resources.','Still, no AI app can fully replace the warmth and mentorship of a dedicated human teacher.','That personal connection matters most.']]
+  ],
+  vocab:[['leave a lasting impression','để lại ấn tượng sâu sắc'],['spark lively discussions','khơi gợi thảo luận sôi nổi'],['approachable','dễ gần'],['boundless patience','sự kiên nhẫn vô bờ'],['subject mastery','nắm vững chuyên môn'],['constructive feedback','phản hồi mang tính xây dựng'],['go the extra mile','nỗ lực vượt mong đợi'],['role model','tấm gương sáng']]},
+
+ {id:'p1_history',qtr:'Q2-2026',t:'History',ic:'📜',
+  qs:['Do you enjoy learning about history?','What historical period or event interests you the most?','How do you usually learn about history — from books, museums or videos?','Do you think history is an important subject for children?','Have you visited a history museum recently?'],
+  dirs:[
+   ['Storytelling Over Dates',['Honestly, I found history dry at school because it felt like memorising endless dates.','Now I love historical documentaries that focus on real human stories and turning points.','Context makes the past come alive.']],
+   ['Lessons for the Future',['Studying history helps societies avoid repeating past mistakes.','It also builds appreciation for the sacrifices earlier generations made.','Without roots, it is hard to understand modern politics or culture.']],
+   ['Interactive Museums',['I much prefer visiting museums with audio guides and preserved artefacts.','Standing inches away from ancient pottery or letters makes history tangible.','It sticks in your memory far longer than a textbook.']]
+  ],
+  vocab:[['turning point','bước ngoặt lịch sử'],['come alive','trở nên sống động'],['learn from past mistakes','học từ sai lầm quá khứ'],['preserved artefacts','hiện vật được bảo tồn'],['historical context','bối cảnh lịch sử'],['vivid storytelling','cách kể chuyện sinh động'],['cultural roots','cội nguồn văn hóa'],['standing the test of time','trường tồn theo thời gian']]},
+
+ {id:'p1_art',qtr:'Q2-2026',t:'Art',ic:'🎨',
+  qs:['Do you enjoy drawing, painting or making art?','How often do you visit art galleries or exhibitions?','What kind of artwork would you hang in your home?','Should art be a compulsory subject in schools?','Do you prefer traditional paintings or modern digital art?'],
+  dirs:[
+   ['Appreciator Not Artist',['I am terrible at drawing myself, yet I genuinely love admiring other people’s creativity.','Strolling through a quiet gallery on a Sunday afternoon feels meditative.','I especially love impressionist landscapes with warm colours.']],
+   ['Creativity in Schools',['Art definitely deserves a place in school curricula alongside maths and science.','It nurtures imagination, emotional expression and visual problem-solving.','Not every talent can be measured by exam scores.']],
+   ['Digital & Traditional Blend',['Traditional oil paintings have an irreplaceable texture and soul.','At the same time, modern digital illustration and 3D art push creative boundaries in exciting ways.','I love seeing both thrive.']]
+  ],
+  vocab:[['artistic expression','biểu đạt nghệ thuật'],['aesthetic appeal','sức hút thẩm mỹ'],['visually striking','bắt mắt ấn tượng'],['nurture creativity','nuôi dưỡng óc sáng tạo'],['work of art / masterpiece','tác phẩm nghệ thuật / kiệt tác'],['evoke emotion','khơi gợi cảm xúc'],['push creative boundaries','mở rộng giới hạn sáng tạo'],['landscape painting','tranh phong cảnh']]},
+
+ {id:'p1_hometown',qtr:'Q2-2026',t:'Hometown',ic:'🏙️',
+  qs:['Where is your hometown and what is it famous for?','What do you like most about living there?','How has your hometown changed over the last ten years?','Is it a good place for young people to live and work?','Would you like to live there permanently in the future?'],
+  dirs:[
+   ['Vibrant & Changing',['I come from a bustling city renowned for its street food and friendly locals.','Over the past decade, it has transformed dramatically with new metro lines and high-rises.','Despite rapid growth, traditional neighbourhoods still keep their warm charm.']],
+   ['Peaceful Coastal / Rural Charm',['My hometown is a laid-back coastal town famous for its sandy beaches and fresh seafood.','The pace of life is refreshingly slow compared to major metropolises.','Everyone seems to know their neighbours.']],
+   ['Opportunities vs Balance',['It is fantastic for career opportunities and nightlife, though traffic and living costs are rising.','In the long run, I would love to stay close to family while enjoying greener suburbs.','Home will always hold a special place in my heart.']]
+  ],
+  vocab:[['bustling metropolis','đô thị sầm uất'],['laid-back pace of life','nhịp sống thong thả'],['renowned for','nổi tiếng về'],['rapid urbanisation','đô thị hóa nhanh chóng'],['close-knit community','cộng đồng gắn bó'],['cost of living','chi phí sinh hoạt'],['vibrant street food','ẩm thực đường phố sôi động'],['hold a special place','chiếm vị trí đặc biệt']]},
+
+ {id:'p1_workstudy',qtr:'Q2-2026',t:'Work & Study',ic:'💼',
+  qs:['Do you currently work or are you a student?','Why did you choose your current field of study or job?','What is the most challenging part of your daily routine?','Do you prefer working independently or as part of a team?','What do you hope to achieve in the next three years?'],
+  dirs:[
+   ['Passionate Learner',['I am currently majoring in a field that blends technology with real-world problem solving.','What excites me most is applying theory to practical projects.','The trickiest part is juggling tight deadlines without burning out.']],
+   ['Career Growth Focus',['I work in a fast-paced team where no two days look identical.','Collaborating with colleagues from diverse backgrounds keeps me constantly learning.','Over the next few years, I aim to step into a leadership role.']],
+   ['Balanced Collaboration',['I enjoy brainstorming big ideas in a team because fresh perspectives catch blind spots.','Once tasks are divided, though, I love quiet solo time to execute my part thoroughly.','That mix brings out my best work.']]
+  ],
+  vocab:[['juggle tight deadlines','xoay xở với hạn chót gấp'],['fast-paced environment','môi trường nhịp độ nhanh'],['avoid burning out','tránh kiệt sức'],['hands-on experience','kinh nghiệm thực tế'],['steep learning curve','đường cong học tập dốc'],['team player','người làm việc nhóm tốt'],['career progression','thăng tiến nghề nghiệp'],['sense of accomplishment','cảm giác hoàn thành thành tựu']]},
+
+ {id:'p1_coffee',qtr:'Q2-2026',t:'Coffee & Tea',ic:'☕',
+  qs:['Do you prefer drinking coffee or tea?','How often do you visit cafés with friends?','Do people in your country usually offer tea or coffee to guests?','When was the last time you had a really memorable cup of coffee or tea?','Do you think coffee culture has become more popular recently?'],
+  dirs:[
+   ['Daily Coffee Ritual',['I am definitely a coffee lover — an iced milk coffee is my non-negotiable morning fuel.','It sharpens my alertness almost immediately.','In the late afternoon, I switch to herbal tea so it does not disrupt my sleep.']],
+   ['Café Study & Social Culture',['In Vietnam, coffee shops double as informal offices and social hubs.','I love working from a sunlit café with soft jazz playing in the background.','Catching up over a cup of tea or coffee is deeply woven into our hospitality.']],
+   ['Traditional Tea Lover',['I actually lean toward green tea because it feels gentler and more refreshing.','My grandparents always brew a pot of lotus tea whenever visitors drop by.','It symbolises warmth and respect.']]
+  ],
+  vocab:[['morning fuel','năng lượng buổi sáng'],['coffee culture','văn hóa cà phê'],['brew a fresh pot','pha một ấm trà mới'],['rich aroma','hương thơm nồng nàn'],['hospitality','lòng hiếu khách'],['social hub','điểm hẹn giao lưu'],['disrupt my sleep','làm rối loạn giấc ngủ'],['refreshing aftertaste','hậu vị thanh mát']]},
+
+ {id:'p1_weather',qtr:'Q2-2026',t:'Weather',ic:'🌦️',
+  qs:['What kind of weather do you enjoy the most?','Does the weather strongly affect your mood or daily plans?','What is the climate like in your hometown throughout the year?','Do you usually check the weather forecast before leaving home?','Has the weather in your country become more extreme in recent years?'],
+  dirs:[
+   ['Crisp Autumn Breeze',['My absolute favourite weather is crisp, mild autumn mornings with a light breeze.','It is neither scorching hot nor freezing cold, so outdoor walks feel effortless.','Sunny skies instantly boost my energy levels.']],
+   ['Tropical Rain & Mood',['Living in a tropical climate, sudden downpours are part of everyday life.','I actually enjoy listening to rain tapping against the window while indoors, though commuting in it is a nightmare.','Checking a weather app every morning has saved me countless times.']],
+   ['Climate Shift Noticeable',['Lately summers have felt noticeably more sweltering with longer heatwaves.','Unpredictable storms also disrupt outdoor plans far more often than ten years ago.','It really brings climate change close to home.']]
+  ],
+  vocab:[['scorching hot / sweltering','nóng như đổ lửa'],['crisp autumn breeze','gió thu se lạnh dễ chịu'],['sudden downpour','cơn mưa rào bất chợt'],['weather forecast','dự báo thời tiết'],['boost my mood','cải thiện tâm trạng'],['unpredictable climate','khí hậu khó lường'],['mild temperatures','nhiệt độ ôn hòa'],['heatwave','đợt nắng nóng kéo dài']]}
+];
+
+const SPK_P2=[
+ {id:'p2_place_visit',qtr:'Q3-2026',cat:'Place',t:'Describe a place you would like to visit in your free time',
+  bul:['Where this place is located','What you would like to do there','How long you would like to stay','And explain why you want to visit this place'],
+  p3:['Why do people enjoy visiting new places during their free time?','Do you think young people and older people prefer different holiday destinations?','How has social media changed the way people choose places to visit?','What problems can popular tourist destinations face when too many people visit?'],
+  dirs:[
+   ['Sensory Nature Escape (Đà Lạt / Kyoto / Alps)',['Start by picturing the scenery, cool air and tranquil vibe.','Describe 2 concrete activities (hiking, local cafés, photography).','Explain the emotional contrast with your busy weekday city routine.']],
+   ['Cultural & Historic Immersion',['Focus on heritage streets, traditional cuisine and local artisans.','Explain how visiting teaches you far more than reading online.','Highlight why a 4–5 day slow trip is ideal to soak it all in.']],
+   ['Bucket-List Adventure',['Mention when you first discovered the place through a documentary or friend.','Describe the thrill of stepping outside your comfort zone.','Conclude with how this trip would create lifelong memories.']]
+  ],
+  vocab:[['off the beaten track','nơi ít khách du lịch đại trà'],['breathtaking scenery','khung cảnh ngoạn mục'],['soak up the atmosphere','tận hưởng trọn vẹn bầu không khí'],['unwind and recharge','thư giãn và nạp năng lượng'],['bucket-list destination','điểm đến mơ ước phải đi'],['step outside my comfort zone','bước ra khỏi vùng an toàn'],['overtourism','quá tải du lịch'],['picture-postcard view','khung cảnh đẹp như bưu thiếp']]},
+
+ {id:'p2_childhood_friend',qtr:'Q3-2026',cat:'Person',t:'Describe a friend from your childhood whom you remember well',
+  bul:['Who this person is and how you met','What you used to do together','What personality traits you liked about them','And explain why you still remember this friend fondly'],
+  p3:['Why do some childhood friendships last a lifetime while others fade away?','Is it easier for children to make friends than for adults?','How has technology affected the way friends stay in touch today?','What qualities are most important in a true friend?'],
+  dirs:[
+   ['Next-Door Partner in Crime',['Introduce them as your neighbour or primary-school deskmate.','Tell a vivid mini-anecdote (cycling after school, sharing comic books).','Reflect on how their loyalty shaped your happiest childhood memories.']],
+   ['Opposites Attract Friendship',['Contrast your shy childhood self with their outgoing, fearless energy.','Explain how they encouraged you to try new games or speak up.','Mention whether you still catch up occasionally today.']],
+   ['Reconnecting Years Later',['Describe losing touch after moving schools, then reconnecting online.','Explain why genuine warmth picks up right where it left off.','Conclude with why childhood bonds feel uniquely pure and effortless.']]
+  ],
+  vocab:[['inseparable','không thể tách rời'],['get along like a house on fire','hợp nhau cực kỳ nhanh'],['drift apart','dần xa cách'],['pick up right where we left off','nói chuyện tự nhiên như chưa từng xa cách'],['thick and thin','lúc thuận lợi cũng như khó khăn'],['kindred spirit','người tâm đầu ý hợp'],['fond memories','kỷ niệm đẹp đẽ'],['unconditional loyalty','sự trung thành vô điều kiện']]},
+
+ {id:'p2_group_work',qtr:'Q3-2026',cat:'Event',t:'Describe a time when you worked effectively in a group',
+  bul:['What the group project or task was','Who was in your team and what role you played','What challenges your group faced','And explain why the teamwork was successful'],
+  p3:['What qualities make someone an effective team leader?','Why do conflicts sometimes happen in group projects, and how can they be resolved?','Should schools assess students more through group projects or individual exams?','Do you think remote collaboration is as effective as working together in person?'],
+  dirs:[
+   ['University Presentation / Competition',['Set the scene: tight deadline, ambitious topic, 4 teammates.','Explain how you divided tasks based on each member’s strengths.','Describe overcoming a last-minute glitch through calm communication.']],
+   ['Community / Charity Event',['Describe organising a book drive or charity fair with classmates.','Highlight your coordination role and how everyone pitched in.','Share the rewarding outcome and pride you felt together.']],
+   ['Workplace Problem-Solving Sprint',['Detail an urgent client project where everyone had to pull together.','Emphasise active listening, mutual respect and constructive feedback.','Conclude with the teamwork lesson you still apply today.']]
+  ],
+  vocab:[['pull together','đoàn kết cùng nhau nỗ lực'],['play to each other’s strengths','phát huy thế mạnh từng người'],['clear division of labour','phân công công việc rõ ràng'],['iron out disagreements','hóa giải bất đồng'],['on the same page','cùng chung quan điểm'],['pitch in','chung tay góp sức'],['meet a tight deadline','kịp hạn chót gấp'],['synergy','sức mạnh cộng hưởng']]},
+
+ {id:'p2_language_person',qtr:'Q3-2026',cat:'Person',t:'Describe a person who is good at learning and speaking new languages',
+  bul:['Who this person is and how you know them','Which languages they can speak','How they learned those languages','And explain why you admire their language ability'],
+  p3:['Why do some people seem to pick up foreign languages faster than others?','What is the best age for children to start learning a second language?','Will AI translation apps eventually make learning foreign languages unnecessary?','How does learning a new language change the way a person understands other cultures?'],
+  dirs:[
+   ['Polyglot Mentor / Friend',['Introduce a colleague, cousin or teacher who speaks 3–4 languages fluently.','Describe their immersive habits (podcasts, shadowing, fearless speaking).','Explain how they inspired you to stop fearing grammar mistakes.']],
+   ['Self-Taught Enthusiast',['Highlight how they learned without expensive courses — using films and language exchanges.','Give a memorable moment seeing them switch effortlessly between languages.','Emphasise their consistency and curiosity about cultures.']],
+   ['Cultural Bridge-Builder',['Focus on how their language skill opened international career doors.','Describe how locals light up when they speak their mother tongue.','Conclude that language is about human connection, not perfection.']]
+  ],
+  vocab:[['pick up a language effortlessly','học ngôn ngữ rất nhanh tự nhiên'],['fluent / articulate','trôi chảy / diễn đạt sắc bén'],['immerse oneself in','đắm mình vào môi trường'],['switch effortlessly between','chuyển đổi mượt mà giữa'],['mother tongue','tiếng mẹ đẻ'],['break the language barrier','phá vỡ rào cản ngôn ngữ'],['consistency beats talent','sự kiên trì thắng tài năng'],['cultural nuance','sắc thái văn hóa']]},
+
+ {id:'p2_tall_building',qtr:'Q3-2026',cat:'Place',t:'Describe a tall building in your city that you like or dislike',
+  bul:['Where this building is and what it looks like','What it is used for','When you first saw or visited it','And explain why you like or dislike this building'],
+  p3:['What are the advantages and disadvantages of living in high-rise apartments?','Why do modern cities compete to build taller and taller skyscrapers?','Should historic cities limit the height of new buildings?','How can architects make tall buildings more environmentally friendly?'],
+  dirs:[
+   ['Iconic Skyline Landmark (Like)',['Describe Landmark 81 / Lotte Tower — sleek glass silhouette inspired by bamboo or local heritage.','Detail the shopping podium, offices and panoramic observation deck.','Explain how it symbolises your city’s ambition and looks dazzling lit up at night.']],
+   ['Architectural Critique (Dislike)',['Pick a generic, overly imposing glass tower squeezed into a historic street.','Explain how it blocks sunlight, worsens traffic and clashes with local charm.','Contrast it with human-scale green architecture you prefer.']],
+   ['Memorable Observation Deck Visit',['Recall visiting the top floor at sunset with friends or family.','Describe watching the tiny city lights sprawl below.','Reflect on the engineering marvel behind modern skyscrapers.']]
+  ],
+  vocab:[['dominate the skyline','nổi bật trên đường chân trời'],['sleek glass facade','mặt tiền kính hiện đại bóng bẩy'],['panoramic view','tầm nhìn toàn cảnh'],['architectural marvel','kỳ quan kiến trúc'],['clash with the surroundings','lạc quẻ với khung cảnh xung quanh'],['high-rise living','cuộc sống chung cư cao tầng'],['energy-efficient design','thiết kế tiết kiệm năng lượng'],['symbol of urban growth','biểu tượng phát triển đô thị']]},
+
+ {id:'p2_local_news',qtr:'Q3-2026',cat:'Media',t:'Describe a piece of local news that people in your area were interested in',
+  bul:['What the news story was about','How and when you heard about it','How local residents reacted to it','And explain why this piece of news attracted so much attention'],
+  p3:['Why do people often care more about local news than international news?','How has the way people consume news changed over the past twenty years?','What can be done to stop the spread of fake news on social media?','Should news outlets focus more on positive stories rather than bad news?'],
+  dirs:[
+   ['Major Public Transit Launch (Metro Line)',['Describe the long-awaited opening of a new city metro line or pedestrian bridge.','Recall seeing viral videos of crowds trying the trains on day one.','Explain how it directly affects daily commutes and eases traffic congestion.']],
+   ['Community Environmental Cleanup',['Tell the story of local volunteers transforming a polluted canal into a clean riverside park.','Describe how the story snowballed on local social media groups.','Highlight how uplifting news restores faith in civic pride.']],
+   ['Urban Policy Debate',['Discuss a local proposal to ban petrol motorbikes or expand night markets.','Show both sides of residents’ reactions (enthusiasm vs practical concerns).','Explain why pocketbook and lifestyle stories always spark heated debate.']]
+  ],
+  vocab:[['make headlines','lên trang nhất / gây chú ý truyền thông'],['spread like wildfire','lan truyền chóng mặt'],['spark heated debate','châm ngòi tranh luận sôi nổi'],['hit close to home','ảnh hưởng sát sườn đời sống'],['civic pride','niềm tự hào cộng đồng'],['trustworthy journalism','báo chí đáng tin cậy'],['word of mouth','truyền miệng'],['long-awaited milestone','cột mốc được mong đợi từ lâu']]},
+
+ {id:'p2_older_skill',qtr:'Q3-2026',cat:'Experience',t:'Describe a practical skill you learned from an older person',
+  bul:['What the skill is','Who taught it to you','How they taught you and how long it took','And explain why this skill is valuable to you'],
+  p3:['What skills can older generations teach younger people that cannot be learned online?','In what ways can younger people help older family members today?','Why do some traditional crafts risk disappearing in modern society?','Should retired people be encouraged to mentor students in schools?'],
+  dirs:[
+   ['Traditional Cooking from Grandparent',['Describe learning to cook a signature family dish (phở, bánh chưng, braised fish) from your grandmother.','Highlight her secret touches (adjusting heat by instinct, balancing spices).','Explain how every time you cook it, you feel connected to family roots.']],
+   ['DIY Repair / Gardening from Father/Uncle',['Describe learning basic home repairs, carpentry or tending plants.','Emphasise patience, attention to detail and pride in fixing instead of discarding.','Show how practical self-reliance saves money and builds confidence.']],
+   ['Financial Wisdom & Calm Decision-Making',['Focus on a life skill like budgeting or negotiating patiently taught by an older mentor.','Give a real example where their advice saved you from a hasty mistake.','Conclude why lived wisdom complements digital knowledge.']]
+  ],
+  vocab:[['pass down from generation to generation','truyền từ đời này sang đời khác'],['hands-on guidance','hướng dẫn cầm tay chỉ việc'],['secret family recipe','công thức gia truyền'],['self-reliance','tính tự lập'],['painstaking attention to detail','sự tỉ mỉ đến từng chi tiết'],['trial and error','thử và sai'],['lived experience','kinh nghiệm thực tế từng trải'],['invaluable life skill','kỹ năng sống vô giá']]},
+
+ {id:'p2_hard_tech',qtr:'Q3-2026',cat:'Object',t:'Describe a piece of technology or software you found difficult to use at first',
+  bul:['What the device or software is','Why you needed to use it','What made it confusing or challenging initially','And explain how you eventually learned to use it'],
+  p3:['Why do older adults often struggle more with new technology than teenagers?','Do you think modern gadgets have become overly complicated?','How can tech companies make their products more accessible for everyone?','Has reliance on technology made people less patient when things go wrong?'],
+  dirs:[
+   ['Pro Video Editing / Design Software',['Pick Premiere Pro, Photoshop or Excel pivot tables needed for a university/work project.','Describe being overwhelmed by dozens of cryptic menus and shortcuts.','Explain how breaking it down via YouTube tutorials turned frustration into mastery.']],
+   ['Smart Home / Mirrorless Camera',['Describe borrowing or buying a manual DSLR camera with aperture, ISO and shutter speed.','Recall how your first photos came out completely blurry or overexposed.','Share the satisfaction when your first crisp shot finally clicked.']],
+   ['AI / Coding Workflow Tool',['Talk about learning a new analytics or coding platform at work.','Contrast the steep initial learning curve with the massive time savings afterwards.','Conclude that discomfort is just part of upgrading your skillset.']]
+  ],
+  vocab:[['steep learning curve','khó làm quen lúc đầu'],['not very intuitive','không trực quan lắm'],['overwhelmed by features','choáng ngợp bởi quá nhiều tính năng'],['get the hang of it','nắm được cách làm'],['glitches and bugs','lỗi kỹ thuật'],['step-by-step tutorial','hướng dẫn từng bước'],['boost efficiency','nâng cao hiệu suất'],['tech-savvy','am hiểu công nghệ']]},
+
+ {id:'p2_public_trip',qtr:'Q3-2026',cat:'Event',t:'Describe a memorable journey you took using public transport',
+  bul:['Where you went and what type of transport you used','Who you travelled with','What happened during the journey','And explain why this trip was memorable for you'],
+  p3:['Why do many commuters still prefer private cars over public transport?','What improvements would encourage more people to use buses and trains?','Do you think high-speed rail can replace short-haul flights in the future?','How does efficient public transport benefit a city’s economy and environment?'],
+  dirs:[
+   ['Scenic Coastal Train Ride',['Describe taking the Reunification Express train along the Hải Vân Pass or a scenic mountain railway.','Paint the view of turquoise ocean cliffs right outside the window.','Recall chatting with friendly fellow passengers and sharing snacks.']],
+   ['First Time Navigating a Foreign Metro',['Talk about figuring out a massive metro map in Tokyo, Singapore or Bangkok.','Describe the tiny panic of almost taking the wrong line, then getting help from a kind local.','Explain how conquering transit made you feel like a real local.']],
+   ['Unexpected Delay Turned Adventure',['Recount an overnight sleeper bus or ferry delayed by weather.','Focus on the camaraderie among passengers and the gorgeous sunrise on arrival.','Show how bumps in the road often make the best stories.']]
+  ],
+  vocab:[['scenic route','tuyến đường ngắm cảnh đẹp'],['punctual and reliable','đúng giờ và đáng tin cậy'],['fellow passengers','những hành khách cùng chuyến'],['hassle-free commute','di chuyển không phiền toái'],['eco-friendly alternative','lựa chọn thân thiện môi trường'],['soak in the coastal view','ngắm trọn cảnh biển'],['smooth sailing','suôn sẻ thuận lợi'],['unforgettable highlight','điểm nhấn khó quên']]},
+
+ {id:'p2_book_film',qtr:'Q3-2026',cat:'Media',t:'Describe a book or film that changed the way you think about something',
+  bul:['What the book or film is and what it is about','When you read or watched it','What specific idea or scene stood out to you','And explain how it changed your perspective'],
+  p3:['Do you think books or films have a stronger influence on young people’s values?','Why do some people prefer reading non-fiction while others prefer novels?','Are fewer people reading long books today because of short-form videos?','Should schools let students choose their own books instead of assigning classics?'],
+  dirs:[
+   ['Habit / Mindset Non-Fiction (Atomic Habits)',['Introduce the book’s core thesis: tiny 1% daily improvements compound massively.','Explain how you used to wait for huge bursts of motivation and quit quickly.','Describe one concrete habit you built afterwards that transformed your routine.']],
+   ['Eye-Opening Documentary / Drama',['Choose an environmental or human-story film that shifted your worldview.','Describe one unforgettable scene that lingered in your mind for weeks.','Explain how it changed your everyday choices or empathy toward others.']],
+   ['Classic Novel About Resilience',['Discuss a novel that reshaped how you view failure or success.','Highlight the protagonist’s quiet perseverance despite hardship.','Conclude why great stories act like mirrors to our own lives.']]
+  ],
+  vocab:[['eye-opening','mở mang tầm mắt'],['shift my perspective','thay đổi góc nhìn của tôi'],['linger in my mind','đọng lại mãi trong tâm trí'],['core message','thông điệp cốt lõi'],['resonate deeply with me','chạm sâu vào cảm xúc tôi'],['compelling narrative','lối kể chuyện lôi cuốn'],['put theory into practice','áp dụng lý thuyết vào thực tế'],['food for thought','điều đáng để suy ngẫm']]},
+
+ {id:'p2_help_problem',qtr:'Q3-2026',cat:'Event',t:'Describe a time when you helped someone solve a difficult problem',
+  bul:['Who needed help and what the problem was','How you stepped in to help them','Whether it was difficult to resolve','And explain how you felt after helping them'],
+  p3:['Why do some people hesitate to ask for help even when they are struggling?','Do you think people today are less willing to help strangers than in the past?','How can parents teach children to be helpful and empathetic?','Is volunteering in the community more rewarding for the giver or the receiver?'],
+  dirs:[
+   ['Helping a Classmate / Colleague Under Pressure',['Describe a friend panicked before a deadline because their file crashed or presentation fell apart.','Detail how you stayed calm, recovered their data and rehearsed with them.','Share the relief and gratitude on their face when they nailed it.']],
+   ['Assisting a Lost Foreign Tourist',['Recall noticing a confused tourist struggling with directions or a ticket machine.','Explain how you stepped in, translated and walked them to the right stop.','Highlight how a tiny 5-minute kindness leaves a glowing impression of your country.']],
+   ['Tech Rescue for Grandparents',['Describe patiently helping an elderly relative recover an account or spot a scam message.','Emphasise listening without frustration and writing down simple steps.','Reflect on how rewarding it feels to be genuinely useful.']]
+  ],
+  vocab:[['lend a helping hand','giúp đỡ một tay'],['keep a cool head','giữ cái đầu lạnh'],['step in','ra tay hỗ trợ'],['in a bind / tight spot','trong tình huống khó khăn'],['heartfelt gratitude','lòng biết ơn chân thành'],['deeply rewarding','vô cùng ý nghĩa và đáng giá'],['pay it forward','lan tỏa sự tử tế'],['sense of fulfilment','cảm giác mãn nguyện']]},
+
+ {id:'p2_outdoor_try',qtr:'Q3-2026',cat:'Activity',t:'Describe an outdoor activity you would like to try for the first time',
+  bul:['What the activity is and where you could do it','What equipment or preparation it requires','Who you would like to do it with','And explain why you are keen to try it'],
+  p3:['Why do people increasingly seek out adventure sports and outdoor hobbies?','Are outdoor activities more beneficial for children’s development than indoor play?','What safety responsibilities should governments or organisers enforce for extreme sports?','Why do busy city workers often neglect spending time outdoors?'],
+  dirs:[
+   ['Kayaking / Paddleboarding on a Calm Bay',['Picture gliding across emerald water in Hạ Long Bay or a mountain lake at sunrise.','Mention basic gear (life jacket, waterproof bag) and a short safety briefing.','Explain why it blends gentle exercise with pure serenity.']],
+   ['Overnight Mountain Trekking & Camping',['Talk about hiking a scenic ridge and sleeping under a blanket of stars.','Note the stamina training, sturdy boots and going with an experienced guide.','Highlight the joy of disconnecting completely from Wi-Fi.']],
+   ['Scuba Diving / Snorkelling Reef',['Describe wanting to explore vibrant coral reefs and marine life up close.','Explain getting certified first so it is both safe and eco-responsible.','Conclude with the thrill of discovering an underwater world.']]
+  ],
+  vocab:[['adrenaline rush','cảm giác phấn khích tột độ'],['disconnect from screens','ngắt kết nối khỏi màn hình'],['connect with nature','hòa mình với thiên nhiên'],['sturdy gear','trang bị chắc chắn'],['safety briefing','hướng dẫn an toàn'],['build stamina','rèn sức bền'],['push my limits','vượt qua giới hạn bản thân'],['pure serenity','sự bình yên thuần khiết']]},
+
+ {id:'p2_quiet_place',qtr:'Q2-2026',cat:'Place',t:'Describe a quiet place where you like to spend time',
+  bul:['Where this quiet place is','How often you go there','What you usually do when you are there','And explain why you enjoy spending time in this place'],
+  p3:['Why is it becoming harder to find truly quiet places in modern cities?','How does constant urban noise affect people’s health and wellbeing?','Do some people actually feel uncomfortable in complete silence?','Should public libraries remain strictly silent zones or allow group discussion?'],
+  dirs:[
+   ['Hidden Corner of a Library / Book Café',['Describe a sunlit top-floor reading nook lined with wooden bookshelves.','Explain how the soft rustle of pages puts your brain straight into deep focus.','Share why it is your sanctuary during stressful exam periods.']],
+   ['Early-Morning Lakeside Bench',['Describe sitting by a misty lake at 6 a.m. before city traffic wakes up.','Focus on birdsong, gentle ripples and journaling your thoughts.','Explain how 30 quiet minutes keeps you calm all day.']],
+   ['Rooftop Balcony at Dusk',['Describe your own small green balcony with potted plants and fairy lights.','Talk about sipping tea while watching the sunset sky change colours.','Conclude that peace is about carving out a personal refuge.']]
+  ],
+  vocab:[['peaceful sanctuary','chốn bình yên trú ẩn'],['deafening noise','tiếng ồn điếc tai'],['deep focus','tập trung sâu độ'],['clear my head','giải tỏa đầu óc'],['tranquil atmosphere','bầu không khí thanh bình'],['noise pollution','ô nhiễm tiếng ồn'],['solitude','sự tĩnh lặng một mình'],['recharge mentally','nạp lại năng lượng tinh thần']]},
+
+ {id:'p2_society_job',qtr:'Q2-2026',cat:'Person',t:'Describe a person whose job makes an important contribution to society',
+  bul:['Who this person is and what their job involves','How you know about their work','What challenges they face in this profession','And explain why you believe their contribution is so important'],
+  p3:['Why are essential jobs like nursing and teaching often paid less than finance or tech roles?','How can governments attract more talented young people into public service careers?','Will automation replace jobs that require human empathy, such as healthcare?','Should university tuition be free for students training in vital public sectors?'],
+  dirs:[
+   ['Emergency Doctor / Nurse',['Describe a relative or local doctor working gruelling hospital shifts.','Highlight their split-second judgment, compassion and emotional stamina.','Explain how society’s entire safety net depends on frontline healthcare workers.']],
+   ['Dedicated Rural Teacher',['Focus on a teacher bringing quality education to underprivileged children.','Detail how they adapt limited resources creatively to ignite young minds.','Conclude that shaping a single student creates a ripple effect for decades.']],
+   ['Environmental Scientist / Sanitation Hero',['Spotlight unsung heroes who keep clean water flowing or protect local forests.','Point out that we only notice their vital work if it ever stops.','Argue that true societal value should never be measured by fame.']]
+  ],
+  vocab:[['unsung hero','người hùng thầm lặng'],['gruelling shifts','những ca trực kiệt sức'],['frontline workers','nhân lực tuyến đầu'],['ripple effect','hiệu ứng lan tỏa'],['dedication and empathy','sự tận tâm và thấu cảm'],['make a tangible difference','tạo ra khác biệt thiết thực'],['underappreciated','chưa được trân trọng đúng mức'],['backbone of society','xương sống của xã hội']]},
+
+ {id:'p2_old_object',qtr:'Q2-2026',cat:'Object',t:'Describe an object you have owned for a long time and still value',
+  bul:['What the object is and what it looks like','How and when you got it','What you use it for','And explain why you have kept it for so long'],
+  p3:['Why do some people hold onto old items even when newer versions exist?','Do we live in a throwaway society compared to previous generations?','How can repairing products instead of replacing them help the environment?','What makes a gift emotionally meaningful rather than just expensive?'],
+  dirs:[
+   ['Sentimental Watch / Fountain Pen',['Describe a classic watch or engraved pen gifted on your graduation.','Detail minor scratches that only add character and remind you of proud milestones.','Explain why no shiny new gadget could replace its sentimental value.']],
+   ['Well-Worn Guitar / Bicycle',['Talk about an instrument or bike that has accompanied you for years.','Describe taking care of it and the joyful memories tied to it.','Contrast its durability with today’s disposable products.']],
+   ['Handwritten Childhood Journal / Photo Album',['Focus on an irreplaceable physical keepsake full of handwritten notes.','Explain how flipping through it brings back forgotten voices and laughter.','Conclude that real value lies in the stories attached to an object.']]
+  ],
+  vocab:[['sentimental value','giá trị tinh thần'],['cherished keepsake','kỷ vật trân quý'],['wear and tear','dấu vết hao mòn theo thời gian'],['throwaway society','xã hội tiêu dùng vứt bỏ'],['built to last','được làm ra để bền lâu'],['irreplaceable','không thể thay thế'],['bring back vivid memories','gợi lại ký ức sống động'],['stand the test of time','bền bỉ với thời gian']]},
+
+ {id:'p2_festival',qtr:'Q2-2026',cat:'Event',t:'Describe a traditional festival or celebration in your country',
+  bul:['When this festival takes place','How people prepare for and celebrate it','What special foods or customs are involved','And explain why this festival is meaningful to you'],
+  p3:['Why is it important for countries to preserve traditional festivals in a globalised world?','Have traditional celebrations become too commercialised nowadays?','Do young people celebrate festivals differently from their grandparents?','What can people gain from experiencing festivals from other cultures?'],
+  dirs:[
+   ['Lunar New Year (Tết) Reunion',['Paint the bustling pre-Tết atmosphere: peach blossoms, cleaning houses, wrapping bánh chưng.','Describe family reunion dinners, lucky money envelopes and visiting relatives.','Explain how it represents renewal, gratitude and unbreakable family bonds.']],
+   ['Mid-Autumn Festival Magic',['Describe glowing star-shaped lanterns, lion dances and sharing mooncakes under the full moon.','Recall the pure excitement from childhood parades through the neighbourhood.','Highlight how it brings generations together in one evening.']],
+   ['Balancing Tradition & Modernity',['Note how young people now mix traditional family meals with short holiday trips.','Argue that the spirit of togetherness matters more than rigid rituals.','Conclude that festivals anchor our cultural identity.']]
+  ],
+  vocab:[['family reunion','đoàn tụ gia đình'],['festive atmosphere','không khí lễ hội rộn ràng'],['age-old custom','phong tục lâu đời'],['overly commercialised','bị thương mại hóa quá mức'],['sense of belonging','cảm giác thuộc về'],['symbolic meaning','ý nghĩa biểu tượng'],['preserve cultural heritage','gìn giữ di sản văn hóa'],['strengthen family ties','thắt chặt tình cảm gia đình']]},
+
+ {id:'p2_wait_long',qtr:'Q2-2026',cat:'Event',t:'Describe a time when you had to wait a long time for something',
+  bul:['What you were waiting for and where you were','Why the wait took so long','What you did to pass the time','And explain how you felt once the wait was finally over'],
+  p3:['Why do people today seem much less patient than previous generations?','How can businesses make waiting times feel shorter for customers?','In what situations is patience the most important quality to have?','Do you think instant delivery and streaming have spoiled our ability to wait?'],
+  dirs:[
+   ['Delayed Flight at the Airport',['Describe a 5-hour storm delay when heading to a long-awaited trip.','Explain how you stayed positive by listening to podcasts, chatting with travellers and grabbing coffee.','Share the massive cheer when boarding was finally announced.']],
+   ['Waiting for Major Exam Results',['Talk about the nerve-wracking weeks waiting for university entrance or IELTS results.','Describe keeping busy with exercise and friends to stop refreshing the website.','Recall the wave of relief when you finally saw your target score.']],
+   ['Queueing for a Famous Concert / Restaurant',['Describe lining up for two hours in the heat for a legendary dish or show.','Explain why anticipating it together with friends actually built excitement.','Conclude whether it turned out to be well worth the wait.']]
+  ],
+  vocab:[['test my patience','thử thách sự kiên nhẫn'],['pass the time','giết thời gian'],['nerve-wracking','căng thẳng hồi hộp'],['well worth the wait','hoàn toàn xứng đáng chờ đợi'],['instant gratification','sự thỏa mãn tức thì'],['drag on forever','kéo dài như vô tận'],['wave of relief','làn sóng nhẹ nhõm'],['make the best of a bad situation','tận dụng tốt hoàn cảnh bất lợi']]},
+
+ {id:'p2_small_biz',qtr:'Q2-2026',cat:'Place',t:'Describe a small business in your area that you admire',
+  bul:['What the business is and what it sells or offers','How you first discovered it','What makes it stand out from big chains','And explain why you admire this business'],
+  p3:['What challenges do small independent businesses face when competing with multinational chains?','Should local governments offer tax breaks to support small family shops?','Why do many consumers prefer supporting local artisans nowadays?','How has e-commerce helped small businesses reach wider markets?'],
+  dirs:[
+   ['Neighbourhood Specialty Coffee Roaster / Bakery',['Describe a cosy family-run bakery or roastery tucked in a quiet alley.','Highlight the owner’s passion, handcrafted quality and remembering regulars’ names.','Explain how supporting them keeps neighbourhood character alive.']],
+   ['Independent Bookstore & Stationery Shop',['Talk about a thoughtfully curated indie bookshop with handwritten staff recommendations.','Contrast its warmth with impersonal online algorithms.','Describe the community book clubs and workshops they host.']],
+   ['Eco-Friendly Refill / Craft Studio',['Focus on a young founder turning recycled materials into stylish tote bags or soaps.','Praise their creativity, ethical mission and clever use of social media.','Conclude why small businesses are the lifeblood of local innovation.']]
+  ],
+  vocab:[['family-run business','cơ sở kinh doanh gia đình'],['personal touch','dấu ấn chăm sóc tận tâm'],['loyal customer base','tệp khách hàng trung thành'],['stand out from the crowd','nổi bật giữa đám đông'],['fierce competition','cạnh tranh khốc liệt'],['word-of-mouth reputation','uy tín truyền miệng'],['entrepreneurial spirit','tinh thần khởi nghiệp'],['support local artisans','ủng hộ nghệ nhân địa phương']]},
+
+ {id:'p2_good_advice',qtr:'Q2-2026',cat:'Experience',t:'Describe a piece of good advice that someone gave you',
+  bul:['Who gave you the advice and when','What situation you were facing at the time','What exactly they advised you to do','And explain how following this advice helped you'],
+  p3:['Who do young people usually turn to first for advice — parents, friends or the internet?','Why do people sometimes ignore good advice even when they know it is right?','Is it harder to give advice to a close friend than to a stranger?','What qualities make someone a trustworthy adviser?'],
+  dirs:[
+   ['Perfectionism & Taking Action',['Recall being paralysed before a big exam or presentation because you feared failing.','Quote a mentor’s advice: "Done and improved beats perfect and never started."','Explain how embracing imperfect drafts immediately boosted your confidence and results.']],
+   ['Career / Major Crossroads',['Describe feeling torn between a prestigious major and one you genuinely enjoyed.','Share how an older sibling advised you to shadow people in both fields for a week.','Explain how firsthand research gave you crystal clarity.']],
+   ['Handling Conflict Calmly',['Tell about receiving the advice to sleep on an angry message before replying.','Describe how pausing 24 hours saved a precious friendship.','Conclude that the best advice is simple yet timeless.']]
+  ],
+  vocab:[['words of wisdom','những lời khuyên sâu sắc'],['at a crossroads','đứng trước ngã rẽ'],['sleep on it','để qua đêm suy nghĩ kỹ'],['sound advice','lời khuyên sáng suốt'],['perspective shift','sự thay đổi góc nhìn'],['take it to heart','ghi lòng tạc dạ'],['avoid a costly mistake','tránh sai lầm đắt giá'],['pay dividends','mang lại quả ngọt']]},
+
+ {id:'p2_child_hobby',qtr:'Q2-2026',cat:'Activity',t:'Describe a hobby you really enjoyed when you were a child',
+  bul:['What the hobby was','How you first got interested in it','How much time you spent doing it','And explain whether you still enjoy it today'],
+  p3:['Why do many adults give up the hobbies they loved as children?','How do creative hobbies benefit children’s cognitive and social growth?','Should parents choose hobbies for their children or let them explore freely?','Have digital games largely replaced traditional outdoor hobbies for kids?'],
+  dirs:[
+   ['Drawing Comics / Building Models',['Describe filling entire notebooks with hand-drawn characters or building Lego cities on the floor.','Explain how it let your imagination run wild for hours without a single screen.','Note how that visual creativity still helps you design clean slides today.']],
+   ['Collecting Stamps / Books / Football Cards',['Talk about trading collections with classmates during school breaks.','Highlight how it taught you geography, patience and friendly negotiation.','Reflect on still keeping that box tucked safely at home.']],
+   ['Cycling Around the Neighbourhood',['Describe racing bicycles at dusk with neighbourhood kids every summer.','Capture the pure feeling of freedom and scraped knees.','Share how you recently picked up weekend cycling again for fitness.']]
+  ],
+  vocab:[['let my imagination run wild','thả trí tưởng tượng bay xa'],['lose track of time','quên cả thời gian'],['carefree childhood','tuổi thơ vô tư lự'],['spark a lifelong passion','thắp lên đam mê suốt đời'],['grow out of a hobby','lớn lên không còn mê như trước'],['healthy pastime','thú vui lành mạnh'],['hands-on creativity','sáng tạo thủ công'],['fond nostalgia','nỗi hoài niệm êm đềm']]},
+
+ {id:'p2_sports_event',qtr:'Q2-2026',cat:'Event',t:'Describe a sports event that you watched and really enjoyed',
+  bul:['What sport and event it was','Where and with whom you watched it','What made the match or competition exciting','And explain why you enjoyed watching it so much'],
+  p3:['Why do international sporting events like the World Cup unite so many people?','Should governments spend public money hosting expensive global sports tournaments?','Do you think professional athletes are paid too much compared to other careers?','How can schools encourage less athletic students to enjoy physical activity?'],
+  dirs:[
+   ['Dramatic Football Final with Crowds',['Describe watching Vietnam’s national team in a nail-biting regional final with friends or family.','Paint the roar of the crowd during a last-minute goal and celebrations in the street.','Explain how sport brings total strangers together in pure joy.']],
+   ['Inspiring Olympic Comeback',['Focus on a gymnastics, swimming or badminton Olympic match featuring an underdog victory.','Highlight the athletes’ razor-sharp composure and sportsmanship.','Explain how watching peak human determination motivates you in daily life.']],
+   ['Live Stadium Atmosphere',['Describe your first time watching a live match in a packed stadium.','Contrast the electric chants and energy with watching on TV.','Conclude why live sport is unmatched unscripted drama.']]
+  ],
+  vocab:[['nail-biting finish','màn kết thúc nghẹt thở'],['edge of my seat','hồi hộp đứng ngồi không yên'],['underdog victory','chiến thắng của đội cửa dưới'],['sportsmanship','tinh thần thể thao cao thượng'],['electric atmosphere','bầu không khí cuồng nhiệt'],['national pride','niềm tự hào dân tộc'],['unscripted drama','kịch tính không kịch bản'],['roar of the crowd','tiếng hò reo vang dội']]},
+
+ {id:'p2_env_problem',qtr:'Q2-2026',cat:'Environment',t:'Describe an environmental problem in your area or country',
+  bul:['What the environmental problem is','What the main causes of this problem are','How it affects local people’s daily lives','And explain what you think should be done to solve it'],
+  p3:['Who bears greater responsibility for protecting the environment — governments or individuals?','Can financial penalties like plastic taxes effectively change consumer behaviour?','Why do developing countries often struggle to balance economic growth with green policies?','Are younger generations more environmentally conscious than older ones?'],
+  dirs:[
+   ['Urban Air Pollution & Fine Dust',['Focus on seasonal smog and traffic emissions in major cities.','Link causes: millions of petrol vehicles, construction dust and industrial zones.','Propose concrete steps: metro expansion, EV incentives and urban tree belts.']],
+   ['Single-Use Plastic Waste',['Highlight rivers or beaches clogged with takeaway cups and plastic bags.','Explain the convenience culture behind disposable packaging.','Advocate refill discounts, biodegradable alternatives and strict sorting laws.']],
+   ['Urban Flooding After Heavy Rain',['Describe streets turning into rivers after sudden tropical downpours.','Identify rapid concreting and clogged drainage systems as root causes.','Suggest sponge-city parks, upgraded sewers and anti-litter campaigns.']]
+  ],
+  vocab:[['air quality index','chỉ số chất lượng không khí'],['single-use plastics','nhựa dùng một lần'],['root cause','nguyên nhân gốc rễ'],['health hazards','nguy cơ sức khỏe'],['strict enforcement','thực thi nghiêm minh'],['eco-conscious habits','thói quen có ý thức sinh thái'],['tangible solutions','giải pháp thiết thực'],['collective effort','nỗ lực chung của toàn xã hội']]},
+
+ {id:'p2_meal_friends',qtr:'Q2-2026',cat:'Event',t:'Describe a memorable meal you enjoyed with friends or family',
+  bul:['When and where you had this meal','Who you ate with','What dishes were served','And explain why this meal was so memorable'],
+  p3:['Why is sharing meals together so important in many cultures?','Do families eat together less often nowadays than in the past?','How has food delivery changed people’s eating habits in cities?','What are the pros and cons of eating at restaurants versus cooking at home?'],
+  dirs:[
+   ['Home-Cooked Birthday / Reunion Feast',['Describe gathering around a crowded dining table filled with homemade dishes.','Focus on the aroma, lively laughter and everyone pitching in to cook.','Explain why the warmth of company made simple food taste like a five-star feast.']],
+   ['Street-Food Hotpot on a Rainy Night',['Paint a cosy evening sitting around a bubbling hotpot with close friends after exams.','Capture the contrast of chilly rain outside and spicy broth inside.','Recall staying for two hours just laughing and sharing future dreams.']],
+   ['Trying a Brand-New Cuisine Abroad',['Talk about discovering an authentic local eatery during a trip.','Describe the bold flavours and friendly chef explaining how to eat each dish.','Conclude that food is the tastiest doorway into any culture.']]
+  ],
+  vocab:[['mouth-watering dishes','những món ăn ngon chảy nước miếng'],['bubbling hotpot','nồi lẩu sôi sùng sục'],['hearty home-cooked meal','bữa cơm nhà thịnh soạn'],['lively banter','cuộc trò chuyện vui vẻ rôm rả'],['bond over food','gắn kết qua bữa ăn'],['rich flavours','hương vị đậm đà'],['cosy ambience','không gian ấm cúng'],['savour every bite','thưởng thức từng miếng một']]},
+
+ {id:'p2_goal_achieved',qtr:'Q2-2026',cat:'Experience',t:'Describe a personal goal you set for yourself and successfully achieved',
+  bul:['What the goal was and why you set it','What steps you took to achieve it','What obstacles you faced along the way','And explain how achieving this goal made you feel'],
+  p3:['Why do many people fail to stick to their New Year’s resolutions?','Is it better to set ambitious long-term goals or small short-term targets?','How can rewards or accountability partners help people reach their goals?','Can failing to achieve a goal sometimes be more valuable than succeeding?'],
+  dirs:[
+   ['Fitness / Running Milestone (5K / 10K)',['Describe starting out barely able to jog for 5 minutes and aiming to finish a 10K run.','Detail your structured 3-day weekly training plan and pushing through rainy mornings.','Share the euphoria of crossing the finish line and proving your grit.']],
+   ['Language / Exam Band Milestone',['Talk about setting a clear target to improve your English fluency or hit a scholarship score.','Explain the daily habits (speaking aloud, vocabulary flashcards, writing drills).','Reflect on how discipline turned anxiety into genuine confidence.']],
+   ['Financial Saving / Creative Project',['Describe saving up to fund your own trip/laptop or launching a side project from scratch.','Highlight cutting impulse spending and tracking weekly progress.','Conclude that small consistent actions compound into big wins.']]
+  ],
+  vocab:[['set a clear benchmark','đặt mốc mục tiêu rõ ràng'],['stick to a schedule','kiên trì theo lịch trình'],['hit a plateau','rơi vào giai đoạn chững lại'],['push through setbacks','vượt qua trở ngại'],['sheer determination','sự quyết tâm bền bỉ'],['sense of pride','niềm tự hào'],['compound over time','tích lũy nhân lên theo thời gian'],['prove to myself','chứng minh cho bản thân thấy']]}
+];
+
+/* 16 Đề Thi thử Full Speaking Mock Tests (Part 1: 2 chủ đề 6 câu -> Part 2: Cue Card -> Part 3: 4 câu liên kết) */
+const SPK_MOCKS=Array.from({length:16},(_,i)=>{
+ const a=Math.floor(i/4)+1,b=(i%4)+1;
+ const p1a=SPK_P1[i%SPK_P1.length],p1b=SPK_P1[(i+8)%SPK_P1.length],p2=SPK_P2[i%SPK_P2.length];
+ return {id:`mock_${a}_${b}`,code:`MOCK TEST ${a}.${b}`,p1a:p1a.id,p1b:p1b.id,p2:p2.id,
+  preview:`Part 1: ${p1a.t} & ${p1b.t} · Part 2: ${p2.t.slice(0,48)}…`};
+});
+
+
+/* ====================================================================
+   PHÒNG LUYỆN IELTS SPEAKING CHUẨN IELMATE + AI GIÁM KHẢO 4 TIÊU CHÍ
+   - Theo chủ đề (Part 1 / Part 2 / Part 3 · Forecast Q3-2026 & Q2-2026)
+   - Thi thử Full Mock Test (16 bộ đề thi 3 Part liền mạch 12 phút)
+   - Giám khảo đọc giọng Anh/Mỹ (TTS), ẩn/hiện câu hỏi, Nghe lại
+   - Thu âm thực + nghe lại giọng mình + Live Speech-to-Text + vạch âm lượng
+   - Màn chuẩn bị 1 phút cho Part 2 Cue Card + Ghi chú nhanh
+   - Ngăn kéo "? Trợ giúp" (3 hướng trả lời + Từ vựng C1 lưu 1 chạm)
+   - AI chấm gắt 4 tiêu chí (FC · LR · GRA · PR) + Bài mẫu + Sửa phát âm IPA
+   ==================================================================== */
+let SPK_HIST=store.get('spk_hist_v1',[]);
+if(!Array.isArray(SPK_HIST))SPK_HIST=[];
+let SPK_AI_TOPICS=store.get('spk_ai_v1',[]);
+if(!Array.isArray(SPK_AI_TOPICS))SPK_AI_TOPICS=[];
+const saveSpkH=()=>store.set('spk_hist_v1',SPK_HIST.slice(0,80));
+
+const SPK={
+ view:'gallery',        // 'gallery' | 'room' | 'history'
+ mode:'topic',          // 'topic' | 'test'
+ part:1,                // 1 | 2 | 3
+ qtr:'Q3-2026',         // 'Q3-2026' | 'Q2-2026' | 'all'
+ search:'',
+ selId:'',
+ accent:'en-GB',
+ aiBusy:false,
+ /* Active practice / exam session */
+ sess:null,             // {title, isExam, items:[{part,q,bul,dirs,vocab,topic}], idx, phase, secs, maxSecs, notes, ans:[], audioUrls:[], showQ, helpOpen, helpTab, aiHelp:'', grading, gradeRes}
+ rec:false,
+ paused:false,
+ _tm:null,
+ _sr:null,
+ _mr:null,
+ _chunks:[],
+ _stream:null,
+ _ac:null,
+ _raf:null
+};
+
+function spkAllP1(){return [...SPK_AI_TOPICS.filter(x=>x.kind=='p1'),...(typeof SPK_P1!='undefined'?SPK_P1:[])]}
+function spkAllP2(){return [...SPK_AI_TOPICS.filter(x=>x.kind=='p2'),...(typeof SPK_P2!='undefined'?SPK_P2:[])]}
+
+function spkSpeak(txt){
+ try{
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(String(txt||''));
+  u.lang=SPK.accent||'en-GB';
+  u.rate=0.95;
+  const vs=speechSynthesis.getVoices()||[];
+  const v=vs.find(x=>x.lang&&x.lang.startsWith(u.lang))||vs.find(x=>x.lang&&x.lang.startsWith('en'));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+ }catch(e){}}
+
+function spkStopTimers(){
+ if(SPK._tm){clearInterval(SPK._tm);SPK._tm=null}
+ if(SPK._raf){cancelAnimationFrame(SPK._raf);SPK._raf=null}}
+
+function spkStopAudio(){
+ SPK.rec=false;
+ try{if(SPK._sr){SPK._sr.onend=null;SPK._sr.stop();SPK._sr=null}}catch(e){}
+ try{if(SPK._mr&&SPK._mr.state!='inactive'){SPK._mr.stop()}SPK._mr=null}catch(e){}
+ try{if(SPK._stream){SPK._stream.getTracks().forEach(t=>t.stop());SPK._stream=null}}catch(e){}
+ try{if(SPK._ac){SPK._ac.close();SPK._ac=null}}catch(e){}
+ const d=$('#spk_dots');if(d)d.classList.remove('on')}
+
+function stopSpeakingSession(){
+ spkStopTimers();spkStopAudio();
+ try{speechSynthesis.cancel()}catch(e){}}
+
+function spkStartCountdown(){
+ spkStopTimers();
+ SPK._tm=setInterval(()=>{
+  if(!SPK.sess||SPK.paused)return;
+  if(SPK.sess.secs>0){
+   SPK.sess.secs--;
+   const r=$('#spk_ring_v');if(r)r.textContent=SPK.sess.secs;
+   if(SPK.sess.secs===0){
+    if(SPK.sess.phase=='prep'){
+     toast('⏰ Hết 1 phút chuẩn bị — bắt đầu nói Part 2 (2 phút)!');
+     spkEnterSpeakPhase()}
+    else if(SPK.sess.phase=='speak'){
+     spkStopAudio();spkStopTimers();
+     toast('⏰ Hết giờ cho câu này! Bấm Lưu câu trả lời hoặc Tiếp tục.');
+     drawSpkRoom()}}}}
+ ,1000)}
+
+async function spkToggleMic(){
+ if(!SPK.sess)return;
+ if(SPK.rec){
+  spkStopAudio();
+  drawSpkRoom();
+  return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ SPK.rec=true;SPK.paused=false;
+ const idx=SPK.sess.idx;
+ const baseTxt=(SPK.sess.ans[idx]||'').trim();
+ let finalTxt=baseTxt;
+ // 1) Speech-to-Text live English recognition
+ if(SR){
+  try{
+   const sr=new SR();sr.lang=SPK.accent||'en-GB';sr.continuous=true;sr.interimResults=true;
+   sr.onresult=e=>{
+    let fin='',inter='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+     if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';
+     else inter+=e.results[i][0].transcript}
+    if(fin.trim())finalTxt=(finalTxt?finalTxt+' ':'')+fin.trim();
+    const full=(finalTxt+(inter?' '+inter.trim():'')).trim();
+    SPK.sess.ans[idx]=full;
+    const ta=$('#spk_ta');if(ta)ta.value=full;
+    const wc=$('#spk_wc');if(wc)wc.textContent=wordsN(full)+' từ'};
+   sr.onerror=ev=>{if(ev.error=='not-allowed')toast('⚠️ Trình duyệt chưa cấp quyền micro — bạn vẫn có thể gõ câu trả lời trực tiếp.')};
+   sr.onend=()=>{if(SPK.rec){try{sr.start()}catch(e){}}};
+   SPK._sr=sr;sr.start();
+  }catch(e){}}
+ else{toast('💡 Trình duyệt không hỗ trợ Speech-to-Text — bạn có thể thu âm hoặc gõ câu trả lời trực tiếp.')}
+ // 2) Audio recording + live 6-dot visualizer
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
+  try{
+   const st=await navigator.mediaDevices.getUserMedia({audio:true});
+   SPK._stream=st;
+   if(typeof MediaRecorder!='undefined'){
+    SPK._chunks=[];
+    const mr=new MediaRecorder(st);
+    mr.ondataavailable=e=>{if(e.data&&e.data.size>0)SPK._chunks.push(e.data)};
+    mr.onstop=()=>{
+     if(SPK._chunks.length&&SPK.sess){
+      const blob=new Blob(SPK._chunks,{type:'audio/webm'});
+      SPK.sess.audioUrls[idx]=URL.createObjectURL(blob);
+      drawSpkRoom()}};
+    SPK._mr=mr;mr.start()}
+   const AC=window.AudioContext||window.webkitAudioContext;
+   if(AC){
+    const ac=new AC(),src=ac.createMediaStreamSource(st),an=ac.createAnalyser();
+    an.fftSize=64;src.connect(an);SPK._ac=ac;
+    const data=new Uint8Array(an.frequencyBinCount);
+    const tick=()=>{
+     if(!SPK.rec)return;
+     an.getByteFrequencyData(data);
+     const avg=data.reduce((a,b)=>a+b,0)/data.length;
+     const dots=$$('#spk_dots i');
+     dots.forEach((d,k)=>{const h=Math.max(5,Math.min(20,Math.round(5+(avg/32)*((k%3)+1.2)*4)));d.style.height=h+'px'});
+     SPK._raf=requestAnimationFrame(tick)};
+    SPK._raf=requestAnimationFrame(tick)}
+  }catch(e){}}
+ drawSpkRoom()}
+
+function spkLaunchSession(title,items,isExam,startIdx){
+ stopSpeakingSession();
+ const idx=Math.max(0,Math.min(items.length-1,startIdx||0));
+ SPK.sess={
+  title,isExam:!!isExam,items,idx,
+  phase:items[idx].part==2?'prep':'speak',
+  secs:items[idx].part==2?60:(items[idx].part==3?60:45),
+  maxSecs:items[idx].part==2?60:(items[idx].part==3?60:45),
+  notes:'',ans:items.map(()=>''),audioUrls:items.map(()=>''),
+  showQ:!isExam,helpOpen:false,helpTab:'outline',aiHelp:'',grading:false,gradeRes:null,qGrades:{}
+ };
+ SPK.paused=false;
+ SPK.view='room';
+ drawSpeaking();
+ spkSpeak(items[idx].q);
+ spkStartCountdown()}
+
+function spkEnterSpeakPhase(){
+ if(!SPK.sess)return;
+ const it=SPK.sess.items[SPK.sess.idx];
+ SPK.sess.phase='speak';
+ SPK.sess.secs=it.part==2?120:(it.part==3?60:45);
+ SPK.sess.maxSecs=SPK.sess.secs;
+ SPK.paused=false;
+ drawSpkRoom();
+ spkStartCountdown()}
+
+function spkGoQuestion(newIdx){
+ if(!SPK.sess)return;
+ spkStopAudio();spkStopTimers();
+ const n=SPK.sess.items.length;
+ if(newIdx<0||newIdx>=n)return;
+ SPK.sess.idx=newIdx;
+ const it=SPK.sess.items[newIdx];
+ SPK.sess.phase=it.part==2?'prep':'speak';
+ SPK.sess.secs=it.part==2?60:(it.part==3?60:45);
+ SPK.sess.maxSecs=SPK.sess.secs;
+ SPK.sess.helpOpen=false;SPK.sess.aiHelp='';
+ SPK.paused=false;
+ drawSpkRoom();
+ spkSpeak(it.q);
+ spkStartCountdown()}
+
+/* ====================================================================
+   RENDER TRANG CHÍNH SPEAKING
+   ==================================================================== */
+function pgSpeaking(){
+ if(SPK.view=='room'&&SPK.sess)return drawSpkRoom();
+ drawSpeaking()}
+
+function drawSpeaking(){
+ const m=$('#m');if(!m)return;
+ if(SPK.view=='room'&&SPK.sess)return drawSpkRoom();
+ if(SPK.view=='history')return drawSpkHistory();
+ const p1List=spkAllP1(),p2List=spkAllP2();
+ const q=(SPK.search||'').trim().toLowerCase();
+ const filterList=arr=>arr.filter(x=>{
+  if(SPK.qtr!='all'&&x.qtr&&x.qtr!=SPK.qtr&&!x._ai)return false;
+  if(!q)return true;
+  const hay=(x.t+' '+(x.qs||[]).join(' ')+' '+(x.bul||[]).join(' ')+' '+(x.p3||[]).join(' ')).toLowerCase();
+  return hay.includes(q)});
+
+ let body='';
+ if(SPK.mode=='test'){
+  body=`
+  <div class="row between wrap gap mb">
+   <div><h3 style="margin:0">🎙️ ${SPK_MOCKS.length} Đề Thi thử Speaking Full Test (Part 1 → 2 → 3)</h3><div class="mut sm">Mô phỏng 100% phòng thi thật 12 phút: Giám khảo đọc câu hỏi, ẩn dàn ý gợi ý, 1 phút chuẩn bị Part 2 và chấm tổng 4 tiêu chí.</div></div>
+   <button class="btn sm" data-a="spkaigen" data-k="mock" ${SPK.aiBusy?'disabled':''}>${SPK.aiBusy?'⏳ AI đang tạo đề…':'🤖 AI tạo Mock Test mới'}</button>
+  </div>
+  <div class="spk-mock-grid">${SPK_MOCKS.map(mk=>{
+   const prevH=SPK_HIST.find(h=>h.title==mk.code);
+   return `<div class="spk-mock">
+    <div>
+     <div class="row between gap mb"><b style="font-size:16px;letter-spacing:.02em">${esc(mk.code)}</b>${prevH&&prevH.overall?`<span class="tag g">Band ${prevH.overall.toFixed(1)}</span>`:`<span class="tag n">3 Parts · ~12p</span>`}</div>
+     <div class="mut sm" style="line-height:1.5">${esc(mk.preview)}</div>
+    </div>
+    <button class="spk-start" style="padding:10px 14px;font-size:13.5px" data-a="spkmock" data-id="${esc(mk.id)}">▶ BẮT ĐẦU THI THẬT</button>
+   </div>`}).join('')}</div>`}
+ else{
+  const curList=SPK.part==1?filterList(p1List):filterList(p2List);
+  let cur=curList.find(x=>x.id==SPK.selId)||curList[0]||null;
+  if(cur)SPK.selId=cur.id;
+  let detail='';
+  if(!cur){detail=`<div class="card pad" style="text-align:center;padding:30px"><div style="font-size:36px">🎙️</div><h3 style="margin:8px 0 4px">Không tìm thấy chủ đề khớp bộ lọc</h3><button class="btn sm mt" data-a="spkclr">✕ Xóa bộ lọc</button></div>`}
+  else if(SPK.part==1){
+   const histCnt=SPK_HIST.filter(h=>h.topicId==cur.id).length;
+   detail=`<div class="card pad">
+    <div class="row between wrap gap mb">
+     <div class="row gap"><h2 style="margin:0">${cur.ic||'🎙️'} ${esc(cur.t)}</h2><span class="tag ${histCnt?'g':'n'}">${histCnt?'Đã luyện '+histCnt+' lần':'Chưa luyện'}</span>${cur._ai?'<span class="tag r">✨ AI mới tạo</span>':''}</div>
+     <span class="mut sm">${cur.qs.length} câu hỏi · Part 1</span>
+    </div>
+    <button class="spk-start mb" data-a="spkp1go" data-id="${esc(cur.id)}" data-i="0">▶ Bắt đầu luyện Part 1 (${cur.qs.length} câu)</button>
+    <div>${cur.qs.map((qs,i)=>`<div class="spk-qitem" data-a="spkp1go" data-id="${esc(cur.id)}" data-i="${i}" title="Bấm để luyện từ câu này"><span class="spk-qnum">${i+1}</span><div class="grow" style="font-weight:700;font-size:14.5px">${esc(qs)}</div><span class="mut sm">▶</span></div>`).join('')}</div>
+   </div>`}
+  else if(SPK.part==2){
+   const histCnt=SPK_HIST.filter(h=>h.topicId==cur.id).length;
+   detail=`<div class="card pad">
+    <div class="row between wrap gap mb">
+     <div class="row gap"><span class="tag r">${esc(cur.cat||'Cue Card')}</span><span class="tag ${histCnt?'g':'n'}">${histCnt?'Đã luyện':'Chưa luyện'}</span></div>
+     <span class="mut sm">⏱ 1 phút chuẩn bị · 2 phút nói · Kèm ${cur.p3.length} câu Part 3</span>
+    </div>
+    <div class="spk-cue mb">
+     <b style="font-size:16px">${esc(cur.t)}</b>
+     <div class="sm mt" style="font-weight:700;opacity:.85">You should say:</div>
+     <ul>${cur.bul.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+    </div>
+    <div class="row gap wrap mb">
+     <button class="spk-start grow" data-a="spkp2go" data-id="${esc(cur.id)}" data-p3="1">▶ Luyện Part 2 + Linked Part 3</button>
+     <button class="btn sec" data-a="spkp2go" data-id="${esc(cur.id)}" data-p3="0">Chỉ luyện Cue Card Part 2</button>
+    </div>
+    <div class="sm b mut mt">LINKED PART 3 (${cur.p3.length} CÂU THẢO LUẬN SÂU)</div>
+    ${cur.p3.map((qs,i)=>`<div class="spk-qitem" data-a="spkp3go" data-id="${esc(cur.id)}" data-i="${i}"><span class="spk-qnum">${i+1}</span><div class="grow" style="font-weight:700;font-size:14px">${esc(qs)}</div><span class="mut sm">▶</span></div>`).join('')}
+   </div>`}
+  else{
+   detail=`<div class="card pad">
+    <div class="row between wrap gap mb">
+     <div><h3 style="margin:0">${esc(cur.t)} — Part 3</h3><div class="mut sm">Thảo luận học thuật chuyên sâu liên kết với Cue Card Part 2</div></div>
+     <span class="tag n">${cur.p3.length} câu · 60 giây/câu</span>
+    </div>
+    <button class="spk-start mb" data-a="spkp3go" data-id="${esc(cur.id)}" data-i="0">▶ Bắt đầu luyện Part 3 (${cur.p3.length} câu)</button>
+    ${cur.p3.map((qs,i)=>`<div class="spk-qitem" data-a="spkp3go" data-id="${esc(cur.id)}" data-i="${i}"><span class="spk-qnum">${i+1}</span><div class="grow" style="font-weight:700;font-size:14.5px">${esc(qs)}</div><span class="mut sm">▶</span></div>`).join('')}
+   </div>`}
+
+  body=`
+  <div class="spk-parts">
+   <button data-a="spkpart" data-v="1" class="${SPK.part==1?'on':''}">Part 1 <span style="opacity:.8;font-weight:600;font-size:12px">(${p1List.length})</span></button>
+   <button data-a="spkpart" data-v="2" class="${SPK.part==2?'on':''}">Part 2 <span style="opacity:.8;font-weight:600;font-size:12px">(${p2List.length})</span></button>
+   <button data-a="spkpart" data-v="3" class="${SPK.part==3?'on':''}">Part 3 <span style="opacity:.8;font-weight:600;font-size:12px">(${p2List.length})</span></button>
+  </div>
+  <div class="row gap wrap mb">
+   <div class="row gap"><span class="sm b mut">Forecast:</span>
+    <select id="spk_qtr" class="inp" style="width:auto;padding:7px 11px;font-size:13.5px"><option value="Q3-2026" ${SPK.qtr=='Q3-2026'?'selected':''}>Q3-2026 (Mới nhất)</option><option value="Q2-2026" ${SPK.qtr=='Q2-2026'?'selected':''}>Q2-2026</option><option value="all" ${SPK.qtr=='all'?'selected':''}>Tất cả Forecast</option></select>
+   </div>
+   <input id="spk_q" class="im-search" placeholder="🔍 Tìm chủ đề hoặc câu hỏi Speaking…" value="${esc(SPK.search)}">
+   <button class="btn sm sec" data-a="spkaigen" data-k="topic" ${SPK.aiBusy?'disabled':''}>${SPK.aiBusy?'⏳ AI đang tạo…':'🤖 AI tạo chủ đề mới'}</button>
+  </div>
+  <div class="spk-strip mb">${curList.map(x=>`<button class="spk-chip ${cur&&cur.id==x.id?'on':''}" data-a="spksel" data-id="${esc(x.id)}">${x.ic?x.ic+' ':''}${esc(x.t.length>36?x.t.slice(0,36)+'…':x.t)}</button>`).join('')}</div>
+  ${detail}`}
+
+ m.innerHTML=`
+ <div class="page-h">
+  <div><h1>🎙️ Luyện IELTS Speaking</h1><div class="mut">Forecast Q3-2026 (Part 1, 2, 3), 16 Full Mock Tests, giám khảo giọng Anh/Mỹ, thu âm trực tiếp &amp; AI chấm 4 tiêu chí.</div></div>
+  <div class="row gap wrap">
+   <div class="im-mode">
+    <button data-a="spkmode" data-v="topic" class="${SPK.mode=='topic'?'on':''}">🎯 Theo chủ đề</button>
+    <button data-a="spkmode" data-v="test" class="${SPK.mode=='test'?'on':''}">🎙️ Thi thử (16 đề)</button>
+   </div>
+   <button class="btn sm sec" data-a="spkhist">📊 Lịch sử (${SPK_HIST.length})</button>
+  </div>
+ </div>
+ ${body}`;
+ if($('#spk_qtr'))$('#spk_qtr').onchange=e=>{SPK.qtr=e.target.value;drawSpeaking()};
+ if($('#spk_q'))$('#spk_q').oninput=e=>{SPK.search=e.target.value;drawSpeaking()}}
+
+/* ====================================================================
+   PHÒNG LUYỆN / THI THẬT SPEAKING (IELMATE ROOM + HELP DRAWER + AI GRADING)
+   ==================================================================== */
+function drawSpkRoom(){
+ const m=$('#m'),ss=SPK.sess;if(!m||!ss)return;
+ const it=ss.items[ss.idx],ans=ss.ans[ss.idx]||'',aud=ss.audioUrls[ss.idx]||'',qg=ss.qGrades[ss.idx];
+ const isLast=ss.idx>=ss.items.length-1;
+ const answeredCnt=ss.ans.filter(x=>wordsN(x)>=5).length;
+
+ let stageHTML='';
+ if(ss.gradeRes){
+  const g=ss.gradeRes,sc=g.scores;
+  stageHTML=`<div class="card pad" style="text-align:left">
+   <div class="row between wrap gap mb"><h2 style="margin:0">🏅 Phiếu Chấm IELTS Speaking (4 Tiêu chí)</h2><button class="btn sm sec" data-a="spkback">‹ Về kho đề Speaking</button></div>
+   ${sc?`<div class="scores">
+    <div class="sc ${bandCls(sc.fc)}"><b>${sc.fc.toFixed(1)}</b><span>Fluency (FC)</span></div>
+    <div class="sc ${bandCls(sc.lr)}"><b>${sc.lr.toFixed(1)}</b><span>Lexical (LR)</span></div>
+    <div class="sc ${bandCls(sc.gra)}"><b>${sc.gra.toFixed(1)}</b><span>Grammar (GRA)</span></div>
+    <div class="sc ${bandCls(sc.pr)}"><b>${sc.pr.toFixed(1)}</b><span>Pronunciation</span></div>
+    <div class="sc tot"><b>${sc.overall.toFixed(1)}</b><span>OVERALL</span></div>
+   </div>`:''}
+   <div class="out" data-lookup="1">${md(g.body||'')}</div>
+   <div class="row gap wrap mt2">
+    ${g.modelEn?`<button class="btn sm" data-a="spksaymodel">🔊 Nghe bài mẫu chuẩn (${SPK.accent=='en-GB'?'UK':'US'})</button>`:''}
+    <button class="btn sm sec" data-a="spkretry">🔄 Luyện lại bộ này</button>
+    <button class="btn sm sec" data-a="spkback">🎙️ Chọn đề khác</button>
+   </div>
+  </div>`}
+ else if(ss.phase=='prep'&&it.part==2){
+  stageHTML=`<div class="spk-stage">
+   <div class="tag o mb">⏱ PART 2 · CHUẨN BỊ 1 PHÚT</div>
+   <h2 style="margin:6px 0 14px">You have 1 minute to prepare</h2>
+   <div class="spk-cue" style="text-align:left;max-width:620px;margin:0 auto 14px">
+    <b style="font-size:16.5px">${esc(it.q)}</b>
+    <div class="sm mt" style="font-weight:700;opacity:.85">You should say:</div>
+    <ul>${(it.bul||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>
+   </div>
+   <div style="max-width:620px;margin:0 auto 16px;text-align:left">
+    <label class="l" style="margin-top:0">Notes (không chấm điểm — ghi nhanh từ khóa P-E-E-L)</label>
+    <textarea id="spk_notes" class="inp" rows="4" placeholder="- Where / Who / When...\n- Key story / details...\n- Feeling & C1 idioms...">${esc(ss.notes)}</textarea>
+   </div>
+   <div class="spk-ring prep" id="spk_ring_v">${ss.secs}</div>
+   <div class="row gap wrap mt2" style="justify-content:center">
+    <button class="btn" data-a="spkgospeak">⏩ Bắt đầu nói ngay (2 phút)</button>
+    <button class="btn sec" data-a="spkreplay">🔊 Nghe lại đề</button>
+   </div>
+  </div>`}
+ else{
+  stageHTML=`<div class="spk-stage">
+   <div class="row between wrap gap mb" style="justify-content:center">
+    <span class="tag ${it.part==2?'o':'r'}">PART ${it.part} · CÂU ${ss.idx+1}/${ss.items.length}</span>
+    <button class="btn sm sec" data-a="spkreplay" ${SPK.rec?'disabled':''}>🔊 Nghe giám khảo đọc</button>
+    <button class="btn sm sec" data-a="spktogq">${ss.showQ?'🙈 Ẩn câu hỏi':'👁 Hiện câu hỏi'}</button>
+   </div>
+   ${ss.showQ?`<div style="max-width:660px;margin:8px auto 14px;text-align:${it.part==2?'left':'center'}">
+    <h2 style="margin:0;font-size:${it.part==2?'17px':'20px'};line-height:1.45" data-lookup="1">${esc(it.q)}</h2>
+    ${it.part==2&&(it.bul||[]).length?`<div class="spk-cue mt"><ul style="margin:0">${it.bul.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>${ss.notes?`<div class="sm mt" style="border-top:1px dashed #d97706;padding-top:6px"><b>📝 Ghi chú của bạn:</b> ${esc(ss.notes)}</div>`:''}</div>`:''}
+   </div>`:`<div class="mut sm mb" style="padding:18px;border:1.5px dashed var(--bd);border-radius:12px;max-width:520px;margin:8px auto 14px">🎧 Chế độ nghe như thi thật — bấm <b>🔊 Nghe giám khảo đọc</b> hoặc <b>👁 Hiện câu hỏi</b> nếu cần xem chữ.</div>`}
+
+   <div class="row gap wrap" style="justify-content:center;align-items:center;margin:16px 0">
+    <div style="display:flex;align-items:center;gap:10px">
+     <button class="btn ${SPK.rec?'':'ok'}" style="padding:11px 20px;border-radius:99px" data-a="spkmic">${SPK.rec?'⏹ Dừng thu âm':'🎙️ Bấm để nói (Thu âm)'}</button>
+     <span class="spk-dots ${SPK.rec?'on':''}" id="spk_dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="spk-ring ${SPK.rec?'rec':''}" id="spk_ring_v">${ss.secs}</div>
+   </div>
+
+   <div style="max-width:680px;margin:0 auto;text-align:left">
+    <div class="row between mb"><span class="sm b mut">📝 Bản ghi lời nói của bạn (tự nhận giọng nói &amp; chỉnh sửa được)</span><span class="tag n" id="spk_wc">${wordsN(ans)} từ</span></div>
+    <textarea id="spk_ta" class="inp" rows="${it.part==2?6:4}" placeholder="Bấm 🎙️ để nói bằng tiếng Anh (hệ thống tự chuyển thành chữ), hoặc gõ trực tiếp câu trả lời vào đây nếu máy không có micro…">${esc(ans)}</textarea>
+    ${aud?`<div class="row gap mt" style="align-items:center"><span class="sm b">🎧 Nghe lại giọng bạn:</span><audio controls src="${aud}" style="height:34px;flex:1"></audio></div>`:''}
+   </div>
+
+   <div class="row between wrap gap mt2" style="max-width:680px;margin:14px auto 0">
+    <div class="row gap wrap">
+     <button class="btn sm sec" data-a="spkprev" ${ss.idx<=0?'disabled':''}>◀ Câu trước</button>
+     <button class="btn sm" data-a="spkgrade1" ${ss.grading?'disabled':''}>${ss.grading?'⏳ Đang chấm…':'✅ Chấm nhanh câu này'}</button>
+     ${!isLast?`<button class="btn sm sec" data-a="spknext">Câu tiếp ▶</button>`:''}
+    </div>
+    <button class="btn" style="background:#0f172a" data-a="spkgradeall" ${ss.grading?'disabled':''}>${ss.grading?'⏳ Đang chấm toàn bài…':`🏁 Nộp & Chấm toàn bộ (${answeredCnt}/${ss.items.length} câu)`}</button>
+   </div>
+   ${qg?`<div class="card pad mt2" style="max-width:680px;margin:14px auto 0;text-align:left;background:var(--bg)">
+    <div class="row between wrap gap mb"><b>⚡ Nhận xét nhanh câu ${ss.idx+1}</b>${qg.band?`<span class="tag g">Band ${esc(qg.band)}</span>`:''}</div>
+    <div class="out sm" data-lookup="1">${md(qg.body||'')}</div>
+    ${qg.model?`<button class="btn sm sec mt" data-a="spksayq">🔊 Nghe câu mẫu Band ${BAND}</button>`:''}
+   </div>`:''}
+  </div>`}
+
+ /* Slide-over Help Drawer (Speaking Outline & Vocabulary — IELMate style) */
+ const dirs=it.dirs||[],vocs=it.vocab||[];
+ const drawerHTML=!ss.isExam?`
+  <button class="spk-helpfab" data-a="spkhelp">❓ Trợ giúp (Dàn ý &amp; Từ)</button>
+  <div class="vdscrim ${ss.helpOpen?'':'hide'}" data-a="spkhelpclose"></div>
+  <aside class="spk-drawer ${ss.helpOpen?'open':''}">
+   <div class="vdrawer-h"><div><b>💡 Speaking Outline &amp; Vocab</b><div class="mut sm">Mở trợ giúp sẽ tự tạm dừng đồng hồ</div></div><button class="iconbtn" data-a="spkhelpclose">✕</button></div>
+   <div style="padding:10px 16px 0"><div class="tabs"><button data-a="spkhtab" data-v="outline" class="${ss.helpTab!='vocab'?'on':''}">📋 Dàn ý (3 hướng)</button><button data-a="spkhtab" data-v="vocab" class="${ss.helpTab=='vocab'?'on':''}">🔤 Từ vựng C1 (${vocs.length})</button></div></div>
+   <div class="vdrawer-b">
+    ${ss.helpTab!='vocab'?`
+     <div class="kv mb" style="font-size:13px"><b>Câu hỏi hiện tại</b>${esc(it.q)}</div>
+     ${dirs.map(([nm,bul],di)=>`<details class="spk-dir" ${di===0?'open':''}><summary>${di+1}. ${esc(nm)} ▾</summary><ul>${bul.map(b=>`<li data-lookup="1">${esc(b)}</li>`).join('')}</ul></details>`).join('')}
+     <button class="btn sm sec full mt" data-a="spkaihelp">🤖 AI gợi ý dàn ý &amp; mẫu câu riêng cho câu này</button>
+     ${ss.aiHelp?`<div class="card pad mt out sm" data-lookup="1">${md(ss.aiHelp)}</div>`:''}
+    `:`
+     <div class="col" style="gap:8px">${vocs.map(([w,vi])=>`<div class="vdi"><div class="row between"><b data-lookup="1">${esc(w)}</b><div class="row" style="gap:4px"><button class="iconbtn" style="height:26px;min-width:26px;padding:0 5px" data-a="say" data-w="${esc(w)}">🔊</button><button class="btn sm sec" style="padding:2px 8px;font-size:11.5px" data-a="spksavew" data-w="${esc(w)}" data-m="${esc(vi)}">${hasW(w)?'✓':'＋ Lưu'}</button></div></div><div class="mut sm">${esc(vi)}</div></div>`).join('')}</div>
+    `}
+   </div>
+   <div style="padding:12px 16px;border-top:1px solid var(--bd)"><button class="spk-start" style="padding:10px" data-a="spkhelpclose">🎙️ Tiếp tục trả lời</button></div>
+  </aside>`:'';
+
+ m.innerHTML=`
+ <div class="spk-room">
+  <div class="row between wrap gap mb">
+   <div class="row gap"><button class="btn sm sec" data-a="spkback">‹ Thoát</button><b>${esc(ss.title)}</b>${ss.isExam?'<span class="tag r">EXAM SIMULATION</span>':''}</div>
+   <div class="row gap">
+    <select id="spk_acc" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px"><option value="en-GB" ${SPK.accent=='en-GB'?'selected':''}>🇬🇧 Giọng Anh (UK)</option><option value="en-US" ${SPK.accent=='en-US'?'selected':''}>🇺🇸 Giọng Mỹ (US)</option></select>
+   </div>
+  </div>
+  ${!ss.isExam&&!ss.gradeRes?`<div class="spk-stepper">${ss.items.map((x,i)=>`<button class="spk-step ${i==ss.idx?'cur':wordsN(ss.ans[i])>=5?'done':''}" data-a="spkjmp" data-i="${i}" title="Part ${x.part} · Câu ${i+1}">${i+1}</button>`).join('')}</div>`:''}
+  ${stageHTML}
+ </div>
+ ${drawerHTML}`;
+
+ if($('#spk_acc'))$('#spk_acc').onchange=e=>{SPK.accent=e.target.value};
+ if($('#spk_notes'))$('#spk_notes').oninput=e=>{ss.notes=e.target.value};
+ if($('#spk_ta'))$('#spk_ta').oninput=e=>{ss.ans[ss.idx]=e.target.value;const w=$('#spk_wc');if(w)w.textContent=wordsN(e.target.value)+' từ'}}
+
+function drawSpkHistory(){
+ const m=$('#m');if(!m)return;
+ m.innerHTML=`
+ <div class="page-h"><div><h1>📊 Lịch sử Luyện Speaking</h1><div class="mut">${SPK_HIST.length} bài nói đã được AI chấm 4 tiêu chí.</div></div><button class="btn sec" data-a="spkback">‹ Quay lại kho đề Speaking</button></div>
+ ${SPK_HIST.length?`<div class="col" style="gap:12px">${SPK_HIST.map((h,i)=>`<div class="card pad">
+  <div class="row between wrap gap mb">
+   <div class="row gap"><span class="score ${bandCls(h.overall)}">${h.overall?h.overall.toFixed(1):'–'}</span><div><b>${esc(h.title||'Speaking Practice')}</b><div class="mut sm">${fmtDate(h.ts)} · ${h.qCount||1} câu · ${h.words||0} từ</div></div></div>
+   ${h.scores?`<div class="row gap wrap sm"><span class="tag n">FC ${h.scores.fc.toFixed(1)}</span><span class="tag n">LR ${h.scores.lr.toFixed(1)}</span><span class="tag n">GRA ${h.scores.gra.toFixed(1)}</span><span class="tag n">PR ${h.scores.pr.toFixed(1)}</span></div>`:''}
+  </div>
+  <details><summary class="sm b" style="cursor:pointer;color:var(--pr)">Xem nhận xét chi tiết &amp; bài mẫu ▾</summary><div class="out sm mt" data-lookup="1">${md(h.body||'')}</div></details>
+ </div>`).join('')}</div>`:empty('🎙️','Chưa có lịch sử Speaking','Hãy chọn một chủ đề Part 1/2/3 hoặc 1 đề Full Test để bắt đầu luyện nói nhé!','<button class="btn" data-a="spkback">🎙️ Bắt đầu luyện ngay</button>')}`}
+
+/* ====================================================================
+   HANDLERS & AI CHẤM ĐIỂM SPEAKING 4 TIÊU CHÍ
+   ==================================================================== */
+H.spkmode=d=>{SPK.mode=d.v;SPK.view='gallery';drawSpeaking()};
+H.spkpart=d=>{SPK.part=+d.v;SPK.selId='';drawSpeaking()};
+H.spksel=d=>{SPK.selId=d.id;drawSpeaking()};
+H.spkclr=()=>{SPK.qtr='all';SPK.search='';drawSpeaking()};
+H.spkhist=()=>{stopSpeakingSession();SPK.view='history';drawSpeaking()};
+H.spkback=()=>{stopSpeakingSession();SPK.view='gallery';SPK.sess=null;drawSpeaking()};
+H.spkreplay=()=>{if(!SPK.sess)return;const it=SPK.sess.items[SPK.sess.idx];spkSpeak(it.q)};
+H.spktogq=()=>{if(!SPK.sess)return;SPK.sess.showQ=!SPK.sess.showQ;drawSpkRoom()};
+H.spkgospeak=()=>spkEnterSpeakPhase();
+H.spkmic=()=>spkToggleMic();
+H.spkprev=()=>SPK.sess&&spkGoQuestion(SPK.sess.idx-1);
+H.spknext=()=>SPK.sess&&spkGoQuestion(SPK.sess.idx+1);
+H.spkjmp=d=>SPK.sess&&spkGoQuestion(+d.i);
+H.spkretry=()=>{if(!SPK.sess)return;const s=SPK.sess;spkLaunchSession(s.title,s.items,s.isExam,0)};
+H.spkhelp=()=>{if(!SPK.sess)return;SPK.sess.helpOpen=true;SPK.paused=true;if(SPK.rec)spkStopAudio();drawSpkRoom()};
+H.spkhelpclose=()=>{if(!SPK.sess)return;SPK.sess.helpOpen=false;SPK.paused=false;drawSpkRoom()};
+H.spkhtab=d=>{if(!SPK.sess)return;SPK.sess.helpTab=d.v;drawSpkRoom()};
+H.spksavew=d=>{if(!d.w)return;if(hasW(d.w))return toast('"'+d.w+'" đã có trong Sổ từ!');V.unshift({word:d.w,pos:'phrase',ipa:'',vi:d.m||'',example:'',example_vi:'',synonyms:[],collocations:[],box:0,due:0});saveV();toast('💾 Đã lưu "'+d.w+'" vào Sổ từ!');drawSpkRoom()};
+H.spksaymodel=()=>{if(SPK.sess&&SPK.sess.gradeRes&&SPK.sess.gradeRes.modelEn)spkSpeak(SPK.sess.gradeRes.modelEn)};
+H.spksayq=()=>{const qg=SPK.sess&&SPK.sess.qGrades[SPK.sess.idx];if(qg&&qg.model)spkSpeak(qg.model)};
+
+H.spkp1go=d=>{
+ const tp=spkAllP1().find(x=>x.id==d.id);if(!tp)return;
+ const items=tp.qs.map(q=>({part:1,q,dirs:tp.dirs,vocab:tp.vocab,topic:tp.t,topicId:tp.id}));
+ spkLaunchSession('Part 1 · '+tp.t,items,false,+d.i||0)};
+
+H.spkp2go=d=>{
+ const tp=spkAllP2().find(x=>x.id==d.id);if(!tp)return;
+ const items=[{part:2,q:tp.t,bul:tp.bul,dirs:tp.dirs,vocab:tp.vocab,topic:tp.t,topicId:tp.id}];
+ if(d.p3=='1')tp.p3.forEach(q=>items.push({part:3,q,dirs:tp.dirs,vocab:tp.vocab,topic:tp.t,topicId:tp.id}));
+ spkLaunchSession('Part 2 · '+tp.t.slice(0,38),items,false,0)};
+
+H.spkp3go=d=>{
+ const tp=spkAllP2().find(x=>x.id==d.id);if(!tp)return;
+ const items=tp.p3.map(q=>({part:3,q,dirs:tp.dirs,vocab:tp.vocab,topic:tp.t,topicId:tp.id}));
+ spkLaunchSession('Part 3 · '+tp.t.slice(0,36),items,false,+d.i||0)};
+
+H.spkmock=d=>{
+ const mk=SPK_MOCKS.find(x=>x.id==d.id);if(!mk)return;
+ const p1a=SPK_P1.find(x=>x.id==mk.p1a)||SPK_P1[0],p1b=SPK_P1.find(x=>x.id==mk.p1b)||SPK_P1[1],p2=SPK_P2.find(x=>x.id==mk.p2)||SPK_P2[0];
+ const items=[
+  ...p1a.qs.slice(0,3).map(q=>({part:1,q,dirs:p1a.dirs,vocab:p1a.vocab,topic:p1a.t})),
+  ...p1b.qs.slice(0,3).map(q=>({part:1,q,dirs:p1b.dirs,vocab:p1b.vocab,topic:p1b.t})),
+  {part:2,q:p2.t,bul:p2.bul,dirs:p2.dirs,vocab:p2.vocab,topic:p2.t},
+  ...p2.p3.slice(0,4).map(q=>({part:3,q,dirs:p2.dirs,vocab:p2.vocab,topic:p2.t}))
+ ];
+ spkLaunchSession(mk.code,items,true,0)};
+
+H.spkaihelp=async()=>{
+ if(!SPK.sess)return;
+ const it=SPK.sess.items[SPK.sess.idx];
+ SPK.sess.aiHelp='*🤖 AI đang soạn dàn ý & cụm từ Band '+BAND+' cho câu này…*';drawSpkRoom();
+ try{
+  const r=await aiT(`Bạn là gia sư IELTS Speaking Band 9.0. Học viên luyện **Part ${it.part}** (mục tiêu Band ${BAND}) với câu hỏi:
+"${it.q}"${it.bul?'\nCue card: '+it.bul.join('; '):''}
+Hãy trả lời ngắn gọn bằng tiếng Việt + ví dụ tiếng Anh:
+1) **2 hướng trả lời tự nhiên** (mỗi hướng 3 gạch đầu dòng ngắn gọn + câu mở đầu tiếng Anh).
+2) **5 cụm từ / idiom Band ${BAND}** cực tự nhiên cho câu này (kèm nghĩa Việt).`,null,'fast');
+  SPK.sess.aiHelp=r.t;
+ }catch(e){SPK.sess.aiHelp='⚠️ '+em(e)}
+ drawSpkRoom()};
+
+function parseSpkScores(t){
+ const m=String(t||'').match(/SCORES:\s*FC=([0-9.]+);\s*LR=([0-9.]+);\s*GRA=([0-9.]+);\s*PR=([0-9.]+);\s*OVERALL=([0-9.]+)/i);
+ if(!m)return null;
+ const rnd=x=>Math.max(1,Math.min(9,Math.round(parseFloat(x)*2)/2));
+ const fc=rnd(m[1]),lr=rnd(m[2]),gra=rnd(m[3]),pr=rnd(m[4]);
+ return {fc,lr,gra,pr,overall:rnd((fc+lr+gra+pr)/4)}}
+
+H.spkgrade1=async()=>{
+ if(!SPK.sess||SPK.sess.grading)return;
+ spkStopAudio();
+ const ss=SPK.sess,it=ss.items[ss.idx],ans=(ss.ans[ss.idx]||'').trim();
+ if(wordsN(ans)<5)return toast('Hãy nói hoặc gõ ít nhất 5 từ để AI chấm câu này nhé.');
+ ss.grading=true;drawSpkRoom();
+ try{
+  const r=await aiT(`Bạn là giám khảo IELTS Speaking nghiêm khắc (thang 1.0–9.0, không chấm nương tay).
+Part ${it.part} Question: "${it.q}"
+Câu trả lời của thí sinh (${wordsN(ans)} từ): """${ans}"""
+Đánh giá ngắn gọn, thẳng thắn bằng tiếng Việt:
+1) **Band ước lượng cho câu này** (ghi rõ: **Band X.X** — chỉ rõ điểm yếu lớn nhất về độ trôi chảy / độ sâu ý / từ vựng / ngữ pháp).
+2) **Sửa lỗi & nâng cấp 2–3 câu diễn đạt tự nhiên hơn** chuẩn Speaking Band ${BAND}.
+3) **Câu trả lời mẫu tự nhiên đúng tầm Band ${BAND}** (đặt trong khối \`MODEL:\` trên 1 đoạn tiếng Anh sạch để hệ thống đọc mẫu).`,null,'grade');
+  const bm=r.t.match(/Band\s*([0-9](?:\.[05])?)/i);
+  const mm=r.t.match(/MODEL:\s*([\s\S]+?)(?:\n\n|$)/i);
+  ss.qGrades[ss.idx]={band:bm?bm[1]:'',body:r.t,model:mm?mm[1].replace(/[*`"]/g,'').trim():''};
+  toast('✓ Đã chấm nhanh câu '+(ss.idx+1));
+ }catch(e){toast('⚠️ '+em(e).slice(0,90))}
+ ss.grading=false;drawSpkRoom()};
+
+H.spkgradeall=async()=>{
+ if(!SPK.sess||SPK.sess.grading)return;
+ spkStopAudio();spkStopTimers();
+ const ss=SPK.sess;
+ const pairs=ss.items.map((it,i)=>({part:it.part,q:it.q,a:(ss.ans[i]||'').trim()})).filter(x=>wordsN(x.a)>=3);
+ if(!pairs.length)return toast('Bạn chưa trả lời câu nào! Hãy bấm 🎙️ nói hoặc gõ câu trả lời trước khi nộp.');
+ const totW=pairs.reduce((a,x)=>a+wordsN(x.a),0);
+ const fillers=(pairs.map(x=>x.a).join(' ').toLowerCase().match(/\b(um|uh|er|like|you know|actually)\b/g)||[]).length;
+ ss.grading=true;drawSpkRoom();
+ try{
+  const transcript=pairs.map((x,i)=>`[Part ${x.part} · Q${i+1}] ${x.q}\nCandidate: "${x.a}" (${wordsN(x.a)} từ)`).join('\n\n');
+  const r=await aiT(`Bạn là Giám khảo IELTS Speaking cấp cao (chấm nghiêm khắc, khách quan thang 1.0–9.0 theo 4 tiêu chí chính thức: Fluency & Coherence, Lexical Resource, Grammatical Range & Accuracy, Pronunciation).
+Dữ liệu bài nói của thí sinh (${pairs.length}/${ss.items.length} câu, tổng ${totW} từ, từ đệm/ngập ngừng phát hiện: ${fillers}):
+${transcript}
+
+QUY TẮC BẮT BUỘC:
+- Trả lời quá ngắn (<20 từ/câu Part 1, <110 từ Part 2, <35 từ/câu Part 3) BẮT BUỘC bị trừ nặng điểm FC.
+- Dòng ĐẦU TIÊN PHẢI đúng định dạng (thay [x.x] bằng bội 0.5 từ 1.0–9.0):
+SCORES: FC=[x.x]; LR=[x.x]; GRA=[x.x]; PR=[x.x]; OVERALL=[x.x]
+
+Sau dòng SCORES trình bày markdown bằng tiếng Việt:
+## 1. Bảng Điểm 4 Tiêu Chí Speaking
+| Tiêu chí | Band | Nhận xét thẳng thắn & Bằng chứng từ bài nói |
+## 2. Sửa lỗi & Nâng cấp cách diễn đạt (từ chính câu thí sinh nói)
+- Lập bảng 4–6 câu: \`| Câu thí sinh nói | Cách nói tự nhiên Band ${BAND} | Lý do ăn điểm |\`.
+## 3. Huấn luyện Phát âm & Ngữ điệu (Pronunciation Coach)
+- Liệt kê 5 từ/cụm khó phát âm từ bài nói kèm phiên âm IPA, trọng âm và mẹo nối âm.
+## 4. Bài trả lời mẫu chuẩn Band ${BAND} (cho câu trọng tâm nhất)
+Đặt 1 đoạn tiếng Anh tự nhiên sau tiền tố \`MODEL_SPEECH:\` để học viên nghe đọc mẫu.`,null,'grade');
+  const sc=parseSpkScores(r.t);
+  const body=r.t.replace(/^SCORES:[^\n]*\n*/i,'').trim();
+  const mm=body.match(/MODEL_SPEECH:\s*([\s\S]+?)(?:\n##|$)/i);
+  const modelEn=mm?mm[1].replace(/[*`"]/g,'').trim():'';
+  ss.gradeRes={scores:sc,body,modelEn};
+  SPK_HIST.unshift({id:uid(),ts:Date.now(),title:ss.title,topicId:(ss.items[0]&&ss.items[0].topicId)||'',qCount:pairs.length,words:totW,scores:sc,overall:sc?sc.overall:null,body});
+  saveSpkH();
+  act('words',totW);
+  toast(sc?'🏅 Đã chấm Speaking: Band '+sc.overall.toFixed(1):'✓ Đã chấm Speaking!');
+ }catch(e){toast('⚠️ '+em(e).slice(0,95))}
+ ss.grading=false;drawSpkRoom()};
+
+H.spkaigen=async d=>{
+ if(SPK.aiBusy)return;
+ const kw=prompt('Nhập chủ đề Speaking bạn muốn AI tạo (để trống để AI tự chọn chủ đề Forecast mới nhất):','');
+ if(kw===null)return;
+ SPK.aiBusy=true;drawSpeaking();
+ try{
+  const isP1=(d.k!='mock'&&SPK.part==1);
+  if(isP1){
+   const r=await aiJ(`Tạo 1 chủ đề IELTS Speaking Part 1 mới lạ, chuẩn Forecast 2026${kw.trim()?' về "'+kw.trim()+'"':''}. Trả về CHỈ JSON object:
+{"t":"Tên chủ đề ngắn tiếng Anh","ic":"1 emoji phù hợp","qs":["Câu 1","Câu 2","Câu 3","Câu 4","Câu 5"],"dirs":[["Hướng 1",["Ý 1 tiếng Anh","Ý 2","Ý 3"]],["Hướng 2",["Ý 1","Ý 2","Ý 3"]],["Hướng 3",["Ý 1","Ý 2","Ý 3"]]],"vocab":[["cụm C1 1","nghĩa Việt"],["cụm 2","nghĩa"],["cụm 3","nghĩa"],["cụm 4","nghĩa"],["cụm 5","nghĩa"],["cụm 6","nghĩa"]]}`,false,0.9,'fast');
+   if(!r||!r.t||!Array.isArray(r.qs))throw new Error('AI chưa trả về đúng định dạng.');
+   const obj={id:'ai_p1_'+uid(),kind:'p1',_ai:true,qtr:'Q3-2026',t:r.t,ic:r.ic||'🎙️',qs:r.qs,dirs:r.dirs||[],vocab:r.vocab||[]};
+   SPK_AI_TOPICS.unshift(obj);store.set('spk_ai_v1',SPK_AI_TOPICS.slice(0,25));
+   SPK.selId=obj.id;toast('✨ Đã tạo chủ đề Part 1: '+obj.t);
+  }else{
+   const r=await aiJ(`Tạo 1 bộ IELTS Speaking Part 2 Cue Card + 4 câu Part 3 liên kết chuẩn Forecast 2026${kw.trim()?' về "'+kw.trim()+'"':''}. Trả về CHỈ JSON object:
+{"cat":"Person/Place/Event/Object","t":"Describe ...","bul":["Bullet 1","Bullet 2","Bullet 3","And explain ..."],"p3":["Part 3 Q1","Part 3 Q2","Part 3 Q3","Part 3 Q4"],"dirs":[["Hướng 1",["Ý 1 tiếng Anh","Ý 2","Ý 3"]],["Hướng 2",["Ý 1","Ý 2","Ý 3"]],["Hướng 3",["Ý 1","Ý 2","Ý 3"]]],"vocab":[["cụm C1 1","nghĩa Việt"],["cụm 2","nghĩa"],["cụm 3","nghĩa"],["cụm 4","nghĩa"],["cụm 5","nghĩa"],["cụm 6","nghĩa"]]}`,false,0.9,'fast');
+   if(!r||!r.t||!Array.isArray(r.bul))throw new Error('AI chưa trả về đúng định dạng.');
+   const obj={id:'ai_p2_'+uid(),kind:'p2',_ai:true,qtr:'Q3-2026',cat:r.cat||'Topic',t:r.t,bul:r.bul,p3:r.p3||[],dirs:r.dirs||[],vocab:r.vocab||[]};
+   SPK_AI_TOPICS.unshift(obj);store.set('spk_ai_v1',SPK_AI_TOPICS.slice(0,25));
+   if(d.k=='mock'){
+    const p1a=SPK_P1[Math.floor(Math.random()*SPK_P1.length)],p1b=SPK_P1[(Math.floor(Math.random()*SPK_P1.length)+5)%SPK_P1.length];
+    const items=[...p1a.qs.slice(0,3).map(q=>({part:1,q,dirs:p1a.dirs,vocab:p1a.vocab,topic:p1a.t})),...p1b.qs.slice(0,3).map(q=>({part:1,q,dirs:p1b.dirs,vocab:p1b.vocab,topic:p1b.t})),{part:2,q:obj.t,bul:obj.bul,dirs:obj.dirs,vocab:obj.vocab,topic:obj.t},...obj.p3.map(q=>({part:3,q,dirs:obj.dirs,vocab:obj.vocab,topic:obj.t}))];
+    SPK.aiBusy=false;return spkLaunchSession('AI Mock Test · '+obj.cat,items,true,0)}
+   SPK.part=2;SPK.selId=obj.id;toast('✨ Đã tạo Cue Card Part 2 + Part 3 mới!');
+  }
+ }catch(e){toast('⚠️ '+em(e).slice(0,95))}
+ SPK.aiBusy=false;drawSpeaking()};
+
+ROUTES.speaking=pgSpeaking;
 
 
 /* ====================================================================
