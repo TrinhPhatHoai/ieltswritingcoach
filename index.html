@@ -8,8 +8,10 @@
 :root{--bg:#f7f8fb;--card:#fff;--tx:#181c25;--mut:#64748b;--bd:#e7eaf1;--pr:#d6342b;--pr2:#b4231b;--prl:#fef2f2;--ok:#16a34a;--okl:#ecfdf5;--wr:#d97706;--wrl:#fffbeb;--info:#2563eb;--infol:#eff6ff;--sh:0 1px 3px rgba(15,23,42,.05),0 1px 2px rgba(15,23,42,.03);--sh2:0 10px 28px rgba(15,23,42,.09);--r:14px;--side:232px}
 html[data-theme=dark]{--bg:#101218;--card:#181b24;--tx:#eef1f7;--mut:#94a3b8;--bd:#272b38;--prl:#351918;--okl:#112b1d;--wrl:#332510;--infol:#162544;--sh:0 1px 4px rgba(0,0,0,.35);--sh2:0 10px 28px rgba(0,0,0,.5);color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%}
+.main,.page,.card,.studio>*,.hg>*,.grid>*,.two>*{min-width:0}
+.mob-only{display:none!important}
 button,select,input,textarea{font:inherit;color:inherit}
 a{color:var(--pr)}
 h1,h2,h3,h4{margin:0;line-height:1.3}
@@ -85,7 +87,8 @@ label.l{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin:1
 .pills{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--infol);color:var(--info);white-space:nowrap}
 .tag.g{background:var(--okl);color:var(--ok)}.tag.o{background:var(--wrl);color:var(--wr)}.tag.r{background:var(--prl);color:var(--pr)}.tag.n{background:var(--bg);color:var(--mut)}
-.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:13px}
+.tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:13px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:1;border:0;background:transparent;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13.5px;color:var(--mut);white-space:nowrap}
 .tabs button.on{background:var(--card);color:var(--pr);box-shadow:var(--sh)}
 .bar{height:8px;border-radius:8px;background:var(--bd);overflow:hidden}
@@ -328,6 +331,39 @@ html[data-theme=dark] .vtab{background:linear-gradient(180deg,#332717,#2a1f12);c
 @keyframes rboom{0%{opacity:1;transform:translate(-50%,-50%) scale(.7)}100%{opacity:0;transform:translate(-50%,-95%) scale(1.35)}}
 @media(max-width:640px){.mgrid{grid-template-columns:repeat(3,1fr)}.mcard{min-height:78px;font-size:13px}.rain-stage{height:320px}}
 
+/* ===== Cathoven-style CEFR Highlighter, Reviser, Sub-Rubric & AI Tutor ===== */
+.cefr-essay{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:16px 18px;font-size:15.5px;line-height:1.95;white-space:pre-wrap}
+.cw{padding:1px 4px;border-radius:5px;font-weight:600;transition:.12s;cursor:pointer}
+.cw-a{color:var(--tx);font-weight:400;padding:0}
+.cw-b1{background:#dbeafe;color:#1d4ed8}.cw-b2{background:#ccfbf1;color:#0f766e}.cw-c1{background:#fef3c7;color:#b45309}.cw-c2{background:#f3e8ff;color:#7e22ce}
+html[data-theme=dark] .cw-b1{background:#1e3a5f;color:#93c5fd}html[data-theme=dark] .cw-b2{background:#134e4a;color:#5eead4}html[data-theme=dark] .cw-c1{background:#451a03;color:#fcd34d}html[data-theme=dark] .cw-c2{background:#3b0764;color:#d8b4fe}
+.cw-warn{border-bottom:2px wavy #ef4444;background:rgba(239,68,68,.12);padding:1px 3px;border-radius:4px}
+.cw-dim{opacity:.28}
+.cefr-stack{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--bd);margin:8px 0 10px}
+.cefr-leg{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px}
+.cefr-leg button{border:1px solid var(--bd);background:var(--card);border-radius:20px;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:12px;color:var(--tx)}
+.cefr-leg button.on{border-color:var(--pr);box-shadow:0 0 0 2px rgba(214,52,43,.15)}
+.cefr-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.cefr-dims{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0 14px}
+.cdim{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;text-align:center}
+.cdim .clv{font-size:20px;font-weight:800;line-height:1.15;margin:3px 0}
+.cdim .cnm{font-size:11.5px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.cdim .csub{font-size:11.5px;color:var(--mut);margin-top:2px}
+.rev-card{border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--card)}
+.rev-card.good{border-left:4px solid var(--ok)}.rev-card.fix{border-left:4px solid var(--pr)}.rev-card.up{border-left:4px solid var(--wr)}
+.rev-orig{background:var(--prl);border-radius:10px;padding:8px 12px;font-size:14.5px;margin:6px 0}
+.rev-new{background:var(--okl);border-radius:10px;padding:8px 12px;font-size:14.5px;margin:6px 0;font-weight:600}
+.rub-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.rub-box{border:1px solid var(--bd);border-radius:14px;padding:13px 15px;background:var(--bg)}
+.rub-box h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.rub-item{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:4px 0;border-top:1px dashed var(--bd)}
+.rub-item:first-of-type{border-top:0}
+.chat-log{max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--bg);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px}
+.cmsg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.6}
+.cmsg.u{align-self:flex-end;background:var(--pr);color:#fff;border-bottom-right-radius:4px}
+.cmsg.a{align-self:flex-start;background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:4px}
+@media(max-width:768px){.cefr-dims{grid-template-columns:repeat(2,1fr)}.rub-grid{grid-template-columns:1fr}}
+
 /* ===== image paste / drop zone ===== */
 .imgdrop{border:2px dashed var(--bd);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 60%,transparent);transition:.15s;margin-top:10px}
 .imgdrop.over{border-color:var(--pr);background:var(--prl)}
@@ -400,16 +436,80 @@ body.gated .page{max-width:100%;padding:24px;display:grid;place-items:center;min
 .wpop-res .ipa{color:var(--mut);font-size:12px}
 .wpop-res .vi{font-weight:700;font-size:14px;margin:2px 0}
 
+/* ===== mobile bottom navigation ===== */
+.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:48;background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(15,23,42,.08)}
+.bnav a,.bnav button{flex:1;border:0;background:transparent;color:var(--mut);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;position:relative;min-width:0}
+.bnav a .bic,.bnav button .bic{font-size:20px;line-height:1.1}
+.bnav a.on{color:var(--pr);background:var(--prl)}
+.bnav .bbdg{position:absolute;top:2px;right:calc(50% - 20px);background:var(--pr);color:#fff;font-size:10px;font-weight:800;border-radius:10px;padding:0 5px;line-height:15px}
+body.gated .bnav,body.focus .bnav{display:none!important}
+
 .hg{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-@media(max-width:1000px){.hg{grid-template-columns:1fr}.studio,.two{grid-template-columns:1fr}.st-left{position:static;max-height:none}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1000px){.hg{grid-template-columns:1fr}.studio,.two{grid-template-columns:1fr}.st-left{position:static;max-height:none;overflow:visible}.st-left-body{overflow:visible}.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
  .side{position:fixed;left:0;top:0;transform:translateX(-100%);transition:.2s;box-shadow:var(--sh2)}
  body.nav .side{transform:none}
  body.nav .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:35}
- .burger{display:block}.top{padding:10px 14px}.page{padding:14px}
+ .burger{display:block}.top{padding:8px 12px;gap:6px;min-height:52px}.page{padding:14px 12px 24px}
  .hero{flex-direction:column;align-items:flex-start;padding:20px}.hero .mas{display:none}
 }
-@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.scores{grid-template-columns:repeat(2,1fr)}.top .hm{display:none}.cards{grid-template-columns:1fr}}
+@media(max-width:768px){
+ .bnav{display:flex}
+ .mob-only{display:inline-flex!important}
+ .page,body.in-write .page{padding:14px 12px calc(78px + env(safe-area-inset-bottom))!important}
+ body.in-write .vtab,.vtab{display:none!important}
+ #toast{bottom:calc(74px + env(safe-area-inset-bottom));max-width:calc(100vw - 24px)}
+ .top h2{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .top .hm{display:none}
+ .top select{height:34px;font-size:12.5px;padding:0 6px;max-width:112px}
+ .top .iconbtn{height:34px;min-width:34px;padding:0 8px}
+ .upill{height:34px;padding:3px 6px 3px 3px;gap:4px}
+ .upill .un{display:none}
+ .upill .av{width:26px;height:26px;font-size:14px}
+ .page-h{gap:10px;margin-bottom:14px}
+ .page-h h1{font-size:21px}
+ .page-h .tabs{width:100%;min-width:0!important}
+ .tabs button{padding:7px 8px;font-size:12.5px}
+ .pad{padding:14px}
+ .inp,textarea.inp,select.inp{font-size:16px}
+ .qcard{padding:13px 14px;gap:12px}
+ .qcard .qic{width:42px;height:42px;font-size:21px}
+ .stat-strip{gap:8px;margin-bottom:14px}
+ .stat-mini{padding:10px 11px;gap:9px}
+ .stat-mini b{font-size:16.5px}
+ .wr-bar{padding:10px 12px;gap:8px}
+ .wr-bar>.row{width:100%;justify-content:space-between}
+ .wr-bar .seg button{padding:6px 10px;font-size:12.5px}
+ .st-rhead{padding:10px 12px;gap:8px}
+ .st-rhead .tpl-pick{flex:1 1 100%}
+ .st-rhead>.row{width:100%;justify-content:space-between}
+ .st-rhead .seg button{padding:5px 9px;font-size:12.5px}
+ .guided-wrap{padding:10px 12px 16px}
+ .psec{padding:9px 8px 10px 10px}
+ .psec-h{align-items:flex-start}
+ .psec-role{display:block;margin-left:0;margin-top:2px;font-size:11.5px}
+ .psec-wc{white-space:nowrap}
+ .psec-btn{opacity:1}
+ .imgdrop-bar{font-size:12.5px}
+ .vquick{gap:8px}
+ .vquick .inp{flex:1 1 100%;min-width:0}
+ .vquick .btn{flex:1}
+ .gcards{grid-template-columns:1fr}
+ .ghud{padding:8px 10px;gap:8px}
+ .ghud-stat{gap:8px;font-size:13px}
+ .kbd{gap:4px}
+ .kkey{width:31px;height:38px;font-size:13px;border-radius:8px}
+ .slot{min-width:30px;height:36px;font-size:16px}
+ .tile{min-width:34px;height:38px;font-size:16px}
+ .blitz-word{font-size:25px}
+ .blitz-vi{font-size:18px;padding:10px 12px}
+ .blitz-btns button{padding:14px 10px;font-size:15px}
+ .rain-stage{height:270px}
+ .wpop{max-width:calc(100vw - 20px)}
+ .modal{padding:10px}
+ .modal .mb{padding:16px;border-radius:16px;max-height:92vh}
+}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.scores{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.home-cta{display:none}}
 </style>
 </head>
 <body class="gated">
@@ -438,6 +538,7 @@ body.gated .page{max-width:100%;padding:24px;display:grid;place-items:center;min
 <div class="modal hide" id="modal"></div>
 <div class="wpop hide" id="wpop"></div>
 <button class="vtab" id="vtab" data-a="vdrawer" title="Mở Giấy nhớ từ vựng"><span>📝</span><span class="cnt" id="vtabc">0</span><span class="txt">Giấy nhớ từ vựng</span></button>
+<nav class="bnav" id="bnav" aria-label="Điều hướng điện thoại"></nav>
 <div class="vdscrim hide" id="vdscrim" data-a="vdrawerClose"></div>
 <aside class="vdrawer" id="vdrawer" aria-label="Giấy nhớ từ vựng">
  <div class="vdrawer-h"><div><b>📝 Giấy nhớ từ vựng</b><div class="mut sm" id="vdsub"></div></div><button class="iconbtn" data-a="vdrawerClose">✕</button></div>
@@ -804,7 +905,8 @@ H.vdins=d=>{if(typeof insertAtWrite=='function'){insertAtWrite(d.w);toast('✓ �
 function updTop(){updVTab();const s=streak();const e=$('#topstreak');if(e)e.textContent='🔥 '+s+' ngày';const f=$('#sfoot');if(f){const w=(ACTV[dayKey()]||{}).words||0,p=Math.min(100,Math.round(w/GOAL*100));f.innerHTML=`<div class="row between sm"><b>🎯 Hôm nay</b><span class="mut">${w}/${GOAL} từ</span></div><div class="bar" style="margin:7px 0"><i style="width:${p}%"></i></div><div class="row between sm"><span class="mut">Band ${BAND} · 🔥 ${s}</span><a href="#/settings" style="color:var(--mut);text-decoration:none;font-weight:600" title="Cài đặt & Sao lưu">⚙️ Cài đặt</a></div>`}}
 const NAV=[['Học tập',[['home','🏠','Trang chủ'],['write','✍️','Phòng viết'],['practice','📚','Luyện đề'],['vocab','🔤','Từ vựng & Game']]],['Tiện ích',[['templates','🧩','Kho Template'],['history','📈','Lịch sử & Tiến bộ']]]];
 const TITLES={home:'Trang chủ',practice:'Luyện đề',topic:'Chủ đề',write:'Phòng viết',templates:'Kho Template',vocab:'Từ vựng & Game',history:'Lịch sử & Tiến bộ',account:'Tài khoản cá nhân',admin:'Quản lý tài khoản (Admin)',settings:'Cài đặt'};
-function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin();const groups=adm?[...NAV,['Quản trị',[['admin','👑','Quản lý (Admin)'],['settings','⚙️','Cài đặt & AI']]]]:NAV;$('#snav').innerHTML=groups.map(([t,items])=>`<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}</a>`).join('')).join('')}
+function drawNav(cur){const d=dueN(),adm=typeof isAdmin=='function'&&isAdmin();const groups=adm?[...NAV,['Quản trị',[['admin','👑','Quản lý (Admin)'],['settings','⚙️','Cài đặt & AI']]]]:NAV;$('#snav').innerHTML=groups.map(([t,items])=>`<div class="sec-t">${t}</div>`+items.map(([k,i,n])=>`<a class="ni ${k==cur||(k=='practice'&&cur=='topic')?'on':''}" href="#/${k}"><span class="ic">${i}</span>${n}${k=='vocab'&&d?`<span class="bdg">${d}</span>`:''}</a>`).join('')).join('');
+ const bn=$('#bnav');if(bn){const bi=[['home','🏠','Trang chủ'],['write','✍️','Viết'],['practice','📚','Luyện đề'],['vocab','🔤','Từ & Game']];bn.innerHTML=bi.map(([k,i,n])=>`<a href="#/${k}" class="${k==cur||(k=='practice'&&cur=='topic')?'on':''}"><span class="bic">${i}</span><span>${n}</span>${k=='vocab'&&d?`<span class="bbdg">${d}</span>`:''}</a>`).join('')+`<button type="button" onclick="document.body.classList.toggle('nav')"><span class="bic">☰</span><span>Thêm</span></button>`}}
 function nav(p,a){const h='#/'+p+(a!=null?'/'+encodeURIComponent(a):'');if(location.hash==h)route();else location.hash=h}
 let CLEAN=null;
 const ROUTES={};
@@ -965,6 +1067,17 @@ document.addEventListener('mouseup',e=>{
   if(!w){hideWPop();return}
   try{const rc=sel.getRangeAt(0).getBoundingClientRect();showWPop(w,rc.left+rc.width/2,rc.top)}catch(x){showWPop(w,e.clientX,e.clientY)}},10)});
 document.addEventListener('mousedown',e=>{if(WPOP_OPEN&&!(e.target.closest&&e.target.closest('#wpop')))hideWPop()});
+let _selTm=null;
+document.addEventListener('selectionchange',()=>{
+ if(!('ontouchstart' in window))return;
+ clearTimeout(_selTm);
+ _selTm=setTimeout(()=>{
+  const sel=window.getSelection();
+  if(!sel||sel.isCollapsed)return;
+  const node=sel.anchorNode;const el=node&&(node.nodeType==1?node:node.parentElement);
+  if(!el||!el.closest('[data-lookup="1"]'))return;
+  const w=cleanEngSel(sel.toString());if(!w)return;
+  try{const rc=sel.getRangeAt(0).getBoundingClientRect();if(rc.width>0)showWPop(w,rc.left+rc.width/2,rc.top)}catch(x){}},260)});
 window.addEventListener('scroll',()=>{if(WPOP_OPEN&&$('#wpres')&&$('#wpres').classList.contains('hide'))hideWPop()},true);
 
 /* ====================================================================
@@ -1376,77 +1489,80 @@ function renderT1Vis(vis){
 
 const findRealT1=id=>REAL_T1.find(x=>x.id==id)||null;
 
-/* ---- Modal AI Tìm đề trên Google & Kho đề Cambridge ---- */
-let WB_TAB='ai',AIF={task:'1',type:'all',kw:'',loading:false,err:'',stacks:{'1':{hist:[],pos:-1},'2':{hist:[],pos:-1}},seen:[]};
+/* ---- AI Tạo / Tìm đề chuẩn IELTS (không dùng đề có sẵn ngắn) ---- */
+let WB_TAB='ai',AIF={task:'2',type:'all',kw:'',loading:false,err:'',stacks:{'1':{hist:[],pos:-1},'2':{hist:[],pos:-1}},seen:[]};
 const curStack=()=>AIF.stacks[AIF.task]||(AIF.stacks[AIF.task]={hist:[],pos:-1});
 const curEntry=()=>{const st=curStack();return st.pos>=0&&st.pos<st.hist.length?st.hist[st.pos]:null};
 function openWebBank(defaultTab){WB_TAB=defaultTab||'ai';AIF.task=S.m=='1'?'1':'2';drawWebBank()}
 const gImgUrl=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
 const gWebUrl=q=>'https://www.google.com/search?q='+encodeURIComponent(q);
 
+function renderAiFinderBody(inModal){
+ const tList=T.filter(x=>x.g==+AIF.task),st=curStack(),ent=curEntry();
+ const gq=(AIF.task=='1'?'IELTS Writing Task 1 '+(AIF.type=='all'?'academic chart map process':AIF.type.split(' (')[0]):'IELTS Writing Task 2 '+(AIF.type=='all'?'actual test':AIF.type.split(' (')[0]))+(AIF.kw?' '+AIF.kw:'');
+ const topicChips=['Education','Technology','Environment','Health','Work','City & Transport','Government & Money','Globalisation & Culture','Family & Children','Travel & Tourism'];
+ let resHTML='';
+ if(AIF.loading){resHTML=`<div class="card pad mt"><div class="mut sm">🤖 AI đang tạo &amp; tìm đề thi IELTS chuẩn đề thật (không trùng lặp)${AIF.task=='1'?' kèm biểu đồ/bản đồ/quy trình':''}… (10–25 giây)</div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:65%"></div></div>`}
+ else if(AIF.err){const adm=typeof isAdmin=='function'&&isAdmin();resHTML=`<div class="card pad mt"><div class="err sm">${esc(adm?AIF.err:'Hệ thống AI đang tạm bận hoặc chưa sẵn sàng. Bạn hãy bấm thử lại sau ít phút nhé.')}</div>${adm?'<p class="mut sm mt">Admin: kiểm tra lại cấu hình trong <a href="#/settings" onclick="closeModal()">⚙️ Cài đặt &amp; AI</a>.</p>':''}</div>`}
+ else if(ent){
+  const items=Array.isArray(ent.res)?ent.res:[ent.res];
+  const navBar=`<div class="row between wrap gap mt mb" style="padding:8px 12px;background:var(--bg);border-radius:12px">
+   <div class="row gap">
+    <button class="btn sm sec" data-a="aifprev" ${st.pos<=0?'disabled':''}>◀ Đề trước</button>
+    <span class="tag n">Bộ ${st.pos+1} / ${st.hist.length}</span>
+    <button class="btn sm sec" data-a="aifnext" ${st.pos>=st.hist.length-1?'disabled':''}>Đề sau ▶</button>
+   </div>
+   <button class="btn sm" data-a="aifind">🔄 Tạo bộ đề khác</button>
+  </div>`;
+  resHTML=navBar+`<div class="col">${items.map((it,idx)=>{const is1=AIF.task=='1';const visHTML=is1&&it.vis?`<div class="visbox" style="cursor:default">${renderT1Vis(it.vis)}</div>`:'';const imgQ=it.imageQuery||('IELTS Writing Task 1 '+(it.type||'')+' '+(it.prompt||'').slice(0,70));
+   return `<div class="card pad"><div class="row between wrap gap"><span class="tag r">🤖 ${esc(it.source||'Đề chuẩn IELTS AI')}</span><span class="tag n">${esc(it.type||(is1?'Task 1':'Task 2'))}</span></div>
+    <div class="b mt" style="font-size:15.5px;line-height:1.65">${esc(it.prompt||'')}</div>
+    ${visHTML}
+    <div class="row wrap gap mt">
+     <button class="btn sm" data-a="useaiq" data-i="${idx}">✅ Làm đề này ngay</button>
+     ${is1?`<a class="btn sm sec" href="${gImgUrl(imgQ)}" target="_blank" rel="noopener">🖼️ Xem ảnh gốc Google ↗</a>`:''}
+    </div></div>`}).join('')}
+   ${(ent.cites||[]).length?`<div class="kv" style="margin:0"><b>🔗 Nguồn tham khảo AI đã tra cứu</b><div class="row wrap gap mt">${ent.cites.map(c=>`<a href="${esc(c.uri)}" target="_blank" rel="noopener" class="tag" style="text-decoration:none">${esc(c.title||c.uri)} ↗</a>`).join('')}</div></div>`:''}
+  </div>`}
+ else if(!inModal){
+  resHTML=`<div class="card pad mt" style="text-align:center;padding:30px 18px"><div style="font-size:40px">🤖</div><h3 style="margin:8px 0 4px">Chọn Task &amp; dạng đề rồi bấm “AI Tạo đề thi”</h3><p class="mut sm" style="max-width:480px;margin:0 auto">AI sẽ tạo &amp; tìm đề sát đề thi thật Cambridge/IDP (đầy đủ ngữ cảnh 2–3 câu cho Task 2, có biểu đồ/bản đồ/quy trình đa dạng cho Task 1), không lặp lại đề cũ.</p></div>`}
+ return `<div class="card pad" style="background:var(--bg)">
+  <div class="grid g2" style="gap:10px">
+   <div><label class="l" style="margin-top:0">1. Chọn Task</label><div class="tabs"><button data-a="aiftask" data-v="2" class="${AIF.task=='2'?'on':''}">📝 Task 2 · Essay</button><button data-a="aiftask" data-v="1" class="${AIF.task=='1'?'on':''}">📊 Task 1 · Biểu đồ</button></div></div>
+   <div><label class="l" style="margin-top:0">2. Chọn dạng đề</label><select class="inp" id="aiftype"><option value="all">Tất cả dạng Task ${AIF.task}</option>${tList.map(x=>`<option value="${esc(x.n)}" ${x.n==AIF.type?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div>
+  </div>
+  <label class="l">3. Chủ đề / Từ khóa mong muốn (tùy chọn)</label>
+  <input class="inp" id="aifkw" placeholder="${AIF.task=='1'?'VD: island map, salmon cycle, stacked bar, renewable energy…':'VD: AI & jobs, university tuition, climate policy, social media…'}" value="${esc(AIF.kw)}">
+  ${AIF.task=='2'?`<div class="chips mt">${topicChips.map(k=>`<button type="button" class="cbtn" data-a="aifchip" data-k="${esc(k)}">${tc(k)[0]} ${esc(k)}</button>`).join('')}</div>`:''}
+  <div class="row wrap gap mt">
+   <button class="btn" id="aifgo" data-a="aifind" ${AIF.loading?'disabled':''}>${ent?'🔄 AI Tạo bộ đề khác (không trùng)':'🤖 AI Tạo đề thi chuẩn IELTS'}</button>
+   <button class="btn sec" data-a="newq">✍️ Tự dán đề riêng</button>
+   ${inModal?`<a class="btn sec sm" href="${AIF.task=='1'?gImgUrl(gq):gWebUrl(gq)}" target="_blank" rel="noopener">${AIF.task=='1'?'🖼️ Google Images':'🌐 Google Search'} ↗</a>`:''}
+  </div>
+ </div>${resHTML}`}
+
+function bindAiFinderInputs(){
+ if($('#aiftype'))$('#aiftype').onchange=e=>{AIF.type=e.target.value;refreshAiFinderUI()};
+ if($('#aifkw')){$('#aifkw').oninput=e=>{AIF.kw=e.target.value};$('#aifkw').onkeydown=e=>{if(e.key=='Enter')H.aifind()}}}
+
+function refreshAiFinderUI(){
+ const m=$('#modal');
+ if(m&&!m.classList.contains('hide')&&m.querySelector('#aif_modal_mark'))drawWebBank();
+ else if((location.hash.replace(/^#\/?/,'').split('/')[0])=='practice'&&typeof drawPB=='function')drawPB()}
+
 function drawWebBank(){
  let body='';
- if(WB_TAB=='ai'){
-  const tList=T.filter(x=>x.g==+AIF.task),st=curStack(),ent=curEntry();
-  const gq=(AIF.task=='1'?'IELTS Writing Task 1 '+(AIF.type=='all'?'academic chart map process':AIF.type.split(' (')[0]):'IELTS Writing Task 2 '+(AIF.type=='all'?'actual test':AIF.type.split(' (')[0]))+(AIF.kw?' '+AIF.kw:'');
-  let resHTML='';
-  if(AIF.loading){resHTML=`<div class="card pad mt"><div class="mut sm">🔎 AI đang tìm đề IELTS mới (không trùng) &amp; dựng hình đa dạng… (10–25 giây)</div><div class="skel"></div><div class="skel" style="width:82%"></div><div class="skel" style="width:60%"></div></div>`}
-  else if(AIF.err){const adm=typeof isAdmin=='function'&&isAdmin();resHTML=`<div class="card pad mt"><div class="err sm">${esc(adm?AIF.err:'Hệ thống AI đang tạm bận hoặc chưa sẵn sàng. Bạn hãy thử lại sau hoặc chọn đề ở tab Task 1 / Task 2 bên trên.')}</div>${adm?'<p class="mut sm mt">Admin: kiểm tra lại cấu hình trong <a href="#/settings" onclick="closeModal()">⚙️ Cài đặt &amp; AI</a>.</p>':''}</div>`}
-  else if(ent){
-   const items=Array.isArray(ent.res)?ent.res:[ent.res];
-   const navBar=`<div class="row between wrap gap mt mb" style="padding:8px 12px;background:var(--bg);border-radius:12px">
-    <div class="row gap">
-     <button class="btn sm sec" data-a="aifprev" ${st.pos<=0?'disabled':''}>◀ Đề trước</button>
-     <span class="tag n">Lần tìm ${st.pos+1} / ${st.hist.length}</span>
-     <button class="btn sm sec" data-a="aifnext" ${st.pos>=st.hist.length-1?'disabled':''}>Đề sau ▶</button>
-    </div>
-    <button class="btn sm" data-a="aifind">🔄 Tìm đề khác (không trùng)</button>
-   </div>`;
-   resHTML=navBar+`<div class="col">${items.map((it,idx)=>{const is1=AIF.task=='1';const visHTML=is1&&it.vis?`<div class="visbox" style="cursor:default">${renderT1Vis(it.vis)}</div>`:'';const imgQ=it.imageQuery||('IELTS Writing Task 1 '+(it.type||'')+' '+(it.prompt||'').slice(0,70));
-    return `<div class="card pad"><div class="row between wrap gap"><span class="tag r">🌐 ${esc(it.source||'Đề IELTS từ Google')}</span><span class="tag n">${esc(it.type||(is1?'Task 1':'Task 2'))}</span></div>
-     <div class="b mt" style="font-size:15px;line-height:1.6">${esc(it.prompt||'')}</div>
-     ${visHTML}
-     <div class="row wrap gap mt">
-      <button class="btn sm" data-a="useaiq" data-i="${idx}">✅ Chọn đề này vào Phòng viết</button>
-      ${is1?`<a class="btn sm sec" href="${gImgUrl(imgQ)}" target="_blank" rel="noopener">🖼️ Xem ảnh gốc trên Google</a>`:''}
-     </div></div>`}).join('')}
-    ${(ent.cites||[]).length?`<div class="kv" style="margin:0"><b>🔗 Nguồn Google AI đã tra cứu</b><div class="row wrap gap mt">${ent.cites.map(c=>`<a href="${esc(c.uri)}" target="_blank" rel="noopener" class="tag" style="text-decoration:none">${esc(c.title||c.uri)} ↗</a>`).join('')}</div></div>`:''}
-   </div>`}
-  body=`<div class="card pad" style="background:var(--bg)">
-   <div class="grid g2" style="gap:10px">
-    <div><label class="l" style="margin-top:0">1. Chọn Task</label><div class="tabs"><button data-a="aiftask" data-v="1" class="${AIF.task=='1'?'on':''}">📊 Task 1 (có ảnh)</button><button data-a="aiftask" data-v="2" class="${AIF.task=='2'?'on':''}">📝 Task 2 (Essay)</button></div></div>
-    <div><label class="l" style="margin-top:0">2. Chọn dạng đề</label><select class="inp" id="aiftype"><option value="all">Tất cả dạng Task ${AIF.task}</option>${tList.map(x=>`<option value="${esc(x.n)}" ${x.n==AIF.type?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div>
-   </div>
-   <label class="l">3. Chủ đề / Năm / Bộ đề muốn tìm (tùy chọn)</label>
-   <input class="inp" id="aifkw" placeholder="${AIF.task=='1'?'VD: Cambridge 18, island map, salmon cycle, stacked bar, population…':'VD: Cambridge 19, education, AI, environment, 2025…'}" value="${esc(AIF.kw)}">
-   <div class="row wrap gap mt">
-    <button class="btn" id="aifgo" data-a="aifind" ${AIF.loading?'disabled':''}>${ent?'🔄 Tìm đề khác (không trùng)':'🔎 AI Tìm đề & ảnh trên Google'}</button>
-    <a class="btn sec" href="${AIF.task=='1'?gImgUrl(gq):gWebUrl(gq)}" target="_blank" rel="noopener">${AIF.task=='1'?'🖼️ Mở Google Images':'🌐 Mở Google Search'} ↗</a>
-   </div>
-   <div class="mut" style="font-size:12px;margin-top:6px">💡 Mỗi lần tìm, AI tự xoay dạng hình khác nhau (Map đảo/sông/mặt bằng, Process vòng tròn/phân nhánh/dây chuyền, Bar ngang/chồng/cụm, 3-Pie/Donut…). Bấm <b>◀ Đề trước / Đề sau ▶</b> để xem lại.</div>
-  </div>${resHTML}`}
- else if(WB_TAB=='t1'){
-  body=`<p class="mut sm" style="margin:0 0 10px"><b>${REAL_T1.length} đề thi thật / Cambridge</b> với đủ hình dạng thực tế (bản đồ đảo, thị trấn ven sông, mặt bằng tòa nhà, vòng đời tròn, quy trình phân nhánh, bar ngang/chồng, 3-pie, đường dự báo…).</p>
-  <div class="grid g2" style="gap:10px">${REAL_T1.map(x=>`<div class="card pad" style="display:flex;flex-direction:column;gap:6px">
-   <div class="row between gap"><span class="tag r">${esc(x.src)}</span><span class="tag n">${x.vis?'🖼️ Có ảnh biểu đồ':'✉️ Thư GT'}</span></div>
-   <div class="b sm">${esc(x.t)}</div>
-   <div class="mut sm" style="flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(x.q.split('\n')[0])}</div>
-   <button class="btn sm full" data-a="pickt1" data-id="${x.id}">Chọn đề này ▶</button>
-  </div>`).join('')}</div>`}
- else if(WB_TAB=='t2'){
-  body=`<p class="mut sm" style="margin:0 0 10px"><b>${REAL_T2.length} đề Task 2 thi thật</b> tuyển chọn từ <b>Cambridge IELTS 15–19</b>, <b>British Council</b> và <b>Actual Tests 2025–2026</b>.</p>
-  <div class="card">${REAL_T2.map((x,i)=>`<div class="prow"><div class="q"><div>${esc(x.q)}</div><span class="tag r">${esc(x.src)}</span> <span class="tag n">${esc(x.t)}</span></div><button class="btn sm" data-a="pickt2" data-i="${i}">Làm đề ▶</button></div>`).join('')}</div>`}
+ if(WB_TAB=='ai'){body=renderAiFinderBody(true)}
  else{
-  body=`<p class="mut sm" style="margin:0 0 10px">Mở đề trực tiếp từ <b>Google</b> và các trang IELTS uy tín. Thấy đề/biểu đồ hay chỉ cần <b>chụp ảnh màn hình</b> (<code>Win+Shift+S</code>) hoặc copy link ảnh rồi quay lại đây dán vào!</p>
+  body=`<p class="mut sm" style="margin:0 0 10px">Mở đề trực tiếp từ <b>Google</b> và các trang IELTS uy tín. Thấy đề/biểu đồ hay chỉ cần <b>chụp ảnh màn hình</b> (<code>Win+Shift+S</code>) hoặc dán link ảnh vào đây!</p>
   <div class="grid g2" style="gap:10px">${WEB_SRCS.map(s=>`<a class="card pad" style="text-decoration:none;color:inherit;display:flex;gap:12px;align-items:flex-start" href="${s.u}" target="_blank" rel="noopener"><span style="font-size:26px">${s.ic}</span><div class="grow"><div class="row between gap"><b class="sm">${esc(s.n)}</b><span class="tag n">${esc(s.tag)}</span></div><div class="mut sm" style="margin-top:3px">${esc(s.d)}</div></div></a>`).join('')}</div>
   <div class="card pad mt" style="background:var(--bg)"><b>🔗 Hoặc dán link ảnh biểu đồ (URL) trực tiếp từ Google / web</b>
-   <div class="row gap mt"><input class="inp grow" id="webimgurl" placeholder="https://...png hoặc .jpg (chuột phải vào ảnh trên Google → Copy image address)"><button class="btn sm" data-a="addimgurl">Thêm ảnh</button></div>
+   <div class="row gap mt"><input class="inp grow" id="webimgurl" placeholder="https://...png hoặc .jpg (Copy image address)"><button class="btn sm" data-a="addimgurl">Thêm ảnh</button></div>
   </div>`}
- modal(`<div class="row between wrap gap mb"><h3 style="margin:0">🌐 Tìm đề Writing &amp; Kho Cambridge</h3><button class="iconbtn" data-a="close">✕</button></div>
-  <div class="tabs mb"><button data-a="wbtab" data-v="ai" class="${WB_TAB=='ai'?'on':''}">🤖 AI Tìm trên Google</button><button data-a="wbtab" data-v="t1" class="${WB_TAB=='t1'?'on':''}">📊 Task 1 (${REAL_T1.length})</button><button data-a="wbtab" data-v="t2" class="${WB_TAB=='t2'?'on':''}">📝 Task 2 (${REAL_T2.length})</button><button data-a="wbtab" data-v="web" class="${WB_TAB=='web'?'on':''}">🔗 Web uy tín</button></div>
+ modal(`<div id="aif_modal_mark" class="row between wrap gap mb"><h3 style="margin:0">🤖 AI Tạo &amp; Tìm đề IELTS chuẩn</h3><button class="iconbtn" data-a="close">✕</button></div>
+  <div class="tabs mb"><button data-a="wbtab" data-v="ai" class="${WB_TAB=='ai'?'on':''}">🤖 AI Tạo đề thi</button><button data-a="wbtab" data-v="web" class="${WB_TAB=='web'?'on':''}">🔗 Web uy tín &amp; Link ảnh</button></div>
   ${body}`);
- if($('#aiftype'))$('#aiftype').onchange=e=>{AIF.type=e.target.value;drawWebBank()};
- if($('#aifkw')){$('#aifkw').oninput=e=>{AIF.kw=e.target.value};$('#aifkw').onkeydown=e=>{if(e.key=='Enter')H.aifind()}}}
+ bindAiFinderInputs()}
 
 /* Xoay vòng cả CHỦ ĐỀ lẫn HÌNH DẠNG BIỂU ĐỒ để mỗi lần tìm đều khác hẳn nhau! */
 const SEED_MAP=[
@@ -1550,11 +1666,43 @@ function visSchemaHint(sub){
  if(sub=='table')return `Dùng Bảng số liệu: {"kind":"table","title":"Tiêu đề","head":["Cột 1","Cột 2","Cột 3","Cột 4"],"rows":[["Hàng 1","10%","20%","30%"],["Hàng 2","15%","25%","35%"],["Hàng 3","22%","18%","28%"]]}`;
  return `Dùng Line/Bar/Pie/Table phù hợp (ưu tiên layout đa dạng: horizontal, stacked, donut, area, map_free, cycle, branch).`}
 
-H.aiftask=d=>{AIF.task=d.v;AIF.type='all';AIF.err='';drawWebBank()};
-H.aifprev=()=>{const st=curStack();if(st.pos>0){st.pos--;drawWebBank()}};
-H.aifnext=()=>{const st=curStack();if(st.pos<st.hist.length-1){st.pos++;drawWebBank()}};
+H.aiftask=d=>{AIF.task=d.v;AIF.type='all';AIF.err='';refreshAiFinderUI()};
+H.aifprev=()=>{const st=curStack();if(st.pos>0){st.pos--;refreshAiFinderUI()}};
+H.aifnext=()=>{const st=curStack();if(st.pos<st.hist.length-1){st.pos++;refreshAiFinderUI()}};
+H.aifchip=d=>{AIF.kw=d.k;AIF.task='2';refreshAiFinderUI();H.aifind()};
+
+async function aiGenOne(task='2',type='all',kw=''){
+ const is1=task=='1',tp=(!type||type=='all')?(is1?'một dạng IELTS Task 1 Academic bất kỳ':'một dạng IELTS Task 2 bất kỳ'):type;
+ const isLetter=is1&&/Thư|letter/i.test(tp);
+ const pair=pickSeed(is1,tp);
+ const [seed,sub]=pair;
+ const kwLine=kw?`Chủ đề yêu cầu: "${kw}" (bối cảnh gợi ý: "${seed}"). `:`Chủ đề & kiểu hình BẮT BUỘC cho lần này: "${seed}". `;
+ const avoidList=[...AIF.seen.slice(-25),...(S.p.trim()?[S.p.trim().slice(0,110)]:[])];
+ const avoid=avoidList.length?`\nCẤM TRÙNG với các đề đã dùng:\n- ${avoidList.join('\n- ')}\n`:'';
+ const nonce=`[Gen #${Date.now()%100000}-${Math.floor(Math.random()*999)}] `;
+ let q;
+ if(is1&&!isLetter){
+  q=`${nonce}Tạo hoặc trích dẫn 1 đề thi IELTS Writing Task 1 CHUẨN ĐỀ THI THẬT (Cambridge IELTS 10–19 / IDP / British Council) thuộc dạng "${tp}". ${kwLine}${avoid}
+Trả về CHỈ JSON hợp lệ:
+{"source":"Tên nguồn hoặc Cambridge/IDP style","type":"${tp}","prompt":"Đề bài tiếng Anh đầy đủ chuẩn thi thật (2-3 câu rõ đối tượng, mốc thời gian, đơn vị + câu Summarise the information by selecting and reporting the main features, and make comparisons where relevant.)","imageQuery":"từ khóa ngắn tìm ảnh biểu đồ trên Google Images","aiData":"Tóm tắt đầy đủ số liệu chính xác để chấm bài","vis":<ĐỐI TƯỢNG VẼ HÌNH THEO MẪU>}
+YÊU CẦU HÌNH VẼ "vis":
+${visSchemaHint(sub)}`;
+ }else if(is1&&isLetter){
+  q=`${nonce}Tạo 1 đề IELTS General Training Writing Task 1 CHUẨN ĐỀ THI THẬT (đủ tình huống cụ thể + 3 gạch đầu dòng rõ ràng) thuộc dạng "${tp}". ${kwLine}${avoid}Trả về CHỈ JSON: {"source":"IELTS GT Style","type":"${tp}","prompt":"Đề thư tiếng Anh đầy đủ (45-70 từ) kèm đủ 3 bullet points","aiData":""}`;
+ }else{
+  q=`${nonce}Tạo 1 đề thi IELTS Writing Task 2 CHUẨN ĐỀ THI THẬT Cambridge IELTS 15–19 / IDP / British Council thuộc dạng "${tp}". ${kwLine}${avoid}
+QUY TẮC BẮT BUỘC:
+- TUYỆT ĐỐI KHÔNG viết đề ngắn 1 câu sơ sài (như "Climate change is serious. Do you agree?").
+- Đề PHẢI dài 35–65 từ, gồm 2–3 câu tiếng Anh học thuật chuẩn đề thi thật: Câu 1 nêu bối cảnh/xu hướng xã hội cụ thể hoặc 2 quan điểm đối lập có chiều sâu → Câu 2–3 nêu câu hỏi yêu cầu đúng chuẩn IELTS ("To what extent do you agree or disagree?", "Discuss both these views and give your own opinion.", "Do the advantages of this development outweigh the disadvantages?", "What are the main causes of this and what measures should be taken?").
+Trả về CHỈ JSON: {"source":"Cambridge / IDP Style","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ (35-65 từ)"}`;
+ }
+ let r=await aiJ(q,true,0.95,'search');
+ if(Array.isArray(r))r=r[0];
+ if(r&&r.prompt){const s=(String(r.prompt).trim().slice(0,110)+(r.vis&&r.vis.title?' ('+r.vis.title+')':''));if(!AIF.seen.includes(s))AIF.seen.push(s)}
+ return r}
+
 H.aifind=async()=>{
- AIF.loading=true;AIF.err='';drawWebBank();
+ AIF.loading=true;AIF.err='';refreshAiFinderUI();
  const is1=AIF.task=='1',tp=AIF.type=='all'?(is1?'một dạng IELTS Task 1 Academic bất kỳ':'một dạng IELTS Task 2 bất kỳ'):AIF.type;
  const userKw=AIF.kw.trim(),isLetter=is1&&/Thư|letter/i.test(tp);
  const buildQ=(pair,extraWarn)=>{
@@ -1564,12 +1712,12 @@ H.aifind=async()=>{
   const avoid=avoidList.length?`\nCẤM TUYỆT ĐỐI KHÔNG ĐƯỢC TRÙNG đề, địa danh, số liệu hay chủ đề với các đề đã xem:\n- ${avoidList.join('\n- ')}\n`:'';
   const nonce=`[Tìm #${Date.now()%100000}-${Math.floor(Math.random()*999)}] `;
   if(is1&&!isLetter){
-   return `${nonce}Hãy tìm 1 đề thi IELTS Writing Task 1 THẬT uy tín (Cambridge IELTS 7–19, British Council, IDP, IELTS Liz, Actual Tests 2022–2026) thuộc dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}
+   return `${nonce}Hãy tìm hoặc tạo 1 đề thi IELTS Writing Task 1 CHUẨN ĐỀ THI THẬT (Cambridge IELTS 10–19, British Council, IDP, Actual Tests 2023–2026) thuộc dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}
 Trả về CHỈ JSON hợp lệ:
 {
   "source": "Tên nguồn & năm (vd: Cambridge IELTS 18 · Test 3 hoặc Actual Test 2025)",
   "type": "${tp}",
-  "prompt": "Nguyên văn đề bài tiếng Anh đầy đủ kèm câu Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "prompt": "Nguyên văn đề bài tiếng Anh đầy đủ (2–3 câu rõ ngữ cảnh, đơn vị, mốc thời gian) kèm câu Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
   "imageQuery": "từ khóa tiếng Anh ngắn tìm đúng ảnh biểu đồ gốc trên Google Images",
   "aiData": "Tóm tắt chính xác toàn bộ số liệu / đặc điểm nổi bật để AI chấm bài đối chiếu",
   "vis": <ĐỐI TƯỢNG VẼ HÌNH THEO ĐÚNG MẪU BÊN DƯỚI>
@@ -1577,8 +1725,12 @@ Trả về CHỈ JSON hợp lệ:
 YÊU CẦU HÌNH VẼ "vis" CHO LẦN NÀY:
 ${visSchemaHint(sub)}`;
   }
-  if(is1&&isLetter)return `${nonce}Hãy tìm 2 đề thi IELTS General Training Writing Task 1 THẬT thuộc dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}Trả về CHỈ JSON mảng 2 phần tử: [{"source":"Nguồn","type":"${tp}","prompt":"Nguyên văn đề thư tiếng Anh có đủ 3 gạch đầu dòng","aiData":""}]`;
-  return `${nonce}Hãy tìm 3 đề thi IELTS Writing Task 2 THẬT sát đề thi Cambridge 14–19 / Actual Tests 2024–2026 thuộc đúng dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn & năm","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ"}]`};
+  if(is1&&isLetter)return `${nonce}Hãy tạo/tìm 2 đề thi IELTS General Training Writing Task 1 CHUẨN THI THẬT thuộc dạng "${tp}" (đủ ngữ cảnh + 3 gạch đầu dòng chi tiết, 45–70 từ/đề). ${kwLine}${extraWarn||''}${avoid}Trả về CHỈ JSON mảng 2 phần tử: [{"source":"IELTS GT Actual","type":"${tp}","prompt":"Nguyên văn đề thư tiếng Anh có đủ 3 gạch đầu dòng","aiData":""}]`;
+  return `${nonce}Hãy tạo/tìm 3 đề thi IELTS Writing Task 2 CHUẨN ĐỀ THI THẬT Cambridge 15–19 / IDP / Actual Tests 2024–2026 thuộc đúng dạng "${tp}". ${kwLine}${extraWarn||''}${avoid}
+QUY TẮC BẮT BUỘC:
+- TUYỆT ĐỐI KHÔNG viết đề ngắn 1 câu sơ sài!
+- Mỗi đề PHẢI dài 35–65 từ, gồm 2–3 câu tiếng Anh học thuật đầy đủ ngữ cảnh, lập luận đối lập/hiện tượng cụ thể + câu hỏi chuẩn Cambridge/IDP.
+Trả về CHỈ JSON mảng 3 phần tử: [{"source":"Tên nguồn / Actual 2025","type":"Tên dạng đề","prompt":"Nguyên văn đề bài tiếng Anh đầy đủ (35–65 từ)"}]`};
  try{
   const pair1=pickSeed(is1,tp);
   let r=await aiJ(buildQ(pair1,''),true,0.95,'search');
@@ -1592,7 +1744,7 @@ ${visSchemaHint(sub)}`;
   st.hist.push({res:r,cites:window._lastCite||[],type:AIF.type,kw:AIF.kw});
   st.pos=st.hist.length-1;
  }catch(e){AIF.err=String(e.message||e)}
- AIF.loading=false;drawWebBank()};
+ AIF.loading=false;refreshAiFinderUI()};
 
 H.useaiq=d=>{
  const ent=curEntry();if(!ent)return;
@@ -1614,7 +1766,27 @@ H.zoomurl=d=>{const u=(S.imgUrls||[])[+d.i];if(!u)return;modal(`<div class="row 
 /* ====================================================================
    TRANG CHỦ
    ==================================================================== */
-const dailyPrompt=()=>ALLP[Math.floor(Date.now()/864e5)%ALLP.length];
+let AI_DAILY=store.get('ai_daily',null),DQ_BUSY=false;
+function drawDQBox(){
+ const box=$('#dqbox');if(!box)return;
+ if(DQ_BUSY){box.innerHTML=`<div class="row between wrap"><span class="tag r">🤖 AI Đề thi hôm nay</span></div><div class="mut sm mt">AI đang tạo đề IELTS chuẩn đề thi thật cho hôm nay…</div><div class="skel"></div><div class="skel" style="width:75%"></div>`;return}
+ if(AI_DAILY&&AI_DAILY.day==dayKey()&&AI_DAILY.prompt){
+  box.innerHTML=`<div class="row between wrap gap"><span class="tag r">⭐ Đề AI hôm nay · ${esc(AI_DAILY.source||'Chuẩn IELTS')}</span><span class="tag n">${esc(AI_DAILY.type||ptype(AI_DAILY.prompt))}</span></div>
+   <p style="font-size:15.5px;font-weight:600;margin:10px 0 14px;line-height:1.6">${esc(AI_DAILY.prompt)}</p>
+   <div class="row gap wrap"><button class="btn sm" data-a="dq">Làm đề này ▶</button><button class="btn sm sec" data-a="rndq">🔄 AI tạo đề khác</button></div>`;return}
+ box.innerHTML=`<div class="row between wrap"><span class="tag r">🤖 AI Tạo đề hôm nay</span><span class="tag n">Chuẩn Cambridge / IDP</span></div>
+  <p class="mut sm" style="margin:10px 0 14px">Bấm nút bên dưới để AI tạo 1 đề thi IELTS Writing đầy đủ, sát đề thi thật cho hôm nay (không dùng đề mẫu ngắn).</p>
+  <div class="row gap wrap"><button class="btn sm" data-a="rndq">🤖 AI tạo đề hôm nay</button><a class="btn sm sec" href="#/practice">🎯 Chọn dạng đề</a></div>`}
+async function genDailyQ(){
+ if(DQ_BUSY)return;
+ DQ_BUSY=true;drawDQBox();
+ try{
+  const r=await aiGenOne('2','all','');
+  if(!r||!r.prompt)throw new Error('AI chưa trả về đề hợp lệ.');
+  AI_DAILY={day:dayKey(),prompt:r.prompt,type:r.type||ptype(r.prompt),source:r.source||'Chuẩn IELTS AI',task:'2'};
+  store.set('ai_daily',AI_DAILY);
+ }catch(e){toast('⚠️ '+em(e).slice(0,90))}
+ DQ_BUSY=false;drawDQBox()}
 function lineChart(pts,target){ // pts: [{v,l}]
  const W=620,Hh=210,p=34,n=pts.length;if(n<1)return'';const lo=Math.min(4,...pts.map(x=>x.v),target)-.5,hi=Math.max(8,...pts.map(x=>x.v),target)+.5;
  const X=i=>p+(n==1?(W-2*p)/2:i*(W-2*p)/(n-1)),Y=v=>Hh-p-(v-lo)/(hi-lo)*(Hh-2*p);
@@ -1624,7 +1796,7 @@ function lineChart(pts,target){ // pts: [{v,l}]
 function pgHome(){
  const td=ACTV[dayKey()]||{},w=td.words||0,pct=Math.min(100,Math.round(w/GOAL*100));
  const sc=HIST.filter(h=>h.scores&&h.scores.overall);const l5=sc.slice(0,5);const avg=l5.length?l5.reduce((a,h)=>a+h.scores.overall,0)/l5.length:null;
- const dp=dailyPrompt(),d=dueN(),h=new Date().getHours(),hi=h<11?'Chào buổi sáng':h<18?'Chào buổi chiều':'Chào buổi tối';
+ const d=dueN(),h=new Date().getHours(),hi=h<11?'Chào buổi sáng':h<18?'Chào buổi chiều':'Chào buổi tối';
  const uname=(typeof PROF!='undefined'&&PROF&&PROF.full_name)||(typeof USER!='undefined'&&USER&&USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'';
  const days=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-(6-i));return{k:dayKey(x),w:(ACTV[dayKey(x)]||{}).words||0,l:['CN','T2','T3','T4','T5','T6','T7'][x.getDay()],t:i==6}});
  const mx=Math.max(GOAL,...days.map(x=>x.w));
@@ -1634,11 +1806,11 @@ function pgHome(){
    <h1>${hi}${uname?', '+esc(uname):''}! 👋</h1>
    <div class="mut">Mục tiêu <b>Band ${BAND}</b> · Hôm nay bạn đã viết <b>${w}/${GOAL} từ</b> (${pct}%)${d?` · Có <b class="err">${d}</b> từ đến hạn ôn`:''}</div>
   </div>
-  <a class="btn" href="#/write">✍️ Viết bài ngay</a>
+  <a class="btn home-cta" href="#/write">✍️ Viết bài ngay</a>
  </div>
  <div class="qgrid">
   <a class="qcard" href="#/write"><span class="qic">✍️</span><div><b>Phòng viết IELTS</b><span>Viết từng đoạn có khung gợi ý &amp; AI chấm 4 tiêu chí</span></div></a>
-  <a class="qcard q2" href="#/practice"><span class="qic">📚</span><div><b>Kho đề thi thật</b><span>Đề Task 1 kèm biểu đồ/bản đồ &amp; Task 2 theo chủ đề</span></div></a>
+  <a class="qcard q2" href="#/practice"><span class="qic">🤖</span><div><b>AI Tạo đề thi IELTS</b><span>Tạo đề Task 1 kèm biểu đồ &amp; Task 2 chuẩn thi thật</span></div></a>
   <a class="qcard q3" href="#/vocab" data-a="gogames"><span class="qic">🎮</span><div><b>Từ vựng &amp; 6 Trò chơi</b><span>Ảnh minh họa AI, Flashcard &amp; game nhớ từ cực nhanh</span></div></a>
  </div>
  <div class="stat-strip">
@@ -1649,11 +1821,7 @@ function pgHome(){
  </div>
  <div class="grid hg">
   <div class="col" style="gap:14px">
-   <div class="card dq pad">
-    <div class="row between wrap"><span class="tag r">⭐ Đề gợi ý hôm nay</span><span class="tag n">${esc(ptype(dp))}</span></div>
-    <p style="font-size:16px;font-weight:600;margin:10px 0 14px;line-height:1.55">${esc(dp)}</p>
-    <div class="row gap wrap"><button class="btn sm" data-a="dq">Làm đề này ▶</button><button class="btn sm sec" data-a="rndq">🎲 Đổi đề khác</button></div>
-   </div>
+   <div class="card dq pad" id="dqbox"></div>
    <div class="card pad">
     <div class="row between mb"><h3 style="margin:0">🕘 Bài viết gần đây</h3><a href="#/history" class="sm b" style="text-decoration:none">Xem tất cả ›</a></div>
     ${HIST.length?HIST.slice(0,4).map(histRow).join(''):'<p class="mut sm" style="margin:4px 0 0">Chưa có bài viết nào. Bấm <b>Viết bài ngay</b> để bắt đầu nhé!</p>'}
@@ -1672,56 +1840,49 @@ function pgHome(){
    </div>
   </div>
  </div>`;
+ drawDQBox();
+ if((!AI_DAILY||AI_DAILY.day!=dayKey()||!AI_DAILY.prompt)&&typeof chain=='function'&&chain('search').length&&!DQ_BUSY)genDailyQ();
 }
-H.dq=()=>setPrompt(dailyPrompt());
-H.rndq=()=>{const q=ALLP[Math.floor(Math.random()*ALLP.length)];setPrompt(q)};
+H.dq=()=>{if(AI_DAILY&&AI_DAILY.prompt)setPrompt(AI_DAILY.prompt,{m:'2',src:AI_DAILY.source||'AI · Chuẩn IELTS'});else genDailyQ()};
+H.rndq=()=>genDailyQ();
 H.goflash=()=>{VS.t='flash';FQ=null;nav('vocab')};
 H.gogames=()=>{VS.t='games';if(typeof VG!='undefined')VG.id=null;nav('vocab')};
 function histRow(h){const o=h.scores&&h.scores.overall;return `<div class="li" style="cursor:pointer" data-a="hview" data-id="${h.id}"><span class="score ${o==null?'na':bandCls(o)}">${o==null?'–':o.toFixed(1)}</span><div class="tx"><div>${esc(h.prompt||'(đề dạng ảnh)')}</div><span class="mut sm">${fmtDate(h.ts)} · Task ${h.task} · ${h.words} từ</span></div></div>`}
 
 /* ====================================================================
-   LUYỆN ĐỀ
+   LUYỆN ĐỀ (100% AI TẠO ĐỀ CHUẨN THI THẬT + KHO Ý TƯỞNG / TỪ VỰNG)
    ==================================================================== */
-const PS={t:2,q:'',f:'all',y:'all'};let PL=[];
+const PS={tab:'ai'};
 function pgPractice(){
- $('#m').innerHTML=`<div class="page-h"><div><h1>Luyện đề Writing</h1><div class="mut">${ALLP.length+(typeof REAL_T2!='undefined'?REAL_T2.length:0)} đề Task 2 · ${(typeof REAL_T1!='undefined'?REAL_T1.length:T1P.length)} đề Task 1 (có ảnh biểu đồ / bản đồ / process)</div></div><div class="row gap wrap"><button class="btn sm" data-a="webbank">🤖 AI Tìm đề Google</button><div class="tabs" style="min-width:300px"><button data-a="pt" data-v="2" class="${PS.t==2?'on':''}">Task 2 · Essay</button><button data-a="pt" data-v="1" class="${PS.t==1?'on':''}">Task 1 · Biểu đồ / Thư</button></div></div></div>
- <div class="card pad mb row wrap gap"><input id="pq" class="inp grow" style="min-width:200px" placeholder="🔍 Tìm đề theo từ khóa, vd: technology, tourism, tax…" value="${esc(PS.q)}"><select id="pf" class="inp" style="width:auto"><option value="all">Tất cả</option><option value="todo">Chưa làm</option><option value="done">Đã làm</option></select>${PS.t==2?`<select id="py" class="inp" style="width:auto"><option value="all">Mọi dạng đề</option>${PTYPES.map(x=>`<option>${x}</option>`).join('')}</select>`:''}</div>
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Luyện đề Writing (AI)</h1><div class="mut">AI tạo &amp; tìm đề IELTS sát đề thi thật Cambridge/IDP theo đúng Task, dạng bài và chủ đề bạn chọn.</div></div><div class="tabs"><button data-a="ptab" data-v="ai" class="${PS.tab=='ai'?'on':''}">🤖 AI Tạo đề thi</button><button data-a="ptab" data-v="ideas" class="${PS.tab=='ideas'?'on':''}">💡 Ý tưởng &amp; Từ vựng</button></div></div>
  <div id="pb"></div>`;
- $('#pf').value=PS.f;if($('#py'))$('#py').value=PS.y;
- $('#pq').oninput=e=>{PS.q=e.target.value;drawPB()};$('#pf').onchange=e=>{PS.f=e.target.value;drawPB()};if($('#py'))$('#py').onchange=e=>{PS.y=e.target.value;drawPB()};drawPB()}
-H.pt=d=>{PS.t=+d.v;pgPractice()};
-function drawPB(){const done=doneSet(),q=PS.q.toLowerCase().trim(),el=$('#pb');
- if(PS.t==1){const srcList=typeof REAL_T1!='undefined'?REAL_T1:T1P;const L=srcList.map((x,i)=>({...x,i})).filter(x=>(!q||(x.t+x.q+(x.src||'')).toLowerCase().includes(q))&&(PS.f=='all'||(PS.f=='done')==done.has(x.q.trim())));
-  el.innerHTML=L.length?`<div class="grid cards">${L.map(x=>{const c=T1C[x.i%T1C.length].split('|'),dn=done.has(x.q.trim());return `<div class="card tcard"><div class="tp" style="${grad(c[0],c[1])}"><span class="em">${t1e(x.t)}</span><span class="chipc">${x.vis?'🖼️ Có ảnh biểu đồ':'✉️ Thư GT'}</span><h3>${esc(x.t.split(' (')[0])}</h3></div><div class="bt"><div class="vn">${esc(x.src||x.t)}</div><div class="mut sm" style="display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(x.q.split('\n')[0])}</div><div class="row between sm"><span class="tag ${dn?'g':'n'}">${dn?'✓ Đã làm':'Chưa làm'}</span><span class="mut">${x.t.includes('GT')?'General':'Academic'}</span></div><button class="btn full" data-a="t1" data-i="${x.i}">LÀM BÀI</button></div></div>`}).join('')}</div>`:empty('🔎','Không tìm thấy đề','Thử đổi từ khóa hoặc bộ lọc.');return}
- const flat=!!q||PS.f!='all'||PS.y!='all';
- if(!flat){const tk=Object.keys(TOP);
-  el.innerHTML=`<div class="grid cards"><div class="card dashed pad col" style="align-items:center;justify-content:center;text-align:center;min-height:260px"><div style="font-size:40px">✨</div><b>Tự nhập đề riêng</b><span class="mut sm">Có đề từ trường/lớp học? Dán vào phòng viết hoặc để app chọn ngẫu nhiên một đề.</span><div class="row gap wrap" style="justify-content:center"><button class="btn sm" data-a="newq">Dán đề</button><button class="btn sm sec" data-a="rndq">🎲 Ngẫu nhiên</button></div></div>${tk.map(k=>{const c=tc(k),n=TOP[k].length,d=TOP[k].filter(x=>done.has(x.trim())).length;return `<div class="card tcard" style="cursor:pointer" data-a="topic" data-k="${esc(k)}"><div class="tp" style="${grad(c[1],c[2])}"><span class="em">${c[0]}</span><span class="chipc">${n} đề</span><h3>${esc(k)}</h3></div><div class="bt"><div class="row2"><span>${d}/${n} đề đã làm</span><span>›</span></div><div class="bar ${d==n?'g':''}"><i style="width:${d/n*100}%"></i></div><button class="btn full" data-a="topic" data-k="${esc(k)}">XEM ĐỀ</button></div></div>`}).join('')}</div>`;return}
- PL=[];Object.keys(TOP).forEach(k=>TOP[k].forEach(x=>PL.push({q:x,k,ty:ptype(x)})));
- PL=PL.filter(x=>(!q||(x.q+' '+x.k).toLowerCase().includes(q))&&(PS.y=='all'||x.ty==PS.y)&&(PS.f=='all'||(PS.f=='done')==done.has(x.q.trim())));
- el.innerHTML=PL.length?`<div class="card">${PL.map((x,i)=>promptRow(x,i,done)).join('')}</div><p class="mut sm" style="text-align:center">${PL.length} đề phù hợp</p>`:empty('🔎','Không tìm thấy đề','Thử đổi từ khóa hoặc bộ lọc.')}
-function promptRow(x,i,done){const dn=done.has(x.q.trim());return `<div class="prow ${dn?'done':''}"><div class="q"><div>${esc(x.q)}</div><span class="tag" style="background:${tc(x.k)[1]}22;color:${tc(x.k)[2]}">${tc(x.k)[0]} ${esc(x.k)}</span> <span class="tag n">${x.ty}</span> ${dn?'<span class="tag g">✓ Đã làm</span>':''}</div><button class="btn sm" data-a="doq" data-i="${i}">Làm bài ▶</button></div>`}
-H.doq=d=>setPrompt(PL[+d.i].q,{topic:PL[+d.i].k});
-H.t1=d=>{const srcList=typeof REAL_T1!='undefined'?REAL_T1:T1P;const x=srcList[+d.i];setPrompt(x.q,{m:'1',t:x.t,visId:x.id||null,aiData:x.aiData||'',src:x.src||''})};
+ drawPB()}
+H.ptab=d=>{PS.tab=d.v;pgPractice()};
+function drawPB(){const el=$('#pb');if(!el)return;
+ if(PS.tab=='ai'){
+  el.innerHTML=renderAiFinderBody(false);
+  bindAiFinderInputs();
+  return}
+ const tk=Object.keys(IDX);
+ el.innerHTML=`<p class="mut sm mb">Chọn một chủ đề để xem <b>kho ý tưởng P-E-E-L</b>, <b>bộ từ vựng C1</b> hoặc nhờ <b>AI tạo đề mới</b> theo chủ đề đó.</p>
+ <div class="grid cards">${tk.map(k=>{const c=tc(k),vn=(VB[k]||[]).length;return `<div class="card tcard" style="cursor:pointer" data-a="topic" data-k="${esc(k)}"><div class="tp" style="${grad(c[1],c[2])}"><span class="em">${c[0]}</span><span class="chipc">${vn} từ C1</span><h3>${esc(k)}</h3></div><div class="bt"><div class="mut sm">Kho ý tưởng lợi/hại/giải pháp + từ vựng học thuật</div><div class="row gap mt"><button class="btn sm grow" data-a="topicai" data-k="${esc(k)}" onclick="event.stopPropagation()">🤖 Tạo đề AI</button><button class="btn sm sec" data-a="topic" data-k="${esc(k)}">Xem ý tưởng</button></div></div></div>`}).join('')}</div>`}
 H.newq=()=>{setPrompt('')};
 H.topic=d=>nav('topic',d.k);
+H.topicai=d=>{PS.tab='ai';AIF.task='2';AIF.kw=d.k;nav('practice');setTimeout(()=>H.aifind(),60)};
 
 /* ====================================================================
-   TRANG CHỦ ĐỀ
+   TRANG CHỦ ĐỀ (Ý TƯỞNG + TỪ VỰNG + AI TẠO ĐỀ)
    ==================================================================== */
-let TPT='q';
-function pgTopic(k){if(!TOP[k]){nav('practice');return}
- const c=tc(k),done=doneSet(),n=TOP[k].length,dn=TOP[k].filter(x=>done.has(x.trim())).length;
- $('#m').innerHTML=`<a href="#/practice" class="sm b">‹ Tất cả chủ đề</a>
- <div class="topic-h mt" style="${grad(c[1],c[2])}"><span class="em">${c[0]}</span><div class="grow"><h1>${esc(k)}</h1><div style="opacity:.9">${n} đề · ${dn} đã làm · ${(VB[k]||[]).length} từ vựng gợi ý</div><div class="bar mt" style="background:rgba(255,255,255,.3);max-width:320px"><i style="width:${dn/n*100}%;background:#fff"></i></div></div></div>
- <div class="tabs mt2" style="max-width:520px"><button data-a="tpt" data-v="q" class="${TPT=='q'?'on':''}">📚 Đề luyện</button><button data-a="tpt" data-v="i" class="${TPT=='i'?'on':''}">💡 Ý tưởng</button><button data-a="tpt" data-v="v" class="${TPT=='v'?'on':''}">🔤 Từ vựng</button></div><div class="mt" id="tb"></div>`;
+let TPT='i';
+function pgTopic(k){if(!IDX[k]){nav('practice');return}
+ const c=tc(k);
+ $('#m').innerHTML=`<a href="#/practice" class="sm b">‹ Quay lại Luyện đề</a>
+ <div class="topic-h mt" style="${grad(c[1],c[2])}"><span class="em">${c[0]}</span><div class="grow"><h1>${esc(k)}</h1><div style="opacity:.9">Kho ý tưởng chuyên sâu &amp; ${(VB[k]||[]).length} từ vựng C1</div><div class="mt"><button class="btn sm" style="background:#fff;color:var(--pr)" data-a="topicai" data-k="${esc(k)}">🤖 AI tạo đề chủ đề này ▶</button></div></div></div>
+ <div class="tabs mt2" style="max-width:380px"><button data-a="tpt" data-v="i" class="${TPT=='i'?'on':''}">💡 Ý tưởng</button><button data-a="tpt" data-v="v" class="${TPT=='v'?'on':''}">🔤 Từ vựng</button></div><div class="mt" id="tb"></div>`;
  window._tk=k;drawTB()}
 H.tpt=d=>{TPT=d.v;pgTopic(window._tk)};
-function drawTB(){const k=window._tk,el=$('#tb'),done=doneSet();
- if(TPT=='q'){PL=TOP[k].map(q=>({q,k,ty:ptype(q)}));el.innerHTML=`<div class="card">${PL.map((x,i)=>promptRow(x,i,done)).join('')}</div>
-  <div class="card pad mt"><h3>🤖 AI tạo thêm đề mới</h3><p class="mut sm" style="margin:0 0 10px">AI viết 10 đề Task 2 mới về chủ đề này kèm ý chính cho 2 thân bài.</p><button class="btn sec" id="mi">Tạo 10 đề mới</button><div class="out mt" id="mo"></div></div>
-  <div class="card pad mt"><h3>✅ Checklist sau khi viết</h3><div class="ck"><span class="d">1</span><div>Đã trả lời hết các câu hỏi trong đề?</div></div><div class="ck"><span class="d">2</span><div>Có opinion rõ ở mở bài và kết bài?</div></div><div class="ck"><span class="d">3</span><div>Mỗi thân bài có 1 ý chính + ví dụ cụ thể?</div></div><div class="ck"><span class="d">4</span><div>Không lặp từ, đủ 250 từ (Task 1: 150)?</div></div></div>`;
-  $('#mi').onclick=e=>aiOut('Chủ đề "'+k+'": viết 10 đề IELTS Task 2 MỚI (khác các đề phổ biến), đa dạng dạng bài (ghi rõ dạng), mỗi đề kèm 1 ý chính ngắn cho Body 1 và Body 2 phù hợp band '+BAND+'.',$('#mo'),e.target)}
- else if(TPT=='i'){const [a,b,c,d,e]=(IDX[k]||'').split(' | ');
+function drawTB(){const k=window._tk,el=$('#tb');
+ if(TPT=='i'){const [a,b,c,d,e]=(IDX[k]||'').split(' | ');
   el.innerHTML=`<div class="grid g2"><div class="col"><div class="card pad"><h3>🧠 Cách lên ý tưởng trong 2–3 phút</h3><div class="ck"><span class="d">1</span><div>Gạch chân từ khóa + xác định dạng bài (cần mấy câu trả lời?).</div></div><div class="ck"><span class="d">2</span><div>Hỏi: <i>Ai</i> bị ảnh hưởng? Ảnh hưởng <i>tiền / thời gian / sức khỏe / giáo dục / môi trường / công bằng</i> thế nào? <i>Ai</i> giải quyết?</div></div><div class="ck"><span class="d">3</span><div>Kỹ thuật “Why ×3”: hỏi “vì sao?” 3 lần để từ ý chung thành ý sâu.</div></div><div class="ck"><span class="d">4</span><div>Chọn 2 ý mạnh nhất, KHÔNG trùng nhau; mỗi ý theo P-E-E-L.</div></div><div class="ck"><span class="d">5</span><div>Bí ý: “ngắn hạn vs dài hạn”, “cá nhân vs xã hội”, “thành phố vs nông thôn”.</div></div></div></div>
   <div class="card pad"><h3>${tc(k)[0]} ${esc(k)}: kho ý tưởng</h3><div class="kv"><b>Lợi ích / nguyên nhân</b>${esc(a)}</div><div class="kv"><b>Bất lợi / hậu quả / vấn đề</b>${esc(b)}</div><div class="kv"><b>Giải pháp (ai làm?)</b>${esc(c)}</div><div class="kv"><b>Ví dụ cụ thể dùng được</b>${esc(d)}</div><div class="kv"><b>Collocation chủ đề</b>${esc(e)}</div></div></div>`}
  else{const L=(VB[k]||[]).map(s=>{const [w,pos,vi,ex]=s.split('|');return{word:w,pos,ipa:'',vi,example:ex,example_vi:'',synonyms:[],collocations:[]}});
@@ -1839,7 +2000,7 @@ function setPrompt(p,o={}){archiveDraft();const m=o.m||'2',t=o.t||'';
  const tplIdx=detectTplIdx(p,m,t);
  S={id:uid(),p,e:o.e||'',m,t,secs:0,mode:S.mode||'guided',guide:S.guide!==false,tplIdx,parts:null,visId:o.visId||null,customVis:o.customVis||null,aiData:o.aiData||'',src:o.src||'',imgQuery:o.imgQuery||'',imgUrls:o.imgUrls||[]};
  if(o.e)syncEssayToParts();
- clearImgs();W_EDIT=!p.trim();W_TR=false;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write')}
+ clearImgs();W_EDIT=!p.trim();W_TR=false;W_LT='prompt';W_ACT=0;if(typeof CAT!='undefined'){CAT.gradeHTML='';CAT.reviser=null;CAT.chat=[];CAT.aiHTML='';CAT.aiTitle=''}saveS();tmReset();nav('write')}
 function archiveDraft(){if(wordsN(S.e)>=30&&!HIST.find(h=>h.id==S.id))saveEntry()}
 function saveEntry(extra){const w=wordsN(S.e);let h=HIST.find(x=>x.id==S.id);const prev=h?h.words:0;if(!h){h={id:S.id};HIST.unshift(h);act('essays',1)}
  Object.assign(h,{ts:Date.now(),task:S.m,type:S.t,prompt:S.p||(hasImg()?'(đề dạng ảnh)':''),essay:S.e,words:w,secs:S.secs||0},extra||{});saveH();if(w>prev)act('words',w-prev);return h}
@@ -1902,12 +2063,19 @@ const stripScores=t=>t.replace(/^\s*SCORES:.*$/im,'').trim();
 function needInput(k){if(!S.p.trim()&&!hasImg()){toast('Hãy nhập đề bài hoặc dán ảnh đề (Ctrl+V).');W_LT='prompt';W_EDIT=true;drawLeft();const p=$('#wp');p&&p.focus();return true}
  if((k=='grade'||k=='rewrite'||k=='next')&&wordsN(S.e)<15){toast('Hãy viết ít nhất vài câu trước đã.');return true}return false}
 const ASK_ROLE={an:'long',idea:'long',tpl:'long',para:'fast',rewrite:'long',next:'fast',grade:'grade'};
-H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];$('#oc').classList.remove('hide');$('#oct').textContent=a[0]+' '+(k=='rewrite'?'Nâng cấp lên Band '+upBand():a[1]);const el=$('#wo');$('#oc').scrollIntoView({behavior:'smooth',block:'start'});
+H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];const ttl=a[0]+' '+(k=='rewrite'?'Nâng cấp lên Band '+upBand():a[1]);
  const ckey=(k=='an'||k=='idea'||k=='tpl'||k=='para')&&!hasImg()&&S.p.trim()?('ask2_'+k+'_'+S.m+'_'+BAND+'_'+S.p.trim().slice(0,90)):null;
- if(k!='grade')return aiOut(a[3](),el,b,null,ASK_ROLE[k],ckey);
+ if(k!='grade'){
+  CAT.aiTitle=ttl;CAT.aiHTML='';openCatStudio('ai');const el=$('#wo');
+  return aiOut(a[3](),el,b,t=>{CAT.aiHTML=md(t);if(CAT.tab=='ai')drawCatStudio()},ASK_ROLE[k],ckey)}
+ CAT.gradeHTML='';openCatStudio('grade');const el=$('#wo');
  const btn=$('#bg');btn&&(btn.disabled=true);try{const r=await aiT(a[3](),el,'grade');const sc=parseScores(r.t),body=stripScores(r.t);
-  el.innerHTML=scoreHTML(sc)+md(body);
-  saveEntry({scores:sc,feedback:body});toast(sc?'✓ Đã chấm: Band '+sc.overall.toFixed(1)+' · đã lưu vào lịch sử':'✓ Đã chấm · đã lưu vào lịch sử');updTop()}catch(e){el.innerHTML=aiErr(e)}btn&&(btn.disabled=false)};
+  const cefr=typeof analyzeCEFR=='function'?analyzeCEFR(S.e):null;
+  const subH=typeof renderSubRubricHTML=='function'?renderSubRubricHTML(sc,cefr):'';
+  const nextBtns=`<div class="row gap wrap mt2" style="padding-top:12px;border-top:1px dashed var(--bd)"><button class="btn sm" data-a="cattab" data-v="cefr">🎨 Xem Tô màu CEFR (${cefr?cefr.genLv:''})</button><button class="btn sm sec" data-a="runrev">✍️ Sửa từng câu (AI Reviser)</button><button class="btn sm sec" data-a="cattab" data-v="chat">💬 Hỏi Gia sư AI</button></div>`;
+  CAT.gradeHTML=scoreHTML(sc)+subH+md(body)+nextBtns;
+  if(CAT.tab=='grade')drawCatStudio();
+  saveEntry({scores:sc,feedback:body});toast(sc?'✓ Đã chấm: Band '+sc.overall.toFixed(1)+' · đã lưu vào lịch sử':'✓ Đã chấm · đã lưu vào lịch sử');updTop()}catch(e){CAT.gradeHTML=aiErr(e);if(CAT.tab=='grade')drawCatStudio()}btn&&(btn.disabled=false)};
 
 /* ---- trạng thái phòng viết ---- */
 let W_LT='prompt',W_EDIT=false,W_TR=false,W_ACT=0,W_ITOP=null;
@@ -1950,9 +2118,9 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
    ${S.p.trim()?`<div class="row between wrap mt" style="gap:6px"><button class="tr-btn" style="margin:0" data-a="wtr">${W_TR?'▾':'▸'} Bản dịch tiếng Việt</button>${t1?`<a class="sm mut" style="text-decoration:none" href="${typeof gImgUrl=='function'?gImgUrl(gq1):'#'}" target="_blank" rel="noopener">🖼️ Ảnh gốc Google ↗</a>`:''}</div>
     <div id="trwrap" class="${W_TR?'':'hide'}"><div class="tr-box" id="trbox">${trTxt?esc(trTxt).replace(/\n/g,'<br>'):'<span class="mut">Chưa có bản dịch cho đề này.</span>'}<div class="row gap wrap mt"><button class="btn sm sec" data-a="aitr">🤖 AI dịch đề</button><button class="btn sm sec" data-a="edittr">✏️ Tự ghi chú</button></div></div></div>`:''}
    <div class="row wrap gap mt2" style="padding-top:12px;border-top:1px dashed var(--bd)">
-    <button class="btn sm sec" data-a="webbank">🤖 AI Tìm đề</button>
-    <button class="btn sm sec" data-a="rnd">🎲 Ngẫu nhiên</button>
-    <button class="btn sm ghost" data-a="newp">🆕 Bài mới</button>
+    <button class="btn sm" data-a="rnd">🤖 AI tạo đề mới</button>
+    <button class="btn sm sec" data-a="webbank">🎯 Chọn dạng đề AI</button>
+    <button class="btn sm ghost" data-a="newp">🆕 Tự dán đề</button>
    </div>`;
   if($('#wp'))$('#wp').oninput=e=>{S.p=e.target.value;saveS();const tt=$('#wrtt');if(tt)tt.textContent=S.p.trim()||(hasImg()?`Đề dạng ảnh (${IMGS.length} ảnh đính kèm)`:'Chưa nhập đề bài — dán chữ hoặc Ctrl+V ảnh đề');const d=detectTplIdx(S.p,S.m,S.t);if(!wordsN(S.e)&&d!=S.tplIdx){S.tplIdx=d;S.parts=null;drawRight()}};
   if($('#ws'))$('#ws').onchange=e=>{S.t=e.target.value;const d=detectTplIdx(S.p,S.m,S.t);if(!wordsN(S.e)){S.tplIdx=d;S.parts=null}saveS();drawRight()};
@@ -1983,6 +2151,9 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
  else{
   const items=[['an',ASK.an[0],ASK.an[1],'Dạng bài, yêu cầu Band '+BAND+', dàn ý chi tiết'],['idea',ASK.idea[0],ASK.idea[1],ASK.idea[2]],['tpl',ASK.tpl[0],'Bài mẫu hoàn chỉnh Band '+BAND,'Đủ chữ ('+(S.m=='1'?'170–210':'270–310')+' từ) + phân tích 4 tiêu chí'],['para',ASK.para[0],ASK.para[1],ASK.para[2]],['rewrite',ASK.rewrite[0],'Nâng cấp bài lên Band '+upBand(),'Viết lại đủ chữ chuẩn IELTS + 6–8 nâng cấp'],['next',ASK.next[0],ASK.next[1],ASK.next[2]]];
   el.innerHTML=`<div class="kv mb" style="font-size:12.5px"><b>🎯 Chuẩn Band ${BAND} đang áp dụng</b>${esc(BAND_SPEC[BAND]||BAND_SPEC['7.0'])}</div>`
+  +`<button class="ai-btn" data-a="catcefr"><span class="e">🎨</span><span>Tô màu CEFR A1–C2 &amp; Độ khó câu<small>Phân tích 5 chiều (Từ vựng, Thì, Mệnh đề, Câu) tức thì</small></span></button>`
+  +`<button class="ai-btn" data-a="runrev"><span class="e">✍️</span><span>Sửa từng câu chi tiết (Writing Reviser)<small>Soi lỗi từng câu + bấm 1 chạm áp dụng thẳng vào bài</small></span></button>`
+  +`<button class="ai-btn" data-a="cattab" data-v="chat" onclick="openCatStudio('chat')"><span class="e">💬</span><span>Hỏi Gia sư AI (Tutor)<small>Giải đáp trực tiếp thắc mắc về chính bài viết của bạn</small></span></button>`
   +items.map(([k,ic,tt,sub])=>`<button class="ai-btn" data-a="ask" data-k="${k}"><span class="e">${ic}</span><span>${tt}<small>${sub}</small></span></button>`).join('')
   +`<button class="ai-btn" data-a="aiwords"><span class="e">🔤</span><span>Thêm 8 từ vựng Band ${BAND} cho đề này<small>AI lưu thẳng vào Sổ từ &amp; Giấy nhớ từ vựng</small></span></button>`}}
 
@@ -1997,7 +2168,8 @@ function drawRight(){const el=$('#strb');if(!el)return;
     <span class="wc-pill" id="wcpill">0 / ${g==1?150:250} từ</span>
     ${guided?`<button class="iconbtn" style="height:32px;font-size:13px" data-a="wguide" title="Ẩn/Hiện câu mẫu gợi ý">${showGuide?'👁 Hiện mẫu':'🙈 Ẩn mẫu'}</button>`:''}
     <div class="seg"><button data-a="wmode" data-v="guided" class="${guided?'on':''}">🧩 Từng đoạn</button><button data-a="wmode" data-v="free" class="${!guided?'on':''}">📝 Tự do</button></div>
-    <button class="iconbtn" style="height:32px" data-a="cpessay" title="Copy toàn bộ bài viết">📋</button>
+    <button class="iconbtn" style="height:32px;min-width:32px;padding:0 6px" data-a="ocressay" title="Quét ảnh bài viết tay (OCR)">📷</button>
+    <button class="iconbtn" style="height:32px;min-width:32px;padding:0 6px" data-a="cpessay" title="Copy toàn bộ bài viết">📋</button>
    </div>
   </div>
   <div class="meter" id="wmt"><i></i></div>
@@ -2012,7 +2184,7 @@ function drawRight(){const el=$('#strb');if(!el)return;
   </div>`
   :`<textarea id="we" class="editor" data-lookup="1" placeholder="Viết toàn bộ bài làm của bạn ở đây… (Task 2 ≥ 250 từ, Task 1 ≥ 150 từ)">${esc(S.e)}</textarea>`}
   <div class="row between wrap" style="padding:10px 16px;border-top:1px solid var(--bd);background:var(--bg)">
-   <div class="row gap wrap"><button class="btn sm sec" data-a="ask" data-k="tpl">📖 Bài mẫu + Dịch</button><button class="btn sm sec" data-a="ask" data-k="rewrite">⬆️ Nâng cấp Band ${upBand()}</button></div>
+   <div class="row gap wrap"><button class="btn sm sec" data-a="catcefr">🎨 Phân tích CEFR</button><button class="btn sm sec" data-a="runrev">✍️ Sửa từng câu</button><button class="btn sm sec" data-a="ask" data-k="tpl">📖 Bài mẫu + Dịch</button></div>
    <span class="mut sm" id="wsv">✓ Tự động lưu nháp</span>
   </div>`;
  $('#wtpl').onchange=e=>{S.tplIdx=+e.target.value;if(S.m=='1')S.t=L[S.tplIdx].n;syncPartsToEssay();S.parts=null;ensureParts();saveS();drawRight()};
@@ -2037,12 +2209,20 @@ H.wguide=()=>{S.guide=!(S.guide!==false);saveS();drawRight()};
 H.pinsert=d=>{const i=+d.i;const {secs}=ensureParts();if(!secs[i])return;const ta=$(`#psec_${i}`);if(!ta)return;
  ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+secs[i][1];ta.dispatchEvent(new Event('input'));ta.focus();toast('✓ Đã chèn khung câu mẫu')};
 H.pnext=async(d,b)=>{if(!S.p.trim()&&!hasImg())return toast('Hãy nhập đề bài hoặc dán ảnh đề trước.');const i=+d.i;const {secs}=ensureParts();const secName=secs[i]?secs[i][0]:'đoạn này';const cur=S.parts[i]||'';
- $('#oc').classList.remove('hide');$('#oct').textContent='✨ Gợi ý cho '+secName;$('#oc').scrollIntoView({behavior:'smooth',block:'start'});
- aiOut(`${T1s()}.\nĐề: ${promptRef()}\nNgười học đang viết phần "${secName}" (mục tiêu Band ${BAND}).\nNội dung đang có ở phần này: """${cur||'(chưa viết câu nào)'}"""\nToàn bài hiện tại (${wordsN(S.e)} từ): """${S.e||'(trống)'}"""\n1) Nêu ngắn phần "${secName}" còn thiếu gì để đạt chuẩn Band ${BAND} (theo 4 tiêu chí IELTS).\n2) Gợi ý **3 câu tiếng Anh hay chuẩn Band ${BAND}** để viết ${cur?'tiếp ngay sau câu cuối của':'mở đầu cho'} phần "${secName}", kèm giải thích ngắn bằng tiếng Việt (từ vựng/cấu trúc nào ăn điểm).`,$('#wo'),b)};
+ CAT.aiTitle='✨ Gợi ý cho '+secName;CAT.aiHTML='';openCatStudio('ai');
+ aiOut(`${T1s()}.\nĐề: ${promptRef()}\nNgười học đang viết phần "${secName}" (mục tiêu Band ${BAND}).\nNội dung đang có ở phần này: """${cur||'(chưa viết câu nào)'}"""\nToàn bài hiện tại (${wordsN(S.e)} từ): """${S.e||'(trống)'}"""\n1) Nêu ngắn phần "${secName}" còn thiếu gì để đạt chuẩn Band ${BAND} (theo 4 tiêu chí IELTS).\n2) Gợi ý **3 câu tiếng Anh hay chuẩn Band ${BAND}** để viết ${cur?'tiếp ngay sau câu cuối của':'mở đầu cho'} phần "${secName}", kèm giải thích ngắn bằng tiếng Việt (từ vựng/cấu trúc nào ăn điểm).`,$('#wo'),b,t=>{CAT.aiHTML=md(t);if(CAT.tab=='ai')drawCatStudio()})};
 H.insw=d=>{insertAtWrite(d.w);toast('✓ Đã chèn "'+d.w+'"')};
 H.cpessay=()=>copyText(S.e,()=>toast(S.e.trim()?'✓ Đã copy toàn bộ bài viết':'Bài viết đang trống'));
 H.wm=d=>{S.m=d.v;S.t='';S.tplIdx=detectTplIdx(S.p,S.m,'');S.parts=null;TM.left=tmTotal();saveS();pgWrite()};
-H.rnd=()=>{if(S.m=='1'){const pool=typeof REAL_T1!='undefined'?REAL_T1:T1P;const avail=pool.filter(x=>x.q.trim()!=S.p.trim());const x=(avail.length?avail:pool)[Math.floor(Math.random()*(avail.length||pool.length))];setPrompt(x.q,{m:'1',t:x.t,visId:x.id||null,aiData:x.aiData||'',src:x.src||''})}else{const realPool=typeof REAL_T2!='undefined'?REAL_T2:[];const pickReal=realPool.length&&Math.random()<0.65;if(pickReal){const avail=realPool.filter(x=>x.q.trim()!=S.p.trim());const x=(avail.length?avail:realPool)[Math.floor(Math.random()*(avail.length||realPool.length))];setPrompt(x.q,{m:'2',src:x.src})}else{const avail=ALLP.filter(x=>x.trim()!=S.p.trim());setPrompt((avail.length?avail:ALLP)[Math.floor(Math.random()*(avail.length||ALLP.length))])}}};
+H.rnd=async(d,b)=>{
+ if(b){b.disabled=true;b.textContent='⏳ AI đang tạo đề…'}
+ try{
+  const r=await aiGenOne(S.m,S.t||'all','');
+  if(!r||!r.prompt)throw new Error('AI chưa trả về đề hợp lệ.');
+  const is1=S.m=='1';
+  setPrompt(r.prompt,{m:S.m,t:is1?(r.type||S.t||''):'',customVis:is1&&r.vis?r.vis:null,aiData:r.aiData||'',src:r.source||'AI · Chuẩn IELTS',imgQuery:r.imageQuery||''});
+  toast('🤖 Đã tạo đề IELTS mới chuẩn thi thật!')
+ }catch(e){toast('⚠️ '+em(e).slice(0,90));if(b){b.disabled=false;b.textContent='🤖 AI tạo đề mới'}}};
 H.newp=()=>{if(S.e.trim()&&!confirm('Bắt đầu bài mới? Bài hiện tại sẽ được lưu vào lịch sử (nếu đủ dài).'))return;setPrompt('',{m:S.m})};
 H.focus=()=>document.body.classList.toggle('focus');
 H.savehist=()=>{if(!S.e.trim())return toast('Chưa có nội dung để lưu.');saveEntry();toast('💾 Đã lưu vào Lịch sử');updTop()};
@@ -2058,7 +2238,8 @@ function pgWrite(){const t1=S.m=='1';if(!S.p.trim())W_EDIT=true;W_ITOP=null;
   </div>
   <div class="row gap wrap">
    <button class="btn sec sm" data-a="savehist">💾 Lưu</button>
-   <button class="btn sm" id="bg" data-a="ask" data-k="grade">✅ Chấm bài AI</button>
+   <button class="btn sec sm mob-only" data-a="vdrawer">📝 Từ vựng</button>
+   <button class="btn sm grow" id="bg" data-a="ask" data-k="grade">✅ Chấm bài AI</button>
    <button class="iconbtn" style="height:34px;min-width:34px" data-a="focus" title="Chế độ tập trung toàn màn hình">⛶</button>
   </div>
  </div>
@@ -2069,7 +2250,7 @@ function pgWrite(){const t1=S.m=='1';if(!S.p.trim())W_EDIT=true;W_ITOP=null;
   </div>
   <div class="card st-right" id="strb"></div>
  </div>
- <div class="card pad hide mt2" id="oc"><div class="row between wrap gap"><h3 id="oct"></h3><div class="row gap"><span class="mut" style="font-size:12px">💡 Bôi đen từ tiếng Anh để tra &amp; lưu vào sổ từ</span><button class="btn sm sec" data-a="copyout">📋 Copy</button></div></div><div id="wo" class="out mt" data-lookup="1"></div></div>`;
+ <div class="card pad hide mt2" id="oc"></div>`;
  CLEAN=()=>{try{saveS()}catch(e){}};
  tmDraw();drawLeft();drawRight()}
 ROUTES.write=pgWrite;
@@ -2085,7 +2266,7 @@ const T1BANK=`<div class="card pad"><h3>📈 Ngân hàng từ vựng Task 1</h3>
 <p class="mut sm" style="margin:8px 0 0">Nhớ: Academic không nêu ý kiến; bắt buộc có overview; chọn số liệu chính, đừng liệt kê hết.</p></div>`;
 let TG=2,TI=0;
 function pgTemplates(){const L=TT(TG);if(TI>=L.length)TI=0;const t=L[TI];
- $('#m').innerHTML=`<div class="page-h"><div><h1>Template theo dạng bài</h1><div class="mut">Khung câu để bạn thay thế ý của mình – đừng bê nguyên văn.</div></div><div class="tabs" style="min-width:320px"><button data-a="tg" data-v="2" class="${TG==2?'on':''}">Task 2 · ${TT(2).length} dạng</button><button data-a="tg" data-v="1" class="${TG==1?'on':''}">Task 1 · ${TT(1).length} dạng</button></div></div>
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Template theo dạng bài</h1><div class="mut">Khung câu để bạn thay thế ý của mình – đừng bê nguyên văn.</div></div><div class="tabs"><button data-a="tg" data-v="2" class="${TG==2?'on':''}">Task 2 · ${TT(2).length} dạng</button><button data-a="tg" data-v="1" class="${TG==1?'on':''}">Task 1 · ${TT(1).length} dạng</button></div></div>
  <div class="two"><div class="card pad" style="position:sticky;top:76px"><ul class="lst">${L.map((x,i)=>`<li class="${i==TI?'on':''}" data-a="ti" data-i="${i}">${esc(x.n)}</li>`).join('')}</ul></div>
  <div class="col"><div class="card pad"><div class="row between wrap"><h3 style="font-size:20px;margin:0">${esc(t.n)}</h3><div class="row gap wrap"><button class="btn sm" data-a="usetpl">✍️ Luyện theo mẫu này</button><button class="btn sm sec" data-a="cpall">📋 Copy cả bài</button></div></div><div class="mut sm mt">Nhận diện: ${esc(t.k)}</div><div class="kv mt"><b>💡 Chiến lược</b>${esc(t.s)}</div>
   ${t.t.map((x,j)=>`<div class="tplb big"><b class="h">${esc(x[0])}</b>${tplHL(x[1])}<div class="ac"><button class="btn sm sec" data-a="cpb" data-j="${j}">Copy</button></div></div>`).join('')}</div>
@@ -2102,6 +2283,346 @@ H.cpb=(d,b)=>copyText(TT(TG)[TI].t[+d.j][1],()=>{b.textContent='✓';setTimeout(
 H.cpall=()=>copyText(TT(TG)[TI].t.map(x=>x[0]+'\n'+x[1]).join('\n\n'),()=>toast('✓ Đã copy toàn bộ template'));
 H.usetpl=()=>{const t=TT(TG)[TI];archiveDraft();S={id:uid(),p:'',e:'',m:String(TG),t:TG==1?t.n:'',secs:0,mode:'guided',guide:true,tplIdx:TI,parts:null};clearImgs();W_EDIT=true;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write');toast('Đã mở phòng viết với khung “'+t.n+'”')};
 ROUTES.templates=pgTemplates;
+
+/* ====================================================================
+   CATHOVEN-STYLE IELTS WRITING ANALYZER:
+   1) CEFR A1-C2 Word Highlighter + 5-Dimension Complexity Profiler (Offline)
+   2) Granular 4-Criteria x 12 Sub-Criteria Examiner Report
+   3) Sentence-by-Sentence Writing Reviser (1-click Apply into Essay)
+   4) Handwritten Essay Photo Scanner (OCR)
+   5) Interactive AI Writing Tutor Chat (Catbot-style)
+   ==================================================================== */
+const CEFR_B1=new Set(('ability abroad accept access account achieve action active activity actual adapt addition advantage advertise advice affect afford agree agriculture aim allow although amount ancient annual anxious appear apply approach area argue argument arrange article artificial aspect assist associate assume atmosphere attach attempt attend attitude attract audience author authority automatic available average avoid aware background balance ban barrier base basic basis behave behaviour behavior belief benefit beyond blame block border bother branch brand brave brief brilliant broad budget build burden business calculate campaign campus cancel candidate capable capacity capital career category cause celebrate central century certain challenge champion chance chapter character charge charity chart chemical choice citizen civil claim classic climate close coach coast code collapse collect college combine comfort command comment commercial commit common communicate community company compare compete competition complain complete complex concentrate concept concern conclude conclusion condition conduct conference confident confirm conflict confuse connect consequence consider consist constant construct consult consumer contact contain contemporary content contest context continue contract contrast contribute control convenient convention convert convince cooperate cope core corporate correct cost council count country couple courage course court cover create creative credit crime criminal crisis critic critical crop crowd crucial cruel culture curious current custom customer cycle daily damage danger data debate decade decide decision declare decline decrease dedicate deep defeat defend define definite degree delay deliver demand democracy demonstrate deny depart depend deposit depress depth derive describe desert deserve design desire despite destroy detail detect determine develop device devote diagram dialogue diet differ difference different difficult digital dilemma dimension direct direction director disadvantage disagree disappear disaster discipline discover discuss discussion disease dismiss display dispute distance distinct distinguish distribute district disturb diverse divide divorce document domestic dominate donate double doubt draft drama dramatic draw drawback dream dress drop drought drug due dust duty dynamic eager earn earth economy edge edit educate education effect effective efficient effort elderly elect election electric electronic element eliminate else emerge emotion emphasis emphasize employ employee employer employment enable encounter encourage end energy enforce engage engine enhance enjoy enormous enough ensure enter enterprise entertain enthusiasm entire entitle environment equal equipment era error escape especially essay essential establish estate estimate ethic ethnic evaluate even event eventual evidence evil evolve exact examine example exceed excellent except exception exchange excite exclude excuse execute exercise exhibit exist expand expect expense expensive experience experiment expert explain explode exploit explore export expose express extend extent external extra extreme facility fact factor factory fail failure fair faith fall false familiar family famous fare farm fashion fast fault favour favor fear feature federal fee feed feedback feel female fence festival fewer fiction field fierce figure file fill film final finance financial find fine finger firm fiscal fit fix flat flexible flight float flood floor flow focus fold folk follow fond food force forecast foreign forest forever forget forgive form formal format former formula forth fortune forum forward found foundation fraction frame framework free freedom frequent fresh friend frighten front fuel fulfill full function fund fundamental funny furniture further furthermore future gain galaxy gallery gamble gang gap garage garden gas gather gear gender gene general generate generation generous genius gentle genuine geography gesture giant gift global globe goal gold goods govern government grab grade gradual graduate grain grand grant graph grasp grass grateful grave great green greet grid grief gross ground group grow growth guarantee guard guess guest guide guideline guilt guilty habit habitat half hall halt hand handle hang happen happy harbour harbor hard harm harmony harvest haste hate hazard head health healthy hear heart heat heavy height heir helicopter hell help helpful hence heritage hero hesitate hide high highlight highway hill hint hire historic historical history hobby hold hole holiday hollow holy home honest honour honor hook hope horizon horror host hostile hotel hour house household housing however huge human humble humour humor hunger hunt hurry hurt husband').split(' '));
+const CEFR_B2=new Set(('abandon abstract abuse academic accelerate accessible accommodate accompany accomplish accordance accordingly account accumulate accurate accuse achieve acknowledge acquire acquisition adapt adequate adjacent adjust administer administration admire admit adopt adult advance adverse advocate aesthetic affair affect affiliate affordable agency agenda aggressive aid albeit alert alienate align allege allocate allowance alter alternative altogether amateur ambiguous ambitious amend amid ample analyse analyze analysis analyst ancestor anchor angle animate anniversary announce annoy annual anonymous anticipate anxiety apart apparent appeal appetite applaud appliance applicable applicant application appoint appreciate approach appropriate approval approve approximate arbitrary architecture archive area arena argue arise aristocratic arithmetic arm armed army arrange array arrest arrival arrive arrogant arrow artificial artistic ascend ascertain ashamed aside aspect aspiration aspire assault assemble assembly assert assess assessment asset assign assist assistance associate assumption assure astonish asylum athlete athletic atmosphere atom atomic attach attain attempt attend attitude attorney attract attribute auction audience audio audit august aunt authentic author authority authorize auto automate automatic autonomy availability available avenue average avert aviation avoid await awake award aware awareness awkward axis backdrop backing backup badge bail balance balcony bald ballot ban band bang bank banker bankruptcy banner bar bare barely bargain bark barn barrel barrier base baseball basement basic basin basis basket bat batch bath bathroom battery battle bay beach beam bean bear beard beast beat beautiful beauty because become bed bedroom bee beef beer before beg begin behalf behave behaviour behind being belief believe bell belong below belt bench bend beneath beneficial beneficiary benefit beside besides best bet betray better between beverage beware beyond bias bicycle bid big bike bill billion bin bind biography biological biology bird birth birthday biscuit bishop bit bite bitter bizarre black blade blame blank blanket blast blaze bleed blend bless blind blink block blog blonde blood bloody bloom blow blue board boast boat body boil bold bomb bond bone bonus book boom boost boot booth border bore boring born borrow boss both bother bottle bottom bounce bound boundary bow bowl box boy boyfriend brain brake branch brand brave breach bread break breakdown breakfast breakthrough breast breath breathe breed breeze brick bride bridge brief briefly bright brilliant bring broad broadcast brochure broke broken bronze brook broom brother brown brush bubble buck bucket bud budget bug build building bulb bulk bull bullet bunch bundle burden bureau bureaucratic burial burn burst bury bus bush business businessman busy but butcher butter button buy buyer buzz bypass cabin cabinet cable cafe cage cake calculate calculation calendar calf call calm camera camp campaign campus can canal cancel cancer candidate candle candy cane cannon cannot canvas cap capability capable capacity cape capital capitalism capitalist captain capture car carbon card care career careful careless cargo carpet carriage carrier carrot carry cart cartoon carve case cash casino cast castle casual casualty cat catalog catalogue catastrophe catch category cater cathedral catholic cattle cause caution cautious cave cease ceiling celebrate celebration celebrity cell cemetery census cent center central centre century ceramic cereal ceremony certain certainly certainty certificate chain chair chairman chalk challenge chamber champion championship chance change channel chaos chapel chapter character characteristic characterize charity charm chart charter chase chat cheap cheat check cheek cheer cheese chef chemical chemistry cheque cherry chest chew chicken chief child childhood chill chimney chin china chip chocolate choice choir choke choose chop chronic chunk church cigar cigarette cinema circle circuit circular circulate circulation circumstance cite citizen citizenship city civic civil civilian civilization claim clamp clan clap clarify clarity clash class classic classical classify classroom clause clay clean clear clearly clerk clever click client cliff climate climb cling clinic clinical clip clock clone close closely closet cloth clothes clothing cloud club clue cluster coach coal coalition coast coat code coffee cognitive coil coin coincide cold collaborate collapse collar colleague collect collection collective collector college collision colonial colony color colour column combat combination combine come comedy comfort comfortable comic command commander comment commentary commerce commercial commission commit commitment committee commodity common communicate communication communist community compact company comparable comparative compare comparison compartment compass compel compensate compete competence competent competition competitive competitor compile complain complaint complement complete completely complex complexity compliance complicate component compose composition compound comprehensive comprise compromise compulsory compute computer conceal concede conceive concentrate concentration concept conception concern concerned concert concession conclude conclusion concrete condemn condition conduct conference confess confidence confident configuration confine confirm conflict confront confuse confusion congratulate congress connect connection conquer conscience conscious consensus consent consequence consequently conservation conservative consider considerable consideration consist consistent console consolidate constant constantly constitute constitution constrain construct construction consult consultant consume consumer consumption contact contain container contaminate contemplate contemporary contend content contention contest context continent continual continue continuous contract contradict contrary contrast contribute contribution control controversial controversy convenience convenient convention conventional conversation convert convey convict conviction convince cook cookie cool cooperate cooperation cooperative coordinate cop cope copper copy copyright cord core corn corner corporate corporation correct correlation correspond corridor corrupt corruption cost costly costume cottage cotton couch cough could council counsel count counter counterpart countless country countryside county couple courage course court courtesy cousin cover coverage cow crack craft crash crawl crazy cream create creation creative creativity creature credibility credible credit creek crew cricket crime criminal cripple crisis crisp criteria criterion critic critical criticism criticize crop cross crowd crown crucial crude cruel cruise crush crust cry crystal cube cue cuisine cultivate cultural culture cup cupboard curb cure curiosity curious curl currency current currently curriculum curry curse curtain curve cushion custom customer cut cute cycle dad daily dairy dam damage damp dance dancer danger dangerous dare dark darkness data database date daughter dawn day dead deadline deadly deal dealer dean dear death debate debris debt debut decade decay decent decide decision decisive deck declaration declare decline decorate decrease dedicate deem deep deeply deer defeat defect defence defend defendant defense defensive deficit define definite definitely definition defy degree delay delegate delete deliberate delicate delicious delight deliver delivery demand democracy democrat democratic demographic demonstrate denial dense density dental deny depart department departure depend dependent depict deploy deposit depress depression deprive depth deputy derive descend describe description desert deserve design designer desire desk desperate despite destination destroy destruction detach detail detect detective detector determination determine devastate develop development device devil devise devote diagnose diagram dial dialogue diamond diary dictate dictionary die diet differ difference different difficult difficulty dig digest digital dignity dilemma dimension diminish dine dinner dip diplomat direct direction directly director directory dirt dirty disability disable disadvantage disagree disappear disappoint disaster disc discard discharge discipline disclose discount discourage discourse discover discovery discreet discriminate discuss discussion disease disguise disgust dish disk dislike dismiss disorder display dispute dissolve distance distant distinct distinction distinctive distinguish distort distract distress distribute district disturb diverse diversity divide dividend divine division divorce do dock doctor doctrine document documentary dog doll dollar domain domestic dominant dominate donate donation donor door dose dot double doubt dough down downtown dozen draft drag drain drama dramatic dramatically draw drawback drawer drawing dread dream dress drift drill drink drive driver drop drought drown drug drum drunk dry dual dub duck due dull dumb dump duo duration during dusk dust duty dwarf dwell dynamic').split(' '));
+const CEFR_C1=new Set(('abolish abrupt absence absorb abstract absurd abundance abundant abuse academy accelerate accent accept access accessible acclaim accommodate accomplish accord accordingly account accountability accountable accumulate accuracy accurate accusation accuse achieve acknowledge acquire acquisition acute adapt adaptation addict addiction adequate adhere adjacent adjust administer administration administrative admire admission admit adolescent adopt adoption adore adult advance adverse adversity advertise advocate aesthetic affair affect affection affiliate affinity affirm affluent afford aftermath against age agency agenda aggregate aggression aggressive agile aging agitate agony agree agriculture ahead aid aide aim air aisle albeit album alcohol alert alien alienate align alignment alike alive all allege allegation alleviate alliance allocate allocation allot allow allowance ally almost alone along alongside aloof aloud alphabet already also alter alternate alternative although altogether aluminium always amateur amaze ambassador ambiguity ambiguous ambition ambitious ambulance amend amendment amid amidst ammunition among amongst amount ample amplify analogous analogy analyse analyze analysis analyst analytical ancestor anchor ancient and anger angle angry anguish animal animate animation ankle annex anniversary announce announcement annoy annual anonymous another answer ant anticipate anticipation anxiety anxious any anybody anyhow anyone anything anyway anywhere apart apartment apathy ape apologize apology appall apparatus apparent apparently appeal appear appearance appease append appetite applaud applause apple appliance applicable applicant application apply appoint appointment appraise appreciate appreciation apprehend approach appropriate approval approve approximate approximately april apt arbitrary arc arch archaeology architect architecture archive arctic area arena argue argument arid arise aristocracy arithmetic arm armed armour army around arouse arrange arrangement array arrest arrival arrive arrogance arrogant arrow art artery article articulate artificial artillery artist artistic ascend ascertain ash ashamed ashore aside ask asleep aspect aspiration aspire assassinate assault assemble assembly assent assert assertion assess assessment asset assign assignment assimilate assist assistance assistant associate association assume assumption assurance assure astonish astound asylum at athlete athletic atlas atmosphere atom atomic atrocity attach attachment attack attain attainment attempt attend attendance attendant attention attentive attic attitude attorney attract attraction attractive attribute auction audience audio audit auditorium augment august aunt authentic authenticity author authoritative authority authorize auto automate automatic automobile autonomous autonomy autumn avail availability available avalanche avenue average averse aversion avert aviation avid avoid await awake award aware awareness away awe awesome awful awkward axe axis baby back backbone backdrop background backing backup backward bacon bacteria bad badge badly baffle bag baggage bail bait bake balance balcony bald ball ballet balloon ballot ban banana band bandage bang banish bank banker banking bankrupt bankruptcy banner bar barbecue barber bare barely bargain bark barn barrel barren barricade barrier base baseball basement basic basically basin basis basket basketball bat batch bath bathe bathroom battery battle bay beach beacon bead beak beam bean bear beard bearing beast beat beautiful beauty because become bed bedroom bee beef beer before beg begin beginner beginning behalf behave behaviour behind being belief believe bell belly belong beloved below belt bench bend beneath beneficial beneficiary benefit benevolent benign bent berry beside besides best bestow bet betray betrayal better between beverage beware bewildered beyond bias bible bicycle bid big bike bill billboard billion bin bind biography biological biology bird birth birthday biscuit bishop bit bite bitter bizarre black blade blame blank blanket blast blaze bleak bleed blend bless blessing blind blink bliss block blockade blog blonde blood bloody bloom blossom blot blow blue blueprint bluff blunt blur blush board boast boat body bog boil bold bolster bolt bomb bombard bond bone bonus book boom boost boot booth border bore boredom boring born borrow boss both bother bottle bottom bounce bound boundary bouquet bow bowl box boy boycott boyfriend brace bracket brag brain brake branch brand brass brave breach bread breadth break breakdown breakfast breakthrough breast breath breathe breed breeze brew bribe brick bride bridge brief briefly brigade bright brilliant brim bring brisk broad broadcast brochure broke broken bronze brook broom brother brown browse bruise brush brutal bubble buck bucket bud budget buffer bug build building bulb bulk bull bullet bulletin bully bump bunch bundle burden bureau bureaucracy bureaucratic burial burn burst bury bus bush business businessman busy but butcher butter button buy buyer buzz bypass cab cabin cabinet cable cafe cage cake calculate calculation calendar calf call calm calorie camel camera camp campaign campus can canal cancel cancer candidate candle candy cane cannon cannot canvas canyon cap capability capable capacity cape capital capitalism capitalist captain caption capture car carbon card care career careful careless cargo carpet carriage carrier carrot carry cart cartoon carve cascade case cash casino cast castle casual casualty cat catalog catalogue catalyst catastrophe catch category cater cathedral catholic cattle cause caution cautious cave cavern cease ceiling celebrate celebration celebrity cell cellar cement cemetery census cent center central centre century ceramic cereal ceremony certain certainly certainty certificate certify chain chair chairman chalk challenge chamber champagne champion championship chance change channel chaos chapel chapter character characteristic characterize charcoal charge charity charm chart charter chase chat cheap cheat check cheek cheer cheese chef chemical chemistry cheque cherry chess chest chew chick chicken chief child childhood chill chimney chin china chip chocolate choice choir choke choose chop chord chorus chronic chronicle chunk church cigar cigarette cinema circle circuit circular circulate circulation circumstance cite citizen citizenship city civic civil civilian civilization claim clamp clan clap clarify clarity clash class classic classical classification classify classroom clause claw clay clean clear clearly clerk clever click client cliff climate climax climb cling clinic clinical clip clock clone close closely closet cloth clothes clothing cloud club clue cluster coach coal coalition coast coat code coffee cognitive coherent cohesion coil coin coincide coincidence cold collaborate collaboration collapse collar colleague collect collection collective collector college collide collision colonial colony color colour column combat combination combine come comedy comfort comfortable comic command commander commemorate commence commend comment commentary commerce commercial commission commit commitment committee commodity common communicate communication communist community compact company comparable comparative compare comparison compartment compass compassion compatible compel compelling compensate compensation compete competence competent competition competitive competitor compile complacent complain complaint complement complementary complete completely complex complexity compliance complicate component compose composition compound comprehensive compress comprise compromise compulsory compute computer conceal concede conceive concentrate concentration concept conception concern concerned concert concession concise conclude conclusion concrete condemn condense condition conduct cone confer conference confess confidence confident confidential configuration confine confirm conflict conform confront confuse confusion congratulate congress connect connection conquer conscience conscious consensus consent consequence consequently conservation conservative consider considerable consideration consist consistent console consolidate conspicuous constant constantly constitute constitution constrain constraint construct construction consult consultant consume consumer consumption contact contain container contaminate contemplate contemporary contend content contention contest context continent continual continue continuous contract contradict contradiction contrary contrast contribute contribution control controversial controversy convenience convenient convention conventional converge conversation convert convey convict conviction convince cook cookie cool cooperate cooperation cooperative coordinate cop cope copper copy copyright cord core corn corner corporate corporation correct correlation correspond corridor corrupt corruption cost costly costume cottage cotton couch cough could council counsel count counter counterpart countless country countryside county couple courage course court courtesy cousin cover coverage cow coward crack craft cram crane crash crate crawl crazy cream create creation creative creativity creature credibility credible credit creek creep crew cricket crime criminal cripple crisis crisp criteria criterion critic critical criticism criticize crop cross crouch crowd crown crucial crude cruel cruise crumble crunch crush crust cry crystal cube cue cuisine cultivate cultural culture cup cupboard curb cure curiosity curious curl currency current currently curriculum curry curse curtain curve cushion custom customer cut cute cycle cylinder cynical exacerbate mitigate ubiquitous unprecedented detrimental paramount viable tangible stringent lucrative obsolete pragmatic resilient plausible coherent intrinsic extrinsic empirical paradigm catalyst proliferation disparity consensus allocate alleviate bolster curb foster hamper hinder impede incentivize jeopardize undermine').split(' '));
+const CEFR_C2=new Set(('ubiquitous exacerbate unprecedented detrimental paramount burgeoning quintessential dichotomy paradigm anomaly antithesis arbitrary archetype auspicious catalyst clandestine coalesce commensurate compelling conundrum corroborate cryptic cumulative debilitating deleterious delineate demagogue demographic denigrate depict deplete deplorable deprecate derivative desolate deter deteriorate deterrents devoid didactic diffident digress diligent diminutive discern discordant discrepancy discrete disdain disingenuous disparage disparate disparity disseminate dissent dissipate dissonance diverge dogmatic dormant dubious eclectic edifice efficacious egregious elicit elucidate elusive emancipate embellish embezzlement eminent empirical emulate encroach endemic enervate engender enigmatic enormity ephemeral equanimity equivocal eradicate erratic erudite esoteric espouse ethos euphemism evanescent evoke exacerbate exacting exalt exasperate exculpate exemplary exhaustive exhort exonerate exorbitant expedient expedite explicit exploit exponent expound exquisite extant extenuating extol extraneous extrapolate extricate exuberant facetious facilitate fallacious fastidious feasible fledgling flout foment fortuitous fractious frivolous frugal fulcrum furtive futile galvanize garner garrulous germane glean gregarious guile gullible hackneyed haphazard harangue harbinger haughty hedonist hegemony heinous heresy hermetic heterogeneous hierarchy hinder histrionic homogeneous hubris hyperbole hypothetical iconoclast idiosyncrasy ignominious illicit illuminate illusory imbue immaculate imminent immutable impair impartial impasse impeccable impede impending impenetrable impervious implacable implicit implore importune impoverished impromptu impugn impunity inadvertent inane inarticulate nascent inaugurate incandescent incarcerate incendiary incessant incidental incipient incisive inclement inclusive incoherent incongruous inconsequential incontrovertible incorrigible incredulous increment incriminate inculcate incumbent indefatigable indelible indeterminate indifferent indigenous indigent indignant indiscriminate indispensable indolent indomitable induce indulgent ineffable inept inert inevitable inexorable inextricable infallible infamous infer ingenious ingenuous inherent inhibit inimical inimitable iniquity innate innocuous innovation innuendo inordinate inquisitive insatiable inscrutable insidious insightful insinuate insipid insolent insolvent instigate insular insuperable intangible integral integrity intelligible intemperate intensify intercede interim intermittent interminable intractable intransigent intrepid intricate intrigue intrinsic introspective inundate inured invective inveigh inverse inveterate invidious invigorate invincible inviolable invoke irascible irate iridescent ironic irreconcilable irrefutable irrelevant irreparable irrevocable itinerant jargon jaundiced jeopardize jettison jingoism jocular jubilant judicious juxtapose keen kindle kinetic labyrinthine laconic lament lampoon languid languish largesse lassitude latent laudable lavish lax legacy legerdemain lenient lethargic levity liability libertarian licentious limpid lionize listless litigious livid loathe lofty loquacious lucid lucrative ludicrous lugubrious luminous lurid luscious luxuriant machination magnanimous magnate magnitude malaise malcontent malediction malevolent malfeasance malicious malign malleable mandate mandatory manifest manifold manipulate myriad nadir narrative nascent nebulous nefarious negate negligent negligible neophyte nettle nexus nimble nocturnal noisome nomadic nominal nonchalant nonplussed nostalgia notorious novel nuance nullify obdurate obfuscate objective oblique obliterate oblivious obnoxious obscure obsequious obsolete obstinate obstreperous obtrusive obtuse obviate occlude occult odious officious ominous omnipotent omnipresent omniscient onerous opaque opprobrium opulent oratorical ornate orthodox oscillate ossify ostensible ostentatious ostracize oust outlandish outstrip overbearing overt overwrought pacify painstaking palatable palatial palliate pallid palpable paltry panacea panache pandemic panegyric paradigm paradox paragon paramount paranoia pariah parity parody parsimonious partisan paucity pecuniary pedantic pedestrian pejorative pellucid penchant penitent pensive penury peremptory perennial perfidious perfunctory perilous periphery perjury permeable pernicious perpetual perplex persevere perspicacious pertinent perturb pervasive pessimist petulant phenomenon philanthropic philistine phlegmatic picaresque pied piety pillage pinnacle pious piquant pique pittance placate placid plaintive plangent plastic platitude plausible plebeian plenary plethora pliable pliant plight pluck plumb plummet plutocracy poignant polarize polemic politic polyglot pompous ponderous pontificate porous portentous posit posterity posthumous postulate potable potentate pragmatic prattle preamble precarious precedent precept precipitate precipitous preclude precocious precursor predatory predecessor predilection preeminent preemptive preen preposterous prerogative presage prescient presumptuous pretentious preternatural pretext prevail prevalent prevaricate pristine probity proclivity procrastinate prodigal prodigious prodigy profane profligate profound profuse progenitor prognosis proliferate prolific prolix prologue prolong promiscuous prominent promulgate propensity prophetic propinquity propitiate propitious proponent proprietary propriety prosaic proscribe proselytize prostrate protagonist protean protocol protract protrude protuberant provident provincial provisional provoke prowess proximity proxy prudent prurient puerile pugnacious pulchritude punctilious pundit pungent punitive pusillanimous putrefy pyrrhic quagmire quail quaint qualified qualm quandary quarantine quash querulous query quibble quiescent quintessential quixotic quotidian raconteur ramification rampant rancor rapacious rapport rapprochement rarefied rash raucous ravenous raze reactionary rebuff rebuke recalcitrant recant recapitulate receptive recession recidivism reciprocal recluse recondite reconnaissance recount recrimination rectify rectitude recumbent recuperate recurrent redolent redoubtable redress redundant reek refractory refute regale regime regress rehabilitate reign reimburse reiterate rejuvenate relegate relentless relevant relinquish relish remediable reminiscent remiss remorse remunerate rend render rendezvous renegade renege renounce renovate renown rent reparation repartee repeal repel repentant repertoire replenish replete replica repose reprehensible repress reprieve reprimand reprisal reproach reprobate reprove repudiate repugnant repulsive reputable requite rescind reserve residue resilient resolute resolve resonant respite resplendent restitution restive restrain resurgent resuscitate retain retaliate reticent retinue retort retract retrench retribution retrieve retroactive retrospect revel revere reverie revile revoke revulsion rhapsodize rhetoric ribald rife rift rigorous rile riveting robust rococo rogue roil root rote rotund rouse rout rubric rudimentary rueful ruminate rummage ruse rustic ruthless saccharine sacrilege sacrosanct sagacious sage salient sallow salubrious salutary salvage sanctimonious sanction sanctuary sanguine sapient sardonic sartorial sate satiate satire saturate saturnine saunter savant savor savvy scabbard scathing schism scintillating scoff scold scope scorch scorn scrupulous scrutinize scurrilous scurry scuttle searing secluded secrete secular sedate sedentary sedition sedulous seemly seep seethe seismic selective self-effacing semblance seminal senile sensational sensibility sentient sentiment sentinel sequester serendipity serene serpentine serrated servile session sever severity shackle sham shambles shard sheen shiftless shimmer shirk shoddy shove shrewd shrill shun shunt shutter shy sibling sibylline sidestep signal significant simile simmer simper simpleton simulate simultaneous sinecure singular sinister sinuous skeptic skimp skittish skirmish skulk slacken slake slander slapdash sleazy slight slink slipshod slither sloth slough slovenly sluggish slur sly smattering smear smirk smite smolder smug smuggle snare snarl sneer snicker snide snip snivel snob snub snug soak soar sober sobriquet soccer socialite sociological sodden sojourn solace solder solemn solicit solicitous solidarity solitary solitude soluble solvent somber somnolent sonorous sophistry soporific sordid sore sortie sovereign sow spackle span spangle spank spare spartan spasm spat spate spatial spatter spawn speak spearhead specious speck spectacle spectacular specter spectrum speculate spendthrift spent spew sphere spice spiel spike spill spin spindle spine spineless spire spirit spirited spite splashy spleen splendid splendor splice splinter split spoil spoke sponge spontaneous spoof spook spool spoon sporadic spore sport sportive spot spotless spouse spout sprain sprawl spray spree sprig sprightly spring sprinkle sprint sprite sprout spruce spry spume spunk spur spurious spurn sputter squabble squalid squall squander square squash squat squeak squeal squeamish squeeze squelch squint squirm squirt stab stability stable stack stadium staff stage stagger stagnant stagnate staid stain stake stale stalemate stalk stall stalwart stamina stammer stamp stampede stance stanch stand standard standby standing standoffish standpoint standstill stanza staple star starch stare stark starlight startle starve stash state stately statement static station stationary stationery statistics statue stature status statute staunch stave stay stead steadfast steady steal stealth steam steed steel steep steer stellar stem stench stencil step stereotype sterile sterling stern stew stick sticker stickler sticky stiff stifle stigma still stilt stilted stimulate stimulus sting stingy stink stint stipulate stir stitch stock stockade stocky stodgy stoic stoke stole stolid stomach stomp stone stony stool stoop stop stoppage storage store stork storm story stout stove stow straddle strafe straggle straight strain strait strand strange strangle strap strata stratagem strategy stratify stratum straw stray streak stream streamline street strength strenuous stress stretch strew striate stricken strict stricture stride strident strife strike striking string stringent strip stripe strive stroke stroll strong stronghold strophe structure struggle strum strut stub stubble stubborn stucco stud student studied studio studious study stuff stultify stumble stump stun stunt stupendous stupid stupor sturdy stutter style stylish stymie suave subaltern subdue subject subjugate sublime subliminal submerge submission submissive submit subordinate suborn subpoena subscribe subsequent subservient subside subsidiary subsidy subsist substance substantial substantiate substantive substitute subterfuge subtle subtract suburb subversive succeed success succinct succor succumb sudden sue suffer suffice sufficient suffocate suffrage suffuse sugar suggest suitable suite suitor sulk sullen sully sultry sum summary summit summon sumptuous sun sunder sundry sunken superannuated superb supercilious superficial superfluous superimpose superior superlative supernal supersede superstition supervene supervise supine supplant supple supplement suppliant supplicate supply support suppose suppress supreme surcease surcharge sure surface surfeit surge surly surmise surmount surpass surplus surprise surreal surrender surreptitious surrogate surround surveillance survey survive susceptible suspect suspend suspense suspicion sustain sustenance svelte swab swaddle swagger swallow swamp swan swap swarm swarthy swashbuckler swath sway swear sweat sweep sweet swell swelter swerve swift swig swill swim swindle swine swing swipe swirl swish switch swivel swoon swoop sword sybarite sycophant syllogism sylvan symbiosis symmetry sympathy symphony symposium symptom synchronous syncopate syndicate syndrome synergy synonym synopsis synthesis synthetic syringe system systematic').split(' '));
+const INF_WORDS=new Set(('kids stuff gonna wanna guys thing things get got really nice awesome cool super totally pretty kinda sorta huge lots ok okay yeah yep nope btw etc').split(' '));
+const CEFR_A12=new Set(('about above across after again against age ago air all almost alone along already also always among and angry animal another answer any anyone anything appear apple area arm around arrive art ask away baby back bad bag ball bank base bath beach bear beat beautiful because become bed bedroom bee beef beer before begin behind believe bell belong below belt bench bend beside best bet better between big bike bill bird birth birthday bit black block blood blue board boat body boil bone book boot border bore boring born borrow boss both bother bottle bottom bowl box boy brain bread break breakfast breath bridge brief bright bring broad brother brown brush build building burn bus bush business busy but butter button buy cake call calm camera camp can candy cannot cap car card care careful carry case cash cat catch cause cell cent center centre century certain chair chance change cheap check cheek cheer cheese chef chicken chief child children china chip chocolate choice choose church cinema circle city class clean clear clearly clerk clever click client cliff climb clock close cloth clothes clothing cloud club clue coach coal coast coat coffee cold collect college color colour comb come comedy comfort comfortable common company compare complete computer concert condition cook cookie cool copy corner correct cost cotton couch cough could council count country countryside county couple courage course court cousin cover cow crack craft crash crawl crazy cream create credit crime crop cross crowd cry cup cupboard cut cute dad daily dance dancer danger dangerous dare dark darkness date daughter dawn day dead deal dear death decide deep deeply deer desk detail die diet differ difference different difficult dig dinner direct direction directly dirt dirty dish disk dislike divide doctor dog doll dollar door dot double doubt down downtown dozen draw drawer drawing dream dress drink drive driver drop drug drum drunk dry duck due dull dump during dust duty each ear early earn earth east easy eat edge egg eight either elbow elder elect elephant else email empty end enemy energy engine enjoy enough enter entrance equal error escape especially even evening event ever every everybody everyone everything everywhere exact exam example except excite excuse exercise exist exit expect expensive experience explain eye face fact factory fail fair fall false family famous fan far farm farmer fashion fast fat father fault favor favour fear feature feed feel female fence festival few fewer field fight figure file fill film final finally find fine finger finish fire firm first fish fit five fix flag flat flight float flood floor flower fly focus fold folk follow fond food fool foot football for force foreign forest forever forget forgive fork form formal former forty forward found four frame free freedom freeze fresh Friday friend friendly frighten frog from front fruit fry fuel full fun funny furniture further future game gap garage garden gas gate gather gear general gentle get ghost giant gift girl give glad glass globe glove glue go goal goat god gold golden golf good goodbye goods govern government grab grade grain grand grandfather grandmother grape grass grateful gray great green greet grey ground group grow growth guard guess guest guide guitar gun habit hair half hall hand handle hang happen happy hard hardly harm hat hate have head health healthy hear heart heat heavy height hello help helpful hen her here hero hers herself hide high hill him himself hip hire his history hit hobby hold hole holiday home honest honey hood hook hope horizon horn horror horse hospital host hot hotel hour house household how however huge human humble humor humour hundred hunger hungry hunt hurry hurt husband ice idea ideal if ill image imagine important impossible improve in inch include income increase indeed indoor industry infant inform information inside instead interest interesting into introduce invite iron island issue it item its itself jacket jam jar jaw jeans jelly jet jewel job join joint joke journey joy judge juice jump June July jungle junior just keep key kick kid kill kilo kind king kiss kitchen kite knee knife knock knot know knowledge lab label labor labour lack ladder lady lake lamb lamp land lane language lap large last late later latest laugh laundry law lawn lawyer lay lazy lead leader leaf league lean learn least leather leave lecture left leg legal lemon lend length less lesson let letter level library license lid lie life lift light like likely limb limit line link lion lip liquid list listen little live living load loaf loan local lock log lonely long look loose lord lose loss lost lot loud love lovely low lower luck lucky luggage lunch lung machine mad magazine magic mail main mainly major make male mall mama man manage manager manner many map March mark market marry mask mass master mat match material math matter may maybe mayor me meal mean meaning measure meat medal media medical medicine meet meeting member memory men mend mental mention menu merchant mere merely mess message metal meter method middle midnight might mild mile milk mill million mind mine minor minus minute mirror miss missing mistake mix mixture mobile mode model modern modest mom moment Monday money monkey month mood moon moral more morning most mostly mother motion motor mountain mouse mouth move movement movie much mud mug multiply murder muscle museum music must my myself nail name narrow nation national native natural nature near nearly neat neck need needle negative neighbor neighbour neither nephew nerve nervous nest net network never nevertheless new news newspaper next nice niece night nine no nobody nod noise noisy none noodle noon nor normal north nose not note nothing notice noun novel November now nowhere number nurse nut oak oar obey object obvious occasion ocean October odd of off offer office officer official often oil ok okay old olive on once one onion online only onto open operate opinion opponent opposite or orange orbit order ordinary organ organize origin original other otherwise ought our ours ourselves out outcome outdoor outer outline outside oven over overall overcome own owner ox pace pack package pad page pain painful paint painter painting pair palace pale palm pan pancake panda panel panic pants paper parade parent park part partner party pass passage passenger past pasta paste pat patch path patient pattern pause paw pay payment pea peace peach peak peanut pear peasant pedal peel peer pen penalty pencil penny people pepper per percent perfect perform performance perhaps period permanent permit person personal persuade pet petrol phone photo photograph phrase physical piano pick picnic picture pie piece pig pigeon pile pill pillow pin pinch pine pink pint pipe pirate pistol pit pitch pity pizza place plain plan plane planet plant plastic plate platform play player playground pleasant please pleasure plenty plot plow plug plum plus pocket poem poet poetry point poison pole police policy polish polite politics poll pond pony pool poor pop popular population porch pork port portion portrait pose position positive possess possible post pot potato pound pour powder power practice praise pray predict prefer pregnant prepare present preserve president press pressure pretend pretty prevent price pride priest primary prince princess principal principle print prior prison prisoner private prize probable problem proceed process produce product profession professor profile profit program progress project promise promote prompt proof proper property propose protect protest proud prove provide province pub public publish pudding pull pump pumpkin punch punish pupil puppy pure purple purpose purse push put puzzle quality quantity quarter queen question quick quickly quiet quietly quit quite rabbit race rack radar radio radish rail rain rainbow raise rake rally ram ranch random range rank rapid rare rarely rat rate rather ratio raw ray reach react read reader ready real realize really reason rebel recall receipt receive recent recently recipe recognize recommend record recover red reduce refer reflect reform refresh fridge refuse regard region register regret regular reject relate relation relative relax release relevant relief religion rely remain remark remember remind remote remove rent repair repeat replace reply report represent republic request require rescue research resemble reserve resident resign resist resolve resort resource respect respond response rest restaurant restore restrict result resume retail retain retire return reveal revenge revenue reverse review revise reward rhythm rib ribbon rice rich rid ride rider ridge rifle right rim ring ripe rise risk rival river road roar roast rob robe robot rock rocket rod role roll roof room root rope rose rot rough round route routine row royal rub rubber rubbish rude rug ruin rule ruler rumor run runner rush rust sack sad saddle safe safety sail sailor saint salad salary sale salt same sample sand sandwich sandy satellite satisfy Saturday sauce sausage save saw say scale scan scar scarce scare scarf scatter scene schedule scheme scholar school science scientist scissors scold scoop scope score scorn scout scramble scrap scratch scream screen screw script sea seal search season seat second secret secretary section sector secure security see seed seek seem seen seize seldom select self sell send senior sense sensible sensitive sentence separate September sequence series serious servant serve service session set settle seven several severe sew sex shade shadow shaft shake shall shallow shame shape share shark sharp shave she shed sheep sheet shelf shell shelter shepherd shield shift shine ship shirt shiver shock shoe shoot shop shore short shortly shot should shoulder shout shove shovel show shower shrink shut shy sick side sigh sight sign signal signature silence silent silk silly silver similar simple simply sin since sing singer single sink sir sister sit site situation six size skate ski skill skin skip skirt skull sky slam slap slave sleep sleeve slice slide slight slim slip slope slow slowly small smart smash smell smile smoke smooth snack snail snake snap snatch sneak sneeze sniff snow so soak soap soar soccer social society sock soda sofa soft soil solar soldier sole solid solve some somebody somehow someone something sometimes somewhat somewhere son song soon sore sorrow sorry sort soul sound soup sour source south space spade span spare spark sparrow speak speaker spear special species specific speech speed spell spend sphere spice spider spike spill spin spine spirit spit spite splash split spoil spoke sponge sponsor spoon sport spot spouse spray spread spring sprinkle spy square squash squat squeak squeeze squirrel stable stack stadium staff stage stain stair stake stale stall stamp stand standard star stare start starve state station statue status stay steady steak steal steam steel steep steer stem step stereo stick stiff still sting stink stir stitch stock stomach stone stool stoop stop store stork storm story stove straight strain strand strange stranger strap straw strawberry stray streak stream street strength stress stretch strict stride strike string strip stripe strive stroke stroll strong structure struggle stubborn stuck student studio study stuff stumble stump stun stupid style subject submit subscribe substance succeed success such suck sudden suffer sugar suggest suit suitable suite sum summer summit sun Sunday sunny sunset super superior supermarket supper supply support suppose sure surface surgery surprise surround survey survive suspect suspend swallow swamp swan swap swarm sway swear sweat sweep sweet swell swift swim swing switch sword symbol sympathy symptom system table tablet tackle tag tail tailor take tale talent talk tall tame tank tap tape target task taste tax taxi tea teach teacher team tear tease tech technical technique technology teen teenager telephone television tell temper temperature temple temporary ten tend tender tennis tense tent term terrible territory terror test text than thank that the theater theatre their theirs them theme themselves then theory there therefore these they thick thief thigh thin thing think third thirst thirteen thirty this thorn thorough those though thought thousand thread threat three thrill throat throne through throw thumb thunder Thursday thus tick ticket tide tidy tie tiger tight tile till tilt timber time tin tiny tip tire tired tissue title to toad toast tobacco today toe together toilet token tomato tomorrow ton tone tongue tonight too tool tooth top topic torch tornado tortoise toss total touch tough tour tourist toward towards towel tower town toy trace track tractor trade tradition traffic tragedy trail train trainer training trait tram transfer transform translate transport trap trash travel tray tread treasure treat treaty tree tremble trend trial triangle tribe trick trim trip triumph troop trophy tropical trouble trousers truck true truly trumpet trunk trust truth try tub tube tuck Tuesday tulip tumble tuna tune tunnel turkey turn turtle tutor twelve twenty twice twin twist two type typical ugly umbrella unable uncle under undergo understand undertake undo uniform union unique unit unite universe university unless unlike unlikely until unusual up update upon upper upset upstairs upward urban urge urgent us use used useful useless user usual usually vacation vacuum valid valley valuable value van vanish vapor variety various vary vase vast vegetable vehicle veil vein velvet vendor venture verb verdict verify version versus very vessel vest veteran via vibrate vice victim victory video view village villain vine vinegar violent violet violin virtual virtue virus visible vision visit visitor visual vital vitamin vivid vocabulary vocal voice void volcano volley volume volunteer vote vowel voyage wage wagon waist wait waiter wake walk wall wallet walnut wander want war ward warehouse warm warmth warn warning wash waste watch water waterfall wave wax way we weak wealth weapon wear weather weave web wedding Wednesday weed week weekend weekly weep weigh weight weird welcome welfare well west wet whale what whatever wheat wheel when whenever where whereas wherever whether which while whip whisper whistle white who whoever whole whom whose why wicked wide widow width wife wild will willing willow win wind window wine wing wink winner winter wipe wire wisdom wise wish wit witch with withdraw within without witness wolf woman women wonder wonderful wood wooden wool word work worker world worm worry worse worship worst worth worthy would wound wrap wrath wreck wren wrestle wrist write writer writing wrong yard yarn yawn year yell yellow yes yesterday yet yield you young your yours yourself youth zebra zero zone zoo').split(' '));
+
+function cefrOfWord(raw){
+ const w=String(raw||'').toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g,'');
+ if(!w||w.length<3)return 'a';
+ if(INF_WORDS.has(w))return 'warn';
+ if(STOP.has(w)||CEFR_A12.has(w))return 'a';
+ const forms=[w];
+ if(w.endsWith('ies')&&w.length>4)forms.push(w.slice(0,-3)+'y');
+ if(w.endsWith('ied')&&w.length>4)forms.push(w.slice(0,-3)+'y');
+ if(w.endsWith('ing')&&w.length>5){forms.push(w.slice(0,-3),w.slice(0,-3)+'e')}
+ if(w.endsWith('ed')&&w.length>4){forms.push(w.slice(0,-2),w.slice(0,-1))}
+ if(w.endsWith('ly')&&w.length>4)forms.push(w.slice(0,-2));
+ if(w.endsWith('es')&&w.length>4)forms.push(w.slice(0,-2));
+ if(w.endsWith('s')&&w.length>4)forms.push(w.slice(0,-1));
+ if(w.endsWith('er')&&w.length>5)forms.push(w.slice(0,-2),w.slice(0,-1));
+ if(w.endsWith('est')&&w.length>6)forms.push(w.slice(0,-3),w.slice(0,-2));
+ for(const f of forms)if(CEFR_A12.has(f)||STOP.has(f))return 'a';
+ for(const f of forms)if(CEFR_C2.has(f)&&!CEFR_B1.has(f)&&!CEFR_B2.has(f))return 'c2';
+ for(const f of forms)if(CEFR_C1.has(f)&&!CEFR_B1.has(f)&&!CEFR_B2.has(f))return 'c1';
+ for(const f of forms)if(CEFR_B2.has(f)&&!CEFR_B1.has(f))return 'b2';
+ for(const f of forms)if(CEFR_B1.has(f))return 'b1';
+ if(w.length>=11&&/(tion|sion|ment|ity|ous|ive|ical|ance|ence|ize|ise|ology|graphy)$/.test(w))return 'c1';
+ if(w.length>=9&&/(tion|sion|ment|ity|ous|ive|able|ible|al|ary|ory)$/.test(w))return 'b2';
+ return 'a'}
+
+const CEFR_ORDER=['A2','B1','B2','C1','C2'];
+const CEFR_BAND={'A2':'4.5–5.0','B1':'5.0–5.5','B2':'6.0–6.5','C1':'7.0–7.5','C2':'8.0–9.0'};
+const CEFR_COL={'A2':'#64748b','B1':'#2563eb','B2':'#0d9488','C1':'#d97706','C2':'#9333ea'};
+
+function analyzeCEFR(text){
+ const t=text||'';
+ const words=t.match(/[A-Za-z][A-Za-z'’-]*/g)||[];
+ const total=words.length;
+ const cnt={a:0,b1:0,b2:0,c1:0,c2:0,warn:0};
+ const uniqHi=new Set(),infFound=new Set(),freq={};
+ words.forEach(w=>{
+  const low=w.toLowerCase();
+  const lv=cefrOfWord(w);
+  cnt[lv]=(cnt[lv]||0)+1;
+  if(lv=='c1'||lv=='c2'||lv=='b2')uniqHi.add(low);
+  if(lv=='warn')infFound.add(low);
+  if(low.length>3&&!STOP.has(low))freq[low]=(freq[low]||0)+1});
+ const pct=k=>total?Math.round((cnt[k]||0)/total*100):0;
+ const hiRatio=total?(cnt.b2+cnt.c1*1.6+cnt.c2*2.2)/total:0;
+ const c12Ratio=total?(cnt.c1+cnt.c2)/total:0;
+ // 1. Vocabulary level
+ let vocLv='B1';
+ if(total<20)vocLv='A2';
+ else if(c12Ratio>=0.14&&uniqHi.size>=18)vocLv='C2';
+ else if(c12Ratio>=0.08&&hiRatio>=0.22)vocLv='C1';
+ else if(hiRatio>=0.13)vocLv='B2';
+ else if(hiRatio>=0.06)vocLv='B1';
+ else vocLv='A2';
+
+ // 2. Tense complexity
+ const lowT=t.toLowerCase();
+ let tScore=0;const tHits=[];
+ if(/\b(has|have|had)\s+(been\s+)?[a-z]+(ed|en|wn|ht|pt|lt|nt|ne|un)\b/.test(lowT)){tScore+=2;tHits.push('Perfect')}
+ if(/\b(is|are|was|were|be|been)\s+[a-z]+(ed|en|wn|ht|built|made|found|held|seen|done|given|taken|used)\b/.test(lowT)){tScore+=2;tHits.push('Passive')}
+ if(/\b(would|could|might|may|should|must)\s+(have\s+)?[a-z]+\b/.test(lowT)){tScore+=1.5;tHits.push('Modals')}
+ if(/\b(is|are|was|were|has been|have been)\s+[a-z]+ing\b/.test(lowT)){tScore+=1;tHits.push('Continuous')}
+ if(/\bif\b.*\b(would|could|might)\b|\bwere\s+to\b|\bhad\s+[a-z]+ed\b/.test(lowT)){tScore+=2;tHits.push('Conditional')}
+ const tenseLv=tScore>=6?'C2':tScore>=4.5?'C1':tScore>=3?'B2':tScore>=1.5?'B1':'A2';
+
+ // 3. Clause complexity
+ const rel=(lowT.match(/\b(which|who|whom|whose|whereby|wherein)\b/g)||[]).length;
+ const sub=(lowT.match(/\b(although|though|even though|whereas|while|unless|provided that|despite|in spite of|notwithstanding|whether|because|since|so that|in order to)\b/g)||[]).length;
+ const part=(t.match(/,\s*(leading|resulting|causing|creating|allowing|enabling|making|forcing|highlighting|indicating|suggesting|demonstrating|having|given|compared)\b/gi)||[]).length;
+ const clTotal=rel+sub+part*1.5;
+ const sents=(t.match(/[^.!?\n]+[.!?]+(\s|$)|[^.!?\n]+$/g)||[]).filter(x=>wordsN(x)>=3);
+ const clRate=sents.length?clTotal/sents.length:0;
+ const clauseLv=clRate>=0.95&&part>=1?'C2':clRate>=0.65?'C1':clRate>=0.4?'B2':clRate>=0.2?'B1':'A2';
+
+ // 4. Sentence complexity
+ const avgLen=sents.length?Math.round(total/sents.length):0;
+ const longS=sents.filter(s=>wordsN(s)>=18&&wordsN(s)<=35).length;
+ const sRate=sents.length?longS/sents.length:0;
+ const sentLv=avgLen>=19&&avgLen<=29&&sRate>=0.45?'C1':avgLen>=16&&sRate>=0.25?'B2':avgLen>=12?'B1':'A2';
+
+ // 5. General CEFR
+ const idx=x=>CEFR_ORDER.indexOf(x);
+ const genIdx=Math.round((idx(vocLv)*1.4+idx(tenseLv)*0.9+idx(clauseLv)*1.1+idx(sentLv)*0.8)/4.2);
+ const genLv=CEFR_ORDER[Math.max(0,Math.min(4,genIdx))];
+ const reps=Object.entries(freq).filter(([,n])=>n>=3).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ return{total,cnt,pct,vocLv,tenseLv,clauseLv,sentLv,genLv,tHits,rel,sub,part,avgLen,sents:sents.length,inf:[...infFound],reps,uniqHi:uniqHi.size}}
+
+function highlightCEFREssay(text,filter='all'){
+ return esc(text||'').replace(/\b([A-Za-z][A-Za-z'’-]{2,})\b/g,(m)=>{
+  const lv=cefrOfWord(m);
+  const cls=lv=='warn'?'cw cw-warn':lv=='a'?'cw-a':('cw cw-'+lv);
+  const dim=filter!='all'&&((filter=='hi'&&!(lv=='b2'||lv=='c1'||lv=='c2'))||(filter=='c12'&&!(lv=='c1'||lv=='c2'))||(filter=='warn'&&lv!='warn')||(filter=='b1'&&lv!='b1')||(filter=='b2'&&lv!='b2')||(filter=='c1'&&lv!='c1')||(filter=='c2'&&lv!='c2'));
+  const tag=lv=='warn'?'Từ hơi thân mật / nên thay bằng từ học thuật':lv=='a'?'A1–A2 (cơ bản)':lv.toUpperCase();
+  return `<span class="${cls}${dim?' cw-dim':''}" title="${tag}">${m}</span>`})}
+
+/* ---- State của Cathoven Analysis Studio trong Phòng viết ---- */
+let CAT={tab:'grade',cefrFilter:'all',gradeHTML:'',reviser:null,revBusy:false,chat:[],chatBusy:false,aiHTML:'',aiTitle:''};
+
+function openCatStudio(tab){
+ CAT.tab=tab||CAT.tab||'cefr';
+ const oc=$('#oc');if(!oc)return;
+ oc.classList.remove('hide');
+ drawCatStudio();
+ oc.scrollIntoView({behavior:'smooth',block:'start'})}
+
+function drawCatStudio(){
+ const oc=$('#oc');if(!oc)return;
+ const tabs=[
+  ['grade','📊 Chấm điểm (4 tiêu chí)'],
+  ['cefr','🎨 Tô màu CEFR'],
+  ['rev','✍️ Sửa từng câu'],
+  ['ai','📖 Bài mẫu / AI'],
+  ['chat','💬 Gia sư AI']
+ ];
+ oc.innerHTML=`
+  <div class="row between wrap gap mb">
+   <div class="tabs">${tabs.map(([k,l])=>`<button data-a="cattab" data-v="${k}" class="${CAT.tab==k?'on':''}">${l}</button>`).join('')}</div>
+   <div class="row gap"><span class="mut sm hm">💡 Bôi đen từ tiếng Anh để tra &amp; lưu</span><button class="btn sm sec" data-a="copyout">📋 Copy</button></div>
+  </div>
+  <div id="wo" class="out" data-lookup="1"></div>`;
+ const el=$('#wo');
+ if(CAT.tab=='cefr')return renderCefrTab(el);
+ if(CAT.tab=='rev')return renderRevTab(el);
+ if(CAT.tab=='chat')return renderChatTab(el);
+ if(CAT.tab=='grade'){
+  el.innerHTML=CAT.gradeHTML||`<div class="empty" style="padding:26px 12px"><div class="em">📊</div><h3>Chưa chấm bài viết này</h3><p class="sm">Viết bài rồi bấm nút bên dưới để chấm chi tiết 4 tiêu chí + 12 tiêu chí phụ chuẩn giám khảo IELTS.</p><button class="btn" data-a="ask" data-k="grade">✅ Chấm bài AI ngay</button></div>`;return}
+ el.innerHTML=(CAT.aiTitle?`<h3 style="margin-top:0">${esc(CAT.aiTitle)}</h3>`:'')+(CAT.aiHTML||`<div class="empty" style="padding:26px 12px"><div class="em">📖</div><h3>Bài mẫu · Bản dịch · Nâng cấp</h3><p class="sm">Chọn một công cụ AI bên cột trái hoặc bấm nhanh bên dưới.</p><div class="row gap wrap" style="justify-content:center"><button class="btn sm" data-a="ask" data-k="tpl">📖 Bài mẫu + Dịch + Idea</button><button class="btn sm sec" data-a="ask" data-k="rewrite">⬆️ Nâng cấp Band ${upBand()}</button></div></div>`)}
+
+H.cattab=d=>{CAT.tab=d.v;drawCatStudio()};
+
+/* ---- TAB 2: CEFR HIGHLIGHTER + 5-DIMENSION ANALYZER ---- */
+function renderCefrTab(el){
+ if(wordsN(S.e)<10){el.innerHTML=empty('🎨','Chưa đủ nội dung để phân tích CEFR','Hãy viết ít nhất 1–2 câu trong Phòng viết rồi bấm lại <b>Phân tích CEFR</b>.');return}
+ const c=analyzeCEFR(S.e);
+ const pA=c.pct('a'),pB1=c.pct('b1'),pB2=c.pct('b2'),pC1=c.pct('c1'),pC2=c.pct('c2');
+ const fl=CAT.cefrFilter||'all';
+ const dims=[
+  ['Trình độ chung',c.genLv,'≈ Band '+CEFR_BAND[c.genLv]],
+  ['Từ vựng (LR)',c.vocLv,c.uniqHi+' từ B2–C2'],
+  ['Đa dạng thì',c.tenseLv,c.tHits.length?c.tHits.slice(0,2).join(' · '):'Thì cơ bản'],
+  ['Mệnh đề phức',c.clauseLv,c.rel+' quan hệ · '+c.sub+' phụ thuộc'],
+  ['Cấu trúc câu',c.sentLv,'TB '+c.avgLen+' từ/câu']
+ ];
+ el.innerHTML=`
+  <div class="row between wrap gap mb">
+   <div><h3 style="margin:0">🎨 Phân tích độ khó CEFR A1–C2 (Tức thì)</h3><div class="mut sm">Ước lượng độ khó ngôn ngữ theo chuẩn khung tham chiếu Châu Âu (tương tự Cathoven Language Hub).</div></div>
+   <span class="tag" style="background:${CEFR_COL[c.genLv]}22;color:${CEFR_COL[c.genLv]};font-size:13px;padding:4px 12px">CEFR ${c.genLv} · ≈ IELTS ${CEFR_BAND[c.genLv]}</span>
+  </div>
+  <div class="cefr-dims">${dims.map(([nm,lv,sub])=>`<div class="cdim"><div class="cnm">${nm}</div><div class="clv" style="color:${CEFR_COL[lv]}">${lv}</div><div class="csub">${esc(sub)}</div></div>`).join('')}</div>
+  <div class="cefr-stack" title="Tỷ lệ từ theo trình độ CEFR">
+   <span style="width:${pA}%;background:#cbd5e1"></span>
+   <span style="width:${pB1}%;background:#3b82f6"></span>
+   <span style="width:${pB2}%;background:#14b8a6"></span>
+   <span style="width:${pC1}%;background:#f59e0b"></span>
+   <span style="width:${pC2}%;background:#a855f7"></span>
+  </div>
+  <div class="cefr-leg mb">
+   <button data-a="cefrf" data-v="all" class="${fl=='all'?'on':''}">Tất cả (${c.total})</button>
+   <button data-a="cefrf" data-v="b1" class="${fl=='b1'?'on':''}"><i class="cefr-dot" style="background:#3b82f6"></i>B1 (${pB1}%)</button>
+   <button data-a="cefrf" data-v="b2" class="${fl=='b2'?'on':''}"><i class="cefr-dot" style="background:#14b8a6"></i>B2 (${pB2}%)</button>
+   <button data-a="cefrf" data-v="c1" class="${fl=='c1'?'on':''}"><i class="cefr-dot" style="background:#f59e0b"></i>C1 (${pC1}%)</button>
+   <button data-a="cefrf" data-v="c2" class="${fl=='c2'?'on':''}"><i class="cefr-dot" style="background:#a855f7"></i>C2 (${pC2}%)</button>
+   ${c.inf.length?`<button data-a="cefrf" data-v="warn" class="${fl=='warn'?'on':''}"><i class="cefr-dot" style="background:#ef4444"></i>Thân mật (${c.cnt.warn})</button>`:''}
+  </div>
+  <div class="cefr-essay" data-lookup="1">${highlightCEFREssay(S.e,fl)}</div>
+  <div class="grid g2 mt">
+   <div class="kv" style="margin:0"><b>🔁 Từ lặp nhiều (≥3 lần)</b>${c.reps.length?`<div class="chips mt">${c.reps.map(([w,n])=>`<span class="hot">${esc(w)} ×${n}</span>`).join('')}</div>`:'<span class="ok sm">✓ Rất tốt! Không có từ nội dung bị lặp quá mức.</span>'}</div>
+   <div class="kv" style="margin:0"><b>⚠️ Từ hơi thân mật / chưa học thuật</b>${c.inf.length?`<div class="chips mt">${c.inf.map(w=>`<span class="hot">${esc(w)}</span>`).join('')}</div>`:'<span class="ok sm">✓ Văn phong học thuật tốt, không thấy từ thông tục.</span>'}</div>
+  </div>
+  <div class="row gap wrap mt">
+   <button class="btn sm" data-a="runrev">✍️ Mở Sửa từng câu (AI Reviser)</button>
+   <button class="btn sm sec" data-a="ask" data-k="grade">📊 Chấm điểm chi tiết 4 tiêu chí</button>
+  </div>`}
+
+H.cefrf=d=>{CAT.cefrFilter=d.v;drawCatStudio()};
+H.catcefr=()=>{openCatStudio('cefr')};
+
+/* ---- TAB 3: SENTENCE-BY-SENTENCE WRITING REVISER (1-CLICK APPLY) ---- */
+function renderRevTab(el){
+ if(CAT.revBusy){el.innerHTML=`<div class="mut sm">✍️ AI Reviser đang soi từng câu trong bài viết của bạn (giữ nguyên ý gốc, sửa lỗi ngữ pháp &amp; nâng cấp chuẩn Band ${upBand()})…</div><div class="skel"></div><div class="skel" style="width:85%"></div><div class="skel" style="width:65%"></div>`;return}
+ if(!CAT.reviser||!CAT.reviser.length){
+  el.innerHTML=`<div class="empty" style="padding:26px 12px"><div class="em">✍️</div><h3>Sửa từng câu chuyên sâu (Writing Reviser)</h3><p class="sm">Soi chi tiết <b>từng câu một</b> trong bài: chỉ rõ lỗi ngữ pháp, diễn đạt gượng, từ chưa học thuật và gợi ý câu sửa giữ nguyên ý gốc — bấm <b>1 chạm để áp dụng thẳng vào bài</b>!</p><button class="btn" data-a="runrev">✨ Chạy Sửa từng câu (AI)</button></div>`;return}
+ const fixN=CAT.reviser.filter(x=>x.status=='fix').length,upN=CAT.reviser.filter(x=>x.status=='up').length,okN=CAT.reviser.filter(x=>x.status=='good').length;
+ el.innerHTML=`
+  <div class="row between wrap gap mb">
+   <div class="row gap wrap"><span class="tag r">🔴 ${fixN} câu có lỗi</span><span class="tag o">🟠 ${upN} câu nên nâng cấp</span><span class="tag g">🟢 ${okN} câu đã tốt</span></div>
+   <button class="btn sm sec" data-a="runrev">🔄 Phân tích lại</button>
+  </div>
+  ${CAT.reviser.map((it,idx)=>{
+   const st=it.status=='good'?'good':it.status=='fix'?'fix':'up';
+   const lbl=st=='good'?'🟢 Câu tốt (giữ nguyên)':st=='fix'?'🔴 Cần sửa lỗi ('+(it.tag||'Grammar')+')':'🟠 Nâng cấp Band '+upBand()+' ('+(it.tag||'Vocab/Flow')+')';
+   const applied=!!it._applied;
+   return `<div class="rev-card ${st}">
+    <div class="row between wrap gap">
+     <span class="sm b">${esc(lbl)}</span>
+     ${st!='good'?`<button class="btn sm ${applied?'ok':'sec'}" data-a="applyrev" data-i="${idx}" ${applied?'disabled':''}>${applied?'✓ Đã áp dụng vào bài':'✓ Áp dụng câu sửa'}</button>`:''}
+    </div>
+    <div class="rev-orig" data-lookup="1"><span class="mut sm" style="display:block;font-size:11px;font-weight:700">CÂU GỐC #${idx+1}</span>${esc(it.orig||'')}</div>
+    ${st!='good'&&it.revised?`<div class="rev-new" data-lookup="1"><span class="ok sm" style="display:block;font-size:11px;font-weight:700">GỢI Ý SỬA CHUẨN BAND ${upBand()}</span>${esc(it.revised)}</div>`:''}
+    <div class="mut sm mt">💡 ${esc(it.reason||'')}</div>
+   </div>`}).join('')}`}
+
+H.runrev=async()=>{
+ if(wordsN(S.e)<15){toast('Hãy viết ít nhất 1–2 câu trước khi sửa từng câu.');return}
+ CAT.revBusy=true;openCatStudio('rev');
+ try{
+  const q=`Đóng vai công cụ Cathoven Writing Reviser cho IELTS Writing Task ${S.m} (mục tiêu Band ${upBand()}).
+Đề bài: ${promptRef()}
+Bài làm của học sinh:
+"""${S.e}"""
+Hãy tách bài làm thành TỪNG CÂU riêng biệt (theo đúng thứ tự từ đầu đến cuối bài, tối đa 18 câu) và đánh giá TỪNG CÂU, giữ nguyên ý gốc của học sinh khi sửa.
+Trả về CHỈ JSON mảng các phần tử:
+[{"orig":"nguyên văn chính xác câu gốc của học sinh","status":"fix hoặc up hoặc good","tag":"Grammar | Vocabulary | Coherence | Task | Great","revised":"câu đã sửa chuẩn Band ${upBand()} (nếu status là good thì giữ nguyên orig)","reason":"giải thích ngắn gọn bằng tiếng Việt TẠI SAO cần sửa hoặc tại sao câu đã hay"}]`;
+  const r=await aiJ(q,false,0.2,'grade');
+  CAT.reviser=Array.isArray(r)?r:(r&&Array.isArray(r.sentences)?r.sentences:[]);
+  if(!CAT.reviser.length)throw new Error('AI chưa tách được câu, hãy thử lại.');
+  toast('✍️ Đã phân tích xong '+CAT.reviser.length+' câu!');
+ }catch(e){CAT.reviser=null;toast('⚠️ '+em(e).slice(0,90))}
+ CAT.revBusy=false;drawCatStudio()};
+
+H.applyrev=d=>{
+ const i=+d.i,it=CAT.reviser&&CAT.reviser[i];
+ if(!it||!it.orig||!it.revised)return;
+ const idx=S.e.indexOf(it.orig);
+ if(idx<0){toast('Không tìm thấy nguyên văn câu gốc (có thể bạn đã chỉnh sửa trước đó).');return}
+ S.e=S.e.slice(0,idx)+it.revised+S.e.slice(idx+it.orig.length);
+ syncEssayToParts();saveS();it._applied=true;
+ drawRight();drawCatStudio();
+ toast('✓ Đã áp dụng câu sửa #'+ (i+1) +' vào bài viết!')};
+
+/* ---- GRANULAR SUB-RUBRIC RENDERER (CATHOVEN EXAMINER REPORT) ---- */
+function renderSubRubricHTML(sc,c){
+ if(!sc)return '';
+ const is1=S.m=='1',min=is1?150:250,wc=wordsN(S.e),a=analyze(S.e,S.m,S.t);
+ const stI=v=>v=='ok'?'<span class="ok b">✓</span>':v=='w'?'<span class="wr b">!</span>':'<span class="err b">✕</span>';
+ const okBand=(b,thr)=>b>=thr?'ok':b>=thr-1?'w':'x';
+ const boxes=[
+  [is1?'1. Task Achievement':'1. Task Response',sc.tr,[
+   [wc>=min?'ok':'x',`Độ dài bài viết: ${wc}/${min} từ`],
+   [okBand(sc.tr,7.0),is1?'Có Overview rõ xu hướng/đặc điểm nổi bật':'Trả lời đủ mọi phần câu hỏi & lập trường nhất quán'],
+   [okBand(sc.tr,6.5),is1?'Chọn lọc số liệu & so sánh chính xác':'Phát triển luận điểm sâu + ví dụ cụ thể']
+  ]],
+  ['2. Coherence & Cohesion',sc.cc,[
+   [a.st.paras>=4?'ok':'w',`Chia đoạn rõ ràng (${a.st.paras} đoạn)`],
+   [a.link.length>=4?'ok':'w',`Từ nối & liên kết (${a.link.length} loại)`],
+   [okBand(sc.cc,7.0),'Mạch logic tự nhiên, tránh lạm dụng nối máy móc']
+  ]],
+  ['3. Lexical Resource',sc.lr,[
+   [c.vocLv=='C1'||c.vocLv=='C2'?'ok':c.vocLv=='B2'?'w':'x',`Từ vựng CEFR ${c.vocLv} (${c.uniqHi} từ B2–C2)`],
+   [!c.reps.length?'ok':'w',c.reps.length?`Lặp từ: ${c.reps.slice(0,3).map(x=>x[0]+' ×'+x[1]).join(', ')}`:'Paraphrase tốt, ít lặp từ'],
+   [!c.inf.length?'ok':'w',c.inf.length?`Từ thân mật cần đổi: ${c.inf.slice(0,3).join(', ')}`:'Giữ văn phong học thuật chuẩn mực']
+  ]],
+  ['4. Grammatical Range & Accuracy',sc.gra,[
+   [c.clauseLv=='C1'||c.clauseLv=='C2'?'ok':c.clauseLv=='B2'?'w':'x',`Câu phức & mệnh đề (${c.clauseLv}: ${c.rel} quan hệ, ${c.sub} phụ thuộc)`],
+   [c.tenseLv=='C1'||c.tenseLv=='C2'?'ok':'w',`Đa dạng thì & thể (${c.tenseLv}${c.tHits.length?' · '+c.tHits.slice(0,2).join(', '):''})`],
+   [okBand(sc.gra,7.0),'Độ chính xác ngữ pháp, mạo từ & dấu câu']
+  ]]
+ ];
+ return `<div class="rub-grid">${boxes.map(([tt,b,its])=>`<div class="rub-box"><h4><span>${tt}</span><span class="tag ${b>=+BAND?'g':b>=+BAND-1?'o':'r'}">Band ${b.toFixed(1)}</span></h4>${its.map(([lv,tx])=>`<div class="rub-item">${stI(lv)}<span>${esc(tx)}</span></div>`).join('')}</div>`).join('')}</div>`}
+
+/* ---- TAB 5: INTERACTIVE AI WRITING TUTOR (CATBOT-STYLE) ---- */
+function renderChatTab(el){
+ const starters=[
+  'Tại sao bài mình chỉ đạt Band này và yếu nhất ở đâu?',
+  'Chỉ mình cách nâng tiêu chí thấp nhất lên +0.5 band?',
+  'Gợi ý 5 từ/collocation C1 thay cho những từ đơn giản trong bài?',
+  'Kiểm tra xem lập luận (TR/TA) trong bài mình có bị lỗ hổng nào không?'
+ ];
+ el.innerHTML=`
+  <div class="mut sm mb">💬 <b>Gia sư AI (IELTS Tutor)</b> đã đọc sẵn đề bài &amp; toàn bộ bài viết của bạn — hãy hỏi bất kỳ thắc mắc nào về ngữ pháp, từ vựng hay cách nâng band!</div>
+  <div class="chat-log" id="cat_log">
+   ${CAT.chat.length?CAT.chat.map(m=>`<div class="cmsg ${m.r=='u'?'u':'a'}" data-lookup="1">${m.r=='u'?esc(m.t):md(m.t)}</div>`).join(''):`<div class="cmsg a">Chào bạn! 👋 Mình đã đọc đề và bài viết hiện tại (${wordsN(S.e)} từ, mục tiêu Band ${BAND}). Bạn muốn hỏi sâu về phần nào? Bấm gợi ý bên dưới hoặc gõ câu hỏi nhé!</div>`}
+   ${CAT.chatBusy?'<div class="cmsg a"><span class="mut sm">💬 Gia sư AI đang suy nghĩ…</span></div>':''}
+  </div>
+  <div class="chips mb">${starters.map(q=>`<button type="button" class="cbtn" data-a="catask" data-q="${esc(q)}">✨ ${esc(q)}</button>`).join('')}</div>
+  <div class="row gap">
+   <input class="inp grow" id="cat_inp" placeholder="Hỏi Gia sư AI về bài viết của bạn…" ${CAT.chatBusy?'disabled':''}>
+   <button class="btn" id="cat_send" data-a="catsend" ${CAT.chatBusy?'disabled':''}>Gửi</button>
+   ${CAT.chat.length?'<button class="btn sec sm" data-a="catclr" title="Xóa đoạn chat">🗑</button>':''}
+  </div>`;
+ const log=$('#cat_log');if(log)log.scrollTop=log.scrollHeight;
+ const inp=$('#cat_inp');if(inp)inp.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)H.catsend()}}
+
+async function sendCatChat(q){
+ q=(q||'').trim();if(!q||CAT.chatBusy)return;
+ CAT.chat.push({r:'u',t:q});CAT.chatBusy=true;drawCatStudio();
+ try{
+  const c=analyzeCEFR(S.e);
+  const histTxt=CAT.chat.slice(-6,-1).map(m=>(m.r=='u'?'Học sinh: ':'Gia sư: ')+m.t.slice(0,260)).join('\n');
+  const prompt=`Bạn là Gia sư IELTS Writing tận tâm (phong cách Cathoven Catbot), trả lời ngắn gọn, dễ hiểu bằng tiếng Việt kèm ví dụ tiếng Anh cụ thể trích từ bài học sinh.
+Thông tin hiện tại: Task ${S.m} · Mục tiêu Band ${BAND} · CEFR hiện tại: ${c.genLv} (${wordsN(S.e)} từ).
+Đề bài: ${promptRef()}
+Bài làm hiện tại:
+"""${S.e||'(chưa viết)'}"""
+${histTxt?`Lịch sử hội thoại gần nhất:\n${histTxt}\n`:''}
+Câu hỏi của học sinh: "${q}"
+Hãy trả lời sát vào chính bài viết của học sinh (trích dẫn câu cụ thể trong bài nếu có) và đưa gợi ý thực hành ngay.`;
+  const r=await aiT(prompt,null,'fast');
+  CAT.chat.push({r:'a',t:r.t});
+ }catch(e){CAT.chat.push({r:'a',t:'⚠️ '+em(e)})}
+ CAT.chatBusy=false;drawCatStudio()}
+
+H.catsend=()=>{const el=$('#cat_inp');if(el)sendCatChat(el.value)};
+H.catask=d=>sendCatChat(d.q);
+H.catclr=()=>{CAT.chat=[];drawCatStudio()};
+
+/* ---- 4) QUÉT ẢNH BÀI VIẾT TAY (OCR HANDWRITING) ---- */
+H.ocressay=()=>{
+ const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+ inp.onchange=async()=>{
+  const f=inp.files&&inp.files[0];if(!f)return;
+  toast('📷 AI đang đọc chữ viết tay từ ảnh… (10–20s)');
+  const savedImgs=[...IMGS];IMGS=[f];
+  try{
+   const ch=chain('vision');
+   if(!ch.length)throw new Error('Cần nguồn AI hỗ trợ đọc ảnh (Gemini) để quét bài viết tay.');
+   let txt='';
+   for(const id of ch){
+    try{txt=await run1(id,'Transcribe the handwritten or printed English IELTS essay in this image accurately word-for-word, preserving paragraph breaks and the student\'s exact spelling and grammar (do NOT correct errors, do NOT add commentary). Return ONLY the transcribed essay text.',0);if(txt&&txt.trim())break}catch(e){}}
+   IMGS=savedImgs;
+   if(!txt||!txt.trim())throw new Error('Không đọc được chữ trong ảnh — hãy chụp rõ nét và đủ sáng hơn.');
+   S.e=txt.trim();syncEssayToParts();saveS();drawRight();
+   toast('✓ Đã quét bài viết tay ('+wordsN(S.e)+' từ)! Mở Phân tích CEFR…');
+   openCatStudio('cefr');
+  }catch(e){IMGS=savedImgs;toast('⚠️ '+em(e).slice(0,100))}};
+ inp.click()};
 
 /* ====================================================================
    TÀI KHOẢN: ĐĂNG NHẬP, ĐĂNG KÝ, HỒ SƠ, ĐỔI MẬT KHẨU & ĐỒNG BỘ
@@ -2508,99 +3029,155 @@ ROUTES.admin=pgAdmin;
    AI TẠO ẢNH TỪ VỰNG + KHO 6 TRÒ CHƠI HỌC TỪ VỰNG ĐA THỂ LOẠI
    ==================================================================== */
 const VG_IMG_BUSY=new Set();
+const BAD_IMG_RE=/\.svg(\?|$)|flag_of|coat_of_arms|emblem|icon|logo|symbol|blank_map|locator_map|signature|autograph/i;
 
-function loadImgOk(url,ms=18000){
+function loadImgOk(url,ms=10000){
  return new Promise((res,rej)=>{
   const im=new Image();let done=false;
   const t=setTimeout(()=>{if(!done){done=true;rej(new Error('timeout'))}},ms);
-  im.onload=()=>{if(!done){done=true;clearTimeout(t);if(im.naturalWidth>40)res(url);else rej(new Error('empty'))}};
+  im.onload=()=>{if(!done){done=true;clearTimeout(t);if(im.naturalWidth>=100&&im.naturalHeight>=70)res(url);else rej(new Error('small'))}};
   im.onerror=()=>{if(!done){done=true;clearTimeout(t);rej(new Error('err'))}};
+  im.referrerPolicy='no-referrer';
   im.src=url})}
 
-async function buildImgPrompt(v){
- const base=`Clean colorful modern flat vector educational illustration representing the concept "${v.word}" (${v.vi||''}), vivid visual metaphor, warm soft lighting, simple uncluttered scene, NO text, NO letters, NO words, NO watermark`;
+async function aiPhotoQueries(v){
+ const fallback=[String(v.word||'').trim()];
  try{
-  if(!chain('fast').length)return base;
-  const r=await aiJ(`Create a short vivid visual illustration prompt in English (max 28 words) that visually depicts the meaning of the IELTS word/phrase "${v.word}" (Vietnamese meaning: "${v.vi||''}"${v.example?`, context: "${v.example}"`:''}) using concrete objects/characters/metaphor. MUST specify "colorful flat vector editorial illustration, clean composition, no text, no letters, no words". Return ONLY JSON: {"prompt":"..."}`,false,0.7,'fast');
-  if(r&&r.prompt&&r.prompt.length>15)return r.prompt.replace(/["\n\r]/g,' ').trim()+' , no text, no letters, no watermark';
+  if(!chain('fast').length)return fallback;
+  const r=await aiJ(`For the English IELTS vocabulary word/phrase "${v.word}" (Vietnamese meaning: "${v.vi||''}"${v.example?`, example: "${v.example}"`:''}), suggest 3 short concrete English PHOTOGRAPHY search queries (2-4 words each, depicting real-life scenes/objects/people — NOT abstract words, NOT icons) to find a vivid real photograph representing this word. Example: "outweigh" -> ["balance scale weighing", "heavy gold scale", "scales comparison"]; "mitigate" -> ["planting trees forest", "solar panels renewable", "flood barrier protection"]. Return ONLY JSON: {"queries":["q1","q2","q3"]}`,false,0.6,'fast','imgq_'+String(v.word||'').toLowerCase());
+  if(r&&Array.isArray(r.queries)&&r.queries.length)return r.queries.map(x=>String(x||'').trim()).filter(Boolean);
  }catch(e){}
- return base}
+ return fallback}
 
-async function genSvgFallback(v,scenePrompt){
+async function fetchOpenverse(q){
  try{
-  if(!chain('fast').length)return null;
-  const ch=chain('fast');
-  const ask=`Create a colorful, clean, modern flat-vector SVG illustration (viewBox="0 0 320 200", width="320", height="200") visually depicting: "${v.word}" (${v.vi||''}) — scene: ${scenePrompt}. Rules: use linearGradient background + 6-14 clean geometric/path shapes with harmonious colors; ABSOLUTELY NO <text> or <tspan> tags (zero letters/words inside SVG). Return ONLY valid raw <svg ...>...</svg> markup, no markdown fences.`;
-  for(const id of ch){
-   try{
-    let raw=await run1(id,ask,0,null,false,0.65);
-    const m=raw.match(/<svg[\s\S]*?<\/svg>/i);
-    if(m){
-     let svg=m[0].replace(/<script[\s\S]*?<\/script>/gi,'').replace(/\son\w+="[^"]*"/gi,'').replace(/<text[\s\S]*?<\/text>/gi,'');
-     if(!/xmlns=/.test(svg))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
-     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
-   }catch(e){}}
- }catch(e){}
- return null}
+  const r=await fetch(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&page_size=12&category=photograph&mature=false`);
+  if(!r.ok)return[];
+  const d=await r.json();
+  return (d.results||[]).map(x=>({url:x.thumbnail||x.url,full:x.url||x.thumbnail,title:x.title||q,src:'Openverse'})).filter(x=>x.url&&!BAD_IMG_RE.test(x.url)&&!BAD_IMG_RE.test(x.title||''))
+ }catch(e){return[]}}
+
+async function fetchWikimedia(q){
+ try{
+  const u=`https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&gsrsearch=${encodeURIComponent(q+' filetype:bitmap')}&prop=imageinfo&iiprop=url|mime&iiurlwidth=560`;
+  const r=await fetch(u);if(!r.ok)return[];
+  const d=await r.json();const pages=d.query&&d.query.pages?Object.values(d.query.pages):[];
+  return pages.map(p=>{const ii=p.imageinfo&&p.imageinfo[0];if(!ii||!/^image\/(jpeg|jpg|png|webp)$/i.test(ii.mime||''))return null;
+   const url=ii.thumburl||ii.url;if(!url||BAD_IMG_RE.test(url)||BAD_IMG_RE.test(p.title||''))return null;
+   return{url,full:ii.url||url,title:(p.title||'').replace(/^File:/i,''),src:'Wikimedia'}}).filter(Boolean)
+ }catch(e){return[]}}
+
+async function fetchWikiPageImgs(q){
+ try{
+  const u=`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=8&gsrsearch=${encodeURIComponent(q)}&prop=pageimages&piprop=thumbnail&pithumbsize=560`;
+  const r=await fetch(u);if(!r.ok)return[];
+  const d=await r.json();const pages=d.query&&d.query.pages?Object.values(d.query.pages):[];
+  return pages.map(p=>{const url=p.thumbnail&&p.thumbnail.source;if(!url||BAD_IMG_RE.test(url))return null;return{url,full:url,title:p.title||q,src:'Wikipedia'}}).filter(Boolean)
+ }catch(e){return[]}}
+
+async function searchRealPhotos(queries){
+ const qs=Array.isArray(queries)?queries:[queries];
+ const seen=new Set(),out=[];
+ const add=arr=>(arr||[]).forEach(it=>{if(it&&it.url&&!seen.has(it.url)){seen.add(it.url);out.push(it)}});
+ for(const q of qs.slice(0,3)){
+  const [a,b]=await Promise.all([fetchOpenverse(q),fetchWikimedia(q)]);
+  add(a);add(b);
+  if(out.length>=8)break}
+ if(out.length<4){const c=await fetchWikiPageImgs(qs[0]);add(c)}
+ return out}
 
 async function genVocabImg(v,forceNew=false){
  if(!v||!v.word)throw new Error('Thiếu từ vựng');
- if(v.img&&!forceNew)return v.img;
- const scene=forceNew||!v.imgPrompt?await buildImgPrompt(v):v.imgPrompt;
- v.imgPrompt=scene;
- const seed=Math.floor(Math.random()*999999)+1;
- const pollUrl=`https://image.pollinations.ai/prompt/${encodeURIComponent(scene)}?width=512&height=320&model=flux&nologo=true&seed=${seed}`;
- try{
-  await loadImgOk(pollUrl,18000);
-  v.img=pollUrl;return pollUrl
- }catch(e){
-  const pollUrl2=`https://image.pollinations.ai/prompt/${encodeURIComponent(scene)}?width=480&height=300&nologo=true&seed=${seed+7}`;
-  try{await loadImgOk(pollUrl2,12000);v.img=pollUrl2;return pollUrl2}catch(e2){}
-  const svg=await genSvgFallback(v,scene);
-  if(svg){v.img=svg;return svg}
-  throw new Error('Không tạo được ảnh lúc này (kiểm tra mạng hoặc thử lại).')}}
+ if(v.img&&!forceNew&&!/^data:image\/svg/i.test(v.img))return v.img;
+ const qs=forceNew&&v.imgQueries&&v.imgQueries.length?v.imgQueries:await aiPhotoQueries(v);
+ v.imgQueries=qs;
+ const photos=await searchRealPhotos(qs);
+ if(!photos.length)throw new Error('Chưa tìm thấy ảnh thật phù hợp — bấm "Đổi ảnh" để gõ từ khóa khác.');
+ const tried=new Set(v._seenImgs||[]);
+ if(v.img)tried.add(v.img);
+ const cands=[...photos.filter(p=>!tried.has(p.url)),...photos.filter(p=>tried.has(p.url))];
+ for(const p of cands.slice(0,6)){
+  try{
+   await loadImgOk(p.url,9000);
+   v.img=p.url;v._seenImgs=[...tried,p.url].slice(-12);
+   return p.url
+  }catch(e){}}
+ throw new Error('Ảnh chưa tải được lúc này (kiểm tra kết nối mạng).')}
 
 function vImgHtml(v,idx,opts={}){
  const key=String(v.word||'').toLowerCase();
  if(VG_IMG_BUSY.has(key)){
-  return `<div class="vimg-wrap"><div class="vimg-spin"><div style="font-size:24px">🎨</div><span>AI đang vẽ ảnh minh họa…</span></div></div>`}
+  return `<div class="vimg-wrap"><div class="vimg-spin"><div style="font-size:24px">🖼️</div><span>AI đang tìm ảnh chụp thật…</span></div></div>`}
  if(!v.img)return '';
- const actBtns=opts.hideActs?'':`<div class="vimg-act"><button type="button" data-a="vimg" data-i="${idx}" data-new="1" onclick="event.stopPropagation()" title="Tạo ảnh AI khác">🔄 Đổi ảnh</button></div>`;
- return `<div class="vimg-wrap"><img src="${esc(v.img)}" alt="${esc(v.word)}" loading="lazy" data-a="vimgzoom" data-i="${idx}" onclick="event.stopPropagation()" onerror="this.closest('.vimg-wrap').innerHTML='<div class=\\'vimg-spin\\'><span>⚠️ Ảnh chưa tải được</span><button class=\\'btn sm sec\\' data-a=\\'vimg\\' data-i=\\'${idx}\\' data-new=\\'1\\'>🔄 Tạo lại</button></div>'">${actBtns}</div>`}
+ const actBtns=opts.hideActs?'':`<div class="vimg-act"><button type="button" data-a="vimgpick" data-i="${idx}" onclick="event.stopPropagation()" title="Chọn ảnh thật khác">🔄 Đổi ảnh</button></div>`;
+ return `<div class="vimg-wrap"><img src="${esc(v.img)}" alt="${esc(v.word)}" loading="lazy" referrerpolicy="no-referrer" data-a="vimgzoom" data-i="${idx}" onclick="event.stopPropagation()" onerror="this.closest('.vimg-wrap').innerHTML='<div class=\\'vimg-spin\\'><span>⚠️ Ảnh chưa tải được</span><button class=\\'btn sm sec\\' data-a=\\'vimgpick\\' data-i=\\'${idx}\\'>🔄 Chọn ảnh khác</button></div>'">${actBtns}</div>`}
 
 H.vimg=async(d,b)=>{
  const i=+d.i,v=V[i];if(!v)return;
+ if(d.new=='1'&&v.img&&!/^data:image\/svg/i.test(v.img)){return H.vimgpick(d)}
  const key=v.word.toLowerCase();
  if(VG_IMG_BUSY.has(key))return;
  VG_IMG_BUSY.add(key);
  if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));
  try{
   await genVocabImg(v,d.new=='1');
-  saveV();toast('🎨 Đã tạo ảnh AI cho "'+v.word+'"!')
+  saveV();toast('🖼️ Đã gắn ảnh thật cho "'+v.word+'"!')
  }catch(e){toast('⚠️ '+em(e))}
  VG_IMG_BUSY.delete(key);
  if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'))};
 
+let VPICK_I=-1,VPICK_RES=[];
+H.vimgpick=async d=>{
+ const i=+d.i,v=V[i];if(!v)return;
+ VPICK_I=i;VPICK_RES=[];
+ const renderModal=(loading,qStr,err='')=>{
+  modal(`<div class="row between mb"><h3 style="margin:0">🖼️ Chọn ảnh thật cho “${esc(v.word)}”</h3><button class="iconbtn" data-a="close">✕</button></div>
+   <div class="mut sm mb">Nghĩa: <b>${esc(v.vi||'')}</b> · Bấm vào ảnh bạn thích nhất để lưu ngay.</div>
+   <div class="row gap mb"><input class="inp grow" id="vp_q" value="${esc(qStr)}" placeholder="Gõ từ khóa tiếng Anh để tìm ảnh khác, vd: balance scale, green forest…"><button class="btn sm" id="vp_go">🔍 Tìm</button></div>
+   ${loading?`<div class="mut sm">🔎 AI đang tìm các ảnh chụp thật đẹp nhất…</div><div class="skel"></div><div class="skel" style="width:75%"></div>`:err?`<div class="err sm">${esc(err)}</div>`:VPICK_RES.length?`<div class="grid g3" style="gap:10px">${VPICK_RES.slice(0,9).map((p,pi)=>`<button type="button" class="card" style="padding:0;overflow:hidden;cursor:pointer;border:2px solid ${v.img==p.url?'var(--pr)':'var(--bd)'};aspect-ratio:16/10;background:var(--bg)" data-a="vimgset" data-pi="${pi}" title="${esc(p.title)}"><img src="${esc(p.url)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block"></button>`).join('')}</div>`:`<div class="mut sm">Không thấy ảnh khớp — hãy thử từ khóa tiếng Anh ngắn gọn hơn (2–3 từ).</div>`}
+   <div class="row gap wrap mt2" style="padding-top:10px;border-top:1px dashed var(--bd)">
+    <input class="inp grow" id="vp_url" placeholder="Hoặc dán link ảnh trực tiếp (https://...jpg/png)">
+    <button class="btn sm sec" id="vp_seturl">Dùng link này</button>
+   </div>`);
+  const go=async()=>{const q=($('#vp_q').value||'').trim();if(!q)return;renderModal(true,q);
+   try{VPICK_RES=await searchRealPhotos([q]);renderModal(false,q)}catch(e){renderModal(false,q,em(e))}};
+  if($('#vp_go'))$('#vp_go').onclick=go;
+  if($('#vp_q'))$('#vp_q').onkeydown=e=>{if(e.key=='Enter')go()};
+  if($('#vp_seturl'))$('#vp_seturl').onclick=()=>{const u=($('#vp_url').value||'').trim();if(!/^https?:\/\//i.test(u))return toast('Link ảnh cần bắt đầu bằng http:// hoặc https://');v.img=u;saveV();closeModal();if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));toast('✓ Đã cập nhật ảnh!')}};
+ renderModal(true,v.word);
+ try{
+  const qs=v.imgQueries&&v.imgQueries.length?v.imgQueries:await aiPhotoQueries(v);
+  v.imgQueries=qs;
+  VPICK_RES=await searchRealPhotos(qs);
+  renderModal(false,qs[0]||v.word)
+ }catch(e){renderModal(false,v.word,em(e))}};
+
+H.vimgset=d=>{
+ const v=V[VPICK_I],p=VPICK_RES[+d.pi];if(!v||!p)return;
+ v.img=p.url;saveV();closeModal();
+ if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));
+ toast('✓ Đã chọn ảnh thật cho "'+v.word+'"!')};
+
 H.vimgbatch=async(d,b)=>{
- const todo=V.map((v,i)=>({v,i})).filter(x=>!x.v.img).slice(0,5);
- if(!todo.length){toast('✓ Tất cả từ trong sổ đều đã có ảnh rồi!');return}
+ const todo=V.map((v,i)=>({v,i})).filter(x=>!x.v.img||/^data:image\/svg/i.test(x.v.img)).slice(0,5);
+ if(!todo.length){toast('✓ Tất cả từ trong sổ đều đã có ảnh thật rồi!');return}
  b&&(b.disabled=true);const orig=b?b.textContent:'';
  let ok=0;
  for(let k=0;k<todo.length;k++){
   const {v}=todo[k];const key=v.word.toLowerCase();
-  if(b)b.textContent=`🎨 Đang vẽ ${k+1}/${todo.length}…`;
+  if(b)b.textContent=`🖼️ Đang tìm ${k+1}/${todo.length}…`;
   VG_IMG_BUSY.add(key);if(VS.t=='list')vlist();
-  try{await genVocabImg(v,false);ok++;saveV()}catch(e){}
+  try{await genVocabImg(v,true);ok++;saveV()}catch(e){}
   VG_IMG_BUSY.delete(key);if(VS.t=='list')vlist()}
  if(b){b.disabled=false;b.textContent=orig}
- toast(ok?`🎨 Đã tạo xong ${ok}/${todo.length} ảnh minh họa AI!`:'⚠️ Không tạo được ảnh, kiểm tra mạng và thử lại.')};
+ toast(ok?`🖼️ Đã gắn xong ${ok}/${todo.length} ảnh thật!`:'⚠️ Không tải được ảnh, kiểm tra kết nối mạng và thử lại.')};
 
 H.vimgzoom=d=>{
  const v=V[+d.i];if(!v||!v.img)return;
  modal(`<div class="row between mb"><h3 style="margin:0">${esc(v.word)} <span class="mut sm" style="font-weight:400">${esc(v.pos||'')}${v.ipa?' · /'+esc(String(v.ipa).replace(/\//g,''))+'/':''}</span></h3><button class="iconbtn" data-a="close">✕</button></div>
- <img src="${esc(v.img)}" style="width:100%;max-height:56vh;object-fit:contain;border-radius:14px;background:var(--bg);border:1px solid var(--bd)">
+ <img src="${esc(v.img)}" referrerpolicy="no-referrer" style="width:100%;max-height:56vh;object-fit:contain;border-radius:14px;background:var(--bg);border:1px solid var(--bd)">
  <div class="mt"><b>${esc(v.vi)}</b>${v.example?`<div class="mut sm mt"><i>${esc(v.example)}</i></div>`:''}</div>
- <div class="row gap mt"><button class="btn sm sec" data-a="say" data-w="${esc(v.word)}">🔊 Nghe phát âm</button><button class="btn sm sec" data-a="vimg" data-i="${+d.i}" data-new="1" onclick="closeModal()">🔄 Tạo ảnh khác</button></div>`)};
+ <div class="row gap mt"><button class="btn sm sec" data-a="say" data-w="${esc(v.word)}">🔊 Nghe phát âm</button><button class="btn sm sec" data-a="vimgpick" data-i="${+d.i}">🔄 Chọn ảnh thật khác</button></div>`)};
 
 /* ====================================================================
    ÂM THANH ARCADE (Web Audio API — không cần file ngoài)
@@ -3205,11 +3782,11 @@ function drawVList(el){
    <div class="mt"><button class="btn sm ok" id="va">✓ Lưu từ nhập tay</button></div>
   </div>
   <div class="row between wrap gap mt" style="font-size:13px">
-   <label class="row" style="gap:6px;cursor:pointer;user-select:none"><input type="checkbox" id="v_autoimg" checked> <span class="mut">🎨 Tự vẽ ảnh minh họa AI khi thêm từ</span></label>
+   <label class="row" style="gap:6px;cursor:pointer;user-select:none"><input type="checkbox" id="v_autoimg" checked> <span class="mut">🖼️ Tự tìm ảnh chụp thật (AI) khi thêm từ</span></label>
    <span id="vr" class="mut"></span>
   </div>
  </div>
- <div class="row gap wrap mt2 mb"><input class="inp grow" id="vq" style="min-width:180px" placeholder="🔍 Tìm trong sổ từ…" value="${esc(VS.q)}"><select class="inp" id="vf" style="width:auto"><option value="all">Tất cả</option><option value="due">Cần ôn hôm nay</option><option value="new">Chưa nhớ</option><option value="mast">Đã thuộc</option><option value="img">Có ảnh AI</option></select><button class="btn sm sec" data-a="vimgbatch" title="AI tự tạo ảnh minh họa cho tối đa 5 từ chưa có ảnh">🎨 Vẽ ảnh (5 từ)</button><button class="btn sec sm" data-a="vexp">⬇ Xuất</button></div><div id="vl"></div>`;
+ <div class="row gap wrap mt2 mb"><input class="inp grow" id="vq" style="min-width:180px" placeholder="🔍 Tìm trong sổ từ…" value="${esc(VS.q)}"><select class="inp" id="vf" style="width:auto"><option value="all">Tất cả</option><option value="due">Cần ôn hôm nay</option><option value="new">Chưa nhớ</option><option value="mast">Đã thuộc</option><option value="img">Có ảnh</option></select><button class="btn sm sec" data-a="vimgbatch" title="AI tự tìm ảnh chụp thật cho tối đa 5 từ chưa có ảnh">🖼️ Ảnh thật (5 từ)</button><button class="btn sec sm" data-a="vexp">⬇ Xuất</button></div><div id="vl"></div>`;
  $('#vf').value=VS.f;$('#vq').oninput=e=>{VS.q=e.target.value;vlist()};$('#vf').onchange=e=>{VS.f=e.target.value;vlist()};
  $('#vmanbtn').onclick=()=>{$('#vman').classList.toggle('hide');if(!$('#vman').classList.contains('hide'))$('#vm').focus()};
  const clear=()=>{$('#vw').value='';$('#vm').value='';$('#ve').value=''};
@@ -3223,7 +3800,7 @@ function drawVList(el){
  $('#vb1').onclick=go1;$('#vw').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing)go1()};vlist()}
 function vlist(){const l=$('#vl');if(!l)return;const q=VS.q.toLowerCase().trim(),now=Date.now();
  const L=V.map((v,i)=>({v,i})).filter(({v})=>(!q||(v.word+' '+v.vi).toLowerCase().includes(q))&&(VS.f=='all'||(VS.f=='due'&&v.due<=now)||(VS.f=='new'&&v.box==0)||(VS.f=='mast'&&v.box>=4)||(VS.f=='img'&&!!v.img)));
- l.innerHTML=L.length?`<div class="grid cards">${L.map(({v,i})=>`<div class="card vcard"><div class="row between"><span class="w">${esc(v.word)}</span><div class="row" style="gap:4px"><button class="iconbtn" data-a="vimg" data-i="${i}" data-new="${v.img?1:0}" title="${v.img?'Tạo lại ảnh AI khác':'Tạo ảnh minh họa AI'}">🎨</button><button class="iconbtn" data-a="say" data-w="${esc(v.word)}" title="Nghe">🔊</button><button class="iconbtn" data-a="vdel" data-i="${i}" title="Xóa">✕</button></div></div>${typeof vImgHtml=='function'?vImgHtml(v,i):''}<span class="mut sm">${esc(v.pos||'')}${v.ipa?' · /'+esc(String(v.ipa).replace(/\//g,''))+'/':''}</span><div class="b">${esc(v.vi)}</div>${v.example?`<i class="sm mut">${esc(v.example)}</i>`:''}${v.example_vi?`<span class="sm mut">${esc(v.example_vi)}</span>`:''}${(v.synonyms||[]).length?`<span class="sm">≈ ${esc(v.synonyms.join(', '))}</span>`:''}${(v.collocations||[]).length?`<span class="sm mut">${esc(v.collocations.join(' · '))}</span>`:''}<div class="row between mt"><span class="box" title="Mức ghi nhớ ${v.box}/5">${[1,2,3,4,5].map(n=>`<i class="${v.box>=n?'f':''}"></i>`).join('')}</span>${v.due<=now?'<span class="tag o">Cần ôn</span>':'<span class="tag g">Ổn</span>'}</div></div>`).join('')}</div>`:empty('📭',V.length?'Không có từ phù hợp':'Sổ từ đang trống','Thêm từ ở trên, hoặc vào một chủ đề trong “Luyện đề” để thêm bộ từ vựng có sẵn.')}
+ l.innerHTML=L.length?`<div class="grid cards">${L.map(({v,i})=>`<div class="card vcard"><div class="row between"><span class="w">${esc(v.word)}</span><div class="row" style="gap:4px"><button class="iconbtn" data-a="${v.img&&!/^data:image\/svg/i.test(v.img)?'vimgpick':'vimg'}" data-i="${i}" data-new="${v.img?1:0}" title="${v.img?'Chọn ảnh thật khác':'AI tìm ảnh chụp thật'}">🖼️</button><button class="iconbtn" data-a="say" data-w="${esc(v.word)}" title="Nghe">🔊</button><button class="iconbtn" data-a="vdel" data-i="${i}" title="Xóa">✕</button></div></div>${typeof vImgHtml=='function'?vImgHtml(v,i):''}<span class="mut sm">${esc(v.pos||'')}${v.ipa?' · /'+esc(String(v.ipa).replace(/\//g,''))+'/':''}</span><div class="b">${esc(v.vi)}</div>${v.example?`<i class="sm mut">${esc(v.example)}</i>`:''}${v.example_vi?`<span class="sm mut">${esc(v.example_vi)}</span>`:''}${(v.synonyms||[]).length?`<span class="sm">≈ ${esc(v.synonyms.join(', '))}</span>`:''}${(v.collocations||[]).length?`<span class="sm mut">${esc(v.collocations.join(' · '))}</span>`:''}<div class="row between mt"><span class="box" title="Mức ghi nhớ ${v.box}/5">${[1,2,3,4,5].map(n=>`<i class="${v.box>=n?'f':''}"></i>`).join('')}</span>${v.due<=now?'<span class="tag o">Cần ôn</span>':'<span class="tag g">Ổn</span>'}</div></div>`).join('')}</div>`:empty('📭',V.length?'Không có từ phù hợp':'Sổ từ đang trống','Thêm từ ở trên, hoặc vào một chủ đề trong “Luyện đề” để thêm bộ từ vựng có sẵn.')}
 H.vdel=d=>{const v=V[+d.i];if(!confirm('Xóa từ "'+v.word+'"?'))return;V.splice(+d.i,1);saveV();pgVocab()};
 H.vexp=()=>{const t=V.map(v=>[v.word,v.pos,v.vi,v.example].join('\t')).join('\n');copyText(t,()=>toast('✓ Đã copy '+V.length+' từ (dạng TSV, dán vào Excel/Anki)'))};
 /* flashcard */
@@ -3233,7 +3810,7 @@ function drawFlash(el){
  if(FQ.i>=FQ.l.length){el.innerHTML=`<div class="card pad" style="text-align:center;max-width:560px;margin:auto"><div style="font-size:54px">🎉</div><h2>Hoàn thành!</h2><p>Bạn đã ôn <b>${FQ.l.length}</b> từ: <span class="ok">✓ ${FQ.s[2]} nhớ</span> · <span class="wr">~ ${FQ.s[1]} hơi nhớ</span> · <span class="err">✕ ${FQ.s[0]} chưa nhớ</span></p><button class="btn" data-a="vt" data-v="list">Về sổ từ</button></div>`;return}
  const v=FQ.l[FQ.i],vi=V.indexOf(v);
  el.innerHTML=`<div style="max-width:620px;margin:auto"><div class="row between sm mb"><span class="mut">Thẻ ${FQ.i+1}/${FQ.l.length}</span><div class="bar grow"><i style="width:${FQ.i/FQ.l.length*100}%"></i></div></div>
- <div class="card fcard" data-a="flip">${typeof vImgHtml=='function'?vImgHtml(v,vi):''}${FQ.f?`<span class="tag n">${esc(v.pos||'')} ${v.ipa?'/'+esc(String(v.ipa).replace(/\//g,''))+'/':''}</span><div class="big" style="font-size:26px;color:var(--pr)">${esc(v.vi)}</div><div class="b">${esc(v.word)}</div>${v.example?`<i class="mut">${esc(v.example)}</i>`:''}${(v.synonyms||[]).length?`<span class="sm">≈ ${esc(v.synonyms.join(', '))}</span>`:''}`:`<div class="big">${esc(v.word)}</div><div class="row gap"><button class="iconbtn" data-a="say" data-w="${esc(v.word)}" onclick="event.stopPropagation()">🔊 Nghe</button>${!v.img&&vi>=0?`<button class="iconbtn" data-a="vimg" data-i="${vi}" onclick="event.stopPropagation()">🎨 Tạo ảnh AI</button>`:''}</div><span class="mut sm">Bấm để lật thẻ</span>`}</div>
+ <div class="card fcard" data-a="flip">${typeof vImgHtml=='function'?vImgHtml(v,vi):''}${FQ.f?`<span class="tag n">${esc(v.pos||'')} ${v.ipa?'/'+esc(String(v.ipa).replace(/\//g,''))+'/':''}</span><div class="big" style="font-size:26px;color:var(--pr)">${esc(v.vi)}</div><div class="b">${esc(v.word)}</div>${v.example?`<i class="mut">${esc(v.example)}</i>`:''}${(v.synonyms||[]).length?`<span class="sm">≈ ${esc(v.synonyms.join(', '))}</span>`:''}`:`<div class="big">${esc(v.word)}</div><div class="row gap"><button class="iconbtn" data-a="say" data-w="${esc(v.word)}" onclick="event.stopPropagation()">🔊 Nghe</button>${(!v.img||/^data:image\/svg/i.test(v.img))&&vi>=0?`<button class="iconbtn" data-a="vimg" data-i="${vi}" data-new="1" onclick="event.stopPropagation()">🖼️ Tìm ảnh thật</button>`:''}</div><span class="mut sm">Bấm để lật thẻ</span>`}</div>
  ${FQ.f?`<div class="grid g3 mt" style="gap:10px"><button class="btn sec" data-a="fg" data-r="0">✕ Chưa nhớ</button><button class="btn sec" data-a="fg" data-r="1">~ Hơi nhớ</button><button class="btn ok" data-a="fg" data-r="2">✓ Đã nhớ</button></div>`:`<button class="btn full mt" data-a="flip">Lật thẻ</button>`}</div>`}
 H.fstart=d=>{const l=d.v=='due'?V.filter(v=>v.due<=Date.now()):[...V];FQ={l:shuffle(l),i:0,f:false,s:[0,0,0]};drawFlash($('#vb'))};
 H.flip=()=>{FQ.f=!FQ.f;drawFlash($('#vb'));if(FQ.f)say(FQ.l[FQ.i].word)};
@@ -3256,7 +3833,7 @@ ROUTES.vocab=pgVocab;
 let HF='all';
 function pgHistory(){const sc=HIST.filter(h=>h.scores&&h.scores.overall),words=HIST.reduce((a,h)=>a+(h.words||0),0),best=sc.length?Math.max(...sc.map(h=>h.scores.overall)):null;
  const L=HIST.filter(h=>HF=='all'||h.task==HF);
- $('#m').innerHTML=`<div class="page-h"><div><h1>Lịch sử & tiến bộ</h1><div class="mut">Mọi bài viết được lưu ngay trên trình duyệt của bạn.</div></div><div class="tabs" style="min-width:300px"><button data-a="hf" data-v="all" class="${HF=='all'?'on':''}">Tất cả</button><button data-a="hf" data-v="2" class="${HF=='2'?'on':''}">Task 2</button><button data-a="hf" data-v="1" class="${HF=='1'?'on':''}">Task 1</button></div></div>
+ $('#m').innerHTML=`<div class="page-h"><div><h1>Lịch sử & tiến bộ</h1><div class="mut">Mọi bài viết được lưu ngay trên trình duyệt của bạn.</div></div><div class="tabs"><button data-a="hf" data-v="all" class="${HF=='all'?'on':''}">Tất cả</button><button data-a="hf" data-v="2" class="${HF=='2'?'on':''}">Task 2</button><button data-a="hf" data-v="1" class="${HF=='1'?'on':''}">Task 1</button></div></div>
  <div class="stat-strip"><div class="stat-mini"><div class="si">📝</div><div><b>${HIST.length}</b><span>Bài đã lưu</span></div></div><div class="stat-mini"><div class="si">✍️</div><div><b>${words}</b><span>Tổng từ đã viết</span></div></div><div class="stat-mini"><div class="si">🏅</div><div><b>${best==null?'–':best.toFixed(1)}</b><span>Band cao nhất</span></div></div><div class="stat-mini"><div class="si">⏱</div><div><b>${Math.round(HIST.reduce((a,h)=>a+(h.secs||0),0)/60)}p</b><span>Luyện viết</span></div></div></div>
  <div class="card pad mb"><h3>📈 Band tổng theo thời gian</h3>${sc.length?lineChart(sc.slice(0,20).reverse().map(h=>({v:h.scores.overall,l:fmtDate(h.ts)})),+BAND):empty('📊','Chưa có bài được chấm','Bấm “Chấm bài” trong Phòng viết để theo dõi tiến bộ.')}</div>
  <div class="card pad"><h3>Bài viết</h3>${L.length?L.map(h=>`<div class="li"><span class="score ${bandCls(h.scores&&h.scores.overall)}">${h.scores&&h.scores.overall?h.scores.overall.toFixed(1):'–'}</span><div class="tx" style="cursor:pointer" data-a="hview" data-id="${h.id}"><div>${esc(h.prompt||'(đề dạng ảnh)')}</div><span class="mut sm">${fmtDate(h.ts)} · Task ${h.task}${h.type?' · '+esc(h.type.split(' (')[0]):''} · ${h.words} từ</span></div><button class="iconbtn" data-a="hopen" data-id="${h.id}" title="Mở lại">↻</button><button class="iconbtn" data-a="hdel" data-id="${h.id}" title="Xóa">🗑</button></div>`).join(''):empty('📭','Chưa có bài viết','Hãy viết bài đầu tiên của bạn!','<a class="btn" href="#/write">✍️ Viết ngay</a>')}</div>`}
