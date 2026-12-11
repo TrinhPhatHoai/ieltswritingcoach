@@ -2056,13 +2056,102 @@ const REAL_T1=[
   q:'The floor plans below show the layout of a city museum in 1998 and after its renovation in 2018.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
   aiData:'Museum Floorplan (1998 vs 2018): 1998 -> Entrance South leading to Tickets (SW) & Shop (SE), Permanent Exhibition (W), Temporary Exhibition (E), Central Garden courtyard, WC (NW) & Café (NE). 2018 -> Expanded Special Exhibition & Digital Lab (E), relocated Café beside expanded Garden (N), Gift Shop enlarged (SE), Self-service Tickets (SW), WC moved NE, new Lecture Hall (NW).',
   vis:{kind:'map_free',terrain:'floorplan',title:'City Museum Floor Plan (1998 vs 2018)',beforeTitle:'1998',afterTitle:'2018',
-   before:{paths:[],shapes:[{shape:'rect',x:14,y:14,w:54,h:32,label:'WC',c:'#0284c7'},{shape:'zone',x:86,y:48,w:92,h:56,label:'Garden',c:'#22c55e'},{shape:'rect',x:194,y:14,w:56,h:32,label:'Café',c:'#ea580c'},{shape:'rect',x:14,y:58,w:60,h:74,label:'Permanent Gallery',c:'#7c3aed'},{shape:'rect',x:190,y:58,w:60,h:74,label:'Temporary Gallery',c:'#2563eb'},{shape:'rect',x:14,y:144,w:72,h:36,label:'Tickets',c:'#d97706'},{shape:'rect',x:178,y:144,w:72,h:36,label:'Shop',c:'#16a34a'}]},
-   after:{paths:[],shapes:[{shape:'rect',x:14,y:14,w:72,h:34,label:'Lecture Hall',c:'#7c3aed'},{shape:'zone',x:96,y:14,w:88,h:54,label:'Expanded Garden',c:'#22c55e'},{shape:'rect',x:196,y:14,w:54,h:32,label:'WC',c:'#0284c7'},{shape:'rect',x:14,y:60,w:66,h:72,label:'Permanent Gallery',c:'#7c3aed'},{shape:'rect',x:96,y:76,w:76,h:36,label:'Café',c:'#ea580c'},{shape:'rect',x:184,y:56,w:66,h:76,label:'Digital Lab & Special',c:'#2563eb'},{shape:'rect',x:14,y:144,w:76,h:36,label:'Tickets & Info',c:'#d97706'},{shape:'rect',x:164,y:144,w:86,h:36,label:'Gift Shop',c:'#16a34a'}]}}},
+   before:{paths:[],shapes:[{shape:'rect',x:12,y:14,w:56,h:30,label:'WC',c:'#0284c7'},{shape:'zone',x:84,y:50,w:92,h:58,label:'Garden',c:'#22c55e'},{shape:'rect',x:164,y:14,w:62,h:30,label:'Café',c:'#ea580c'},{shape:'rect',x:12,y:56,w:64,h:74,label:'Permanent Gallery',c:'#7c3aed'},{shape:'rect',x:184,y:56,w:68,h:74,label:'Temporary Gallery',c:'#2563eb'},{shape:'rect',x:12,y:144,w:76,h:36,label:'Tickets',c:'#d97706'},{shape:'rect',x:174,y:144,w:78,h:36,label:'Shop',c:'#16a34a'}]},
+   after:{paths:[],shapes:[{shape:'rect',x:12,y:14,w:68,h:34,label:'Lecture Hall',c:'#7c3aed'},{shape:'zone',x:88,y:14,w:82,h:50,label:'Expanded Garden',c:'#22c55e'},{shape:'rect',x:178,y:14,w:48,h:30,label:'WC',c:'#0284c7'},{shape:'rect',x:12,y:58,w:68,h:74,label:'Permanent Gallery',c:'#7c3aed'},{shape:'rect',x:90,y:74,w:78,h:36,label:'Café',c:'#ea580c'},{shape:'rect',x:178,y:54,w:74,h:78,label:'Digital Lab & Special',c:'#2563eb'},{shape:'rect',x:12,y:144,w:80,h:36,label:'Tickets & Info',c:'#d97706'},{shape:'rect',x:162,y:144,w:90,h:36,label:'Gift Shop',c:'#16a34a'}]}}},
 
- {id:'t1_proc_clay',src:'Actual Test 2026 · Clay Pots Process',t:'Process (quy trình)',
-  q:'The diagram below shows the industrial process of making clay pots from raw earth to finished ceramic products.\nSummarise the information by selecting and reporting the main features.',
-  aiData:'Clay Pots Manufacturing (6 stages): 1. Excavating raw clay with digger -> 2. Mixing clay with water in a vat -> 3. Passing through shaping rollers -> 4. Hydraulic press moulding into pot shapes -> 5. Drying for 4–6 hours on racks -> 6. Firing in high-temperature kiln (1000°C) & packing for delivery.',
-  vis:{kind:'process',layout:'linear',title:'The Process of Making Clay Pots',steps:[['1','Excavating clay','Digger extracts raw clay'],['2','Mixing in vat','Water added & blended'],['3','Roller shaping','Pressed into smooth sheets'],['4','Hydraulic press','Mould forms clay pots'],['5','Drying (4–6 hrs)','Air-dried on racks'],['6','Kiln firing','Baked at 1000°C & packed']]}},
+ {id:'t1_map_huntingdon',src:'Actual Test 2026 · Huntingdon Town Map',t:'Map (thay đổi bản đồ)',
+  q:'The maps below show the town of Huntingdon as it is now and proposed future changes to its road, rail and industrial infrastructure.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Huntingdon (Now vs Future): Now -> A1 runs N-S on west with roundabout branching to Airfield (NW) and A14 cutting SE through Built-up area; Brampton Road links A1 to Ring Road around Town centre (E); single N-S railway passes Railway station (S). Future -> Airfield replaced by Industrial estate with new rail spur; A14 rerouted south of railway; new central Roundabout where Brampton Road meets A14/Ring Road.',
+  vis:{kind:'map_free',terrain:'roadmap',title:'Huntingdon: Now vs Proposed Future Changes',beforeTitle:'Huntingdon as it is now',afterTitle:'Huntingdon, showing future changes',
+   before:{
+    paths:[
+     {kind:'rail_dash',d:'M184 12 L134 114 L134 206'},
+     {kind:'tan_road',d:'M34 10 L34 206',w:11},
+     {kind:'tan_road',d:'M34 32 L78 32',w:8},
+     {kind:'tan_road',d:'M10 58 Q96 86 156 154 Q188 186 244 204',w:10},
+     {kind:'tan_road',d:'M34 134 L184 134',w:9},
+     {kind:'tan_road',d:'M256 96 L216 96 A38 38 0 0 0 216 172 L256 172',w:9}
+    ],
+    shapes:[
+     {shape:'zone',x:88,y:66,w:170,h:118,label:'',c:'#dcfce7'},
+     {shape:'rect',x:66,y:18,w:88,h:26,label:'Airfield',c:'#f59e0b'},
+     {shape:'roundabout',x:34,y:64,r:10,label:''},
+     {shape:'station',x:123,y:146,label:'Railway station'},
+     {shape:'label',x:16,y:34,label:'A1'},
+     {shape:'label',x:16,y:186,label:'A1'},
+     {shape:'label',x:88,y:122,label:'BRAMPTON ROAD'},
+     {shape:'label',x:210,y:198,label:'A14'},
+     {shape:'label',x:194,y:86,label:'Built-up area'},
+     {shape:'label',x:224,y:134,label:'Town centre'},
+     {shape:'label',x:222,y:164,label:'RING ROAD'}
+    ]
+   },
+   after:{
+    paths:[
+     {kind:'rail_dash',d:'M192 12 L134 114 L134 206'},
+     {kind:'rail_dash',d:'M154 32 L182 32 L176 48'},
+     {kind:'tan_road',d:'M34 10 L34 206',w:11},
+     {kind:'tan_road',d:'M34 32 L78 32',w:8},
+     {kind:'tan_road',d:'M10 58 Q96 86 146 134',w:10},
+     {kind:'tan_road',d:'M34 134 L184 134',w:9},
+     {kind:'tan_road',d:'M34 166 Q120 202 250 194',w:9},
+     {kind:'tan_road',d:'M256 96 L216 96 A38 38 0 0 0 216 172 L256 172',w:9},
+     {kind:'tan_road',d:'M188 152 Q204 186 244 204',w:8}
+    ],
+    shapes:[
+     {shape:'zone',x:88,y:66,w:170,h:118,label:'',c:'#dcfce7'},
+     {shape:'rect',x:66,y:16,w:92,h:28,label:'Industrial estate',c:'#f59e0b'},
+     {shape:'roundabout',x:34,y:64,r:10,label:''},
+     {shape:'roundabout',x:146,y:134,r:11,label:'Roundabout'},
+     {shape:'station',x:123,y:152,label:'Railway station'},
+     {shape:'label',x:16,y:34,label:'A1'},
+     {shape:'label',x:16,y:186,label:'A1'},
+     {shape:'label',x:84,y:122,label:'BRAMPTON ROAD'},
+     {shape:'label',x:152,y:198,label:'A14'},
+     {shape:'label',x:194,y:86,label:'Built-up area'},
+     {shape:'label',x:224,y:134,label:'Town centre'},
+     {shape:'label',x:222,y:164,label:'RING ROAD'}
+    ]
+   }}},
+
+ {id:'t1_map_pentland',src:'Actual Test 2026 · Pentland Bay Map',t:'Map (thay đổi bản đồ)',
+  q:'The diagrams below show the changes that took place in the coastal town of Pentland between 1950 and 2007.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+  aiData:'Pentland (1950 vs 2007): 1950 -> Crescent Sea bay in north, Industrial area W, Grassland E, Main road curving around bay with Car park (E) and Shops (S). 2007 -> Sea bay upgraded with Yacht Marina & Pier with sailboats, Swimming Pool on west waterfront replacing Industrial area, Multi-storey Car Park & Cinema in centre, Apartments built on former Grassland (E), expanded Park & Shops (S).',
+  vis:{kind:'map_free',terrain:'bay',title:'Coastal Town of Pentland (1950 vs 2007)',beforeTitle:'Pentland: 1950',afterTitle:'Pentland: 2007',
+   before:{
+    paths:[{kind:'road',d:'M8 124 Q132 138 256 124'},{kind:'road',d:'M132 132 L132 208'}],
+    shapes:[
+     {shape:'boat',x:116,y:32,label:''},{shape:'boat',x:184,y:44,label:''},
+     {shape:'rect',x:14,y:138,w:68,h:34,label:'Industrial Area',c:'#64748b'},
+     {shape:'zone',x:182,y:138,w:70,h:38,label:'Grassland',c:'#4ade80'},
+     {shape:'parking',x:186,y:92,w:64,h:24,label:'Car park'},
+     {shape:'houses',x:20,y:178,w:66,h:26,label:'Houses'},
+     {shape:'rect',x:150,y:180,w:66,h:24,label:'Shops',c:'#2563eb'}
+    ]
+   },
+   after:{
+    paths:[{kind:'road',d:'M8 124 Q132 138 256 124'},{kind:'road',d:'M132 132 L132 208'}],
+    shapes:[
+     {shape:'boat',x:110,y:28,label:''},{shape:'boat',x:176,y:38,label:''},{shape:'boat',x:142,y:68,label:'Marina'},
+     {shape:'dock',x:44,y:76,w:36,h:24,label:'Pier'},
+     {shape:'rect',x:12,y:136,w:66,h:32,label:'Swim Pool',c:'#0284c7'},
+     {shape:'rect',x:84,y:140,w:46,h:28,label:'Cinema',c:'#7c3aed'},
+     {shape:'parking',x:138,y:138,w:56,h:28,label:'Car park'},
+     {shape:'rect',x:198,y:134,w:58,h:36,label:'Apartments',c:'#ea580c'},
+     {shape:'zone',x:16,y:174,w:74,h:28,label:'Park & Garden',c:'#22c55e'},
+     {shape:'rect',x:146,y:176,w:90,h:26,label:'Shopping Centre',c:'#2563eb'}
+    ]
+   }}},
+
+ {id:'t1_proc_smokery',src:'Actual Test 2026 · Home Smokery Cutaway',t:'Process (quy trình)',
+  q:'The diagram below shows the structure of a home smokery and how it is used to smoke food such as fish.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'A Home Smokery (underground + above-ground system): Fresh air enters a covered underground pit (Lid 1) -> flows horizontally into an adjacent covered underground Firebox (Lid 2) containing burning Logs -> smoke travels through an underground pipe into an above-ground wooden Smoking Box fitted with hanging fish/food on a metal rail.',
+  vis:{kind:'cutaway',layout:'smokery',title:'A Home Smokery · Structure & Function',air:'Fresh air',fuel:'Logs & Fire',pipe:'Underground pipe',box:'Smoking Box'}},
+
+ {id:'t1_proc_clay',src:'Actual Test 2026 · Ceramic Pots (9 Stages)',t:'Process (quy trình)',
+  q:'The diagram below illustrates the industrial process of manufacturing ceramic pots from raw clay excavation to finished glazed pottery.\nSummarise the information by selecting and reporting the main features.',
+  aiData:'Ceramic Pots Manufacturing (9 stages): 1. Raw materials excavated by digger -> 2. Transported by truck -> 3. Delivered to factory -> 4. Crushing clay lumps -> 5. Mixing with water in vat -> 6. Assembled clay pots in split moulds -> 7. Drying 4–6 hours -> 8. Firing in Oven at 1,000°C -> 9. Colour glazing & second firing -> Finished pots.',
+  vis:{kind:'process',layout:'linear',title:'The Process of Making Ceramic Pots',steps:[['1','Raw materials','Excavated by digger'],['2','Transport','Carried by truck'],['3','Factory','Delivered to plant'],['4','Crushing','Ground into powder'],['5','Mixing','Water added in vat'],['6','Moulds','Shaped into clay pots'],['7','Drying (4–6 hrs)','Set in drying moulds'],['8','Oven 1,000°C','First kiln firing'],['9','Colour & Finish','Glazed & fired pots']]}},
 
  {id:'t1_mix_climate',src:'Actual Test 2026 · Line + Table Mixed',t:'Mixed charts (2 biểu đồ khác loại)',
   q:'The line graph shows average monthly maximum and minimum temperatures (°C) in a coastal city, while the table gives figures for average rainfall (cm) and daily sunshine hours across six months.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
@@ -2144,25 +2233,29 @@ const REAL_T1=[
   q:'The two maps below show an island, before and after the construction of some tourist facilities.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
   aiData:'Island Map (Before vs After): Before -> Uninhabited oval island (~250m long) surrounded by sea, sandy beach in the far west, clusters of palm trees in west & east. After -> Reception building in centre with Restaurant to its north; two rings of accommodation huts connected by footpaths (west & east); swimming area at west beach; vehicle track links Reception to a new Pier on the south coast with sailboats.',
   vis:{kind:'map_free',title:'Tropical Island: Before & After Tourist Development',beforeTitle:'BEFORE',afterTitle:'AFTER',terrain:'island',
-   before:{paths:[],shapes:[{shape:'zone',x:26,y:76,w:24,h:58,label:'Beach',c:'#fde047'},{shape:'trees',x:66,y:72,label:'Trees'},{shape:'trees',x:196,y:86,label:'Trees'},{shape:'trees',x:176,y:126,label:''}]},
-   after:{paths:[{kind:'road',d:'M132 106 L132 162'},{kind:'footpath',d:'M42 105 L82 105 L114 105'},{kind:'footpath',d:'M150 105 L186 105'}],shapes:[{shape:'zone',x:22,y:76,w:26,h:58,label:'Swim',c:'#38bdf8'},{shape:'circle',x:80,y:92,r:9,label:'Huts',c:'#f97316'},{shape:'circle',x:68,y:116,r:9,label:'',c:'#f97316'},{shape:'circle',x:92,y:116,r:9,label:'',c:'#f97316'},{shape:'rect',x:105,y:58,w:56,h:24,label:'Restaurant',c:'#7c3aed'},{shape:'rect',x:105,y:94,w:56,h:24,label:'Reception',c:'#dc2626'},{shape:'circle',x:184,y:92,r:9,label:'Huts',c:'#f97316'},{shape:'circle',x:198,y:114,r:9,label:'',c:'#f97316'},{shape:'circle',x:174,y:118,r:9,label:'',c:'#f97316'},{shape:'dock',x:120,y:160,w:24,h:34,label:'Pier'},{shape:'trees',x:216,y:74,label:''}]}}},
+   before:{paths:[],shapes:[{shape:'zone',x:24,y:76,w:28,h:58,label:'Beach',c:'#fde047'},{shape:'trees',x:80,y:66,label:'Trees'},{shape:'trees',x:196,y:84,label:'Trees'},{shape:'trees',x:176,y:126,label:''}]},
+   after:{paths:[{kind:'road',d:'M134 114 L134 166'},{kind:'footpath',d:'M46 108 L96 108'},{kind:'footpath',d:'M174 108 L200 108'}],shapes:[{shape:'zone',x:20,y:76,w:28,h:58,label:'Swim',c:'#38bdf8'},{shape:'circle',x:72,y:92,r:9,label:'Huts',c:'#f97316'},{shape:'circle',x:62,y:118,r:9,label:'',c:'#f97316'},{shape:'circle',x:84,y:118,r:9,label:'',c:'#f97316'},{shape:'rect',x:96,y:56,w:78,h:26,label:'Restaurant',c:'#7c3aed'},{shape:'rect',x:96,y:94,w:78,h:26,label:'Reception',c:'#dc2626'},{shape:'circle',x:194,y:92,r:9,label:'Huts',c:'#f97316'},{shape:'circle',x:208,y:114,r:9,label:'',c:'#f97316'},{shape:'circle',x:184,y:118,r:9,label:'',c:'#f97316'},{shape:'dock',x:120,y:162,w:28,h:34,label:'Pier'},{shape:'trees',x:220,y:72,label:''}]}}},
 
  {id:'t1_map_river',src:'Cambridge 17 · Riverside Town',t:'Map (thay đổi bản đồ)',
   q:'The maps below show an industrial area in the town of Norbiton, and planned future development of the site.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
   aiData:'Riverside Town Map (Now vs Planned): Now -> Winding river across north with farmland beyond; roundabout in centre-south; eastern road lined with 6 factories around the roundabout and east side. Planned -> All factories demolished; new bridge across river to housing on former farmland; new road heading NW with houses; roundabout gets shops (SW), medical centre (SE), playground (E), and school at the far east end.',
   vis:{kind:'map_free',title:'Norbiton Industrial Area: Now vs Planned',beforeTitle:'NOW',afterTitle:'PLANNED FUTURE',terrain:'river',
-   before:{paths:[{kind:'road',d:'M10 156 L118 156 L248 156'},{kind:'road',d:'M118 156 L118 206'}],shapes:[{shape:'zone',x:26,y:12,w:208,h:32,label:'Farmland',c:'#fde047'},{shape:'circle',x:118,y:156,r:14,label:'R',c:'#64748b'},{shape:'rect',x:58,y:104,w:42,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:138,y:98,w:44,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:196,y:112,w:46,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:160,y:168,w:52,h:26,label:'Factory',c:'#64748b'}]},
-   after:{paths:[{kind:'road',d:'M10 156 L118 156 L248 156'},{kind:'road',d:'M118 156 L118 32'},{kind:'road',d:'M118 156 L58 102'},{kind:'road',d:'M118 156 L118 206'}],shapes:[{shape:'houses',x:138,y:14,w:62,h:26,label:'Housing'},{shape:'rect',x:99,y:52,w:38,h:18,label:'Bridge',c:'#475569'},{shape:'houses',x:30,y:90,w:52,h:26,label:'Housing'},{shape:'circle',x:118,y:156,r:14,label:'R',c:'#64748b'},{shape:'rect',x:44,y:168,w:48,h:24,label:'Shops',c:'#2563eb'},{shape:'rect',x:144,y:168,w:52,h:24,label:'Medical',c:'#0ea5e9'},{shape:'zone',x:146,y:106,w:46,h:30,label:'Playgrd',c:'#4ade80'},{shape:'rect',x:202,y:134,w:46,h:34,label:'School',c:'#7c3aed'}]}}},
+   before:{paths:[{kind:'road',d:'M10 156 L118 156 L248 156'},{kind:'road',d:'M118 156 L118 206'}],shapes:[{shape:'zone',x:26,y:12,w:208,h:32,label:'Farmland',c:'#fde047'},{shape:'circle',x:118,y:156,r:14,label:'R',c:'#64748b'},{shape:'rect',x:52,y:102,w:48,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:128,y:96,w:48,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:196,y:112,w:48,h:26,label:'Factory',c:'#64748b'},{shape:'rect',x:160,y:168,w:54,h:26,label:'Factory',c:'#64748b'}]},
+   after:{paths:[{kind:'road',d:'M10 156 L118 156 L248 156'},{kind:'road',d:'M118 156 L118 32'},{kind:'road',d:'M118 156 L66 112'},{kind:'road',d:'M118 156 L118 206'}],shapes:[{shape:'houses',x:138,y:12,w:66,h:26,label:'Housing'},{shape:'bridge',x:96,y:58,w:44,h:18,label:'Bridge'},{shape:'houses',x:14,y:86,w:54,h:26,label:'Housing'},{shape:'circle',x:118,y:156,r:14,label:'R',c:'#64748b'},{shape:'rect',x:38,y:168,w:56,h:24,label:'Shops',c:'#2563eb'},{shape:'rect',x:144,y:168,w:56,h:24,label:'Medical',c:'#0ea5e9'},{shape:'zone',x:142,y:104,w:54,h:30,label:'Playground',c:'#4ade80'},{shape:'rect',x:202,y:134,w:48,h:34,label:'School',c:'#7c3aed'}]}}},
 
  {id:'t1_map1',src:'Cambridge Style · Coastal Village',t:'Map (thay đổi bản đồ)',
   q:'The two maps below show the development of a coastal village between 1995 and the present day.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
   aiData:'Coastal Village (1995 vs Today): 1995 -> Farmland NW, Forest E, Main road W-E, few houses around small Harbour in south by sea. Today -> Houses doubled north onto former farmland; Harbour converted to Marina; Hotel & Car park built in east replacing part of forest; new road links village to Highway in north.',
-  vis:{kind:'map',title:'Coastal Village: 1995 vs Today',variant:'coastal'}},
+  vis:{kind:'map_free',terrain:'coastal',title:'Coastal Village: 1995 vs Today',beforeTitle:'1995',afterTitle:'TODAY',
+   before:{paths:[{kind:'road',d:'M8 108 L256 108',label:'Main Road'}],shapes:[{shape:'zone',x:14,y:16,w:122,h:66,label:'Farmland',c:'#fde047'},{shape:'trees',x:184,y:44,label:'Forest'},{shape:'trees',x:224,y:66,label:''},{shape:'houses',x:26,y:120,w:66,h:26,label:'Houses'},{shape:'houses',x:150,y:120,w:54,h:26,label:''},{shape:'dock',x:92,y:156,w:64,h:24,label:'Harbour'}]},
+   after:{paths:[{kind:'highway',d:'M8 16 L256 16',label:'Highway'},{kind:'road',d:'M126 16 L126 108'},{kind:'road',d:'M8 108 L256 108'}],shapes:[{shape:'houses',x:14,y:34,w:98,h:50,label:'New Housing'},{shape:'rect',x:136,y:36,w:46,h:34,label:'Hotel',c:'#7c3aed'},{shape:'parking',x:186,y:36,w:66,h:34,label:'Parking'},{shape:'trees',x:196,y:82,label:'Forest'},{shape:'houses',x:22,y:118,w:72,h:26,label:'Houses'},{shape:'houses',x:154,y:118,w:72,h:26,label:''},{shape:'dock',x:82,y:154,w:88,h:26,label:'Marina'}]}}},
 
  {id:'t1_map2',src:'Cambridge 12 · Library Floorplan',t:'Map (thay đổi bản đồ)',
   q:'The plans below show the layout of a public library 20 years ago and how it looks today.\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.',
   aiData:'Central Library Floorplan (20 years ago vs Today): 20 yrs ago -> Entrance S, Tables centre, Adult fiction W, Non-fiction E, Reading room NW, Enquiry desk SW, CDs/videos NE, Children SE. Today -> Self-service machines SW, Open space centre, All reference & fiction W, Café SE, Storytelling/children NW, Lecture room NE, Computer desks E.',
-  vis:{kind:'map',title:'Central Library Floor Plan: 20 Years Ago vs Today',variant:'library'}},
+  vis:{kind:'map_free',terrain:'floorplan',title:'Central Library Floor Plan: 20 Years Ago vs Today',beforeTitle:'20 YEARS AGO',afterTitle:'TODAY',
+   before:{paths:[],shapes:[{shape:'rect',x:12,y:12,w:84,h:48,label:'Reading Room',c:'#2563eb'},{shape:'rect',x:146,y:12,w:78,h:48,label:'CDs & Videos',c:'#7c3aed'},{shape:'rect',x:12,y:70,w:66,h:58,label:'Adult Fiction',c:'#d97706'},{shape:'rect',x:90,y:76,w:82,h:46,label:'Tables & Chairs',c:'#64748b'},{shape:'rect',x:184,y:70,w:68,h:58,label:'Adult Non-fiction',c:'#d97706'},{shape:'rect',x:12,y:140,w:84,h:40,label:'Enquiry Desk',c:'#dc2626'},{shape:'rect',x:168,y:140,w:84,h:40,label:'Children Books',c:'#16a34a'}]},
+   after:{paths:[],shapes:[{shape:'rect',x:12,y:12,w:96,h:48,label:'Storytelling & Children',c:'#16a34a'},{shape:'rect',x:140,y:12,w:84,h:48,label:'Lecture Room',c:'#2563eb'},{shape:'rect',x:12,y:70,w:72,h:58,label:'All Reference & Fiction',c:'#d97706'},{shape:'zone',x:94,y:76,w:76,h:46,label:'Open Space',c:'#94a3b8'},{shape:'rect',x:180,y:70,w:72,h:58,label:'Computer Desks',c:'#7c3aed'},{shape:'rect',x:12,y:140,w:90,h:40,label:'Self-service Machines',c:'#0284c7'},{shape:'rect',x:172,y:140,w:80,h:40,label:'Café',c:'#ea580c'}]}}},
 
  /* --- PROCESSES (3 COMPLETELY DIFFERENT SHAPES: Circular Life Cycle, Branch/Split System, Serpentine Industrial) --- */
  {id:'t1_proc_cycle',src:'Cambridge 10 · Circular Life Cycle',t:'Process (quy trình)',
@@ -2173,7 +2266,7 @@ const REAL_T1=[
  {id:'t1_proc_branch',src:'Cambridge 16 · Branching Process',t:'Process (quy trình)',
   q:'The diagram below shows how a hydroelectric power station generates electricity during the day and recycles water at night.\nSummarise the information by selecting and reporting the main features.',
   aiData:'Branching / reversible hydroelectric process: River fills High-level Reservoir behind Dam -> Day branch: Intake opens -> Water flows down through Reversible Turbines -> Generator produces electricity -> Power lines to National Grid -> Water collects in Low-level Reservoir. Night branch: Water pumped back up from Low-level Reservoir through Turbines to High-level Reservoir.',
-  vis:{kind:'process',layout:'branch',title:'Hydroelectric Power Station (Day & Night Cycle)',input:['River & Dam','High-level Reservoir'],branches:[{t:'☀️ DAYTIME (Generation)',c:'#d97706',steps:['Intake valve opens','Water drives turbines','Generator → National Grid']},{t:'🌙 NIGHT-TIME (Pumping)',c:'#2563eb',steps:['Off-peak power used','Turbines reverse flow','Water pumped back up']}],output:['Low-level Reservoir','Continuous Cycle']}},
+  vis:{kind:'process',layout:'branch',title:'Hydroelectric Power Station (Day & Night Cycle)',input:['River & Dam','High-level Reservoir'],branches:[{t:'DAYTIME · Generation',c:'#d97706',steps:['Intake valve opens','Water drives turbines','Generator → National Grid']},{t:'NIGHT-TIME · Pumping',c:'#2563eb',steps:['Off-peak power used','Turbines reverse flow','Water pumped back up']}],output:['Low-level Reservoir','Continuous Cycle']}},
 
  {id:'t1_proc1',src:'Cambridge Style · Manufacturing Flow',t:'Process (quy trình)',
   q:'The diagram below shows how recycled paper is manufactured from waste paper.\nSummarise the information by selecting and reporting the main features.',
@@ -2450,7 +2543,7 @@ function svgMapFree(v){
   const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;
   const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
   const sat=mx?d/mx:0;
-  if(sat<0.16)return{bg:'#e2e8f0',bd:'#475569',tx:'#0f172a'};
+  if(sat<0.12||/^#(64748b|475569|334155|94a3b8|cbd5e1|e2e8f0)$/i.test(h))return{bg:'#e2e8f0',bd:'#475569',tx:'#0f172a'};
   let hue=0;
   if(d){if(mx==r)hue=((g-b)/d)%6;else if(mx==g)hue=(b-r)/d+2;else hue=(r-g)/d+4;hue=Math.round(hue*60);if(hue<0)hue+=360}
   if(hue<18||hue>=330)return{bg:'#fee2e2',bd:'#dc2626',tx:'#7f1d1d'};
@@ -2523,11 +2616,15 @@ function svgMapFree(v){
   if(t=='rail_hub')return sc(`<rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/><path d="M0 176 L264 38" stroke="#334155" stroke-width="5"/><path d="M0 176 L264 38" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/>`);
   if(t=='stadium')return sc(`<rect width="264" height="214" rx="8" fill="#f0fdf4" stroke="#64748b" stroke-width="2"/><ellipse cx="132" cy="106" rx="116" ry="86" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 3"/>`);
   if(t=='two_sites')return sc(`<rect width="264" height="214" rx="8" fill="#f0fdf4" stroke="#64748b" stroke-width="2.2"/><path d="M0 68 Q95 52 162 72 T264 62" fill="none" stroke="#7dd3fc" stroke-width="12"/><path d="M0 148 L264 148" stroke="#475569" stroke-width="6"/><path d="M132 0 L132 214" stroke="#64748b" stroke-width="5"/><path d="M12 204 L254 14" stroke="#334155" stroke-width="3" stroke-dasharray="6 5"/>`);
+  if(t=='bay')return sc(`<rect width="264" height="214" rx="8" fill="#fefce8" stroke="#64748b" stroke-width="2"/><path d="M18 0 C18 82, 82 114, 152 114 C210 114, 246 82, 248 0 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="1.8"/><text x="148" y="56" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">SEA</text>`);
+  if(t=='roadmap')return sc(`<rect width="264" height="214" rx="8" fill="#fff" stroke="#334155" stroke-width="1.8"/>`);
   return sc(`<rect width="264" height="214" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>`)};
  const drawPath=p=>{
   const d=esc(p.d||'');if(!d)return'';
+  if(p.kind=='tan_road')return `<g><path d="${d}" fill="none" stroke="#b45309" stroke-width="${p.w?Number(p.w)+2.6:12}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fde68a" stroke-width="${p.w||9.4}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
   if(p.kind=='highway')return `<g><path d="${d}" fill="none" stroke="#334155" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fef3c7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="6 5" stroke-linecap="round"/></g>`;
   if(p.kind=='river')return `<g><path d="${d}" fill="none" stroke="#0284c7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#7dd3fc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-dasharray="9 7" stroke-linecap="round"/></g>`;
+  if(p.kind=='rail_dash')return `<path d="${d}" fill="none" stroke="#64748b" stroke-width="3.6" stroke-dasharray="9 6" stroke-linecap="round"/>`;
   if(p.kind=='rail')return `<g><path d="${d}" fill="none" stroke="#334155" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="4 5"/></g>`;
   if(p.kind=='footpath')return `<path d="${d}" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>`;
   return `<g><path d="${d}" fill="none" stroke="#64748b" stroke-width="8.2" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f8fafc" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4" stroke-linecap="round"/></g>`};
@@ -2548,9 +2645,15 @@ function svgMapFree(v){
    return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fef3c7" fill-opacity="0.7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>${hs}${lb?`<rect x="${x+w/2-Math.max(24,rawLb.length*2.9+6)}" y="${y+h+2}" width="${Math.max(48,rawLb.length*5.8+12)}" height="12" rx="4" fill="#fff" fill-opacity="0.92" stroke="#fed7aa"/><text x="${x+w/2}" y="${y+h+10.5}" text-anchor="middle" font-size="8" font-weight="800" fill="#7c2d12">${lb}</text>`:''}</g>`}
   if(s.shape=='parking'||/\b(parking|car park)\b/.test(lowLb)){const w=clamp(s.w||58,46,142),h=clamp(s.h||28,24,58),x=clamp(s.x||20,8,PW-w-8),y=clamp(s.y||20,10,PH-h-22);
    let bays='';for(let bx=x+10;bx<x+w-8;bx+=10)bays+=`<line x1="${bx}" y1="${y+2}" x2="${bx}" y2="${y+7}" stroke="#94a3b8" stroke-width="1"/><line x1="${bx}" y1="${y+h-7}" x2="${bx}" y2="${y+h-2}" stroke="#94a3b8" stroke-width="1"/>`;
-   const pTxt=lb||'Car Park',px=x+w/2-Math.min(w/2-14,pTxt.length*2.5+8);
-   return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>${bays}<rect x="${px.toFixed(1)}" y="${(y+h/2-6.5).toFixed(1)}" width="13" height="13" rx="3" fill="#2563eb"/><text x="${(px+6.5).toFixed(1)}" y="${(y+h/2+3.2).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="900" fill="#fff">P</text><text x="${(px+17).toFixed(1)}" y="${(y+h/2+3.2).toFixed(1)}" font-size="8.5" font-weight="800" fill="#0f172a">${pTxt}</text></g>`}
+   const pTxt=lb||'Car Park',fs=w<64?7.5:8.4,tw=15+pTxt.length*(fs*0.56),px=Math.max(x+3,x+(w-tw)/2);
+   return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>${bays}<rect x="${px.toFixed(1)}" y="${(y+h/2-6).toFixed(1)}" width="12" height="12" rx="3" fill="#2563eb"/><text x="${(px+6).toFixed(1)}" y="${(y+h/2+3).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="900" fill="#fff">P</text><text x="${(px+15).toFixed(1)}" y="${(y+h/2+3).toFixed(1)}" font-size="${fs}" font-weight="800" fill="#0f172a">${pTxt}</text></g>`}
   if(s.shape=='bridge'){const w=clamp(s.w||42,28,76),h=clamp(s.h||16,13,28),x=clamp(s.x||110,8,PW-w-8),y=clamp(s.y||60,8,PH-h-18);return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#475569" stroke="#f8fafc" stroke-width="1.4"/><line x1="${x+2}" y1="${y+2}" x2="${x+w-2}" y2="${y+2}" stroke="#cbd5e1" stroke-width="1.2"/><line x1="${x+2}" y1="${y+h-2}" x2="${x+w-2}" y2="${y+h-2}" stroke="#cbd5e1" stroke-width="1.2"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff">${lb||'Bridge'}</text></g>`}
+  if(s.shape=='roundabout'){const x=clamp(s.x||120,14,PW-14),y=clamp(s.y||100,14,PH-14),r=clamp(s.r||11,8,18);
+   return `<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${(r*0.52).toFixed(1)}" fill="#fff" stroke="#b45309" stroke-width="1.3"/>${lb?`<line x1="${x+r+14}" y1="${y-14}" x2="${x+r*0.7}" y2="${y-r*0.5}" stroke="#16a34a" stroke-width="1.5"/><text x="${x+r+16}" y="${y-15}" font-size="8.2" font-weight="800" fill="#0f172a">${lb}</text>`:''}</g>`}
+  if(s.shape=='station'){const x=clamp(s.x||110,16,PW-30),y=clamp(s.y||150,14,PH-26);
+   return `<g><rect x="${x}" y="${y}" width="8" height="22" rx="1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.3"/><rect x="${x+13}" y="${y}" width="8" height="22" rx="1" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.3"/>${lb?`<text x="${x-5}" y="${y+10}" text-anchor="end" font-size="8" font-weight="800" fill="#0f172a">${lb}</text>`:''}</g>`}
+  if(s.shape=='boat'){const x=clamp(s.x||120,12,PW-12),y=clamp(s.y||50,12,PH-12);
+   return `<g transform="translate(${x},${y})"><path d="M-9 2 L9 2 L6 6 L-6 6 Z" fill="#1e3a8a"/><polygon points="0,-10 0,1 -7,1" fill="#fff" stroke="#334155" stroke-width="0.9"/><polygon points="1,-8 1,1 7,1" fill="#e0f2fe" stroke="#334155" stroke-width="0.9"/>${lb?`<text x="0" y="14" text-anchor="middle" font-size="7.6" font-weight="800" fill="#0c4a6e">${lb}</text>`:''}</g>`}
   if(s.shape=='pin'){const x=clamp(s.x||100,20,PW-20),y=clamp(s.y||100,20,PH-24);return `<g filter="url(#ielts_sh)"><circle cx="${x}" cy="${y}" r="18" fill="${pal.bd}" fill-opacity="0.18" stroke="${pal.bd}" stroke-width="1.8" stroke-dasharray="3 2"/><circle cx="${x}" cy="${y}" r="12" fill="${pal.bd}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="900" fill="#fff">${lb||'S1'}</text></g>`}
   if(s.shape=='dock'){const w=clamp(s.w||30,22,68),h=clamp(s.h||30,20,54),x=clamp(s.x||110,8,PW-w-8),y=clamp(s.y||160,8,PH-h-8);return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#0369a1" stroke="#e0f2fe" stroke-width="1.3"/><line x1="${x+3}" y1="${y+6}" x2="${x+w-3}" y2="${y+6}" stroke="#38bdf8" stroke-width="1"/><line x1="${x+3}" y1="${y+h-6}" x2="${x+w-3}" y2="${y+h-6}" stroke="#38bdf8" stroke-width="1"/><text x="${x+w/2}" y="${y+h/2+3}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff">${lb}</text></g>`}
   if(s.shape=='label'){const x=clamp(s.x||120,18,PW-18),y=clamp(s.y||20,14,PH-10);return `<text x="${x}" y="${y}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1e293b">${lb}</text>`}
@@ -2567,18 +2670,19 @@ function svgMapFree(v){
    return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${pal.bg}" fill-opacity="0.8" stroke="${pal.bd}" stroke-width="1.5" stroke-dasharray="4 2"/>${dots}<text x="${x+w/2}" y="${y+h/2+3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="${pal.tx}">${lb}</text></g>`}
   const w=clamp(s.w||58,44,148),h=clamp(s.h||26,22,72),x=clamp(s.x||16,8,PW-w-8),y=clamp(s.y||16,10,PH-h-22);
   const fsz=(rawLb.length>18||w<54)?7.8:8.6;
-  const rIc=/\b(wc|toilet|restroom)\b/.test(lowLb)?`<circle cx="${x+9}" cy="${y+9}" r="5.5" fill="#0369a1"/><text x="${x+9}" y="${y+11.5}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff">WC</text>`
-   :/\b(ticket|reception|enquiry|info)\b/.test(lowLb)?`<rect x="${x+4}" y="${y+5}" width="11" height="7" rx="1.5" fill="#d97706"/><circle cx="${x+9.5}" cy="${y+8.5}" r="1.4" fill="#fff"/>`
-   :/\b(shop|store|gift|retail|mall)\b/.test(lowLb)?`<rect x="${x+4.5}" y="${y+6}" width="10" height="8" rx="1.5" fill="#2563eb"/><path d="M${x+6.5} ${y+6} A3 3 0 0 1 ${x+12.5} ${y+6}" fill="none" stroke="#1e3a8a" stroke-width="1.3"/>`
-   :/\b(cafe|café|coffee|restaurant|food|dining)\b/.test(lowLb)?`<rect x="${x+4.5}" y="${y+6}" width="8" height="7" rx="1.5" fill="#92400e"/><path d="M${x+12.5} ${y+7.5} Q${x+15} ${y+9.5} ${x+12.5} ${y+11.5}" fill="none" stroke="#92400e" stroke-width="1.2"/>`
+  const rIc=(w>=48&&/\b(wc|toilet|restroom)\b/.test(lowLb))?`<circle cx="${x+9}" cy="${y+9}" r="5.5" fill="#0369a1"/><text x="${x+9}" y="${y+11.5}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff">WC</text>`
+   :(w>=58&&/\b(ticket|reception|enquiry|info)\b/.test(lowLb))?`<rect x="${x+4}" y="${y+5}" width="11" height="7" rx="1.5" fill="#d97706"/><circle cx="${x+9.5}" cy="${y+8.5}" r="1.4" fill="#fff"/>`
+   :(w>=56&&/\b(shop|store|gift|retail|mall)\b/.test(lowLb))?`<rect x="${x+4.5}" y="${y+6}" width="10" height="8" rx="1.5" fill="#2563eb"/><path d="M${x+6.5} ${y+6} A3 3 0 0 1 ${x+12.5} ${y+6}" fill="none" stroke="#1e3a8a" stroke-width="1.3"/>`
+   :(w>=56&&/\b(cafe|café|coffee|restaurant|food|dining)\b/.test(lowLb))?`<rect x="${x+4.5}" y="${y+6}" width="8" height="7" rx="1.5" fill="#92400e"/><path d="M${x+12.5} ${y+7.5} Q${x+15} ${y+9.5} ${x+12.5} ${y+11.5}" fill="none" stroke="#92400e" stroke-width="1.2"/>`
    :'';
-  return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/><rect x="${x+1.5}" y="${y+1.5}" width="${Math.max(2,w-3)}" height="4" rx="2" fill="#fff" fill-opacity="0.45"/>${rIc}<foreignObject x="${x+(rIc?15:2)}" y="${y+1}" width="${Math.max(10,w-(rIc?17:4))}" height="${Math.max(10,h-2)}"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:800 ${fsz}px/1.15 Segoe UI,sans-serif;color:${pal.tx};word-break:break-word;overflow-wrap:anywhere;padding:1px 2px">${lb}</div></foreignObject></g>`};
+  return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/><rect x="${x+1.5}" y="${y+1.5}" width="${Math.max(2,w-3)}" height="4" rx="2" fill="#fff" fill-opacity="0.45"/>${rIc}<foreignObject x="${x+(rIc?15:2)}" y="${y+1}" width="${Math.max(10,w-(rIc?17:4))}" height="${Math.max(10,h-2)}"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:800 ${fsz}px/1.15 Segoe UI,sans-serif;color:${pal.tx};overflow-wrap:break-word;word-break:normal;padding:1px 2px">${lb}</div></foreignObject></g>`};
  const renderSide=(side,PW,PH)=>{
   const shapes=prepareShapes(side&&side.shapes,PW,PH),paths=(side&&side.paths)||[];
-  return paths.map(drawPath).join('')+paths.map(drawPathLbl).join('')+shapes.map(s=>drawShape(s,PW,PH)).join('')};
- const compass=(PW)=>`<g transform="translate(${PW-20},20)" filter="url(#ielts_sh)"><circle r="11" fill="#fff" stroke="#0284c7" stroke-width="1.3"/><polygon points="0,-7 3,2 0,0 -3,2" fill="#dc2626"/><text y="8" text-anchor="middle" font-size="6.5" font-weight="900" fill="#0f172a">N</text></g>`;
+  const zones=shapes.filter(s=>s.shape=='zone'),rest=shapes.filter(s=>s.shape!='zone');
+  return zones.map(s=>drawShape(s,PW,PH)).join('')+paths.map(drawPath).join('')+paths.map(drawPathLbl).join('')+rest.map(s=>drawShape(s,PW,PH)).join('')};
+ const compass=(PW)=>`<g transform="translate(${PW-18},22)"><text x="0" y="-9" text-anchor="middle" font-size="9" font-weight="900" fill="#0f172a">N</text><line x1="0" y1="-5" x2="0" y2="13" stroke="#0f172a" stroke-width="1.6"/><line x1="-6" y1="3" x2="6" y2="3" stroke="#0f172a" stroke-width="1.2"/><polygon points="0,-7 -3,-1 3,-1" fill="#0f172a"/></g>`;
  const scaleBar=(PW,PH,sc)=>`<g transform="translate(10,${PH-10})"><line x1="0" y1="0" x2="38" y2="0" stroke="#1e293b" stroke-width="2"/><line x1="0" y1="-3" x2="0" y2="3" stroke="#1e293b" stroke-width="1.6"/><line x1="38" y1="-3" x2="38" y2="3" stroke="#1e293b" stroke-width="1.6"/><text x="42" y="3" font-size="7.8" font-weight="800" fill="#1e293b">${esc(sc||'200m')}</text></g>`;
- const mapPill=(cx,y,txt,col='#0369a1')=>{const w=Math.max(88,String(txt||'').length*6.8+24);return `<rect x="${(cx-w/2).toFixed(1)}" y="${y-14}" width="${w}" height="19" rx="9.5" fill="${col}"/><text x="${cx}" y="${y-1}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#fff">${esc(txt||'')}</text>`};
+ const mapPill=(cx,y,txt,col='#1e3a8a')=>{const w=Math.max(108,Math.min(246,String(txt||'').length*6.3+26));return `<rect x="${(cx-w/2-5).toFixed(1)}" y="${y-14}" width="${(w+10).toFixed(1)}" height="19" rx="9.5" fill="#38bdf8"/><rect x="${(cx-w/2).toFixed(1)}" y="${y-14}" width="${w.toFixed(1)}" height="19" rx="9.5" fill="${col}"/><text x="${cx}" y="${y-1}" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">${esc(txt||'')}</text>`};
  /* Mode A: 1-panel Proposed Sites Map (S1 vs S2) */
  if(v.mode=='two_sites'||(v.single&&v.single.shapes)){
   const side=v.single||v.before||{paths:[],shapes:[]},PW=544,PH=260;
@@ -2666,44 +2770,142 @@ function svgMap(v){
   </g>
  </svg>`}
 
-/* Bộ biểu tượng minh họa kỹ thuật vector cho Process Diagrams (tự khớp từ khóa chuẩn sách Cambridge) */
-function procIcon(txt){
+/* ====================================================================
+   BỘ MINH HỌA 2.5D CHI TIẾT CHUẨN IELMATE (100×68 canvas) CHO PROCESS DIAGRAMS
+   ==================================================================== */
+function procScene25D(txt){
  const s=String(txt||'').toLowerCase();
- if(/\b(dig|digger|mine|excavat|quarry|extract)\b/.test(s))
-  return `<path d="M5 34 Q18 22 32 26 L43 34 Z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/><path d="M12 24 L22 10 L34 14" fill="none" stroke="#334155" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 14 L39 16 L36 23 L29 20 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1.3"/>`;
- if(/kiln|oven|furnace|fire|roast|bake|burn|melt|thermal/.test(s))
-  return `<path d="M10 34 V18 A14 14 0 0 1 38 18 V34 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/><path d="M16 34 V22 A8 8 0 0 1 32 22 V34 Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.3"/><path d="M24 32 C20 28,21 24,24 20 C27 24,28 28,24 32 Z" fill="#ef4444"/><path d="M24 32 C22 29,22.5 26,24 24 C25.5 26,26 29,24 32 Z" fill="#f59e0b"/><path d="M18 9 Q20 6 18 3 M24 8 Q26 5 24 2 M30 9 Q32 6 30 3" fill="none" stroke="#ea580c" stroke-width="1.4" stroke-linecap="round"/>`;
- if(/dry|rack|sun|dehydrat|air-dr/.test(s))
-  return `<circle cx="35" cy="9" r="5" fill="#fbbf24" stroke="#d97706" stroke-width="1.2"/><path d="M35 2 V3.5 M42 9 H40.5 M40 4 L39 5 M30 4 L31 5" stroke="#f59e0b" stroke-width="1.3" stroke-linecap="round"/><rect x="8" y="17" width="32" height="3" rx="1.2" fill="#475569"/><rect x="8" y="28" width="32" height="3" rx="1.2" fill="#475569"/><line x1="11" y1="14" x2="11" y2="35" stroke="#334155" stroke-width="2"/><line x1="37" y1="14" x2="37" y2="35" stroke="#334155" stroke-width="2"/><rect x="14" y="12" width="7" height="5" rx="1.5" fill="#ea580c"/><rect x="24" y="12" width="7" height="5" rx="1.5" fill="#ea580c"/><rect x="14" y="23" width="7" height="5" rx="1.5" fill="#f97316"/><rect x="24" y="23" width="7" height="5" rx="1.5" fill="#f97316"/>`;
- if(/\b(mix|mixing|blend|pulp|vat|tank|ferment|chemical|liquid|de-ink|stir|brew|boil|steam)\b/.test(s))
-  return `<rect x="11" y="13" width="26" height="21" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/><ellipse cx="24" cy="13" rx="13" ry="4" fill="#94a3b8" stroke="#334155" stroke-width="1.3"/><ellipse cx="24" cy="14" rx="10" ry="2.6" fill="#38bdf8"/><line x1="24" y1="4" x2="24" y2="25" stroke="#1e293b" stroke-width="2"/><line x1="17" y1="25" x2="31" y2="25" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/><rect x="19" y="2" width="10" height="4" rx="1.5" fill="#0284c7"/>`;
+ /* 1. Glazing / Colour Dipping Bucket */
+ if(/glaze|dip|paint|dye|\b(colour|color)\b(?!.*fir)/.test(s))
+  return `<ellipse cx="50" cy="59" rx="22" ry="6" fill="#0f172a" fill-opacity="0.12"/>
+   <path d="M30 28 L35 58 Q50 64 65 58 L70 28 Z" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="1.8"/>
+   <ellipse cx="50" cy="28" rx="20" ry="6.5" fill="#7dd3fc" stroke="#0c4a6e" stroke-width="1.6"/>
+   <ellipse cx="50" cy="29" rx="16" ry="4.5" fill="#dc2626"/>
+   <path d="M40 31 Q42 40 44 33" fill="#ef4444"/>
+   <ellipse cx="48" cy="22" rx="10" ry="8" fill="#ea580c" stroke="#7c2d12" stroke-width="1.6"/>
+   <ellipse cx="48" cy="15" rx="6" ry="2.2" fill="#fed7aa" stroke="#7c2d12" stroke-width="1.3"/>
+   <path d="M54 16 C60 8,70 4,76 8 L78 15 C71 17,64 21,57 22 Z" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>`;
+ /* 2. Digital Kiln Oven (1,000°C / Colour firing) */
+ if(/kiln|oven|furnace|firing|roast|bake|burn|melt|thermal|\bfire\b/.test(s))
+  return `<ellipse cx="50" cy="63" rx="30" ry="4.5" fill="#0f172a" fill-opacity="0.14"/>
+   <rect x="20" y="6" width="60" height="56" rx="5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.8"/>
+   <rect x="26" y="11" width="48" height="39" rx="2.5" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+   <line x1="26" y1="24" x2="74" y2="24" stroke="#475569" stroke-width="2"/>
+   <line x1="26" y1="37" x2="74" y2="37" stroke="#475569" stroke-width="2"/>
+   ${[18,31,44].map(y=>[34,50,66].map(x=>`<ellipse cx="${x}" cy="${y}" rx="5.5" ry="4.8" fill="#c2410c" stroke="#7c2d12" stroke-width="1.1"/><ellipse cx="${x-1.5}" cy="${y-1.5}" rx="1.6" ry="1.2" fill="#fdba74"/>`).join('')).join('')}
+   <rect x="27" y="53" width="22" height="6" rx="1.5" fill="#1e293b"/><rect x="29" y="54.5" width="7" height="3" fill="#ef4444"/><rect x="38" y="54.5" width="4" height="3" fill="#22c55e"/><circle cx="67" cy="56" r="2.2" fill="#f59e0b"/>`;
+ /* 3. Finished Product Cluster (Finished pots / ceramics) */
+ if(/(finished|complete|final).*(pot|ceramic|clay|vase|brick)/.test(s))
+  return `<ellipse cx="50" cy="60" rx="38" ry="6" fill="#0f172a" fill-opacity="0.14"/>
+   ${[[28,44],[50,40],[72,44],[36,52],[64,52],[50,55]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="9.5" fill="#b91c1c" stroke="#450a0a" stroke-width="1.5"/><ellipse cx="${x}" cy="${y-8}" rx="6.5" ry="2.4" fill="#ea580c" stroke="#450a0a" stroke-width="1.2"/><ellipse cx="${x-3.5}" cy="${y-2}" rx="2.5" ry="4" fill="#fca5a5" opacity="0.5"/>`).join('')}`;
+ /* 4. Excavator digging raw clay/earth */
+ if(/\b(dig|digger|mine|excavat|quarry|extract)\b|raw material/.test(s))
+  return `<path d="M6 62 L6 38 Q22 30 38 44 Q58 50 92 48 L92 62 Z" fill="#b45309" stroke="#78350f" stroke-width="1.6"/>
+   <circle cx="18" cy="52" r="3" fill="#fde68a"/><circle cx="30" cy="55" r="2.6" fill="#d97706"/><circle cx="48" cy="56" r="2.4" fill="#fde68a"/>
+   <rect x="52" y="47" width="32" height="9" rx="4.5" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>
+   <circle cx="58" cy="51.5" r="2.5" fill="#94a3b8"/><circle cx="68" cy="51.5" r="2.5" fill="#94a3b8"/><circle cx="78" cy="51.5" r="2.5" fill="#94a3b8"/>
+   <path d="M55 47 V30 H76 L82 40 V47 Z" fill="#facc15" stroke="#854d0e" stroke-width="1.6"/>
+   <rect x="60" y="33" width="11" height="8" rx="1.5" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>
+   <path d="M58 36 L40 16 L24 32" fill="none" stroke="#eab308" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M58 36 L40 16 L24 32" fill="none" stroke="#854d0e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M24 32 L14 35 L18 45 L29 42 Z" fill="#64748b" stroke="#0f172a" stroke-width="1.5"/>`;
+ /* 5. Factory building with twin smokestacks */
+ if(/factory|plant|refiner|warehouse/.test(s))
+  return `<ellipse cx="50" cy="61" rx="40" ry="4.5" fill="#0f172a" fill-opacity="0.12"/>
+   <ellipse cx="48" cy="11" rx="14" ry="5" fill="#cbd5e1"/><ellipse cx="64" cy="9" rx="11" ry="4.5" fill="#e2e8f0"/>
+   <rect x="34" y="16" width="8" height="24" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+   <rect x="46" y="19" width="8" height="21" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+   <path d="M14 60 V36 L34 26 V36 L54 26 V36 H84 V60 Z" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.7"/>
+   <rect x="54" y="30" width="30" height="30" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6"/>
+   ${[20,30,40].map(x=>`<rect x="${x}" y="44" width="6" height="8" rx="1" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1"/>`).join('')}
+   ${[60,70].map(x=>[36,47].map(y=>`<rect x="${x}" y="${y}" width="6" height="7" rx="1" fill="#e0f2fe" stroke="#0c4a6e" stroke-width="1"/>`).join('')).join('')}`;
+ /* 6. Dump Truck / Delivery Transport */
+ if(/truck|transport|lorry|deliver|ship|pack|export|sell|market/.test(s))
+  return `<ellipse cx="50" cy="59" rx="40" ry="4.5" fill="#0f172a" fill-opacity="0.14"/>
+   <path d="M12 36 Q24 22 38 28 Q50 22 58 36 Z" fill="#d97706" stroke="#78350f" stroke-width="1.4"/>
+   <rect x="10" y="34" width="50" height="17" rx="2.5" fill="#cbd5e1" stroke="#1e293b" stroke-width="1.7"/>
+   <path d="M60 32 H78 L88 42 V51 H60 Z" fill="#facc15" stroke="#854d0e" stroke-width="1.7"/>
+   <polygon points="65,35 76,35 83,42 65,42" fill="#bae6fd" stroke="#0369a1" stroke-width="1.2"/>
+   <circle cx="25" cy="53" r="7.5" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/><circle cx="25" cy="53" r="3.2" fill="#cbd5e1"/>
+   <circle cx="72" cy="53" r="7.5" fill="#1e293b" stroke="#0f172a" stroke-width="1.4"/><circle cx="72" cy="53" r="3.2" fill="#cbd5e1"/>`;
+ /* 7. Drying Moulds / Racks + Sun */
+ if(/dry|rack|sun|dehydrat|air-dr|4–6|4-6/.test(s))
+  return `<circle cx="80" cy="14" r="8" fill="#facc15" stroke="#d97706" stroke-width="1.4"/>
+   <path d="M80 2 V4 M80 24 V26 M68 14 H70 M90 14 H92 M72 6 L74 8 M86 20 L88 22 M88 6 L86 8 M72 22 L74 20" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round"/>
+   <ellipse cx="44" cy="60" rx="28" ry="5" fill="#0f172a" fill-opacity="0.12"/>
+   <rect x="18" y="42" width="52" height="14" rx="5" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+   <rect x="18" y="30" width="52" height="14" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+   <rect x="18" y="18" width="52" height="14" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.6"/>
+   <ellipse cx="44" cy="23" rx="8" ry="3.5" fill="#94a3b8" stroke="#334155" stroke-width="1.3"/>`;
+ /* 8. Split Plaster Moulds & Assembled Clay Pot */
+ if(/mould|mold|assemble|clay pot|press|shape|brick|form|compress|extrud/.test(s))
+  return `<ellipse cx="50" cy="60" rx="38" ry="5" fill="#0f172a" fill-opacity="0.14"/>
+   <path d="M16 54 V24 L36 14 H44 V54 L36 58 Z" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+   <path d="M84 54 V24 L64 14 H56 V54 L64 58 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/>
+   <ellipse cx="50" cy="54" rx="16" ry="5" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
+   <ellipse cx="50" cy="40" rx="12" ry="11" fill="#ea580c" stroke="#7c2d12" stroke-width="1.7"/>
+   <ellipse cx="50" cy="30" rx="7.5" ry="2.8" fill="#fdba74" stroke="#7c2d12" stroke-width="1.3"/>
+   <ellipse cx="46" cy="38" rx="3" ry="5" fill="#fed7aa" opacity="0.5"/>`;
+ /* 9. Cylindrical Mixing Vat with Pipes & Slurry */
+ if(/de-ink|chemical|pulp|ferment|tank|stir|brew|\b(mix|mixing|blend|vat|liquid|boil|steam)\b/.test(s))
+  return `<ellipse cx="50" cy="60" rx="26" ry="5" fill="#0f172a" fill-opacity="0.14"/>
+   <rect x="24" y="24" width="52" height="34" rx="5" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+   <ellipse cx="50" cy="24" rx="26" ry="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.7"/>
+   <ellipse cx="50" cy="25" rx="21" ry="5.5" fill="#f59e0b"/>
+   <path d="M36 25 Q50 20 64 25" fill="none" stroke="#fef3c7" stroke-width="1.5"/>
+   <polygon points="41,9 59,9 53,20 47,20" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
+   <line x1="50" y1="4" x2="50" y2="27" stroke="#1e293b" stroke-width="2.2"/>
+   <path d="M62 22 V10 H76 V15" fill="none" stroke="#475569" stroke-width="3.2" stroke-linecap="round"/>
+   <path d="M24 48 H12 V32" fill="none" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>`;
+ /* 10. Crushing / Grinding / Rollers / Hopper */
  if(/crush|grind|shred|roller|mill|chop|pulver|cut|slice/.test(s))
-  return `<polygon points="10,4 38,4 30,15 18,15" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/><circle cx="17" cy="24" r="7.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6"/><circle cx="17" cy="24" r="2.5" fill="#fff"/><circle cx="31" cy="24" r="7.5" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6"/><circle cx="31" cy="24" r="2.5" fill="#fff"/><circle cx="21" cy="34" r="2" fill="#d97706"/><circle cx="26" cy="35" r="1.8" fill="#b45309"/><circle cx="24" cy="32" r="1.6" fill="#92400e"/>`;
- if(/mould|mold|press|shape|brick|pot|clay|form|roll|compress|extrud/.test(s))
-  return `<rect x="18" y="3" width="12" height="8" rx="1.5" fill="#334155"/><rect x="11" y="11" width="26" height="5" rx="1.5" fill="#0284c7" stroke="#0f172a" stroke-width="1.2"/><rect x="8" y="21" width="32" height="13" rx="2.5" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/><rect x="12" y="24" width="10" height="7" rx="1" fill="#ea580c"/><rect x="26" y="24" width="10" height="7" rx="1" fill="#ea580c"/>`;
+  return `<ellipse cx="50" cy="60" rx="34" ry="5" fill="#0f172a" fill-opacity="0.13"/>
+   <path d="M56 10 L86 18 L82 26 L52 18 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+   <circle cx="76" cy="14" r="3.5" fill="#fde68a" stroke="#92400e"/><circle cx="65" cy="12" r="3" fill="#f59e0b" stroke="#92400e"/>
+   <rect x="28" y="8" width="24" height="18" rx="4" fill="#94a3b8" stroke="#1e293b" stroke-width="1.6"/>
+   <polygon points="32,26 48,26 42,37 38,37" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+   <ellipse cx="44" cy="48" rx="24" ry="8" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+   <ellipse cx="44" cy="46" rx="19" ry="5.5" fill="#fde68a"/>
+   <circle cx="38" cy="45" r="2.2" fill="#d97706"/><circle cx="48" cy="46" r="2.5" fill="#b45309"/><circle cx="43" cy="43" r="2" fill="#f59e0b"/>`;
+ /* 11. Sorting / Cleaning / Recycling Conveyor */
  if(/sort|screen|filter|clean|wash|recycl|collect|sieve|separat/.test(s))
-  return `<rect x="6" y="24" width="36" height="7" rx="3.5" fill="#475569"/><circle cx="12" cy="27.5" r="2.2" fill="#e2e8f0"/><circle cx="24" cy="27.5" r="2.2" fill="#e2e8f0"/><circle cx="36" cy="27.5" r="2.2" fill="#e2e8f0"/><rect x="11" y="12" width="10" height="11" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.3"/><rect x="25" y="10" width="11" height="13" rx="2" fill="#4ade80" stroke="#15803d" stroke-width="1.3"/><path d="M14 7 L16 10 L18 7 M28 5 L30.5 8 L33 5" fill="none" stroke="#0284c7" stroke-width="1.5"/>`;
+  return `<rect x="10" y="42" width="80" height="14" rx="7" fill="#475569" stroke="#0f172a" stroke-width="1.6"/>
+   ${[22,40,58,76].map(x=>`<circle cx="${x}" cy="49" r="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>`).join('')}
+   <rect x="20" y="20" width="18" height="22" rx="3" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/>
+   <rect x="44" y="16" width="18" height="26" rx="3" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>
+   <rect x="67" y="23" width="16" height="19" rx="3" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+   <path d="M26 11 L29 16 L32 11 M50 7 L53 12 L56 7" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>`;
+ /* 12. Water / Cloud / Reservoir / Rain */
  if(/water|river|ocean|rain|cloud|evapor|hydro|reservoir|dam|desalin|cool|condens/.test(s))
-  return `<path d="M14 16 A6 6 0 0 1 25 12 A7 7 0 0 1 36 17 A4.5 4.5 0 0 1 35 24 H14 A4.5 4.5 0 0 1 14 16 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/><path d="M6 31 Q13 27 20 31 T34 31 T44 31" fill="none" stroke="#0284c7" stroke-width="2.4" stroke-linecap="round"/><path d="M8 35 Q15 32 22 35 T36 35 T44 35" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>`;
+  return `<path d="M26 26 A12 12 0 0 1 48 18 A14 14 0 0 1 74 26 A9 9 0 0 1 72 40 H26 A9 9 0 0 1 26 26 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+   <path d="M12 52 Q26 44 40 52 T68 52 T90 52" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+   <path d="M14 60 Q28 53 42 60 T70 60 T90 60" fill="none" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>`;
+ /* 13. Power / Turbine / Solar / Electricity */
  if(/power|turbine|generat|electr|solar|wind|grid|energy|volt/.test(s))
-  return `<circle cx="24" cy="19" r="13" fill="#fef9c3" stroke="#d97706" stroke-width="1.6"/><polygon points="25,8 16,21 23,21 21,31 32,17 25,17" fill="#f59e0b" stroke="#b45309" stroke-width="1.1"/>`;
+  return `<circle cx="50" cy="34" r="24" fill="#fef9c3" stroke="#d97706" stroke-width="2"/>
+   <polygon points="53,13 35,37 49,37 45,56 66,31 52,31" fill="#f59e0b" stroke="#b45309" stroke-width="1.6" stroke-linejoin="round"/>`;
+ /* 14. Botanical / Harvest / Tea / Coffee / Cocoa */
  if(/harvest|pick|plant|tree|leaf|leaves|bean|cocoa|tea|coffee|bamboo|olive|grow|crop/.test(s))
-  return `<path d="M24 34 V14" stroke="#15803d" stroke-width="2.2" stroke-linecap="round"/><path d="M24 22 C14 21,10 13,14 8 C20 9,24 14,24 22 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3"/><path d="M24 18 C34 17,38 9,34 4 C28 5,24 10,24 18 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/><ellipse cx="16" cy="31" rx="4" ry="2.6" fill="#92400e"/><ellipse cx="32" cy="31" rx="4" ry="2.6" fill="#b45309"/>`;
- if(/dig|mine|excavat|quarry|sand|raw|earth|soil|rock/.test(s))
-  return `<path d="M5 34 Q18 22 32 26 L43 34 Z" fill="#d97706" stroke="#78350f" stroke-width="1.5"/><path d="M12 24 L22 10 L34 14" fill="none" stroke="#334155" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 14 L39 16 L36 23 L29 20 Z" fill="#f59e0b" stroke="#78350f" stroke-width="1.3"/>`;
- if(/pack|ship|deliver|truck|shop|store|finish|bottle|jar|market|sell|export/.test(s))
-  return `<rect x="6" y="13" width="22" height="16" rx="2" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><path d="M28 18 H37 L42 23 V29 H28 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/><circle cx="14" cy="30" r="4" fill="#1e293b"/><circle cx="35" cy="30" r="4" fill="#1e293b"/><circle cx="14" cy="30" r="1.5" fill="#fff"/><circle cx="35" cy="30" r="1.5" fill="#fff"/>`;
+  return `<path d="M50 60 V22" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+   <path d="M50 38 C28 36,20 20,28 11 C40 13,50 24,50 38 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.7"/>
+   <path d="M50 32 C72 30,80 14,72 5 C60 7,50 18,50 32 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.7"/>
+   <ellipse cx="32" cy="54" rx="8" ry="5" fill="#92400e" stroke="#451a03" stroke-width="1.3"/><ellipse cx="68" cy="54" rx="8" ry="5" fill="#b45309" stroke="#451a03" stroke-width="1.3"/>`;
+ /* 15. Eggs / Spawn / Larva */
  if(/egg|spawn|larva|cocoon|pupa/.test(s))
-  return `<ellipse cx="16" cy="23" rx="6" ry="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><ellipse cx="28" cy="21" rx="6" ry="8" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/><ellipse cx="22" cy="27" rx="5.5" ry="7" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>`;
+  return `<ellipse cx="34" cy="40" rx="12" ry="15" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/><ellipse cx="62" cy="36" rx="12" ry="15" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/><ellipse cx="48" cy="46" rx="11" ry="14" fill="#fffbeb" stroke="#b45309" stroke-width="1.8"/>`;
+ /* 16. Fish / Salmon / Insect / Wildlife */
  if(/fish|salmon|fry|smolt|adult|migrat|frog|butterfly|bee|insect/.test(s))
-  return `<path d="M10 20 C16 11,30 11,36 20 C30 29,16 29,10 20 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><polygon points="35,20 43,13 43,27" fill="#0284c7"/><circle cx="16" cy="18" r="2" fill="#0f172a"/><path d="M22 14 Q25 20 22 26" fill="none" stroke="#e0f2fe" stroke-width="1.4"/>`;
- return `<circle cx="18" cy="20" r="9" fill="#cbd5e1" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 2"/><circle cx="18" cy="20" r="3.5" fill="#fff" stroke="#334155" stroke-width="1.4"/><circle cx="33" cy="25" r="7" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="33" cy="25" r="2.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.3"/>`}
+  return `<path d="M16 34 C28 16,58 16,74 34 C58 52,28 52,16 34 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/><polygon points="71,34 88,20 88,48" fill="#0284c7" stroke="#0c4a6e" stroke-width="1.5"/><circle cx="30" cy="30" r="3.5" fill="#0f172a"/><circle cx="29" cy="29" r="1.1" fill="#fff"/><path d="M44 22 Q50 34 44 46" fill="none" stroke="#e0f2fe" stroke-width="2"/>`;
+ /* Default 2.5D Interlocking Machinery Gears */
+ return `<circle cx="38" cy="34" r="16" fill="#cbd5e1" stroke="#334155" stroke-width="2.2" stroke-dasharray="6 3"/><circle cx="38" cy="34" r="6" fill="#fff" stroke="#334155" stroke-width="1.8"/><circle cx="66" cy="42" r="13" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="5 3"/><circle cx="66" cy="42" r="4.5" fill="#fff" stroke="#1d4ed8" stroke-width="1.6"/>`}
+
+function procIcon(txt){return `<g transform="scale(0.47)">${procScene25D(txt)}</g>`}
 
 /* Process Diagrams: 3 distinct studio layouts (Circular Life Cycle, Dual-Stream Branching, Serpentine Illustrated Manufacturing) */
 function svgProcess(v){
  /* 1) Circular Life Cycle */
  if(v.layout=='cycle'&&Array.isArray(v.steps)){
-  const W=600,H=382,cx=300,cy=212,R=128,n=v.steps.length;
+  const W=600,H=386,cx=300,cy=214,R=126,n=v.steps.length;
   let nodes=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#93c5fd" stroke-width="4" stroke-dasharray="7 5"/>
    <circle cx="${cx}" cy="${cy}" r="42" fill="#eff6ff" stroke="#2563eb" stroke-width="2" filter="url(#ielts_sh)"/>
    <text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1e40af">NATURAL</text>
@@ -2711,15 +2913,16 @@ function svgProcess(v){
   v.steps.forEach((st,i)=>{
    const a=-Math.PI/2+(i*2*Math.PI/n),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);
    const am=a+Math.PI/n,ax=cx+R*Math.cos(am),ay=cy+R*Math.sin(am),deg=(am*180/Math.PI)+90;
+   const ttl=String(st[1]||''),tfz=ttl.length>13?8.8:9.8;
    nodes+=`<polygon points="-7,-5 8,0 -7,5" fill="#1d4ed8" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${deg.toFixed(1)})"/>`;
-   nodes+=`<g transform="translate(${(x-68).toFixed(1)},${(y-31).toFixed(1)})" filter="url(#ielts_sh)">
-    <rect width="136" height="62" rx="11" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
+   nodes+=`<g transform="translate(${(x-80).toFixed(1)},${(y-31).toFixed(1)})" filter="url(#ielts_sh)">
+    <rect width="160" height="62" rx="11" fill="#fff" stroke="#0284c7" stroke-width="1.8"/>
     <g transform="translate(5,12) scale(0.75)">${procIcon((st[1]||'')+' '+(st[2]||''))}</g>
-    <circle cx="52" cy="16" r="9" fill="#1d4ed8"/><text x="52" y="19.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">${esc(st[0])}</text>
-    <text x="65" y="19.5" font-size="10.2" font-weight="800" fill="#0f172a">${esc(String(st[1]||'').slice(0,14))}</text>
-    <foreignObject x="44" y="26" width="88" height="32"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 8.8px/1.22 Segoe UI,sans-serif;color:#475569">${esc(st[2]||'')}</div></foreignObject>
+    <circle cx="51" cy="16" r="8.5" fill="#1d4ed8"/><text x="51" y="19.3" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">${esc(st[0])}</text>
+    <text x="63" y="19.3" font-size="${tfz}" font-weight="800" fill="#0f172a">${esc(ttl.slice(0,18))}</text>
+    <foreignObject x="44" y="25" width="110" height="33"><div xmlns="http://www.w3.org/1999/xhtml" style="font:600 8.8px/1.22 Segoe UI,sans-serif;color:#475569">${esc(st[2]||'')}</div></foreignObject>
    </g>`});
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${nodes}</svg>`}
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title)}${nodes}</svg>`}
  /* 2) Branching / Dual-Stream System */
  if(v.layout=='branch'&&Array.isArray(v.branches)){
   const W=600,H=298;
@@ -2733,31 +2936,31 @@ function svgProcess(v){
    <path d="M450 104 L474 146 M450 214 L474 172" stroke="#16a34a" stroke-width="2.4" fill="none"/>
    <g filter="url(#ielts_sh)"><rect x="474" y="116" width="112" height="84" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><g transform="translate(506,122) scale(0.85)">${procIcon((v.output||[]).join(' '))}</g><text x="530" y="170" text-anchor="middle" font-size="10.2" font-weight="800" fill="#14532d">${esc((v.output&&v.output[0])||'Output')}</text><text x="530" y="186" text-anchor="middle" font-size="8.8" fill="#334155">${esc((v.output&&v.output[1])||'')}</text></g>
   </svg>`}
- /* 3) Serpentine S-Flow Illustrated Manufacturing Diagram */
+ /* 3) Open-Canvas 2.5D Illustrated Serpentine S-Flow (IELMate Ceramic Pots Style!) */
  if(!Array.isArray(v.steps))return'';
- const steps=v.steps,cols=steps.length<=6?3:4,rows=Math.ceil(steps.length/cols),W=600,rowH=134,H=58+rows*rowH;
- const gap=22,bw=Math.floor((W-36-(cols-1)*gap)/cols);
- let boxes='';
+ const steps=v.steps,cols=steps.length<=6?3:(steps.length==9?3:4),rows=Math.ceil(steps.length/cols),W=600,rowH=132,H=52+rows*rowH;
+ const gap=24,cw=Math.floor((W-36-(cols-1)*gap)/cols),sc=cols==3?1.08:0.92;
+ let nodes='';
  steps.forEach((st,i)=>{
   const r=Math.floor(i/cols),rev=(r%2===1),cInRow=i%cols,c=rev?(cols-1-cInRow):cInRow;
-  const x=18+c*(bw+gap),y=48+r*rowH;
-  boxes+=`<g filter="url(#ielts_sh)">
-   <rect x="${x}" y="${y}" width="${bw}" height="106" rx="11" fill="#fff" stroke="#0284c7" stroke-width="1.6"/>
-   <rect x="${x}" y="${y}" width="${bw}" height="46" rx="10" fill="#f0f9ff"/>
-   <g transform="translate(${(x+bw/2-24).toFixed(1)},${y+4})">${procIcon((st[1]||'')+' '+(st[2]||''))}</g>
-   <circle cx="${x+14}" cy="${y+14}" r="10" fill="url(#ielts_hdr)"/><text x="${x+14}" y="${y+17.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${esc(st[0])}</text>
-   <text x="${x+bw/2}" y="${y+60}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0f172a">${esc(st[1]||'')}</text>
-   <foreignObject x="${x+7}" y="${y+66}" width="${bw-14}" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="text-align:center;font:600 9.8px/1.25 Segoe UI,sans-serif;color:#475569">${esc(st[2]||'')}</div></foreignObject>
+  const x=18+c*(cw+gap),y=48+r*rowH,cx=x+cw/2;
+  const ttl=String(st[1]||''),desc=String(st[2]||'');
+  const pw=Math.min(cw+6,Math.max(82,ttl.length*6.3+22));
+  nodes+=`<g>
+   <g transform="translate(${(cx-50*sc).toFixed(1)},${y+2}) scale(${sc})" filter="url(#ielts_sh)">${procScene25D(ttl+' '+desc)}</g>
+   <rect x="${(cx-pw/2).toFixed(1)}" y="${(y+74*sc-2).toFixed(1)}" width="${pw.toFixed(1)}" height="21" rx="10.5" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.1"/>
+   <text x="${cx.toFixed(1)}" y="${(y+74*sc+12).toFixed(1)}" text-anchor="middle" font-size="${ttl.length>16?8.8:9.8}" font-weight="800" fill="#1e3a8a">${esc(ttl)}</text>
+   ${desc?`<text x="${cx.toFixed(1)}" y="${(y+74*sc+31).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="600" fill="#475569">${esc(desc.slice(0,cols==3?28:22))}</text>`:''}
   </g>`;
   if(i<steps.length-1){
    if(cInRow<cols-1){
-    const ay=y+52;
-    if(!rev)boxes+=`<path d="M${x+bw+2} ${ay} H${x+bw+gap-8}" stroke="#1d4ed8" stroke-width="3"/><polygon points="${x+bw+gap-9},${ay-5.5} ${x+bw+gap-1},${ay} ${x+bw+gap-9},${ay+5.5}" fill="#1d4ed8"/>`;
-    else boxes+=`<path d="M${x-2} ${ay} H${x-gap+8}" stroke="#1d4ed8" stroke-width="3"/><polygon points="${x-gap+9},${ay-5.5} ${x-gap+1},${ay} ${x-gap+9},${ay+5.5}" fill="#1d4ed8"/>`}
+    const ay=y+36*sc;
+    if(!rev)nodes+=`<path d="M${(x+cw-6).toFixed(1)} ${ay.toFixed(1)} H${(x+cw+gap-4).toFixed(1)}" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round"/><polygon points="${(x+cw+gap-6).toFixed(1)},${(ay-6.5).toFixed(1)} ${(x+cw+gap+4).toFixed(1)},${ay.toFixed(1)} ${(x+cw+gap-6).toFixed(1)},${(ay+6.5).toFixed(1)}" fill="#1e3a8a"/>`;
+    else nodes+=`<path d="M${(x+6).toFixed(1)} ${ay.toFixed(1)} H${(x-gap+4).toFixed(1)}" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round"/><polygon points="${(x-gap+6).toFixed(1)},${(ay-6.5).toFixed(1)} ${(x-gap-4).toFixed(1)},${ay.toFixed(1)} ${(x-gap+6).toFixed(1)},${(ay+6.5).toFixed(1)}" fill="#1e3a8a"/>`}
    else{
-    const ax=x+bw/2;
-    boxes+=`<path d="M${ax} ${y+107} V${y+rowH-8}" stroke="#1d4ed8" stroke-width="3"/><polygon points="${ax-5.5},${y+rowH-9} ${ax},${y+rowH-1} ${ax+5.5},${y+rowH-9}" fill="#1d4ed8"/>`}}});
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${boxes}</svg>`}
+    const ax=cx,y1=y+74*sc+36,y2=y+rowH-2;
+    nodes+=`<path d="M${ax.toFixed(1)} ${y1.toFixed(1)} V${(y2-7).toFixed(1)}" stroke="#1e3a8a" stroke-width="4.5" stroke-linecap="round"/><polygon points="${(ax-6.5).toFixed(1)},${(y2-9).toFixed(1)} ${ax.toFixed(1)},${(y2+1).toFixed(1)} ${(ax+6.5).toFixed(1)},${(y2-9).toFixed(1)}" fill="#1e3a8a"/>`}}});
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title)}${nodes}</svg>`}
 
 /* ====================================================================
    CUTAWAY APPARATUS & DUAL CROSS-SECTION RENDERER (IELMate Studio Style)
@@ -2771,6 +2974,47 @@ function svgCutaway(v){
   const rx=align=='end'?x-w:align=='start'?x:x-w/2;
   return `<g filter="url(#ielts_sh)"><rect x="${rx.toFixed(1)}" y="${(y-10).toFixed(1)}" width="${w.toFixed(1)}" height="20" rx="10" fill="#fff" stroke="#0369a1" stroke-width="1.3"/><text x="${(rx+w/2).toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">${esc(t)}</text></g>`};
 
+ /* Mode 0: Underground Chamber / Home Smokery Cutaway System (IELMate style) */
+ if(v.layout=='smokery'){
+  const W=600,H=326,gY=196;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">
+   ${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title||'A Home Smokery')}
+   <rect x="20" y="${gY}" width="560" height="114" rx="8" fill="#d97706" fill-opacity="0.28" stroke="#b45309" stroke-width="1.4"/>
+   <line x1="20" y1="${gY}" x2="580" y2="${gY}" stroke="#15803d" stroke-width="4.5"/>
+   <text x="42" y="${gY+104}" font-size="8.8" font-weight="800" fill="#78350f">UNDERGROUND LEVEL</text>
+   <text x="502" y="${gY-8}" font-size="8.8" font-weight="800" fill="#15803d">GROUND LEVEL</text>
+   <!-- Chamber 1: Fresh Air Pit -->
+   <rect x="64" y="${gY-2}" width="92" height="82" rx="4" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+   <rect x="58" y="${gY-10}" width="104" height="9" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+   <path d="M92 ${gY-30} Q98 ${gY-14} 102 ${gY+24} H180" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="6 4"/>
+   <polygon points="178,${gY+19} 188,${gY+24} 178,${gY+29}" fill="#0284c7"/>
+   <!-- Chamber 2: Firebox with Logs & Flames -->
+   <rect x="192" y="${gY-2}" width="110" height="82" rx="4" fill="#fef3c7" stroke="#334155" stroke-width="2"/>
+   <rect x="186" y="${gY-10}" width="122" height="9" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+   <rect x="214" y="${gY+56}" width="66" height="10" rx="3" fill="#78350f"/><rect x="222" y="${gY+48}" width="50" height="9" rx="3" fill="#92400e"/>
+   <path d="M234 ${gY+50} Q247 ${gY+14} 260 ${gY+50} Z" fill="#ef4444"/><path d="M240 ${gY+50} Q247 ${gY+24} 254 ${gY+50} Z" fill="#facc15"/>
+   <!-- Pipe connecting Firebox to Smoking Box -->
+   <path d="M302 ${gY+36} H420 V${gY-20}" fill="none" stroke="#475569" stroke-width="15" stroke-linejoin="round"/>
+   <path d="M302 ${gY+36} H420 V${gY-20}" fill="none" stroke="#e2e8f0" stroke-width="9" stroke-linejoin="round"/>
+   <path d="M312 ${gY+36} H420 V${gY-24}" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="6 5"/>
+   <!-- Above-ground Smoking Box with Hanging Fish -->
+   <g filter="url(#ielts_sh)">
+    <rect x="366" y="72" width="126" height="122" rx="6" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+    <rect x="376" y="84" width="106" height="98" rx="3" fill="#f1f5f9" stroke="#451a03" stroke-width="1.4"/>
+    <rect x="358" y="64" width="142" height="10" rx="3" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+    <line x1="378" y1="96" x2="480" y2="96" stroke="#334155" stroke-width="2.5"/>
+    ${[396,424,452].map(fx=>`<line x1="${fx}" y1="96" x2="${fx}" y2="108" stroke="#475569" stroke-width="1.4"/><path d="M${fx} 108 C${fx-9} 120,${fx-9} 142,${fx} 152 C${fx+9} 142,${fx+9} 120,${fx} 108 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.4"/><polygon points="${fx},150 ${fx-6},162 ${fx+6},162" fill="#ea580c"/>`).join('')}
+    <path d="M404 176 Q414 166 406 156 M430 176 Q440 166 432 156 M456 176 Q466 166 458 156" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+   </g>
+   <!-- Callout Pills -->
+   <line x1="86" y1="126" x2="94" y2="${gY-32}" stroke="#334155" stroke-width="1.2"/>${pill(84,116,v.air||'Fresh air','middle')}
+   <line x1="162" y1="152" x2="132" y2="${gY-10}" stroke="#334155" stroke-width="1.2"/>${pill(176,148,'Lid','middle')}
+   <line x1="254" y1="152" x2="246" y2="${gY-10}" stroke="#334155" stroke-width="1.2"/>${pill(260,148,'Lid','middle')}
+   <line x1="248" y1="${gY+96}" x2="248" y2="${gY+64}" stroke="#334155" stroke-width="1.2"/>${pill(248,gY+100,v.fuel||'Logs & Fire','middle')}
+   <line x1="364" y1="${gY+68}" x2="364" y2="${gY+42}" stroke="#334155" stroke-width="1.2"/>${pill(364,gY+74,v.pipe||'Smoke pipe','middle')}
+   <line x1="530" y1="122" x2="492" y2="122" stroke="#334155" stroke-width="1.2"/>${pill(534,122,v.box||'Smoking Box','middle')}
+  </svg>`}
+
  /* Mode 1: Dual Engineering Cross-Section Comparison (Tunnels / Bridges / Houses / Turbines) */
  if(v.layout=='cross_section'&&Array.isArray(v.panels)&&v.panels.length>=2){
   const W=600,pH=154,H=46+pH*2+16;
@@ -2779,14 +3023,16 @@ function svgCutaway(v){
    const strata=(p.strata||[{n:'Sand',c:'#d97706'},{n:'Clay',c:'#64748b'}]);
    const hasWater=/water|river|sea|bridge|bay/i.test((p.surface||'')+' '+(p.title||''));
    const surfY=sy+48,gndH=sh-52,layerH=gndH/Math.max(1,strata.length);
-   let stSVG='';
+   let stSVG='',stLbls='';
    strata.forEach((st,i)=>{
     const ly=surfY+i*layerH,col=st.c||(i==0?'#d97706':'#64748b');
     stSVG+=`<rect x="${sx+1}" y="${ly.toFixed(1)}" width="${sw-2}" height="${(layerH+1).toFixed(1)}" fill="${col}" fill-opacity="${i==0?'0.78':'0.88'}"/>`;
-    if(i===0)stSVG+=`<path d="M${sx+10} ${(ly+layerH*0.5).toFixed(1)} Q${sx+sw/2} ${(ly+layerH*0.3).toFixed(1)} ${sx+sw-10} ${(ly+layerH*0.5).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 4"/>`;
-    stSVG+=`<text x="${sx+sw/2}" y="${(ly+layerH/2+3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff" paint-order="stroke" stroke="#0f172a" stroke-width="2.2">${esc(st.n||'')}</text>`});
+    if(i===0)stSVG+=`<path d="M${sx+10} ${(ly+layerH*0.42).toFixed(1)} Q${sx+sw/2} ${(ly+layerH*0.24).toFixed(1)} ${sx+sw-10} ${(ly+layerH*0.42).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+    const txL=i===0?sx+sw/2:sx+sw-54,tyL=i===0?surfY+20:sy+sh-12;
+    const lw=Math.max(46,String(st.n||'').length*5.4+14);
+    stLbls+=`<rect x="${(txL-lw/2).toFixed(1)}" y="${(tyL-8).toFixed(1)}" width="${lw.toFixed(1)}" height="14" rx="7" fill="#fff" fill-opacity="0.9" stroke="#334155" stroke-width="0.9"/><text x="${txL.toFixed(1)}" y="${(tyL+2).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#0f172a">${esc(st.n||'')}</text>`});
    // Tunnel / underground passage curve
-   const tunY=surfY+gndH*0.64;
+   const tunY=surfY+gndH*0.60;
    const tunnel=`<path d="M${sx+16} ${surfY+2} Q${sx+62} ${tunY} ${sx+125} ${tunY} L${sx+sw-125} ${tunY} Q${sx+sw-62} ${tunY} ${sx+sw-16} ${surfY+2}" fill="none" stroke="#1e293b" stroke-width="20" stroke-linecap="round"/>
     <path d="M${sx+16} ${surfY+2} Q${sx+62} ${tunY} ${sx+125} ${tunY} L${sx+sw-125} ${tunY} Q${sx+sw-62} ${tunY} ${sx+sw-16} ${surfY+2}" fill="none" stroke="#e2e8f0" stroke-width="13" stroke-linecap="round"/>
     <path d="M${sx+16} ${surfY+2} Q${sx+62} ${tunY} ${sx+125} ${tunY} L${sx+sw-125} ${tunY} Q${sx+sw-62} ${tunY} ${sx+sw-16} ${surfY+2}" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="6 5"/>
@@ -2806,8 +3052,8 @@ function svgCutaway(v){
       <rect x="${sx+1}" y="${surfY-11}" width="${sw-2}" height="12" fill="#475569"/><line x1="${sx+8}" y1="${surfY-5}" x2="${sx+sw-8}" y2="${surfY-5}" stroke="#fef08a" stroke-width="1.3" stroke-dasharray="6 5"/>
       <rect x="${sx+120}" y="${surfY-15}" width="22" height="7" rx="2" fill="#eab308"/><rect x="${sx+210}" y="${surfY-15}" width="26" height="7" rx="2" fill="#16a34a"/>`;
    // Dimension annotations
-   const dims=`${p.depth?`<line x1="${sx+12}" y1="${surfY}" x2="${sx+12}" y2="${tunY}" stroke="#0f172a" stroke-width="1.2"/><text x="${sx+16}" y="${((surfY+tunY)/2+3).toFixed(1)}" font-size="8.5" font-weight="800" fill="#fff" paint-order="stroke" stroke="#0f172a" stroke-width="2.2">${esc(p.depth)}</text>`:''}
-    ${p.length?`<line x1="${sx+40}" y1="${sy+sh-7}" x2="${sx+sw-40}" y2="${sy+sh-7}" stroke="#fff" stroke-width="1.4"/><text x="${sx+sw/2}" y="${sy+sh-10}" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" paint-order="stroke" stroke="#0f172a" stroke-width="2.4">↔ ${esc(p.length)}</text>`:''}`;
+   const dims=`${p.depth?`<line x1="${sx+12}" y1="${surfY+2}" x2="${sx+12}" y2="${tunY}" stroke="#fff" stroke-width="1.6"/><rect x="${sx+16}" y="${((surfY+tunY)/2-7).toFixed(1)}" width="54" height="14" rx="7" fill="#fff" fill-opacity="0.92" stroke="#334155" stroke-width="0.9"/><text x="${sx+43}" y="${((surfY+tunY)/2+2.8).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="800" fill="#0f172a">${esc(p.depth)}</text>`:''}
+    ${p.length?`<line x1="${sx+54}" y1="${sy+sh-12}" x2="${sx+sw-106}" y2="${sy+sh-12}" stroke="#fff" stroke-width="1.3"/><rect x="${(sx+sw/2-58).toFixed(1)}" y="${sy+sh-19}" width="84" height="14" rx="7" fill="#0f172a" fill-opacity="0.82"/><text x="${(sx+sw/2-16).toFixed(1)}" y="${sy+sh-9}" text-anchor="middle" font-size="8.2" font-weight="800" fill="#fff">↔ ${esc(p.length)}</text>`:''}`;
    // Right Spec Card + Dual-Bore Cross Section
    const lanes=Number(p.lanes)||2;
    const card=`<rect x="${cx}" y="${sy}" width="${cw}" height="${sh}" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.4" filter="url(#ielts_sh)"/>
@@ -2824,7 +3070,7 @@ function svgCutaway(v){
      ${lanes>=3?`<rect x="27" y="34" width="13" height="9" rx="2" fill="#38bdf8"/><rect x="96" y="34" width="13" height="9" rx="2" fill="#a855f7"/>`:''}
      <text x="68" y="78" text-anchor="middle" font-size="8.6" font-weight="800" fill="#334155">${esc(p.spec||(lanes+' lanes / bore'))}</text>
     </g>`;
-   return `<g><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>${surf}${stSVG}${tunnel}${dims}${card}</g>`};
+   return `<g><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>${surf}${stSVG}${tunnel}${stLbls}${dims}${card}</g>`};
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title||'Engineering Cross-Section Comparison')}${drawPanel(v.panels[0],46)}${drawPanel(v.panels[1],46+pH+6)}</svg>`}
 
  /* Mode 2: Layered Apparatus / Filter / Tank Cutaway (Water Filter, Compost Bin, Solar Heater, Biogas) */
@@ -2866,7 +3112,7 @@ function svgCutaway(v){
  </g>`;
  // Top callouts (input, pipe, output)
  const topCalls=`
-  <line x1="255" y1="84" x2="225" y2="108" stroke="#334155" stroke-width="1.3"/>${pill(288,82,v.input||'Raw Input','middle')}
+  <line x1="168" y1="68" x2="178" y2="94" stroke="#334155" stroke-width="1.3"/><circle cx="178" cy="94" r="2.5" fill="#0f172a"/>${pill(144,58,v.input||'Raw Input','middle')}
   <line x1="398" y1="118" x2="364" y2="144" stroke="#334155" stroke-width="1.3"/>${pill(408,116,v.pipe||'Connecting Pipe','middle')}
   <line x1="${ox+ow/2}" y1="168" x2="${ox+ow/2}" y2="${oy-4}" stroke="#334155" stroke-width="1.3"/>${pill(ox+ow/2,162,v.output||'Clean Storage Tank','middle')}`;
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">
@@ -3128,7 +3374,9 @@ const SEED_PROC=[
  ['domestic solar water heating tank cutaway system','apparatus'],
  ['small-scale rural biogas digester cutaway converting organic waste to fuel','apparatus'],
  ['two underground road tunnels comparison (construction era, cost, length, geological strata, lanes)','cross_section'],
- ['two railway tunnels across river vs mountain rock strata comparison (build cost, depth, capacity)','cross_section']
+ ['two railway tunnels across river vs mountain rock strata comparison (build cost, depth, capacity)','cross_section'],
+ ['home smokery underground air-intake, firebox and above-ground smoking box cutaway','smokery'],
+ ['underground geothermal heating chamber and above-ground radiator house cutaway','smokery']
 ];
 
 const SEED_MIX=[
@@ -3237,7 +3485,7 @@ function isDupPrompt(text){
  const a=norm(text);if(a.size<3)return false;
  return AIF.seen.some(prev=>{const b=norm(prev);if(b.size<3)return false;let hit=0;a.forEach(w=>{if(b.has(w))hit++});return hit/Math.max(1,Math.min(a.size,b.size))>=0.35})}
 
-const MAP_TERRAINS=new Set(['island','peninsula','river','coastal','harbour','lakefront','floorplan','campus','park','crossroads','valley','rail_hub','stadium','two_sites','town']);
+const MAP_TERRAINS=new Set(['island','peninsula','river','coastal','harbour','lakefront','floorplan','campus','park','crossroads','valley','rail_hub','stadium','two_sites','town','bay','roadmap']);
 function visSchemaHint(sub,mode){
  if(MAP_TERRAINS.has(sub)){
   const place=PLACE_POOL[Math.floor(Math.random()*PLACE_POOL.length)];
@@ -3263,6 +3511,7 @@ QUY TẮC CHỐNG TRÙNG TUYỆT ĐỐI:
  if(sub=='dual')return `BẮT BUỘC dùng BIỂU ĐỒ CỘT KÉP 2 TẦNG (2 bảng xếp chồng theo 2 giai đoạn/nhóm): {"kind":"bar","layout":"dual","unit":"$","panels":[{"title":"<Tiêu đề bảng trên (vd: Week 1 / Weekdays)>","c":"#2563eb","cats":["<M1>","<M2>","<M3>","<M4>","<M5>","<M6>","<M7>"],"vals":[...]},{"title":"<Tiêu đề bảng dưới (vd: Week 2 / Weekends)>","c":"#0d9488","cats":["<M1>","<M2>","<M3>","<M4>","<M5>","<M6>","<M7>"],"vals":[...]}]}`;
  if(sub=='apparatus')return `BẮT BUỘC dùng SƠ ĐỒ CẮT LỚP THIẾT BỊ (Cutaway Apparatus, gồm bình chính nhiều lớp vật liệu + ống dẫn + bình chứa đầu ra): {"kind":"cutaway","layout":"apparatus","title":"<Tiêu đề thiết bị>","input":"<Đầu vào (vd: Impure water / Organic waste)>","pipe":"<Tên ống dẫn>","output":"<Bình chứa đầu ra>","layers":[{"n":"<Lớp 1 trên cùng>","c":"#38bdf8"},{"n":"<Lớp 2>","c":"#fbbf24"},{"n":"<Lớp 3>","c":"#475569"},{"n":"<Lớp 4 dưới cùng>","c":"#cbd5e1"}]}`;
  if(sub=='cross_section')return `BẮT BUỘC dùng SƠ ĐỒ MẶT CẮT SO SÁNH 2 CÔNG TRÌNH (Cross-Section Comparison): {"kind":"cutaway","layout":"cross_section","title":"<Tiêu đề so sánh 2 công trình>","panels":[{"title":"<Công trình 1>","surface":"water bridge","build":"Build: <năm>","cost":"Cost: <chi phí>","length":"<chiều dài>","depth":"<độ sâu>","lanes":2,"spec":"<thông số làn/cấu trúc>","strata":[{"n":"<Tầng địa chất 1>","c":"#d97706"}]},{"title":"<Công trình 2>","surface":"urban road","build":"Build: <năm>","cost":"Cost: <chi phí>","length":"<chiều dài>","depth":"<độ sâu>","lanes":3,"spec":"<thông số làn/cấu trúc>","strata":[{"n":"<Tầng địa chất 1>","c":"#64748b"},{"n":"<Tầng địa chất 2>","c":"#334155"}]}]}`;
+ if(sub=='smokery')return `BẮT BUỘC dùng SƠ ĐỒ CẮT LỚP HẦM NGẦM & BUỒNG XÔNG/GIA NHIỆT: {"kind":"cutaway","layout":"smokery","title":"<Tiêu đề hệ thống>","air":"<Đầu vào không khí>","fuel":"<Buồng đốt/nguồn nhiệt>","pipe":"<Ống dẫn ngầm>","box":"<Buồng xử lý trên mặt đất>"}`;
  if(sub=='forecast')return `BẮT BUỘC dùng Line Graph CÓ DỰ BÁO TƯƠNG LAI (splitAt là vị trí đường đứt nét chia quá khứ/dự báo): {"kind":"line","legendPos":"bottom","title":"<Tiêu đề>","unit":"","splitAt":3,"labels":["1990","2000","2010","2020","2030*","2040*"],"series":[{"n":"<Đường 1>","v":[...]},{"n":"<Đường 2>","v":[...]},{"n":"<Đường 3>","v":[...]}]}`;
  if(sub=='area')return `BẮT BUỘC dùng Line Area Chart: {"kind":"line","layout":"area","title":"<Tiêu đề>","unit":"","labels":["<Mốc 1>","<Mốc 2>","<Mốc 3>","<Mốc 4>","<Mốc 5>"],"series":[{"n":"<Nhóm 1>","v":[...]},{"n":"<Nhóm 2>","v":[...]}]}`;
  if(sub=='4pie')return `BẮT BUỘC dùng 4 BIỂU ĐỒ TRÒN (lưới 2x2): {"kind":"pies","title":"<Tiêu đề>","legend":["<Mục A>","<Mục B>","<Mục C>","<Mục D>"],"charts":[{"t":"<Nhóm 1 · Năm 1>","v":[...]},{"t":"<Nhóm 1 · Năm 2>","v":[...]},{"t":"<Nhóm 2 · Năm 1>","v":[...]},{"t":"<Nhóm 2 · Năm 2>","v":[...]}]}`;
