@@ -10244,11 +10244,11 @@ if(!Array.isArray(SPK_AI_TOPICS))SPK_AI_TOPICS=[];
 const saveSpkH=()=>store.set('spk_hist_v1',SPK_HIST.slice(0,80));
 
 const SPK_EXAMINERS={
- uk_f:{id:'uk_f',name:'Sarah',av:'👩‍🏫',flag:'🇬🇧',lang:'en-GB',gender:'f',label:'🇬🇧 Sarah · Nữ Anh (UK)',short:'Anh (UK)',prefer:['sonia','libby','maisie','google uk english female','serena','kate','martha','amy','emma','stephanie','hazel']},
- uk_m:{id:'uk_m',name:'James',av:'👨‍🏫',flag:'🇬🇧',lang:'en-GB',gender:'m',label:'🇬🇧 James · Nam Anh (UK)',short:'Anh (UK)',prefer:['ryan','thomas','google uk english male','daniel','oliver','arthur','brian','george']},
- au_f:{id:'au_f',name:'Emily',av:'👩‍💼',flag:'🇦🇺',lang:'en-AU',gender:'f',label:'🇦🇺 Emily · Nữ Úc (AU)',short:'Úc (AU)',prefer:['natasha','freya','annette','google australian','karen','catherine']},
- us_f:{id:'us_f',name:'Emma',av:'👩‍🏫',flag:'🇺🇸',lang:'en-US',gender:'f',label:'🇺🇸 Emma · Nữ Mỹ (US)',short:'Mỹ (US)',prefer:['jenny','aria','ava','michelle','google us english','samantha','allison','joanna','zira']},
- us_m:{id:'us_m',name:'David',av:'👨‍💼',flag:'🇺🇸',lang:'en-US',gender:'m',label:'🇺🇸 David · Nam Mỹ (US)',short:'Mỹ (US)',prefer:['guy','andrew','brian','christopher','steffan','alex','matthew','david']}
+ uk_f:{id:'uk_f',name:'Sarah',av:'👩‍🏫',flag:'🇬🇧',lang:'en-GB',gender:'f',label:'🇬🇧 Sarah · Nữ Anh (UK)',short:'Anh (UK)',gemVoice:'Aoede',groqVoice:'hannah',gemStyle:'Read the following aloud naturally in a warm, calm, polite British English female IELTS Speaking examiner voice at a clear conversational exam pace',prefer:['sonia','libby','maisie','google uk english female','serena','kate','martha','amy','emma','stephanie','hazel']},
+ uk_m:{id:'uk_m',name:'James',av:'👨‍🏫',flag:'🇬🇧',lang:'en-GB',gender:'m',label:'🇬🇧 James · Nam Anh (UK)',short:'Anh (UK)',gemVoice:'Charon',groqVoice:'daniel',gemStyle:'Read the following aloud naturally in a warm, calm, professional British English male IELTS Speaking examiner voice at a clear conversational exam pace',prefer:['ryan','thomas','google uk english male','daniel','oliver','arthur','brian','george']},
+ au_f:{id:'au_f',name:'Emily',av:'👩‍💼',flag:'🇦🇺',lang:'en-AU',gender:'f',label:'🇦🇺 Emily · Nữ Úc (AU)',short:'Úc (AU)',gemVoice:'Leda',groqVoice:'autumn',gemStyle:'Read the following aloud naturally in a warm, friendly Australian English female IELTS Speaking examiner voice at a clear conversational exam pace',prefer:['natasha','freya','annette','google australian','karen','catherine']},
+ us_f:{id:'us_f',name:'Emma',av:'👩‍🏫',flag:'🇺🇸',lang:'en-US',gender:'f',label:'🇺🇸 Emma · Nữ Mỹ (US)',short:'Mỹ (US)',gemVoice:'Kore',groqVoice:'diana',gemStyle:'Read the following aloud naturally in a warm, polite American English female IELTS Speaking examiner voice at a clear conversational exam pace',prefer:['jenny','aria','ava','michelle','google us english','samantha','allison','joanna','zira']},
+ us_m:{id:'us_m',name:'David',av:'👨‍💼',flag:'🇺🇸',lang:'en-US',gender:'m',label:'🇺🇸 David · Nam Mỹ (US)',short:'Mỹ (US)',gemVoice:'Puck',groqVoice:'troy',gemStyle:'Read the following aloud naturally in a warm, polite American English male IELTS Speaking examiner voice at a clear conversational exam pace',prefer:['guy','andrew','brian','christopher','steffan','alex','matthew','david']}
 };
 const _spkSavedPersona=store.get('spk_persona_v1','uk_f');
 const _spkInitEx=SPK_EXAMINERS[_spkSavedPersona]||SPK_EXAMINERS.uk_f;
@@ -10265,12 +10265,19 @@ const SPK={
  selId:'',
  persona:_spkInitEx.id,
  accent:_spkInitEx.lang,
- rate:Number(store.get('spk_rate_v1',0.94))||0.94,
+ rate:Number(store.get('spk_rate_v1',0.95))||0.95,
  introOn:store.get('spk_intro_v1',true)!==false,
+ aiVoiceOn:store.get('spk_aivoice_v1',true)!==false,
  exTalking:false,
+ exLoading:false,
+ exSource:'',
  exLine:'',
  _ttsSeq:0,
  _ttsTm:null,
+ _ttsAc:null,
+ _audioEl:null,
+ _audioCache:new Map(),
+ _ttsCool:{gemini:0,groq:0},
  _voices:[],
  aiBusy:false,
  /* Active practice / exam session */
@@ -10331,6 +10338,10 @@ function spkPickVoice(personaKey){
  return best||enVs[0]}
 
 function spkVoiceTierLabel(v){
+ if(SPK.exSource==='ai')return '✨ Giọng AI Studio';
+ if(SPK.aiVoiceOn&&typeof cf=='function'){
+  const ks=(cf().keys)||{};
+  if((ks.gemini&&ks.gemini.key)||(ks.groq&&ks.groq.key))return '✨ Giọng AI Studio'}
  if(!v||!v.name)return 'Giọng trình duyệt';
  const nm=v.name;
  if(/online\s*\(natural\)|\bnatural\b/i.test(nm))return 'Neural tự nhiên';
@@ -10338,41 +10349,161 @@ function spkVoiceTierLabel(v){
  if(/enhanced|premium|siri|neural/i.test(nm))return 'Giọng chuẩn HD';
  return 'Giọng hệ thống'}
 
+function spkPcmToWav(pcmBytes,sampleRate){
+ const sr=Number(sampleRate)||24000,numCh=1,bps=16;
+ const byteRate=sr*numCh*bps/8,blockAlign=numCh*bps/8,dataSize=pcmBytes.length;
+ const buf=new ArrayBuffer(44+dataSize),dv=new DataView(buf);
+ const ws=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,'RIFF');dv.setUint32(4,36+dataSize,true);ws(8,'WAVE');
+ ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);
+ dv.setUint16(22,numCh,true);dv.setUint32(24,sr,true);
+ dv.setUint32(28,byteRate,true);dv.setUint16(32,blockAlign,true);dv.setUint16(34,bps,true);
+ ws(36,'data');dv.setUint32(40,dataSize,true);
+ new Uint8Array(buf,44).set(pcmBytes);
+ return new Blob([buf],{type:'audio/wav'})}
+
+function spkCacheAudio(k,url){
+ SPK._audioCache.set(k,url);
+ if(SPK._audioCache.size>60){
+  const firstKey=SPK._audioCache.keys().next().value;
+  const oldUrl=SPK._audioCache.get(firstKey);
+  SPK._audioCache.delete(firstKey);
+  try{if(oldUrl)URL.revokeObjectURL(oldUrl)}catch(e){}}}
+
+async function spkFetchNeuralAudio(text,ex,signal){
+ const clean=String(text||'').trim();
+ if(!clean||!SPK.aiVoiceOn)return null;
+ const ck=ex.id+'|'+clean;
+ if(SPK._audioCache.has(ck))return {url:SPK._audioCache.get(ck),source:'ai'};
+ const cfgKeys=(typeof cf=='function'&&cf().keys)||{};
+ const now=Date.now();
+
+ // 1) Gemini 2.5 Flash Native Neural TTS (studio British / Australian / American IELTS examiner voice)
+ const gemRaw=cfgKeys.gemini&&cfgKeys.gemini.key;
+ if(gemRaw&&now>=(SPK._ttsCool.gemini||0)&&typeof pickKeys=='function'){
+  const gKeys=pickKeys('gemini',gemRaw).slice(0,3);
+  let allBlocked=true;
+  for(const key of gKeys){
+   if(signal&&signal.aborted)return null;
+   const ts=typeof makeTimeoutSignal=='function'?makeTimeoutSignal(9500,signal):{signal,clear(){}};
+   try{
+    const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','x-goog-api-key':key},
+     body:JSON.stringify({
+      contents:[{parts:[{text:`${ex.gemStyle}:\n\n${clean}`}]}],
+      generationConfig:{
+       responseModalities:['AUDIO'],
+       speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:ex.gemVoice||'Aoede'}}}
+      }
+     }),
+     signal:ts.signal
+    });
+    if(res.ok){
+     const data=await res.json();
+     const parts=(data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts)||[];
+     const ap=parts.find(p=>p&&p.inlineData&&p.inlineData.data);
+     if(ap&&ap.inlineData.data){
+      const bstr=atob(ap.inlineData.data);
+      const bytes=new Uint8Array(bstr.length);
+      for(let i=0;i<bstr.length;i++)bytes[i]=bstr.charCodeAt(i);
+      const mt=String(ap.inlineData.mimeType||'audio/L16;codec=pcm;rate=24000');
+      let blob;
+      if(/audio\/(wav|mpeg|mp3|ogg|webm)/i.test(mt))blob=new Blob([bytes],{type:mt.split(';')[0]});
+      else{
+       const rm=mt.match(/rate=(\d+)/i);
+       blob=spkPcmToWav(bytes,rm?+rm[1]:24000)}
+      const url=URL.createObjectURL(blob);
+      spkCacheAudio(ck,url);
+      return {url,source:'ai'}}
+     allBlocked=false}
+    else if(res.status!==429&&res.status!==403&&res.status!==404){allBlocked=false}
+   }catch(e){
+    if(signal&&signal.aborted)return null;
+    allBlocked=false}
+   finally{ts.clear()}}
+  if(allBlocked)SPK._ttsCool.gemini=Date.now()+90000}
+
+ // 2) Groq Orpheus Neural TTS (fast studio WAV backup)
+ const groqRaw=cfgKeys.groq&&cfgKeys.groq.key;
+ if(groqRaw&&now>=(SPK._ttsCool.groq||0)&&typeof pickKeys=='function'){
+  const qKeys=pickKeys('groq',groqRaw).slice(0,2);
+  let allBlocked=true;
+  for(const key of qKeys){
+   if(signal&&signal.aborted)return null;
+   const ts=typeof makeTimeoutSignal=='function'?makeTimeoutSignal(7500,signal):{signal,clear(){}};
+   try{
+    const res=await fetch('https://api.groq.com/openai/v1/audio/speech',{
+     method:'POST',
+     headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},
+     body:JSON.stringify({model:'canopylabs/orpheus-v1-english',voice:ex.groqVoice||'hannah',input:clean,response_format:'wav'}),
+     signal:ts.signal
+    });
+    if(res.ok){
+     const blob=await res.blob();
+     if(blob&&blob.size>256){
+      const url=URL.createObjectURL(blob);
+      spkCacheAudio(ck,url);
+      return {url,source:'ai'}}
+     allBlocked=false}
+    else if(res.status!==400&&res.status!==403&&res.status!==404&&res.status!==429){allBlocked=false}
+   }catch(e){
+    if(signal&&signal.aborted)return null;
+    allBlocked=false}
+   finally{ts.clear()}}
+  if(allBlocked)SPK._ttsCool.groq=Date.now()+180000}
+
+ return null}
+
+function spkPrefetchEndCues(items){
+ if(!SPK.aiVoiceOn)return;
+ const ex=spkGetExaminer();
+ const cues=['Thank you.'];
+ if(Array.isArray(items)&&items.some(x=>x&&x.part==2))cues.push('Thank you. That is two minutes.');
+ setTimeout(()=>{
+  cues.forEach((c,i)=>setTimeout(()=>{
+   if(!SPK.sess)return;
+   spkFetchNeuralAudio(c,ex,null).catch(()=>{})},i*900))},1800)}
+
+function spkMaskExLine(txt){
+ const ss=SPK.sess,it=ss&&ss.items[ss.idx];
+ if(!txt)return '';
+ if(ss&&!ss.showQ&&it&&it.q){
+  const q=String(it.q).trim();
+  if(txt.trim()===q)return '🎧 Đang đọc câu hỏi (ẩn như thi thật — bấm 👁 Hiện câu hỏi để xem)…';
+  if(q.length>8&&txt.includes(q))return txt.replace(q,'[🎧 Câu hỏi đang ẩn như thi thật]')}
+ return txt}
+
 function spkSyncExBar(){
- const bar=$('#spk_exbar'),ln=$('#spk_exline'),st=$('#spk_exst');
+ const bar=$('#spk_exbar'),ln=$('#spk_exline'),st=$('#spk_exst'),tr=$('#spk_extier');
  if(bar)bar.classList.toggle('talking',!!SPK.exTalking);
- if(st)st.textContent=SPK.exTalking?'Đang nói…':'Sẵn sàng';
+ if(st)st.textContent=SPK.exLoading?'Đang tạo giọng AI…':(SPK.exTalking?'Đang nói…':'Sẵn sàng');
+ if(tr){const v=spkPickVoice(SPK.persona);tr.textContent='· '+spkVoiceTierLabel(v)}
  if(ln){
-  const ss=SPK.sess,it=ss&&ss.items[ss.idx];
-  let txt=SPK.exLine||'';
-  if(txt&&ss&&!ss.showQ&&it&&txt.trim()===String(it.q||'').trim()){
-   txt='🎧 Đang đọc câu hỏi (ẩn như thi thật — bấm 👁 Hiện câu hỏi để xem)…'}
-  ln.textContent=txt||'Bấm 🔊 Nghe câu hỏi hoặc 🎭 Đọc lời dẫn để nghe lại giám khảo.'}}
+  const txt=spkMaskExLine(SPK.exLine||'');
+  ln.textContent=txt||'Bấm 🔊 Câu hỏi hoặc 🎭 Lời dẫn để nghe lại giám khảo.'}}
 
 function spkStopExaminer(){
  SPK._ttsSeq++;
  if(SPK._ttsTm){clearTimeout(SPK._ttsTm);SPK._ttsTm=null}
+ if(SPK._ttsAc){try{SPK._ttsAc.abort()}catch(e){}SPK._ttsAc=null}
+ if(SPK._audioEl){try{SPK._audioEl.pause();SPK._audioEl.currentTime=0;SPK._audioEl.onended=null;SPK._audioEl.onerror=null}catch(e){}SPK._audioEl=null}
  SPK.exTalking=false;
+ SPK.exLoading=false;
  try{if(typeof speechSynthesis!='undefined')speechSynthesis.cancel()}catch(e){}
  spkSyncExBar()}
 
-function spkSpeakQueue(lines,opts){
- opts=opts||{};
- const arr=(Array.isArray(lines)?lines:[lines]).map(x=>String(x||'').trim()).filter(Boolean);
- spkStopExaminer();
- if(!arr.length){if(typeof opts.onDone=='function')opts.onDone();return}
- const seq=SPK._ttsSeq;
- const ex=spkGetExaminer(opts.persona);
+function spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,onDone){
  const v=spkPickVoice(ex.id);
- const rate=Math.max(0.75,Math.min(1.25,Number(opts.rate||SPK.rate)||0.94));
- const pauseMs=opts.pauseMs!=null?opts.pauseMs:360;
+ SPK.exSource='browser';
+ SPK.exLoading=false;
  SPK.exTalking=true;
  const step=i=>{
   if(seq!==SPK._ttsSeq)return;
   if(i>=arr.length){
    SPK.exTalking=false;
    spkSyncExBar();
-   if(typeof opts.onDone=='function')opts.onDone();
+   if(typeof onDone=='function')onDone();
    return}
   const line=arr[i];
   SPK.exLine=line;
@@ -10380,7 +10511,7 @@ function spkSpeakQueue(lines,opts){
   try{
    if(typeof speechSynthesis=='undefined'||typeof SpeechSynthesisUtterance=='undefined'){
     SPK.exTalking=false;spkSyncExBar();
-    if(typeof opts.onDone=='function')opts.onDone();
+    if(typeof onDone=='function')onDone();
     return}
    const u=new SpeechSynthesisUtterance(line);
    u.lang=(v&&v.lang)||ex.lang||'en-GB';
@@ -10396,14 +10527,77 @@ function spkSpeakQueue(lines,opts){
     else step(i+1)};
    u.onend=next;
    u.onerror=next;
-   // Fallback safety timeout in case browser speechSynthesis drops onend
    const estMs=Math.max(5000,Math.min(28000,Math.round((line.length*88)/rate)+3500));
    SPK._ttsTm=setTimeout(next,estMs);
    speechSynthesis.speak(u);
   }catch(e){
    SPK.exTalking=false;spkSyncExBar();
-   if(typeof opts.onDone=='function')opts.onDone()}};
+   if(typeof onDone=='function')onDone()}};
  step(0)}
+
+function spkSpeakQueue(lines,opts){
+ opts=opts||{};
+ const arr=(Array.isArray(lines)?lines:[lines]).map(x=>String(x||'').trim()).filter(Boolean);
+ spkStopExaminer();
+ if(!arr.length){if(typeof opts.onDone=='function')opts.onDone();return}
+ const seq=SPK._ttsSeq;
+ const ex=spkGetExaminer(opts.persona);
+ const rate=Math.max(0.75,Math.min(1.25,Number(opts.rate||SPK.rate)||0.95));
+ const pauseMs=opts.pauseMs!=null?opts.pauseMs:320;
+ const fullText=arr.join(' ');
+ const canAi=SPK.aiVoiceOn&&typeof Audio!='undefined'&&typeof cf=='function'&&((cf().keys&&cf().keys.gemini&&cf().keys.gemini.key)||(cf().keys&&cf().keys.groq&&cf().keys.groq.key));
+
+ if(!canAi){
+  spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone);
+  return}
+
+ const ac=new AbortController();
+ SPK._ttsAc=ac;
+ SPK.exTalking=true;
+ SPK.exLoading=!SPK._audioCache.has(ex.id+'|'+fullText);
+ SPK.exLine=fullText;
+ spkSyncExBar();
+
+ spkFetchNeuralAudio(fullText,ex,ac.signal).then(res=>{
+  if(seq!==SPK._ttsSeq)return;
+  SPK.exLoading=false;
+  if(!res||!res.url){
+   spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone);
+   return}
+  try{
+   const audio=new Audio(res.url);
+   audio.playbackRate=Math.max(0.8,Math.min(1.25,rate));
+   SPK._audioEl=audio;
+   SPK.exSource='ai';
+   SPK.exTalking=true;
+   SPK.exLine=fullText;
+   spkSyncExBar();
+   let done=false;
+   const fin=()=>{
+    if(done||seq!==SPK._ttsSeq)return;
+    done=true;
+    if(SPK._audioEl===audio)SPK._audioEl=null;
+    SPK.exTalking=false;
+    spkSyncExBar();
+    if(typeof opts.onDone=='function')opts.onDone()};
+   audio.onended=fin;
+   audio.onerror=()=>{
+    if(done||seq!==SPK._ttsSeq)return;
+    done=true;
+    if(SPK._audioEl===audio)SPK._audioEl=null;
+    spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone)};
+   const p=audio.play();
+   if(p&&typeof p.catch=='function'){
+    p.catch(()=>{
+     if(done||seq!==SPK._ttsSeq)return;
+     done=true;
+     if(SPK._audioEl===audio)SPK._audioEl=null;
+     spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone)})}
+  }catch(e){
+   spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone)}
+ }).catch(()=>{
+  if(seq!==SPK._ttsSeq)return;
+  spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone)})}
 
 function spkSpeak(txt,opts){
  const raw=String(txt||'').trim();
@@ -10460,28 +10654,25 @@ function spkBuildExaminerScript(ss,idx,prevIdx,opts){
   if(it.part==1){
    if(ss.isExam){
     return [
-     `${greet}. My name is ${ex.name}, and I will be your IELTS Speaking examiner today.`,
-     `This is a simulated IELTS Speaking test with three parts. Please speak clearly and naturally.`,
-     `Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about ${topicP1}.`,
+     `${greet}. My name is ${ex.name}, and I'll be your IELTS Speaking examiner today.`,
+     `In this first part, I'd like to ask you some questions about yourself. Let's talk about ${topicP1}.`,
      it.q]}
    if(idx===0){
     return [
-     `${greet}. My name is ${ex.name}, and I'll be your examiner for this Part 1 practice.`,
-     `Let's talk about ${topicP1}.`,
+     `${greet}. My name is ${ex.name}. Let's talk about ${topicP1}.`,
      it.q]}
    return [`Let's talk about ${topicP1}.`,it.q]}
   if(it.part==2){
    return [
-    `${greet}. My name is ${ex.name}. Welcome to IELTS Speaking Part 2.`,
-    `I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say, and you can make some notes if you wish.`,
+    `${greet}. My name is ${ex.name}. Now, I'm going to give you a topic, and I'd like you to talk about it for one to two minutes.`,
+    `Before you talk, you have one minute to think about what you're going to say, and you can make some notes if you wish.`,
     `Here is your topic. I'd like you to ${p2Prompt}.`,
     p2Bul,
     `Your one minute of preparation time starts now.`
    ].filter(Boolean)}
   // Standalone Part 3 start
   return [
-   `${greet}. My name is ${ex.name}. Let's begin IELTS Speaking Part 3.`,
-   `In this part, I'd like to discuss some more general questions related to ${p2Subj}.`,
+   `${greet}. My name is ${ex.name}. In Part 3, I'd like to discuss some more general questions related to ${p2Subj}.`,
    it.q]}
 
  // 2) Jumping backwards — keep it clean & quick
@@ -10490,7 +10681,7 @@ function spkBuildExaminerScript(ss,idx,prevIdx,opts){
  // 3) Moving forward within or across Parts
  if(it.part==1){
   if(prev&&prev.part==1&&prev.topic&&it.topic&&prev.topic!==it.topic){
-   return [`Thank you. Now let's move on to a different topic. Let's talk about ${topicP1}.`,it.q]}
+   return [`Thank you. Now, let's move on to a different topic. Let's talk about ${topicP1}.`,it.q]}
   const cues=['Thank you.','Alright.','Okay.','I see.','Right.'];
   return [cues[idx%cues.length],it.q]}
 
@@ -10507,29 +10698,26 @@ function spkBuildExaminerScript(ss,idx,prevIdx,opts){
  if(prev&&prev.part==2){
   return [
    `Thank you. That is the end of Part 2.`,
-   `We've been talking about ${p2Subj}, and now I'd like to discuss with you some more general questions related to this.`,
+   `We've been talking about ${p2Subj}, and now I'd like to discuss with you one or two more general questions related to this.`,
    it.q]}
- const p3Cues=['Thank you. Let\'s look at another aspect of this.','That\'s an interesting point.','Alright, moving on.','I see. Now let\'s consider this question.'];
+ const p3Cues=['Thank you.','That\'s an interesting point.','Alright.','I see.'];
  return [p3Cues[idx%p3Cues.length],it.q]}
 
 function spkRenderExBarHTML(ss){
  const ex=spkGetExaminer();
  const v=spkPickVoice(ex.id);
  const tier=spkVoiceTierLabel(v);
- const it=ss&&ss.items[ss.idx];
- let lineTxt=SPK.exLine||'';
- if(lineTxt&&ss&&!ss.showQ&&it&&lineTxt.trim()===String(it.q||'').trim()){
-  lineTxt='🎧 Đang đọc câu hỏi (ẩn như thi thật — bấm 👁 Hiện câu hỏi để xem)…'}
+ const lineTxt=spkMaskExLine(SPK.exLine||'');
  return `<div class="spk-exbar ${SPK.exTalking?'talking':''}" id="spk_exbar">
   <div class="spk-exav" title="${esc(ex.label)}">${ex.av}</div>
   <div class="grow" style="min-width:0">
    <div class="row wrap" style="gap:6px;align-items:center">
     <b style="font-size:13.5px">${ex.flag} Giám khảo ${esc(ex.name)}</b>
-    <span class="tag n" style="font-size:11px;padding:1px 7px" id="spk_exst">${SPK.exTalking?'Đang nói…':'Sẵn sàng'}</span>
-    <span class="mut" style="font-size:11px" title="${esc(v?v.name:'Trình duyệt mặc định')}">· ${esc(tier)}</span>
+    <span class="tag n" style="font-size:11px;padding:1px 7px" id="spk_exst">${SPK.exLoading?'Đang tạo giọng AI…':(SPK.exTalking?'Đang nói…':'Sẵn sàng')}</span>
+    <span class="mut" style="font-size:11px" id="spk_extier" title="${esc(v?v.name:'Giọng AI Studio')}">· ${esc(tier)}</span>
     <span class="spk-exwave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
    </div>
-   <div class="spk-exline" id="spk_exline">${esc(lineTxt||'Bấm 🔊 Nghe câu hỏi hoặc 🎭 Đọc lời dẫn để nghe lại giám khảo.')}</div>
+   <div class="spk-exline" id="spk_exline">${esc(lineTxt||'Bấm 🔊 Câu hỏi hoặc 🎭 Lời dẫn để nghe lại giám khảo.')}</div>
   </div>
   <div class="spk-exctl">
    <button class="btn sm sec spk-skip" data-a="spkskipex">⏩ Bỏ qua lời dẫn</button>
@@ -10573,13 +10761,15 @@ function spkStartCountdown(){
    if(SPK.sess.secs===0){
     if(SPK.sess.phase=='prep'){
      toast('⏰ Hết 1 phút chuẩn bị — bắt đầu nói Part 2 (2 phút)!');
-     spkEnterSpeakPhase()}
+     spkEnterSpeakPhase(true)}
     else if(SPK.sess.phase=='speak'){
      const it=SPK.sess.items[SPK.sess.idx];
+     const endLine=(it&&it.part==2)?'Thank you. That is two minutes.':'Thank you.';
      spkStopAudio();spkStopTimers();
-     if(SPK.introOn)spkSpeakQueue([it&&it.part==2?'Thank you. That is two minutes.':'Thank you.']);
-     toast('⏰ Hết giờ cho câu này! Bấm Lưu câu trả lời hoặc Tiếp tục.');
-     drawSpkRoom()}}}}
+     SPK.exLine=endLine;
+     toast('⏰ Hết giờ! Giám khảo: "'+endLine+'" — Bấm Câu tiếp ▶ hoặc Nộp bài.');
+     drawSpkRoom();
+     setTimeout(()=>{if(SPK.sess&&!SPK.rec)spkSpeakQueue([endLine])},140)}}}}
  ,1000)}
 
 async function spkToggleMic(){
@@ -10674,9 +10864,10 @@ function spkLaunchSession(title,items,isExam,startIdx){
  SPK.view='room';
  drawSpeaking();
  spkSpeakQueue(spkBuildExaminerScript(SPK.sess,idx,-1));
+ spkPrefetchEndCues(items);
  spkStartCountdown()}
 
-function spkEnterSpeakPhase(){
+function spkEnterSpeakPhase(fromTimer){
  if(!SPK.sess)return;
  spkStopExaminer();
  const it=SPK.sess.items[SPK.sess.idx];
@@ -10685,11 +10876,11 @@ function spkEnterSpeakPhase(){
  SPK.sess.maxSecs=SPK.sess.secs;
  SPK.paused=false;
  drawSpkRoom();
- if(it.part==2&&SPK.introOn){
-  spkSpeakQueue([
-   `Alright. Remember you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up.`,
-   `Can you start speaking now, please?`
-  ])}
+ if(it.part==2){
+  const lead=fromTimer?'Alright, your one minute is up.':'Alright.';
+  spkSpeakQueue(SPK.introOn
+   ?[`${lead} Remember you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up.`,`Can you start speaking now, please?`]
+   :[`${lead} Can you start speaking now, please?`])}
  spkStartCountdown()}
 
 function spkGoQuestion(newIdx){
@@ -10955,7 +11146,8 @@ function drawSpkRoom(){
    <div class="row gap"><button class="btn sm sec" data-a="spkback">‹ Thoát</button><b>${esc(ss.title)}</b>${ss.isExam?'<span class="tag r">EXAM SIMULATION</span>':''}</div>
    <div class="row gap wrap">
     <select id="spk_persona" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px" title="Chọn giọng giám khảo">${Object.values(SPK_EXAMINERS).map(ex=>`<option value="${ex.id}" ${SPK.persona==ex.id?'selected':''}>${esc(ex.label)}</option>`).join('')}</select>
-    <select id="spk_rate" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px" title="Tốc độ nói của giám khảo"><option value="0.85" ${SPK.rate<=0.88?'selected':''}>🐢 0.85x Chậm rõ</option><option value="0.94" ${SPK.rate>0.88&&SPK.rate<1.0?'selected':''}>🎙️ 0.94x Chuẩn thi</option><option value="1.04" ${SPK.rate>=1.0?'selected':''}>⚡ 1.04x Tự nhiên</option></select>
+    <select id="spk_rate" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px" title="Tốc độ nói của giám khảo"><option value="0.85" ${SPK.rate<=0.88?'selected':''}>🐢 0.85x Chậm rõ</option><option value="0.95" ${SPK.rate>0.88&&SPK.rate<1.01?'selected':''}>🎙️ 0.95x Chuẩn thi</option><option value="1.05" ${SPK.rate>=1.01?'selected':''}>⚡ 1.05x Tự nhiên</option></select>
+    <button class="btn sm ${SPK.aiVoiceOn?'':'sec'}" data-a="spkaivoice" title="Bật giọng AI người thật (Studio) hoặc chuyển sang giọng trình duyệt">${SPK.aiVoiceOn?'✨ Giọng AI: Bật':'🔊 Giọng máy'}</button>
     <button class="btn sm ${SPK.introOn?'':'sec'}" data-a="spkintro" title="Bật/tắt lời chào, giới thiệu chủ đề & chuyển Part như thi thật">${SPK.introOn?'🎭 Lời dẫn: Bật':'🎭 Lời dẫn: Tắt'}</button>
    </div>
   </div>
@@ -10969,10 +11161,12 @@ function drawSpkRoom(){
   SPK.persona=ex.id;SPK.accent=ex.lang;
   store.set('spk_persona_v1',ex.id);
   drawSpkRoom();
-  if(!SPK.rec)spkSpeakQueue([`Hello. My name is ${ex.name}, and I will be your IELTS Speaking examiner today.`])};
+  if(SPK.sess)spkPrefetchEndCues(SPK.sess.items);
+  if(!SPK.rec)spkSpeakQueue([`Hello. My name is ${ex.name}, and I'll be your IELTS Speaking examiner today.`])};
  if($('#spk_rate'))$('#spk_rate').onchange=e=>{
-  SPK.rate=Number(e.target.value)||0.94;
+  SPK.rate=Number(e.target.value)||0.95;
   store.set('spk_rate_v1',SPK.rate);
+  if(SPK._audioEl)try{SPK._audioEl.playbackRate=SPK.rate}catch(err){}
   toast('🎙️ Đã đổi tốc độ giám khảo: '+SPK.rate+'x')};
  if($('#spk_notes'))$('#spk_notes').oninput=e=>{ss.notes=e.target.value};
  if($('#spk_ta'))$('#spk_ta').oninput=e=>{ss.ans[ss.idx]=e.target.value;const w=$('#spk_wc');if(w)w.textContent=wordsN(e.target.value)+' từ'}}
@@ -11010,6 +11204,12 @@ H.spkreplayfull=()=>{
  const ss=SPK.sess;
  spkSpeakQueue(spkBuildExaminerScript(ss,ss.idx,ss.idx===0?-1:ss.idx-1,{forceIntro:true}))};
 H.spkskipex=()=>{spkStopExaminer();toast('⏩ Đã bỏ qua lời dẫn — bạn có thể bắt đầu ngay!')};
+H.spkaivoice=()=>{
+ SPK.aiVoiceOn=!SPK.aiVoiceOn;
+ store.set('spk_aivoice_v1',SPK.aiVoiceOn);
+ spkStopExaminer();
+ toast(SPK.aiVoiceOn?'✨ Đã bật Giọng AI Studio (giống người thật)':'🔊 Đã chuyển sang giọng trình duyệt (tức thì)');
+ drawSpkRoom()};
 H.spkintro=()=>{
  SPK.introOn=!SPK.introOn;
  store.set('spk_intro_v1',SPK.introOn);
