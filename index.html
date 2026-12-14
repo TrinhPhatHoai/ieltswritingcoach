@@ -7919,8 +7919,41 @@ const AVATARS=['🎓','🦊','🐱','🐼','🦁','🦉','🚀','🌟','📘','�
 const G_ICON=`<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
 
 const hasSupa=()=>!!(SUPA_URL&&SUPA_ANON_KEY);
-let SB=null,USER=null,PROF=null,AUTH_TAB='login',SYNC_ST='idle',LAST_SYNC=null,SYNC_TM=null,SYNC_LOCK=false,RECOVERY=false,AUTH_READY=!hasSupa();
+const SESSION_TIMEOUT_MS=30*60*1000;
+let SB=null,USER=null,PROF=null,AUTH_TAB='login',SYNC_ST='idle',LAST_SYNC=null,SYNC_TM=null,SYNC_LOCK=false,RECOVERY=false,AUTH_READY=!hasSupa(),AUTH_EXPIRED_MSG='';
+let _LAST_ACT_MEM=0,_LAST_SEEN_PING=0,_EXPIRING=false;
+const LAST_SEEN_MEM=new Map();
 const isAdmin=()=>!!(PROF&&PROF.role=='admin');
+const isOAuthReturn=()=>/access_token=|refresh_token=|code=|type=recovery/i.test((location.hash||'')+(location.search||''));
+function touchActivity(force){
+ const now=Date.now();
+ if(!force&&now-_LAST_ACT_MEM<10000)return;
+ _LAST_ACT_MEM=now;
+ store.set('last_active_at',now)}
+function isSessionExpired(){
+ const ts=+store.get('last_active_at',0)||0;
+ return ts>0&&(Date.now()-ts)>SESSION_TIMEOUT_MS}
+async function expireSessionLogout(sbInst){
+ if(_EXPIRING)return;
+ _EXPIRING=true;
+ try{
+  stopPresence();
+  const sb=sbInst||SB;
+  if(sb&&sb.auth)await sb.auth.signOut().catch(()=>{});
+  resetLocalUserData();
+  store.set('last_active_at',0);_LAST_ACT_MEM=0;
+  USER=null;PROF=null;SHARED_AI=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;ONLINE_MAP.clear();
+  AUTH_EXPIRED_MSG='⏰ Phiên đăng nhập đã hết hạn do rời khỏi web quá 30 phút. Vui lòng đăng nhập lại.';
+  updUserPill();route();
+  toast('⏰ Đã tự đăng xuất sau hơn 30 phút rời khỏi web.')
+ }finally{_EXPIRING=false}}
+async function pingLastSeen(force){
+ if(!SB||!USER)return;
+ const now=Date.now();
+ if(!force&&now-_LAST_SEEN_PING<120000)return;
+ _LAST_SEEN_PING=now;
+ LAST_SEEN_MEM.set(USER.id,now);
+ try{await SB.from('profiles').update({updated_at:new Date(now).toISOString()}).eq('id',USER.id)}catch(e){}}
 
 function ensureSupaSDK(){
  if(window.supabase&&window.supabase.createClient)return Promise.resolve(window.supabase);
@@ -7937,9 +7970,11 @@ async function getSB(){
  const sdk=await ensureSupaSDK();
  SB=sdk.createClient(SUPA_URL,SUPA_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  SB.auth.onAuthStateChange(async(ev,sess)=>{
+  if(ev=='PASSWORD_RECOVERY'){USER=sess&&sess.user||null;AUTH_READY=true;RECOVERY=true;touchActivity(true);updUserPill();nav('account');toast('🔐 Hãy đặt mật khẩu mới bên dưới');return}
+  if(sess&&sess.user&&(ev=='INITIAL_SESSION'||ev=='TOKEN_REFRESHED')&&!isOAuthReturn()&&isSessionExpired()){
+   AUTH_READY=true;await expireSessionLogout(SB);return}
   const prev=USER&&USER.id;USER=sess&&sess.user||null;AUTH_READY=true;
-  if(ev=='PASSWORD_RECOVERY'){RECOVERY=true;updUserPill();nav('account');toast('🔐 Hãy đặt mật khẩu mới bên dưới');return}
-  if(USER&&USER.id!=prev){await loadCloudAndMerge(false);updUserPill();const hk=location.hash.replace(/^#\/?/,'').split('/')[0];if((hk=='account'||/access_token=|type=/.test(location.hash))&&!RECOVERY)nav('home');else route()}
+  if(USER&&USER.id!=prev){AUTH_EXPIRED_MSG='';touchActivity(true);await loadCloudAndMerge(false);updUserPill();const hk=location.hash.replace(/^#\/?/,'').split('/')[0];if((hk=='account'||/access_token=|type=/.test(location.hash))&&!RECOVERY)nav('home');else route()}
   else if(!USER){if(prev)resetLocalUserData();PROF=null;SYNC_ST='idle';updUserPill();route()}
   else updUserPill()});
  return SB}
@@ -8041,10 +8076,12 @@ async function loadCloudAndMerge(showToast){
      store.set('roadmap',RM)}
     if(Array.isArray(ud.draft._spk)&&typeof SPK_HIST!='undefined'){
      SPK_HIST=isDiffUser?ud.draft._spk:mergeHist(SPK_HIST,ud.draft._spk);store.set('spk_hist_v1',SPK_HIST)}
-    if(isDiffUser||(!wordsN(S.e)&&wordsN(ud.draft.e))){const d2={...ud.draft};delete d2._rm;delete d2._spk;S={...S,...d2};store.set('draft',S)}}
+    if(isDiffUser||(!wordsN(S.e)&&wordsN(ud.draft.e))){const d2={...ud.draft};delete d2._rm;delete d2._spk;delete d2._lastSeen;delete d2._lastPage;S={...S,...d2};store.set('draft',S)}}
    SYNC_LOCK=false}
   store.set('uid_owner',USER.id);
+  touchActivity(true);
   await pushCloud(false);
+  pingLastSeen(true);
   LAST_SYNC=Date.now();SYNC_ST='ok';updTop();updUserPill();drawNav((location.hash.replace(/^#\/?/,'').split('/')[0])||'home');
   startPresence();
   if(showToast)toast('☁️ Đã đồng bộ dữ liệu thành công!')
@@ -8056,7 +8093,8 @@ async function pushCloud(showToast){
  if(!SB||!USER)return;
  SYNC_ST='syncing';updUserPill();
  try{
-  const draftPayload={...S,_rm:typeof RM!='undefined'?RM:null,_spk:typeof SPK_HIST!='undefined'?SPK_HIST.slice(0,60):[]};
+  const curPg=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';
+  const draftPayload={...S,_rm:typeof RM!='undefined'?RM:null,_spk:typeof SPK_HIST!='undefined'?SPK_HIST.slice(0,60):[],_lastSeen:Date.now(),_lastPage:curPg};
   const {error}=await SB.from('user_data').upsert({user_id:USER.id,hist:HIST,vocab:V,activity:ACTV,trans:TRANS,draft:draftPayload,updated_at:new Date().toISOString()});
   if(error)throw error;
   store.set('del_vocab',[]);store.set('vocab_cleared_at',0);store.set('del_hist',[]);
@@ -8086,10 +8124,24 @@ async function initAuth(){
  updUserPill();
  if(!hasSupa()){AUTH_READY=true;route();return}
  try{const sb=await getSB();if(!sb){AUTH_READY=true;route();return}
-  const {data}=await sb.auth.getSession();USER=data&&data.session&&data.session.user||null;AUTH_READY=true;
-  if(USER)await loadCloudAndMerge(false);
+  const {data}=await sb.auth.getSession();
+  const sessUser=data&&data.session&&data.session.user||null;
+  if(sessUser&&!isOAuthReturn()&&isSessionExpired()){
+   AUTH_READY=true;await expireSessionLogout(sb);return}
+  USER=sessUser;AUTH_READY=true;
+  if(USER){touchActivity(true);await loadCloudAndMerge(false)}
   updUserPill();route()}
  catch(e){AUTH_READY=true;updUserPill();route()}}
+
+['pointerdown','keydown','touchstart','scroll'].forEach(ev=>{
+ window.addEventListener(ev,()=>{if(USER&&!_EXPIRING){if(isSessionExpired())expireSessionLogout();else touchActivity(false)}},{passive:true})});
+document.addEventListener('visibilitychange',()=>{
+ if(!USER||_EXPIRING)return;
+ if(document.visibilityState=='hidden'){touchActivity(true);pingLastSeen(false)}
+ else if(document.visibilityState=='visible'){if(isSessionExpired())expireSessionLogout();else{touchActivity(true);pingLastSeen(false)}}});
+window.addEventListener('focus',()=>{if(USER&&!_EXPIRING&&isSessionExpired())expireSessionLogout()});
+window.addEventListener('pagehide',()=>{if(USER&&!_EXPIRING){touchActivity(true);pingLastSeen(false)}});
+setInterval(()=>{if(USER&&!_EXPIRING&&isSessionExpired())expireSessionLogout()},30000);
 
 /* ---- giao diện Tài khoản ---- */
 function pgAccount(){
@@ -8099,6 +8151,7 @@ function pgAccount(){
   <div class="auth-wrap">
    <div class="card pad" style="padding:26px 24px">
     <div style="text-align:center;margin-bottom:14px"><div style="font-size:42px">🎓</div><h2 style="margin-top:4px">${AUTH_TAB=='signup'?'Tạo tài khoản mới':AUTH_TAB=='forgot'?'Khôi phục mật khẩu':'Đăng nhập'}</h2><div class="mut sm">Lưu trữ và đồng bộ bài viết, điểm band, sổ từ vựng của bạn</div></div>
+    ${AUTH_EXPIRED_MSG?`<div class="kv mb" style="border-color:#d97706;background:#fffbeb;color:#78350f;font-size:13px">${esc(AUTH_EXPIRED_MSG)}</div>`:''}
     <div class="tabs mb"><button data-a="authtab" data-v="login" class="${AUTH_TAB=='login'?'on':''}">Đăng nhập</button><button data-a="authtab" data-v="signup" class="${AUTH_TAB=='signup'?'on':''}">Đăng ký</button><button data-a="authtab" data-v="forgot" class="${AUTH_TAB=='forgot'?'on':''}">Quên MK</button></div>
     ${AUTH_TAB!='forgot'?`<button class="gbtn" id="gbtn" data-a="glogin">${G_ICON} Tiếp tục với Google</button><div class="orline">hoặc dùng Email</div>`:''}
     ${AUTH_TAB=='signup'?`<label class="l">Họ và tên</label><input class="inp" id="a_name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name">`:''}
@@ -8157,7 +8210,7 @@ H.glogin=async(d,b)=>{
  const m=$('#a_msg');
  if(!hasSupa()){if(m)m.innerHTML='<span class="err">Hệ thống đăng nhập chưa được cấu hình Project URL &amp; Anon Key trong mã nguồn.</span>';return}
  b&&(b.disabled=true);
- try{const sb=await getSB();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}
+ try{touchActivity(true);const sb=await getSB();const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error}
  catch(e){if(m)m.innerHTML='<span class="err">'+esc(e.message)+'</span>';b&&(b.disabled=false)}};
 
 H.authsub=async()=>{
@@ -8172,12 +8225,13 @@ H.authsub=async()=>{
   if(AUTH_TAB=='login'){
    const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
    if(error)throw error;
+   AUTH_EXPIRED_MSG='';touchActivity(true);
    USER=data.user;await loadCloudAndMerge(false);toast('✓ Đăng nhập thành công!');nav('home')}
   else if(AUTH_TAB=='signup'){
    const full_name=($('#a_name').value||'').trim()||email.split('@')[0];
    const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name}}});
    if(error)throw error;
-   if(data.session){USER=data.user;await loadCloudAndMerge(false);toast('🎉 Tạo tài khoản & đăng nhập thành công!');nav('home')}
+   if(data.session){AUTH_EXPIRED_MSG='';touchActivity(true);USER=data.user;await loadCloudAndMerge(false);toast('🎉 Tạo tài khoản & đăng nhập thành công!');nav('home')}
    else{msg.innerHTML='<span class="ok">✓ Đăng ký thành công! Kiểm tra hộp thư <b>'+esc(email)+'</b> để xác nhận tài khoản rồi đăng nhập.</span>'}}
   else{
    const opts=location.protocol=='file:'?{}:{redirectTo:location.origin+location.pathname};
@@ -8223,8 +8277,10 @@ H.wipeacc=async()=>{
  await pushCloud(false);updTop();toast('🧹 Đã làm sạch dữ liệu tài khoản về 0!');route()};
 H.logout=async()=>{if(!confirm('Đăng xuất khỏi tài khoản này?'))return;
  stopPresence();
+ await pingLastSeen(true);
  try{const sb=await getSB();if(sb)await sb.auth.signOut()}catch(e){}
  resetLocalUserData();
+ store.set('last_active_at',0);_LAST_ACT_MEM=0;AUTH_EXPIRED_MSG='';
  USER=null;PROF=null;SHARED_AI=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;ONLINE_MAP.clear();updUserPill();toast('Đã đăng xuất');route()};
 
 ROUTES.account=pgAccount;
@@ -8243,13 +8299,16 @@ function buildPresencePayload(pageKey){
 
 function syncPresenceState(){
  if(!PRES_CH)return;
+ const prevIds=[...ONLINE_MAP.keys()];
  const st=PRES_CH.presenceState()||{};
  const m=new Map();
  Object.entries(st).forEach(([k,arr])=>{
   if(!Array.isArray(arr)||!arr.length)return;
   const p=arr[arr.length-1];
   const uid0=p.id||k;
-  m.set(uid0,{id:uid0,name:p.name||'Học viên',email:p.email||'',avatar:p.avatar||'🎓',role:p.role||'user',page:p.page||'home',since:p.since||Date.now()})});
+  m.set(uid0,{id:uid0,name:p.name||'Học viên',email:p.email||'',avatar:p.avatar||'🎓',role:p.role||'user',page:p.page||'home',since:p.since||Date.now()});
+  LAST_SEEN_MEM.set(uid0,Date.now())});
+ prevIds.forEach(id=>{if(!m.has(id))LAST_SEEN_MEM.set(id,Date.now())});
  ONLINE_MAP=m;
  const rk=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';
  drawNav(rk);
@@ -8273,7 +8332,9 @@ function startPresence(){
  }catch(e){}}
 
 function trackPresence(pageKey){
- if(!PRES_CH||!PRES_READY||!USER)return;
+ if(!USER)return;
+ pingLastSeen(false);
+ if(!PRES_CH||!PRES_READY)return;
  try{PRES_CH.track(buildPresencePayload(pageKey))}catch(e){}}
 
 function stopPresence(){
@@ -8301,6 +8362,29 @@ function renderOnlineBoxInner(){
    TRANG QUẢN LÝ ADMIN: XEM TÀI KHOẢN, ĐIỂM SỐ, TỪ VỰNG & HOẠT ĐỘNG
    ==================================================================== */
 const ADM={list:[],sel:null,tab:'essays',q:'',f:'all',vq:'',loading:false,err:''};
+function getUserLastOnline(u){
+ if(!u)return 0;
+ const cands=[
+  LAST_SEEN_MEM.get(u.id)||0,
+  (u.draft&&+u.draft._lastSeen)||0,
+  u.last_seen?Date.parse(u.last_seen)||0:0,
+  u.updated_at?Date.parse(u.updated_at)||0:0,
+  u.data_at?Date.parse(u.data_at)||0:0,
+  u.created_at?Date.parse(u.created_at)||0:0
+ ].filter(x=>x>0&&isFinite(x));
+ return cands.length?Math.max(...cands):0}
+function fmtLastOnline(ts){
+ if(!ts)return{rel:'Chưa rõ',abs:''};
+ const diff=Math.max(0,Date.now()-ts),mins=Math.floor(diff/60000),hrs=Math.floor(diff/3600000),days=Math.floor(diff/86400000);
+ const d=new Date(ts);
+ const hm=d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+ const dm=d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit'});
+ const dmy=d.toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'});
+ if(mins<1)return{rel:'Vừa mới online',abs:'Hôm nay '+hm};
+ if(mins<60)return{rel:mins+' phút trước',abs:'Hôm nay '+hm};
+ if(hrs<24)return{rel:hrs+' giờ trước',abs:dm+' '+hm};
+ if(days<7)return{rel:days+' ngày trước',abs:dm+' '+hm};
+ return{rel:dmy,abs:hm}}
 function calcStreak(actObj){let n=0;const d=new Date();if(!anyAct((actObj||{})[dayKey(d)]))d.setDate(d.getDate()-1);while(anyAct((actObj||{})[dayKey(d)])){n++;d.setDate(d.getDate()-1)}return n}
 function userStats(u){
  const h=Array.isArray(u.hist)?u.hist:[],v=Array.isArray(u.vocab)?u.vocab:[],ac=u.activity||{};
@@ -8370,9 +8454,10 @@ function drawAdmin(){
    <select class="inp" id="admf" style="width:auto"><option value="all">Tất cả (${ADM.list.length})</option><option value="online">🟢 Đang online (${onN})</option><option value="user">Học viên</option><option value="admin">Admin</option><option value="locked">Đang khóa</option></select>
   </div>
   <div class="card tscroll">
-   ${filtered.length?`<table class="atbl"><thead><tr><th>Tài khoản</th><th>Mục tiêu</th><th>Band TB</th><th>Bài viết</th><th>Từ vựng</th><th>Hoạt động</th><th style="text-align:right">Thao tác</th></tr></thead><tbody>
-   ${filtered.map(({u,st})=>{const self=USER&&u.id==USER.id,on=ONLINE_MAP.get(u.id);const onPg=on&&typeof TITLES!='undefined'?(TITLES[on.page]||on.page):'';return `<tr>
+   ${filtered.length?`<table class="atbl"><thead><tr><th>Tài khoản</th><th>Online lần cuối</th><th>Mục tiêu</th><th>Band TB</th><th>Bài viết</th><th>Từ vựng</th><th>Hoạt động</th><th style="text-align:right">Thao tác</th></tr></thead><tbody>
+   ${filtered.sort((a,b)=>{const oa=isUserOnline(a.u.id)?1:0,ob=isUserOnline(b.u.id)?1:0;if(ob!=oa)return ob-oa;return getUserLastOnline(b.u)-getUserLastOnline(a.u)}).map(({u,st})=>{const self=USER&&u.id==USER.id,on=ONLINE_MAP.get(u.id);const onPg=on&&typeof TITLES!='undefined'?(TITLES[on.page]||on.page):'';const loTs=getUserLastOnline(u),lo=fmtLastOnline(loTs);return `<tr>
     <td><div class="row gap"><span class="uav" style="position:relative">${esc(u.avatar_emoji||'🎓')}${on?'<i class="on-dot" style="position:absolute;right:-2px;bottom:-2px;border:2px solid var(--card)"></i>':''}</span><div><div class="b">${esc(u.full_name||'(Chưa đặt tên)')} ${on?'<span class="tag g">● Online</span>':''} ${u.role=='admin'?'<span class="tag r">👑 Admin</span>':''} ${u.locked?'<span class="tag o">🔒 Khóa</span>':''} ${self?'<span class="tag n">Bạn</span>':''}</div><div class="mut sm">${esc(u.email||u.id)}${onPg?' · đang ở <b>'+esc(onPg)+'</b>':''}</div></div></div></td>
+    <td>${on?`<div class="b sm ok">🟢 Đang online</div><div class="mut" style="font-size:12px">${onPg?'📍 '+esc(onPg):'Trực tuyến'}</div>`:`<div class="b sm">${esc(lo.rel)}</div><div class="mut" style="font-size:12px">${esc(lo.abs||'Chưa ghi nhận')}</div>`}</td>
     <td><span class="tag n">Band ${esc(u.target_band||'6.5')}</span></td>
     <td><span class="score ${st.avg==null?'na':bandCls(st.avg,+(u.target_band||6.5))}" style="display:inline-block;padding:3px 9px;font-size:14px">${st.avg==null?'–':st.avg.toFixed(1)}</span></td>
     <td><b>${st.essays}</b> <span class="mut sm">(${st.scored} chấm)</span></td>
@@ -8410,13 +8495,18 @@ function drawAdminDetail(u){
    ${days.map(({k,o})=>`<tr><td class="b">${k}</td><td>${o.words||0} từ</td><td>${o.essays||0}</td><td>${o.vocab||0}</td><td>${Math.round((o.secs||0)/60)} phút</td></tr>`).join('')}
   </tbody></table></div>`}
 
+ const onInfo=ONLINE_MAP.get(u.id),lo=fmtLastOnline(getUserLastOnline(u));
+ const onBadge=onInfo
+  ?`<span class="tag g">🟢 Đang online${onInfo.page?' · '+esc((typeof TITLES!='undefined'&&TITLES[onInfo.page])||onInfo.page):''}</span>`
+  :`<span class="tag n">🕒 Online lần cuối: ${esc(lo.rel)}${lo.abs?' ('+esc(lo.abs)+')':''}</span>`;
  m.innerHTML=`
   <div class="mb"><button class="btn sm sec" data-a="admback">‹ Quay lại danh sách tài khoản</button></div>
   <div class="card pad mb">
    <div class="row between wrap gap">
     <div class="row gap"><span class="uav" style="width:52px;height:52px;font-size:28px">${esc(u.avatar_emoji||'🎓')}</span>
      <div><h2 style="margin:0">${esc(u.full_name||'(Chưa đặt tên)')} ${u.role=='admin'?'<span class="tag r">👑 Admin</span>':''} ${u.locked?'<span class="tag o">🔒 Đã khóa</span>':''}</h2>
-      <div class="mut sm">${esc(u.email||u.id)} · Mục tiêu: <b>Band ${esc(u.target_band||'6.5')}</b> (${u.daily_goal||250} từ/ngày)</div></div></div>
+      <div class="mut sm">${esc(u.email||u.id)} · Mục tiêu: <b>Band ${esc(u.target_band||'6.5')}</b> (${u.daily_goal||250} từ/ngày)</div>
+      <div class="mt" style="margin-top:5px">${onBadge}</div></div></div>
     ${!self?`<div class="row gap wrap"><button class="btn sm sec" data-a="admlock" data-id="${u.id}">${u.locked?'🔓 Mở khóa':'🔒 Khóa tài khoản'}</button><button class="btn sm sec" data-a="admrole" data-id="${u.id}">${u.role=='admin'?'👤 Hạ về Học viên':'👑 Cấp quyền Admin'}</button></div>`:''}
    </div>
    <div class="grid g4 mt">
