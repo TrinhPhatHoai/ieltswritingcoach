@@ -8531,34 +8531,47 @@ function searchLanGeek(queries,origWord,allowPrefix=false){
     if(ks[i].startsWith(firstQ))pushK(ks[i])}}}
  return out}
 
+function vdoCandidates(clean){
+ const arr=[clean,...lgMorphStems(clean)];
+ const add=s=>{if(s&&!arr.includes(s))arr.push(s)};
+ add(clean+'s');add(clean+'es');
+ if(clean.endsWith('y')&&clean.length>3)add(clean.slice(0,-1)+'ies');
+ add('structure '+clean);add('anatomy '+clean);add('morphology '+clean);add('human '+clean);
+ return arr}
+
 function searchVdoExact(word){
  if(typeof VDO_PHOTOS=='undefined'||!VDO_PHOTOS)return[];
  const clean=String(word||'').trim().toLowerCase().replace(/['’`]/g,'').replace(/-/g,' ');
  if(!clean)return[];
  const out=[],seen=new Set();
  const pushK=k=>{const rel=VDO_PHOTOS[k];if(!rel||seen.has(rel))return false;seen.add(rel);out.push(vdoEntryToPhoto(k,rel));return true};
- if(pushK(clean))return out;
- for(const st of lgMorphStems(clean)){if(pushK(st))return out}
+ for(const c of vdoCandidates(clean)){if(pushK(c))return out}
  return out}
 
 function searchVdo(queries,origWord,allowPrefix=false){
  if(typeof VDO_PHOTOS=='undefined'||!VDO_PHOTOS)return[];
  const out=[],seen=new Set();
  const pushK=k=>{const rel=VDO_PHOTOS[k];if(!rel||seen.has(rel))return false;seen.add(rel);out.push(vdoEntryToPhoto(k,rel));return true};
- const tryTerm=term=>{
+ const ks=vdoKeys();
+ const searchOne=term=>{
   const clean=String(term||'').trim().toLowerCase().replace(/['’`]/g,'').replace(/-/g,' ');
-  if(!clean)return false;
-  if(pushK(clean))return true;
-  for(const st of lgMorphStems(clean)){if(pushK(st))return true}
-  return false};
- const ow=String(origWord||'').trim().toLowerCase().replace(/['’`]/g,'').replace(/-/g,' ');
- if(ow)tryTerm(ow);
- if(ow.length>=3&&(out.length||allowPrefix)){
-  const ks=vdoKeys();
-  for(let i=0;i<ks.length&&out.length<5;i++){
-   if(ks[i].startsWith(ow+' ')||(allowPrefix&&ks[i].startsWith(ow)))pushK(ks[i])}}
+  if(!clean)return;
+  // 1. Exact, plural, stem, anatomy/structure/morphology
+  for(const c of vdoCandidates(clean))pushK(c);
+  if(clean.length<2)return;
+  const escRe=clean.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const wbRe=new RegExp('(?:^|\\s|-)'+escRe+'(?:s|es)?(?:$|\\s|-)','i');
+  // 2. Whole-word match inside term title (vd: "guitar" -> "acoustic guitar", "volcano" -> "volcano during eruption", "tree" -> "structure tree")
+  for(let i=0;i<ks.length&&out.length<12;i++){if(wbRe.test(ks[i]))pushK(ks[i])}
+  // 3. Prefix match on title or category path when user searches in picker
+  if(allowPrefix&&out.length<12){
+   for(let i=0;i<ks.length&&out.length<12;i++){if(ks[i].startsWith(clean))pushK(ks[i])}
+   for(let i=0;i<ks.length&&out.length<12;i++){
+    const rel=VDO_PHOTOS[ks[i]]||'';
+    if(wbRe.test(rel))pushK(ks[i])}}};
+ if(origWord)searchOne(origWord);
  const qs=Array.isArray(queries)?queries:[queries];
- for(const q of qs){if(out.length>=8)break;tryTerm(q)}
+ for(const q of qs){if(out.length>=12)break;if(q&&String(q).trim().toLowerCase()!==String(origWord||'').trim().toLowerCase())searchOne(q)}
  return out}
 
 function searchDictExact(word){
@@ -8680,32 +8693,55 @@ H.vimg=async(d,b)=>{
   VG_IMG_BUSY.delete(key);
   if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'))}};
 
-let VPICK_I=-1,VPICK_RES=[];
+let VPICK_I=-1,VPICK_RES=[],VPICK_SRC='all',VPICK_LG=[],VPICK_VDO=[],VPICK_EXT=[];
+function interleavePick(a,b){
+ const out=[],seen=new Set();
+ const add=x=>{if(x&&x.url&&!seen.has(x.url)){seen.add(x.url);out.push(x)}};
+ const n=Math.max(a.length,b.length);
+ for(let i=0;i<n;i++){if(i<a.length)add(a[i]);if(i<b.length)add(b[i])}
+ return out}
 H.vimgpick=async d=>{
  const i=+d.i,v=V[i];if(!v)return;
- VPICK_I=i;VPICK_RES=[];
+ VPICK_I=i;VPICK_SRC='all';VPICK_LG=[];VPICK_VDO=[];VPICK_EXT=[];VPICK_RES=[];
+ const calcList=()=>{
+  if(VPICK_SRC=='lg')return VPICK_LG;
+  if(VPICK_SRC=='vdo')return VPICK_VDO;
+  const comb=interleavePick(VPICK_LG,VPICK_VDO);
+  return comb.length?comb:VPICK_EXT};
  const renderModal=(loading,qStr,err='')=>{
+  VPICK_RES=calcList();
+  const allCnt=interleavePick(VPICK_LG,VPICK_VDO).length||VPICK_EXT.length;
   modal(`<div class="row between mb"><h3 style="margin:0">🖼️ Ảnh minh họa cho “${esc(v.word)}”</h3><button class="iconbtn" data-a="close">✕</button></div>
-   <div class="mut sm mb">Nghĩa: <b>${esc(v.vi||'')}</b> · Nguồn ưu tiên: <b>LanGeek Dictionary</b> &amp; <b>Visual Dictionary Online</b>. Nếu chưa có ảnh phù hợp bạn có thể để trống hoặc tìm theo từ khóa khác.</div>
-   <div class="row gap mb"><input class="inp grow" id="vp_q" value="${esc(qStr)}" placeholder="Gõ từ tiếng Anh để tìm ảnh (vd: chicken, plant cell, volcano)…"><button class="btn sm" id="vp_go">🔍 Tìm</button>${v.img?`<button class="btn sm sec" style="color:var(--pr)" id="vp_rm">🗑️ Gỡ ảnh</button>`:''}</div>
-   ${loading?`<div class="mut sm">🔎 Đang tìm ảnh minh họa…</div><div class="skel"></div><div class="skel" style="width:75%"></div>`:err?`<div class="err sm">${esc(err)}</div>`:VPICK_RES.length?`<div class="grid g3" style="gap:10px">${VPICK_RES.slice(0,9).map((p,pi)=>`<button type="button" class="card" style="position:relative;padding:0;overflow:hidden;cursor:pointer;border:2px solid ${v.img==p.url?'var(--pr)':'var(--bd)'};aspect-ratio:16/10;background:${p.isIllu?'#fff':'var(--bg)'}" data-a="vimgset" data-pi="${pi}" title="${esc(p.title)}"><img src="${esc(p.thumb||p.url)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:${p.isIllu?'contain':'cover'};display:block"><span style="position:absolute;left:4px;bottom:4px;background:rgba(15,23,42,.74);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">${p.isLanGeek?'🎨 LanGeek':p.isVdo?'📘 VisualDict':esc(p.src||'Ảnh')}</span></button>`).join('')}</div>`:`<div class="kv sm" style="margin:0">ℹ️ <b>Chưa có ảnh minh họa cho “${esc(qStr)}”</b> trên LanGeek &amp; Visual Dictionary Online.<br>Bạn có thể để trống, thử gõ 1 từ tiếng Anh gần nghĩa ở ô trên, hoặc dán link ảnh trực tiếp bên dưới.</div>`}
+   <div class="mut sm mb">Nghĩa: <b>${esc(v.vi||'')}</b> · Chọn ảnh từ <b>LanGeek</b> hoặc <b>Visual Dictionary Online</b> (nếu chưa có ảnh phù hợp bạn có thể để trống).</div>
+   <div class="row gap mb"><input class="inp grow" id="vp_q" value="${esc(qStr)}" placeholder="Gõ từ tiếng Anh để tìm ảnh (vd: guitar, volcano, heart, chicken)…"><button class="btn sm" id="vp_go">🔍 Tìm</button>${v.img?`<button class="btn sm sec" style="color:var(--pr)" id="vp_rm">🗑️ Gỡ ảnh</button>`:''}</div>
+   <div class="tabs mb" id="vp_tabs">
+    <button type="button" data-src="all" class="${VPICK_SRC=='all'?'on':''}">Tất cả (${allCnt})</button>
+    <button type="button" data-src="lg" class="${VPICK_SRC=='lg'?'on':''}">🎨 LanGeek (${VPICK_LG.length})</button>
+    <button type="button" data-src="vdo" class="${VPICK_SRC=='vdo'?'on':''}">📘 Visual Dictionary (${VPICK_VDO.length})</button>
+   </div>
+   ${loading?`<div class="mut sm">🔎 Đang tìm ảnh minh họa…</div><div class="skel"></div><div class="skel" style="width:75%"></div>`:err?`<div class="err sm">${esc(err)}</div>`:VPICK_RES.length?`<div class="grid g3" style="gap:10px">${VPICK_RES.slice(0,12).map((p,pi)=>{const cleanTitle=String(p.title||'').replace(/\s*\((?:LanGeek|Visual Dictionary)\)\s*$/i,'');return `<button type="button" class="card" style="position:relative;padding:0;overflow:hidden;cursor:pointer;border:2px solid ${v.img==p.url?'var(--pr)':'var(--bd)'};display:flex;flex-direction:column;background:${p.isIllu?'#fff':'var(--bg)'};text-align:left" data-a="vimgset" data-pi="${pi}" title="${esc(p.title)}"><div style="position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:${p.isIllu?'#fff':'var(--bg)'}"><img src="${esc(p.thumb||p.url)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:${p.isIllu?'contain':'cover'};display:block"><span style="position:absolute;left:4px;bottom:4px;background:rgba(15,23,42,.78);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">${p.isLanGeek?'🎨 LanGeek':p.isVdo?'📘 VisualDict':esc(p.src||'Ảnh')}</span></div><div style="padding:4px 7px;font-size:11.5px;font-weight:700;color:var(--tx);background:var(--card);border-top:1px solid var(--bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%">${esc(cleanTitle)}</div></button>`}).join('')}</div>`:`<div class="kv sm" style="margin:0">ℹ️ <b>Chưa có ảnh minh họa khớp “${esc(qStr)}”</b> ở mục ${VPICK_SRC=='lg'?'LanGeek':VPICK_SRC=='vdo'?'Visual Dictionary Online':'này'}.<br>Thử chuyển sang tab nguồn bên cạnh, gõ 1 từ tiếng Anh gần nghĩa (vd: <i>guitar, volcano, heart, bird, car</i>), hoặc dán link ảnh trực tiếp bên dưới.</div>`}
    <div class="row gap wrap mt2" style="padding-top:10px;border-top:1px dashed var(--bd)">
     <input class="inp grow" id="vp_url" placeholder="Hoặc dán link ảnh trực tiếp (https://...)">
     <button class="btn sm sec" id="vp_seturl">Dùng link này</button>
     <a class="btn sm ghost" href="https://dictionary.langeek.co/" target="_blank" rel="noopener">LanGeek ↗</a>
     <a class="btn sm ghost" href="https://www.visualdictionaryonline.com/" target="_blank" rel="noopener">VisualDict ↗</a>
    </div>`);
-  const go=async()=>{const q=($('#vp_q').value||'').trim();if(!q)return;renderModal(true,q);
-   try{
-    const combined=[...searchLanGeek([q],q,true),...searchVdo([q],q,true)];
-    VPICK_RES=combined.length?combined:await searchRealPhotos([q],q,true);
-    renderModal(false,q);
-   }catch(e){renderModal(false,q,em(e))}};
+  const runSearch=async(q,allowPref)=>{
+   VPICK_LG=searchLanGeek([q],q,allowPref);
+   VPICK_VDO=searchVdo([q],q,allowPref);
+   VPICK_EXT=[];
+   if(!VPICK_LG.length&&!VPICK_VDO.length&&allowPref){
+    renderModal(true,q);
+    try{VPICK_EXT=await searchRealPhotos([q],q,true)}catch(e){}}
+   renderModal(false,q)};
+  const go=()=>{const q=($('#vp_q').value||'').trim();if(!q)return;runSearch(q,true)};
   if($('#vp_go'))$('#vp_go').onclick=go;
   if($('#vp_q'))$('#vp_q').onkeydown=e=>{if(e.key=='Enter')go()};
+  $$('#vp_tabs button').forEach(bt=>{bt.onclick=()=>{VPICK_SRC=bt.dataset.src||'all';renderModal(false,($('#vp_q')&&$('#vp_q').value)||qStr)}});
   if($('#vp_rm'))$('#vp_rm').onclick=()=>{v.img='';v.imgCredit='';v.imgCreditUrl='';saveV();closeModal();if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));toast('🗑️ Đã gỡ ảnh của "'+v.word+'"')};
   if($('#vp_seturl'))$('#vp_seturl').onclick=()=>{const u=($('#vp_url').value||'').trim();if(!/^https?:\/\//i.test(u))return toast('Link ảnh cần bắt đầu bằng http:// hoặc https://');v.img=u;v.imgCredit=isLanGeekUrl(u)?'LanGeek Dictionary':isVdoUrl(u)?'Visual Dictionary Online':'';v.imgCreditUrl=isLanGeekUrl(u)?'https://dictionary.langeek.co/':isVdoUrl(u)?'https://www.visualdictionaryonline.com/':'';saveV();closeModal();if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));toast('✓ Đã cập nhật ảnh!')}};
- VPICK_RES=[...searchLanGeek([],v.word,false),...searchVdo([],v.word,false)];
+ VPICK_LG=searchLanGeek([],v.word,true);
+ VPICK_VDO=searchVdo([],v.word,true);
  renderModal(false,v.word)};
 
 H.vimgset=d=>{
