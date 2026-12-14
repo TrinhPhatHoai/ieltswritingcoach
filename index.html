@@ -8576,29 +8576,18 @@ function imgCreditInfo(v){
  return null}
 
 async function genVocabImg(v,forceNew=false){
- if(!v||!v.word)throw new Error('Thiếu từ vựng');
+ if(!v||!v.word)return null;
  if(v.img&&!forceNew&&!/^data:image\/svg/i.test(v.img))return v.img;
- // 1. Thử khớp CHÍNH XÁC trong kho LanGeek Dictionary trước (siêu nhanh, 0ms, không bị nhầm sang thành ngữ khác nghĩa!)
- let lgDirect=searchLanGeekExact(v.word);
- let photos=[];
- if(lgDirect.length&&!forceNew){
-  photos=lgDirect;
- }else{
-  const qs=forceNew&&v.imgQueries&&v.imgQueries.length?v.imgQueries:await aiPhotoQueries(v);
-  v.imgQueries=qs;
-  photos=await searchRealPhotos(qs,v.word,false)}
- if(!photos.length)throw new Error('Chưa tìm thấy ảnh minh họa phù hợp — bấm "Đổi ảnh" để gõ từ khóa khác.');
- const tried=new Set(v._seenImgs||[]);
- if(v.img)tried.add(v.img);
- const cands=[...photos.filter(p=>!tried.has(p.url)),...photos.filter(p=>tried.has(p.url))];
- for(const p of cands.slice(0,6)){
+ // Chỉ lấy ảnh khớp CHÍNH XÁC trong kho LanGeek Dictionary — nếu LanGeek chưa có ảnh cho từ này thì để trống (không tự ghép ảnh lệch nghĩa!)
+ const lgDirect=searchLanGeekExact(v.word);
+ if(!lgDirect.length)return null;
+ for(const p of lgDirect.slice(0,3)){
   try{
    await loadImgOk(p.url,9000);
-   v.img=p.url;v.imgCredit=p.src||'';v.imgCreditUrl=p.creditUrl||'';
-   v._seenImgs=[...tried,p.url].slice(-12);
+   v.img=p.url;v.imgCredit=p.src||'LanGeek Dictionary';v.imgCreditUrl=p.creditUrl||'https://dictionary.langeek.co/';
    return p.url
   }catch(e){}}
- throw new Error('Ảnh chưa tải được lúc này (kiểm tra kết nối mạng).')}
+ return null}
 
 function vImgHtml(v,idx,opts={}){
  const key=String(v.word||'').toLowerCase();
@@ -8607,49 +8596,59 @@ function vImgHtml(v,idx,opts={}){
  if(!v.img)return '';
  const cre=imgCreditInfo(v);
  const creHtml=cre?(cre.url?`<a class="vimg-cre" href="${esc(cre.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Nguồn ảnh minh họa: ${esc(cre.name)} (${esc(cre.url)})">${esc(cre.short)}</a>`:`<span class="vimg-cre">${esc(cre.short)}</span>`):'';
- const actBtns=opts.hideActs?'':`<div class="vimg-act"><button type="button" data-a="vimgpick" data-i="${idx}" onclick="event.stopPropagation()" title="Chọn ảnh minh họa khác">🔄 Đổi ảnh</button></div>`;
+ const actBtns=opts.hideActs?'':`<div class="vimg-act"><button type="button" data-a="vimgpick" data-i="${idx}" onclick="event.stopPropagation()" title="Chọn hoặc gỡ ảnh minh họa">🔄 Đổi ảnh</button></div>`;
  return `<div class="vimg-wrap ${cre&&cre.isLanGeek?'lg-illu':''}"><img src="${esc(v.img)}" alt="${esc(v.word)}" loading="lazy" referrerpolicy="no-referrer" data-a="vimgzoom" data-i="${idx}" onclick="event.stopPropagation()" onerror="this.closest('.vimg-wrap').innerHTML='<div class=\\'vimg-spin\\'><span>⚠️ Ảnh chưa tải được</span><button class=\\'btn sm sec\\' data-a=\\'vimgpick\\' data-i=\\'${idx}\\'>🔄 Chọn ảnh khác</button></div>'">${creHtml}${actBtns}</div>`}
 
 H.vimg=async(d,b)=>{
  const i=+d.i,v=V[i];if(!v)return;
+ const silent=d.silent=='1';
  if(d.new=='1'&&v.img&&!/^data:image\/svg/i.test(v.img)){return H.vimgpick(d)}
  const key=v.word.toLowerCase();
  if(VG_IMG_BUSY.has(key))return;
+ // Nếu tự động gắn khi vừa thêm từ và LanGeek không có ảnh -> bỏ qua gọn gàng, không báo lỗi và không ghép ảnh bừa
+ if(silent&&!searchLanGeekExact(v.word).length)return;
  VG_IMG_BUSY.add(key);
  if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));
  try{
-  await genVocabImg(v,d.new=='1');
-  saveV();toast(isLanGeekUrl(v.img)?'🖼️ Đã gắn ảnh minh họa LanGeek cho "'+v.word+'"!':'🖼️ Đã gắn ảnh minh họa cho "'+v.word+'"!')
- }catch(e){toast('⚠️ '+em(e))}
- VG_IMG_BUSY.delete(key);
- if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'))};
+  const got=await genVocabImg(v,d.new=='1');
+  if(got){saveV();if(!silent)toast('🖼️ Đã gắn ảnh minh họa LanGeek cho "'+v.word+'"!')}
+  else if(!silent){
+   VG_IMG_BUSY.delete(key);
+   if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));
+   toast('ℹ️ LanGeek chưa có ảnh minh họa cho "'+v.word+'" — bạn có thể để trống hoặc tự chọn ảnh.');
+   return H.vimgpick(d)}
+ }catch(e){if(!silent)toast('⚠️ '+em(e))}
+ finally{
+  VG_IMG_BUSY.delete(key);
+  if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'))}};
 
 let VPICK_I=-1,VPICK_RES=[];
 H.vimgpick=async d=>{
  const i=+d.i,v=V[i];if(!v)return;
  VPICK_I=i;VPICK_RES=[];
  const renderModal=(loading,qStr,err='')=>{
-  modal(`<div class="row between mb"><h3 style="margin:0">🖼️ Chọn ảnh minh họa cho “${esc(v.word)}”</h3><button class="iconbtn" data-a="close">✕</button></div>
-   <div class="mut sm mb">Nghĩa: <b>${esc(v.vi||'')}</b> · Ưu tiên ảnh minh họa từ <a href="https://dictionary.langeek.co/" target="_blank" rel="noopener"><b>LanGeek Dictionary</b> ↗</a> (Cre: dictionary.langeek.co).</div>
-   <div class="row gap mb"><input class="inp grow" id="vp_q" value="${esc(qStr)}" placeholder="Gõ từ tiếng Anh để tìm ảnh minh họa LanGeek, vd: escape, busy, relax…"><button class="btn sm" id="vp_go">🔍 Tìm</button></div>
-   ${loading?`<div class="mut sm">🔎 Đang tìm ảnh minh họa đẹp nhất từ LanGeek Dictionary…</div><div class="skel"></div><div class="skel" style="width:75%"></div>`:err?`<div class="err sm">${esc(err)}</div>`:VPICK_RES.length?`<div class="grid g3" style="gap:10px">${VPICK_RES.slice(0,9).map((p,pi)=>`<button type="button" class="card" style="position:relative;padding:0;overflow:hidden;cursor:pointer;border:2px solid ${v.img==p.url?'var(--pr)':'var(--bd)'};aspect-ratio:16/10;background:${p.isLanGeek?'#fff':'var(--bg)'}" data-a="vimgset" data-pi="${pi}" title="${esc(p.title)} · Cre: ${esc(p.src||'LanGeek')}"><img src="${esc(p.thumb||p.url)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:${p.isLanGeek?'contain':'cover'};display:block"><span style="position:absolute;left:4px;bottom:4px;background:rgba(15,23,42,.74);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">${p.isLanGeek?'🎨 LanGeek':esc(p.src||'Ảnh')}</span></button>`).join('')}</div>`:`<div class="mut sm">Không thấy ảnh khớp — hãy thử gõ 1 từ tiếng Anh gần nghĩa (vd: busy, relax, city, nature).</div>`}
+  modal(`<div class="row between mb"><h3 style="margin:0">🖼️ Ảnh minh họa cho “${esc(v.word)}”</h3><button class="iconbtn" data-a="close">✕</button></div>
+   <div class="mut sm mb">Nghĩa: <b>${esc(v.vi||'')}</b> · Lấy trực tiếp từ <a href="https://dictionary.langeek.co/" target="_blank" rel="noopener"><b>LanGeek Dictionary</b> ↗</a> (Cre: dictionary.langeek.co). Nếu chưa có ảnh phù hợp bạn có thể bỏ qua hoặc tự tìm theo từ khóa.</div>
+   <div class="row gap mb"><input class="inp grow" id="vp_q" value="${esc(qStr)}" placeholder="Gõ từ tiếng Anh để tìm ảnh LanGeek (vd: chicken, relax, study)…"><button class="btn sm" id="vp_go">🔍 Tìm</button>${v.img?`<button class="btn sm sec" style="color:var(--pr)" id="vp_rm">🗑️ Gỡ ảnh</button>`:''}</div>
+   ${loading?`<div class="mut sm">🔎 Đang tìm ảnh minh họa từ LanGeek Dictionary…</div><div class="skel"></div><div class="skel" style="width:75%"></div>`:err?`<div class="err sm">${esc(err)}</div>`:VPICK_RES.length?`<div class="grid g3" style="gap:10px">${VPICK_RES.slice(0,9).map((p,pi)=>`<button type="button" class="card" style="position:relative;padding:0;overflow:hidden;cursor:pointer;border:2px solid ${v.img==p.url?'var(--pr)':'var(--bd)'};aspect-ratio:16/10;background:${p.isLanGeek?'#fff':'var(--bg)'}" data-a="vimgset" data-pi="${pi}" title="${esc(p.title)} · Cre: ${esc(p.src||'LanGeek')}"><img src="${esc(p.thumb||p.url)}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:${p.isLanGeek?'contain':'cover'};display:block"><span style="position:absolute;left:4px;bottom:4px;background:rgba(15,23,42,.74);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px">${p.isLanGeek?'🎨 LanGeek':esc(p.src||'Ảnh')}</span></button>`).join('')}</div>`:`<div class="kv sm" style="margin:0">ℹ️ <b>LanGeek chưa có ảnh minh họa cho “${esc(qStr)}”.</b><br>Bạn có thể để trống (không cần ảnh), gõ 1 từ tiếng Anh khác gần nghĩa ở ô trên, hoặc dán link ảnh trực tiếp bên dưới.</div>`}
    <div class="row gap wrap mt2" style="padding-top:10px;border-top:1px dashed var(--bd)">
     <input class="inp grow" id="vp_url" placeholder="Hoặc dán link ảnh trực tiếp (https://cdn.langeek.co/...)">
     <button class="btn sm sec" id="vp_seturl">Dùng link này</button>
     <a class="btn sm ghost" href="https://dictionary.langeek.co/" target="_blank" rel="noopener">📖 LanGeek ↗</a>
    </div>`);
   const go=async()=>{const q=($('#vp_q').value||'').trim();if(!q)return;renderModal(true,q);
-   try{VPICK_RES=await searchRealPhotos([q],q,true);renderModal(false,q)}catch(e){renderModal(false,q,em(e))}};
+   try{
+    const lg=searchLanGeek([q],q,true);
+    VPICK_RES=lg.length?lg:await searchRealPhotos([q],q,true);
+    renderModal(false,q);
+   }catch(e){renderModal(false,q,em(e))}};
   if($('#vp_go'))$('#vp_go').onclick=go;
   if($('#vp_q'))$('#vp_q').onkeydown=e=>{if(e.key=='Enter')go()};
+  if($('#vp_rm'))$('#vp_rm').onclick=()=>{v.img='';v.imgCredit='';v.imgCreditUrl='';saveV();closeModal();if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));toast('🗑️ Đã gỡ ảnh của "'+v.word+'"')};
   if($('#vp_seturl'))$('#vp_seturl').onclick=()=>{const u=($('#vp_url').value||'').trim();if(!/^https?:\/\//i.test(u))return toast('Link ảnh cần bắt đầu bằng http:// hoặc https://');v.img=u;v.imgCredit=isLanGeekUrl(u)?'LanGeek Dictionary':'';v.imgCreditUrl=isLanGeekUrl(u)?'https://dictionary.langeek.co/':'';saveV();closeModal();if(VS.t=='list')vlist();else if(VS.t=='flash')drawFlash($('#vb'));toast('✓ Đã cập nhật ảnh!')}};
- renderModal(true,v.word);
- try{
-  const qs=v.imgQueries&&v.imgQueries.length?v.imgQueries:await aiPhotoQueries(v);
-  v.imgQueries=qs;
-  VPICK_RES=await searchRealPhotos(qs,v.word);
-  renderModal(false,v.word)
- }catch(e){renderModal(false,v.word,em(e))}};
+ // Hiển thị ngay lập tức các ảnh khớp trên LanGeek (nếu không có thì báo rõ, không tự kéo ảnh lạ!)
+ VPICK_RES=searchLanGeek([],v.word,false);
+ renderModal(false,v.word)};
 
 H.vimgset=d=>{
  const v=V[VPICK_I],p=VPICK_RES[+d.pi];if(!v||!p)return;
@@ -8658,18 +8657,23 @@ H.vimgset=d=>{
  toast(p.isLanGeek?'✓ Đã chọn ảnh minh họa LanGeek cho "'+v.word+'"!':'✓ Đã chọn ảnh cho "'+v.word+'"!')};
 
 H.vimgbatch=async(d,b)=>{
- const todo=V.map((v,i)=>({v,i})).filter(x=>!x.v.img||/^data:image\/svg/i.test(x.v.img)).slice(0,5);
- if(!todo.length){toast('✓ Tất cả từ trong sổ đều đã có ảnh minh họa rồi!');return}
+ const todo=V.map((v,i)=>({v,i})).filter(x=>!x.v.img||/^data:image\/svg/i.test(x.v.img));
+ if(!todo.length){toast('✓ Tất cả từ trong sổ đều đã có ảnh rồi!');return}
+ const matched=todo.filter(x=>searchLanGeekExact(x.v.word).length>0).slice(0,12);
+ const miss=todo.length-matched.length;
+ if(!matched.length){toast('ℹ️ Các từ chưa có ảnh hiện chưa có minh họa trên LanGeek nên giữ trống nhé!');return}
  b&&(b.disabled=true);const orig=b?b.textContent:'';
  let ok=0;
- for(let k=0;k<todo.length;k++){
-  const {v}=todo[k];const key=v.word.toLowerCase();
-  if(b)b.textContent=`🖼️ Đang tìm ${k+1}/${todo.length}…`;
-  VG_IMG_BUSY.add(key);if(VS.t=='list')vlist();
-  try{await genVocabImg(v,false);ok++;saveV()}catch(e){}
-  VG_IMG_BUSY.delete(key);if(VS.t=='list')vlist()}
- if(b){b.disabled=false;b.textContent=orig}
- toast(ok?`🖼️ Đã gắn xong ${ok}/${todo.length} ảnh minh họa LanGeek!`:'⚠️ Không tải được ảnh, kiểm tra kết nối mạng và thử lại.')};
+ try{
+  for(let k=0;k<matched.length;k++){
+   const {v}=matched[k];const key=v.word.toLowerCase();
+   if(b)b.textContent=`🖼️ Đang gắn ${k+1}/${matched.length}…`;
+   VG_IMG_BUSY.add(key);if(VS.t=='list')vlist();
+   try{const got=await genVocabImg(v,false);if(got){ok++;saveV()}}catch(e){}
+   VG_IMG_BUSY.delete(key);if(VS.t=='list')vlist()}
+ }finally{
+  if(b){b.disabled=false;b.textContent=orig}}
+ toast(`🖼️ Đã gắn ảnh LanGeek cho ${ok} từ`+(miss>0?` (${miss} từ chưa có ảnh trên LanGeek nên để trống)`:''))};
 
 H.vimgzoom=d=>{
  const v=V[+d.i];if(!v||!v.img)return;
@@ -11063,18 +11067,26 @@ function drawVList(el){
  $('#vf').value=VS.f;$('#vq').oninput=e=>{VS.q=e.target.value;vlist()};$('#vf').onchange=e=>{VS.f=e.target.value;vlist()};
  $('#vmanbtn').onclick=()=>{$('#vman').classList.toggle('hide');if(!$('#vman').classList.contains('hide'))$('#vm').focus()};
  const clear=()=>{$('#vw').value='';$('#vm').value='';$('#ve').value='';hideSug();$('#vw_clr')&&$('#vw_clr').classList.add('hide')};
- const maybeGenImg=wObj=>{if($('#v_autoimg')&&$('#v_autoimg').checked&&typeof H.vimg=='function'){const idx=V.indexOf(wObj);if(idx>=0)H.vimg({i:idx})}};
+ const maybeGenImg=wObj=>{if($('#v_autoimg')&&$('#v_autoimg').checked&&typeof H.vimg=='function'){const idx=V.indexOf(wObj);if(idx>=0)H.vimg({i:idx,silent:'1'})}};
  $('#va').onclick=()=>{const w=$('#vw').value.trim(),m=$('#vm').value.trim();if(!w||!m)return $('#vr').innerHTML='<span class="err">Cần nhập cả từ tiếng Anh và nghĩa tiếng Việt.</span>';if(hasW(w))return $('#vr').innerHTML='<span class="err">Từ này đã có trong sổ.</span>';
   const obj={word:w,pos:'',ipa:'',vi:m,example:$('#ve').value.trim(),example_vi:'',synonyms:[],collocations:[],box:0,due:0};V.unshift(obj);saveV();clear();toast('✓ Đã thêm "'+w+'"');pgVocab();maybeGenImg(obj)};
  const go1=async()=>{hideSug();const w=$('#vw').value.trim();if(!w)return $('#vr').innerHTML='<span class="err">Hãy nhập từ cần tra.</span>';const wantImg=!!($('#v_autoimg')&&$('#v_autoimg').checked);$('#vb1').disabled=true;$('#vr').textContent='Đang tra…';
   try{let r=await aiJ(`Từ/cụm tiếng Anh: "${w}". Trả về CHỈ JSON: {"word":"","ipa":"IPA","pos":"loại từ","vi":"nghĩa tiếng Việt (ngắn, ưu tiên nghĩa dùng trong IELTS)","example":"1 câu ví dụ kiểu IELTS Writing","example_vi":"dịch câu ví dụ","synonyms":["3-5 từ đồng nghĩa"],"collocations":["2-3 collocation"]}`,false,null,'vocab','v_'+w.toLowerCase());if(Array.isArray(r))r=r[0];r.word=r.word||w;r.box=0;r.due=0;
-   if(hasW(r.word))$('#vr').innerHTML='<span class="err">Từ này đã có trong sổ.</span>';else{V.unshift(r);saveV();toast('✓ Đã thêm "'+r.word+'"');pgVocab();if(wantImg&&typeof H.vimg=='function')H.vimg({i:0});return}}
+   if(hasW(r.word))$('#vr').innerHTML='<span class="err">Từ này đã có trong sổ.</span>';else{V.unshift(r);saveV();toast('✓ Đã thêm "'+r.word+'"');pgVocab();if(wantImg&&typeof H.vimg=='function')H.vimg({i:0,silent:'1'});return}}
   catch(e){$('#vr').innerHTML='<span class="err">'+esc(em(e))+'</span> — bấm “Nhập tay” để lưu thủ công.'}$('#vb1').disabled=false};
 
- /* ---- Đề xuất từ vựng tức thì kiểu LanGeek khi đang gõ ---- */
- let sugItems=[],sugIdx=-1;
+ /* ---- Đề xuất từ vựng tức thì: LanGeek (nếu có ảnh) + AI tự đề xuất từ/cụm IELTS ---- */
+ let sugItems=[],sugIdx=-1,sugAiBusy=false,sugAiTm=null,sugSeq=0,sugAiCache=new Map();
  const sugBox=$('#vsug'),vwInp=$('#vw'),vwClr=$('#vw_clr');
- function hideSug(){sugItems=[];sugIdx=-1;if(sugBox){sugBox.classList.add('hide');sugBox.innerHTML=''}}
+ function hideSug(){clearTimeout(sugAiTm);sugSeq++;sugItems=[];sugIdx=-1;sugAiBusy=false;if(sugBox){sugBox.classList.add('hide');sugBox.innerHTML=''}}
+ function lgPhotoForWord(w){
+  if(typeof LG_PHOTOS=='undefined'||!LG_PHOTOS)return null;
+  const k=String(w||'').trim().toLowerCase().replace(/['’`]/g,'');
+  let rec=LG_PHOTOS[k],mk=k;
+  if(!rec&&typeof lgMorphStems=='function'){
+   for(const st of lgMorphStems(k)){if(LG_PHOTOS[st]){rec=LG_PHOTOS[st];mk=st;break}}}
+  if(!rec||!rec[0])return null;
+  return{pid:rec[0],wid:rec[1]||0,slug:rec.length>=3?rec[2]:mk}}
  function pickSug(idx){
   const it=sugItems[idx];if(!it)return;
   vwInp.value=it.w;if(vwClr)vwClr.classList.remove('hide');
@@ -11085,39 +11097,94 @@ function drawVList(el){
    if(it.ex&&!$('#ve').value.trim())$('#ve').value=it.ex;
    $('#vm').focus();return}
   go1()}
- function renderSug(){
-  const q=vwInp.value.trim();
-  if(vwClr)vwClr.classList.toggle('hide',!q);
-  if(!q){hideSug();return}
-  sugItems=queryVocabSuggest(q,8);
-  if(!sugItems.length){hideSug();return}
-  if(sugIdx>=sugItems.length)sugIdx=0;
-  sugBox.innerHTML=sugItems.map((it,i)=>{
+ function drawSugBox(q){
+  if(!sugBox)return;
+  if(!sugItems.length&&!sugAiBusy){sugBox.classList.add('hide');sugBox.innerHTML='';return}
+  if(sugIdx>=sugItems.length)sugIdx=sugItems.length?0:-1;
+  const rows=sugItems.map((it,i)=>{
    const saved=!!hasW(it.w);
    const thumb=it.pid?`https://cdn.langeek.co/photo/${it.pid}/thumb/${it.slug?encodeURIComponent(it.slug):''}?type=jpeg`:'';
    const posLbl=it.pos?`<span class="vsug-pos">[ ${esc(it.pos)} ]</span>`:(it.ielts?'<span class="vsug-pos">[ IELTS ]</span>':'');
+   const aiTag=it.fromAi?'<span class="tag n" style="font-size:10px;padding:1px 6px">🤖 AI</span>':'';
    const subTxt=it.vi?esc(it.vi):(it.pid?'Có ảnh minh họa LanGeek · bấm để AI tra nghĩa &amp; lưu':'Bấm để AI tra nghĩa &amp; lưu vào sổ từ');
    return `<div class="vsug-item ${i===sugIdx?'on':''}" data-si="${i}">
     <div class="vsug-main">
-     <div class="vsug-w"><span>${hlMatch(it.w,q)}</span>${posLbl}${saved?'<span class="tag g" style="font-size:10.5px;padding:1px 6px">✓ Đã có</span>':''}</div>
+     <div class="vsug-w"><span>${hlMatch(it.w,q)}</span>${posLbl}${aiTag}${saved?'<span class="tag g" style="font-size:10.5px;padding:1px 6px">✓ Đã có</span>':''}</div>
      <div class="vsug-sub">${subTxt}</div>
     </div>
     ${thumb?`<img class="vsug-thumb" src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}
-   </div>`}).join('')+`<div class="vsug-foot"><span>↵ Chọn bằng phím ↑↓ hoặc bấm trực tiếp</span><span>Cre: <a href="https://dictionary.langeek.co/" target="_blank" rel="noopener" onmousedown="event.stopPropagation()">LanGeek Dictionary ↗</a></span></div>`;
+   </div>`}).join('');
+  const aiStatus=sugAiBusy
+   ?`<div class="mut sm" style="padding:7px 10px">🤖 AI đang đề xuất thêm từ/cụm tiếng Anh sát với “${esc(q)}”…</div>`
+   :(!sugAiCache.has(q.toLowerCase())&&typeof chain=='function'&&chain('fast').length
+     ?`<button type="button" class="btn sm ghost" id="vsug_more" style="padding:3px 9px;font-size:11.5px">🤖 AI đề xuất thêm từ cho “${esc(q.slice(0,18))}”</button>`
+     :'<span>↵ Phím ↑↓ chọn · Enter thêm</span>');
+  sugBox.innerHTML=rows+`<div class="vsug-foot">${aiStatus}<span>Ảnh: <a href="https://dictionary.langeek.co/" target="_blank" rel="noopener" onmousedown="event.stopPropagation()">Cre: LanGeek ↗</a></span></div>`;
   sugBox.classList.remove('hide');
   sugBox.querySelectorAll('.vsug-item').forEach(node=>{
-   node.onmousedown=e=>{e.preventDefault();pickSug(+node.dataset.si)}})}
+   node.onmousedown=e=>{e.preventDefault();pickSug(+node.dataset.si)}});
+  const moreBtn=$('#vsug_more');
+  if(moreBtn)moreBtn.onmousedown=e=>{e.preventDefault();runAiSug(q,true)}}
+ async function runAiSug(q,force){
+  const lq=q.toLowerCase();
+  if(!q||q.length<2||!(typeof chain=='function'&&chain('fast').length))return;
+  if(!force&&sugAiCache.has(lq)){mergeAiSug(q,sugAiCache.get(lq));return}
+  const mySeq=++sugSeq;
+  sugAiBusy=true;drawSugBox(q);
+  try{
+   const isVi=typeof VI_RE!='undefined'&&VI_RE.test(q);
+   const prompt=isVi
+    ?`Người học IELTS đang gõ tiếng Việt "${q}" để tìm từ vựng tiếng Anh. Hãy đề xuất 6 từ/cụm từ/collocation tiếng Anh tự nhiên & học thuật sát nghĩa nhất. Trả về CHỈ JSON mảng: [{"w":"từ/cụm tiếng Anh","pos":"noun|verb|adj|adv|phrase","vi":"nghĩa tiếng Việt ngắn gọn"}]`
+    :`Người học IELTS đang gõ "${q}" vào ô tìm/thêm từ vựng tiếng Anh (có thể gõ dở, sai chính tả nhẹ hoặc tìm cụm từ liên quan). Hãy đề xuất 6 từ/cụm từ/collocation tiếng Anh chuẩn xác nhất bắt đầu bằng hoặc liên quan trực tiếp đến "${q}". Trả về CHỈ JSON mảng: [{"w":"từ/cụm tiếng Anh","pos":"noun|verb|adj|adv|phrase","vi":"nghĩa tiếng Việt ngắn gọn"}]`;
+   const r=await aiJ(prompt,false,0.2,'fast','vsug_ai2_'+lq);
+   const arr=Array.isArray(r)?r:(r&&Array.isArray(r.items)?r.items:(r&&Array.isArray(r.words)?r.words:[]));
+   const clean=arr.filter(x=>x&&x.w&&!VSUG_PROFANE.test(String(x.w))).slice(0,6).map(x=>{
+    const w=String(x.w).trim(),lg=lgPhotoForWord(w);
+    return{w,k:w.toLowerCase(),pos:String(x.pos||'').trim(),vi:String(x.vi||'').trim(),ex:'',ielts:true,fromAi:true,pid:lg?lg.pid:0,wid:lg?lg.wid:0,slug:lg?lg.slug:''}});
+   sugAiCache.set(lq,clean);
+   if(mySeq!==sugSeq||vwInp.value.trim().toLowerCase()!==lq)return;
+   sugAiBusy=false;
+   mergeAiSug(q,clean);
+  }catch(e){
+   if(mySeq!==sugSeq)return;
+   sugAiBusy=false;drawSugBox(q)}}
+ function mergeAiSug(q,aiList){
+  const seen=new Set(sugItems.map(x=>x.k));
+  const merged=[...sugItems];
+  (aiList||[]).forEach(x=>{
+   if(!x||!x.k)return;
+   if(seen.has(x.k)){
+    const ex=merged.find(m=>m.k===x.k);
+    if(ex){if(x.vi&&!ex.vi)ex.vi=x.vi;if(x.pos&&!ex.pos)ex.pos=x.pos}
+   }else{seen.add(x.k);merged.push(x)}});
+  sugItems=merged.slice(0,10);
+  drawSugBox(q)}
+ function renderSug(){
+  clearTimeout(sugAiTm);
+  const q=vwInp.value.trim();
+  if(vwClr)vwClr.classList.toggle('hide',!q);
+  if(!q){hideSug();return}
+  const lq=q.toLowerCase();
+  sugItems=queryVocabSuggest(q,6);
+  const cachedAi=sugAiCache.get(lq);
+  if(cachedAi){mergeAiSug(q,cachedAi);return}
+  sugAiBusy=false;
+  drawSugBox(q);
+  // Nếu kho LanGeek/IELTS cục bộ chưa có đủ gợi ý (hoặc người dùng gõ từ mới/cụm từ/tiếng Việt) -> tự động nhờ AI đề xuất thêm!
+  const isVi=typeof VI_RE!='undefined'&&VI_RE.test(q);
+  if(q.length>=2&&(sugItems.length<4||isVi)&&typeof chain=='function'&&chain('fast').length){
+   sugAiTm=setTimeout(()=>{if(vwInp.value.trim().toLowerCase()===lq)runAiSug(q,false)},420)}}
 
  if(vwClr)vwClr.onclick=()=>{vwInp.value='';hideSug();vwClr.classList.add('hide');vwInp.focus()};
  vwInp.oninput=()=>{sugIdx=-1;renderSug()};
  vwInp.onfocus=()=>{if(vwInp.value.trim())renderSug()};
- vwInp.onblur=()=>{setTimeout(hideSug,140)};
+ vwInp.onblur=()=>{setTimeout(hideSug,180)};
  $('#vb1').onclick=go1;
  vwInp.onkeydown=e=>{
   if(e.isComposing)return;
   if(sugItems.length&&!sugBox.classList.contains('hide')){
-   if(e.key=='ArrowDown'){e.preventDefault();sugIdx=(sugIdx+1)%sugItems.length;renderSug();const on=sugBox.querySelector('.vsug-item.on');on&&on.scrollIntoView({block:'nearest'});return}
-   if(e.key=='ArrowUp'){e.preventDefault();sugIdx=(sugIdx<=0?sugItems.length-1:sugIdx-1);renderSug();const on=sugBox.querySelector('.vsug-item.on');on&&on.scrollIntoView({block:'nearest'});return}
+   if(e.key=='ArrowDown'){e.preventDefault();sugIdx=(sugIdx+1)%sugItems.length;drawSugBox(vwInp.value.trim());const on=sugBox.querySelector('.vsug-item.on');on&&on.scrollIntoView({block:'nearest'});return}
+   if(e.key=='ArrowUp'){e.preventDefault();sugIdx=(sugIdx<=0?sugItems.length-1:sugIdx-1);drawSugBox(vwInp.value.trim());const on=sugBox.querySelector('.vsug-item.on');on&&on.scrollIntoView({block:'nearest'});return}
    if(e.key=='Escape'){e.preventDefault();hideSug();return}
    if(e.key=='Enter'&&sugIdx>=0){e.preventDefault();pickSug(sugIdx);return}}
   if(e.key=='Enter')go1()};
