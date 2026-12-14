@@ -2413,144 +2413,174 @@ const WEB_SRCS=[
    BỘ VẼ SVG CHUẨN SÁCH CAMBRIDGE / IELTS STUDIO (LINE, BAR, PIE, TABLE, MAP, PROCESS)
    ==================================================================== */
 const PAL=['#2563eb','#dc2626','#16a34a','#f59e0b','#7c3aed','#0ea5e9','#ec4899','#334155'];
-const svgWatermark=(W,H)=>`<g opacity="0.042" fill="#0369a1" font-size="11" font-weight="900" pointer-events="none">${[0,1,2].map(r=>[0,1,2].map(c=>`<text x="${70+c*210}" y="${68+r*105}" transform="rotate(-24 ${70+c*210} ${68+r*105})">IELTS STUDIO</text>`).join('')).join('')}</g>`;
+/* 10 bảng màu chuẩn tạp chí / đề thi IELTS đa dạng (tránh trùng lặp 1 kiểu màu) */
+const CHART_THEMES=[
+ ['#1d4ed8','#dc2626','#334155','#16a34a','#f59e0b'],   // 0: Royal Blue · Crimson · Charcoal
+ ['#65a30d','#475569','#0284c7','#ea580c','#7c3aed'],   // 1: Lime Green · Slate Grey
+ ['#0f172a','#7c3aed','#22c55e','#f97316','#0284c7'],   // 2: Black · Purple · Bright Green
+ ['#0284c7','#0d9488','#6366f1','#f59e0b','#e11d48'],   // 3: Ocean Blue · Teal · Indigo
+ ['#dc2626','#b45309','#1e3a8a','#15803d','#64748b'],   // 4: Crimson · Terracotta · Navy
+ ['#60a5fa','#dc2626','#86efac','#fbbf24','#a78bfa'],   // 5: Sky · Red · Pastel Mint (Pie style)
+ ['#1e40af','#eab308','#16a34a','#e11d48','#475569'],   // 6: Navy · Gold · Emerald
+ ['#15803d','#d97706','#2563eb','#64748b','#db2777'],   // 7: Forest · Amber · Cobalt
+ ['#9333ea','#0ea5e9','#f97316','#16a34a','#334155'],   // 8: Vivid Violet · Cyan · Orange
+ ['#0f766e','#e11d48','#2563eb','#ca8a04','#475569']    // 9: Deep Teal · Rose · Blue
+];
+const strHash=s=>{let h=0;s=String(s||'');for(let i=0;i<s.length;i++)h=((h<<5)-h+s.charCodeAt(i))|0;return Math.abs(h)};
+const isLightHex=hex=>{
+ let h=String(hex||'#2563eb').replace('#','');
+ if(h.length==3)h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+ if(h.length!=6)return false;
+ const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);
+ return (r*0.299+g*0.587+b*0.114)>168};
+const svgWatermark=()=>'';
 const svgBanner=(W,title)=>{
  if(!title)return '';
- const t=String(title),tw=Math.min(W-36,Math.max(180,t.length*6.8+36)),x=(W-tw)/2;
+ const t=String(title),tw=Math.min(W-32,Math.max(190,t.length*6.6+38)),x=(W-tw)/2;
  return `<rect x="${x.toFixed(1)}" y="8" width="${tw.toFixed(1)}" height="26" rx="13" fill="url(#ielts_hdr)" filter="url(#ielts_sh)"/>
-  <text x="${W/2}" y="25" text-anchor="middle" font-size="${t.length>52?9.8:t.length>42?10.8:12}" font-weight="800" fill="#fff">${esc(t)}</text>`};
+  <text x="${W/2}" y="25" text-anchor="middle" font-size="${t.length>56?9.4:t.length>44?10.6:11.8}" font-weight="800" fill="#fff">${esc(t)}</text>`};
 const svgDefs=()=>`<defs>
- <linearGradient id="ielts_hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0369a1"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
- <linearGradient id="ielts_barhi" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0.28"/><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.16"/></linearGradient>
+ <linearGradient id="ielts_hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7"/><stop offset="50%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+ <linearGradient id="ielts_barhi" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#fff" stop-opacity="0.26"/><stop offset="50%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity="0.14"/></linearGradient>
  <linearGradient id="ielts_tank" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0284c7"/><stop offset="30%" stop-color="#38bdf8"/><stop offset="75%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
- <radialGradient id="ielts_pie3d" cx="35%" cy="30%" r="72%"><stop offset="0%" stop-color="#fff" stop-opacity="0.22"/><stop offset="70%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0.22"/></radialGradient>
- <filter id="ielts_sh" x="-8%" y="-8%" width="116%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.14"/></filter>
+ <radialGradient id="ielts_pie3d" cx="32%" cy="28%" r="74%"><stop offset="0%" stop-color="#fff" stop-opacity="0.18"/><stop offset="68%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#0f172a" stop-opacity="0.18"/></radialGradient>
+ <filter id="ielts_sh" x="-8%" y="-8%" width="116%" height="122%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#0f172a" flood-opacity="0.13"/></filter>
 </defs>`;
 
 function svgLine(v){
  if(!v||!Array.isArray(v.labels)||!Array.isArray(v.series)||!v.series.length)return'';
+ const th=CHART_THEMES[(v.themeIdx!=null?v.themeIdx:strHash(v.title))%CHART_THEMES.length];
  const botLeg=(v.legendPos=='bottom'||v.series.length>5);
- const W=600,H=botLeg?314:296,pl=54,pr=botLeg?24:126,pt=48,pb=botLeg?64:44,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length;
+ const W=600,H=botLeg?314:296,pl=56,pr=botLeg?24:128,pt=48,pb=botLeg?64:44,pw=W-pl-pr,ph=H-pt-pb,n=v.labels.length;
  const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
  const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
  const X=i=>pl+(n==1?pw/2:i*pw/(n-1)),Y=val=>pt+ph-(val/mx)*ph;
- let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#f8fbff" stroke="#cbd5e1" stroke-width="1"/>`;
+ const hideVals=v.hideVals!==undefined?!!v.hideVals:(v.series.length*n>=15);
+ let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#fafdff" stroke="#cbd5e1" stroke-width="1"/>`;
  for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=Y(val),uTxt=['$','£','€'].includes(v.unit)?(esc(v.unit)+val):(val+esc(v.unit||''));
-  g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.6:1}"/>
+  g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#e2e8f0'}" stroke-width="${k==0?1.6:1}"/>
    <line x1="${pl-4}" x2="${pl}" y1="${y}" y2="${y}" stroke="#334155" stroke-width="1.2"/>
-   <text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">${uTxt}</text>`}
+   <text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.2" font-weight="700" fill="#334155">${uTxt}</text>`}
  g+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ph}" stroke="#334155" stroke-width="1.6"/>`;
- if(v.splitAt!=null&&v.splitAt>0&&v.splitAt<n-1){const sx=X(v.splitAt);g+=`<rect x="${sx.toFixed(1)}" y="${pt}" width="${(pl+pw-sx).toFixed(1)}" height="${ph}" fill="#eff6ff" fill-opacity="0.7"/><line x1="${sx.toFixed(1)}" x2="${sx.toFixed(1)}" y1="${pt}" y2="${pt+ph}" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${(sx+6).toFixed(1)}" y="${pt+14}" font-size="9.5" font-weight="800" fill="#1d4ed8">Projected →</text>`}
- v.labels.forEach((lb,i)=>{const x=X(i);g+=`<line x1="${x}" x2="${x}" y1="${pt+ph}" y2="${pt+ph+4}" stroke="#334155" stroke-width="1.2"/><text x="${x}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${esc(lb)}</text>`});
- const dash=['','6 3','2 3','8 3 2 3'];
+ if(v.splitAt!=null&&v.splitAt>0&&v.splitAt<n-1){const sx=X(v.splitAt);g+=`<rect x="${sx.toFixed(1)}" y="${pt}" width="${(pl+pw-sx).toFixed(1)}" height="${ph}" fill="#eff6ff" fill-opacity="0.65"/><line x1="${sx.toFixed(1)}" x2="${sx.toFixed(1)}" y1="${pt}" y2="${pt+ph}" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${(sx+6).toFixed(1)}" y="${pt+14}" font-size="9.5" font-weight="800" fill="#1d4ed8">Projected →</text>`}
+ v.labels.forEach((lb,i)=>{const x=X(i);g+=`<line x1="${x}" x2="${x}" y1="${pt+ph}" y2="${pt+ph+4}" stroke="#334155" stroke-width="1.2"/><text x="${x}" y="${pt+ph+18}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">${esc(lb)}</text>`});
  const yLbls=Array.from({length:n},(_,i)=>{
-  const pts=v.series.map((s,si)=>({si,y:Y(Number((s.v||[])[i])||0)-8})).sort((a,b)=>a.y-b.y);
-  for(let k=1;k<pts.length;k++)if(pts[k].y-pts[k-1].y<12)pts[k].y=pts[k-1].y+12;
+  const pts=v.series.map((s,si)=>({si,y:Y(Number((s.v||[])[i])||0)-9})).sort((a,b)=>a.y-b.y);
+  for(let k=1;k<pts.length;k++)if(pts[k].y-pts[k-1].y<13)pts[k].y=pts[k-1].y+13;
   const mp={};pts.forEach(p=>mp[p.si]=p.y);return mp});
- const lines=v.series.map((s,si)=>{const col=s.c||PAL[si%PAL.length],vals=(s.v||[]).map(Number);
+ const lines=v.series.map((s,si)=>{const col=v.keepColors&&s.c?s.c:th[si%th.length],vals=(s.v||[]).map(Number);
   const d=vals.map((val,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(val).toFixed(1)).join(' ');
   const area=v.layout=='area'?`<path d="${d} L${X(vals.length-1).toFixed(1)} ${(pt+ph).toFixed(1)} L${X(0).toFixed(1)} ${(pt+ph).toFixed(1)} Z" fill="${col}" fill-opacity="0.16"/>`:'';
-  const pts=vals.map((val,i)=>{const cx=X(i).toFixed(1),cy=Y(val).toFixed(1),ly=Math.max(pt+9,Math.min(pt+ph-3,(yLbls[i]&&yLbls[i][si])||Y(val)-8));
-   const mk=si%3==1?`<rect x="${(X(i)-3.5).toFixed(1)}" y="${(Y(val)-3.5).toFixed(1)}" width="7" height="7" fill="#fff" stroke="${col}" stroke-width="2.2"/>`:si%3==2?`<polygon points="${cx},${(Y(val)-4.8).toFixed(1)} ${(X(i)+4.4).toFixed(1)},${(Y(val)+3.6).toFixed(1)} ${(X(i)-4.4).toFixed(1)},${(Y(val)+3.6).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1.3"/>`:`<circle cx="${cx}" cy="${cy}" r="4.2" fill="#fff" stroke="${col}" stroke-width="2.4"/>`;
-   return `${mk}${v.hideVals?'':`<text x="${cx}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="${col}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${val}</text>`}`}).join('');
-  return `${area}<path d="${d}" fill="none" stroke="${col}" stroke-width="2.8" ${dash[si%4]&&v.layout!='area'?`stroke-dasharray="${dash[si%4]}"`:''} stroke-linejoin="round"/>${pts}`}).join('');
+  let pathHtml='';
+  if(v.splitAt!=null&&v.splitAt>0&&v.splitAt<vals.length-1){
+   const d1=vals.slice(0,v.splitAt+1).map((val,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(val).toFixed(1)).join(' ');
+   const d2=vals.slice(v.splitAt).map((val,i)=>(i?'L':'M')+X(i+v.splitAt).toFixed(1)+' '+Y(val).toFixed(1)).join(' ');
+   pathHtml=`<path d="${d1}" fill="none" stroke="${col}" stroke-width="2.7" stroke-linejoin="round"/><path d="${d2}" fill="none" stroke="${col}" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round"/>`;
+  }else{pathHtml=`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.7" stroke-linejoin="round"/>`}
+  const pts=vals.map((val,i)=>{const cx=X(i).toFixed(1),cy=Y(val).toFixed(1),ly=Math.max(pt+10,Math.min(pt+ph-3,(yLbls[i]&&yLbls[i][si])||Y(val)-9));
+   const mk=`<circle cx="${cx}" cy="${cy}" r="3.8" fill="#fff" stroke="${col}" stroke-width="2.3"/>`;
+   return `${mk}${hideVals?'':`<text x="${cx}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="${col}" paint-order="stroke" stroke="#fff" stroke-width="3" stroke-linejoin="round">${val}</text>`}`}).join('');
+  return `${area}${pathHtml}${pts}`}).join('');
  let leg='';
  if(!botLeg){
   const lh=v.series.length*22+14,ly=pt+(ph-lh)/2;
-  leg=`<rect x="${pl+pw+12}" y="${ly.toFixed(1)}" width="104" height="${lh}" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#ielts_sh)"/>`
-   +v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length],y=ly+17+i*22;return `<line x1="${pl+pw+20}" x2="${pl+pw+34}" y1="${y-3}" y2="${y-3}" stroke="${col}" stroke-width="3" ${dash[i%4]&&v.layout!='area'?`stroke-dasharray="${dash[i%4]}"`:''}/><circle cx="${pl+pw+27}" cy="${y-3}" r="2.8" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${pl+pw+40}" y="${y}" font-size="9.8" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,13))}</text>`}).join('')}
+  leg=`<rect x="${pl+pw+12}" y="${ly.toFixed(1)}" width="106" height="${lh}" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#ielts_sh)"/>`
+   +v.series.map((s,i)=>{const col=v.keepColors&&s.c?s.c:th[i%th.length],y=ly+17+i*22;return `<line x1="${pl+pw+20}" x2="${pl+pw+34}" y1="${y-3}" y2="${y-3}" stroke="${col}" stroke-width="2.8"/><circle cx="${pl+pw+27}" cy="${y-3}" r="2.8" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${pl+pw+40}" y="${y}" font-size="9.6" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,13))}</text>`}).join('')}
  else{
-  const step=Math.min(132,Math.floor((W-44)/Math.max(1,v.series.length))),totW=step*v.series.length+18,sx=Math.max(18,(W-totW)/2),ly=H-22;
-  leg=`<rect x="${sx.toFixed(1)}" y="${ly-14}" width="${Math.min(W-36,totW).toFixed(1)}" height="24" rx="12" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>`
-   +v.series.map((s,i)=>{const col=s.c||PAL[i%PAL.length],x=sx+12+i*step;return `<line x1="${x}" x2="${x+18}" y1="${ly-2}" y2="${ly-2}" stroke="${col}" stroke-width="2.6" ${dash[i%4]&&v.layout!='area'?`stroke-dasharray="${dash[i%4]}"`:''}/><circle cx="${x+9}" cy="${ly-2}" r="2.8" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${x+23}" y="${ly+1.5}" font-size="9.6" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,16))}</text>`}).join('')}
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title)}${g}${lines}${leg}</svg>`}
+  const step=Math.min(134,Math.floor((W-44)/Math.max(1,v.series.length))),totW=step*v.series.length+18,sx=Math.max(18,(W-totW)/2),ly=H-22;
+  leg=`<rect x="${sx.toFixed(1)}" y="${ly-14}" width="${Math.min(W-36,totW).toFixed(1)}" height="24" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>`
+   +v.series.map((s,i)=>{const col=v.keepColors&&s.c?s.c:th[i%th.length],x=sx+12+i*step;return `<line x1="${x}" x2="${x+18}" y1="${ly-2}" y2="${ly-2}" stroke="${col}" stroke-width="2.6"/><circle cx="${x+9}" cy="${ly-2}" r="2.8" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${x+23}" y="${ly+1.5}" font-size="9.5" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,16))}</text>`}).join('')}
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #cbd5e1">${svgDefs()}${svgBanner(W,v.title)}${g}${lines}${leg}</svg>`}
 
 function svgBar(v){
  if(!v)return'';
+ const th=CHART_THEMES[(v.themeIdx!=null?v.themeIdx:strHash(v.title||(v.panels&&v.panels[0]&&v.panels[0].title)))%CHART_THEMES.length];
  /* 0) Dual Stacked Sub-Bar Panels (IELMate Week 1/Week 2 or Weekdays/Weekends style!) */
  if(v.layout=='dual'&&Array.isArray(v.panels)&&v.panels.length>=2){
   const W=600,pH=172,H=pH*2+26,pl=50,pr=22,pw=W-pl-pr;
   const drawSub=(p,oy,defCol)=>{
-   const cats=p.cats||v.cats||[],vals=(p.vals||[]).map(Number),col=p.c||defCol;
-   const mx=p.max||Math.ceil((Math.max(10,...vals)*1.18)/10)*10,pt=oy+36,ph=104,gw=pw/Math.max(1,cats.length),bw=Math.min(34,gw*0.62);
-   const tw=Math.min(W-60,Math.max(150,String(p.title||'').length*6.8+32));
-   let s=`<rect x="12" y="${oy+4}" width="${W-24}" height="${pH-6}" rx="10" fill="#fff" stroke="#93c5fd" stroke-width="1.3"/>
+   const cats=p.cats||v.cats||[],vals=(p.vals||[]).map(Number),col=defCol;
+   const mx=p.max||Math.ceil((Math.max(10,...vals)*1.18)/10)*10,pt=oy+36,ph=104,gw=pw/Math.max(1,cats.length),bw=Math.min(34,gw*0.6);
+   const tw=Math.min(W-60,Math.max(150,String(p.title||'').length*6.6+32));
+   let s=`<rect x="12" y="${oy+4}" width="${W-24}" height="${pH-6}" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="1.2"/>
     <rect x="${((W-tw)/2).toFixed(1)}" y="${oy+10}" width="${tw.toFixed(1)}" height="21" rx="10.5" fill="url(#ielts_hdr)"/>
-    <text x="${W/2}" y="${oy+24}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${esc(p.title||'')}</text>
-    <rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#f8fbff" stroke="#cbd5e1"/>`;
+    <text x="${W/2}" y="${oy+24}" text-anchor="middle" font-size="10.4" font-weight="800" fill="#fff">${esc(p.title||'')}</text>
+    <rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#fafdff" stroke="#cbd5e1"/>`;
    for(let k=0;k<=4;k++){const val=Math.round(mx*k/4),y=pt+ph-(val/mx)*ph,uTxt=['$','£','€'].includes(p.unit||v.unit)?(esc(p.unit||v.unit)+val):(val+esc(p.unit||v.unit||''));
-    s+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.5:1}"/><text x="${pl-7}" y="${y+3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">${uTxt}</text>`}
+    s+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#e2e8f0'}" stroke-width="${k==0?1.5:1}"/><text x="${pl-7}" y="${y+3.5}" text-anchor="end" font-size="9.5" font-weight="700" fill="#334155">${uTxt}</text>`}
    s+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ph}" stroke="#334155" stroke-width="1.5"/>`;
    cats.forEach((cat,ci)=>{const val=vals[ci]||0,bh=(val/mx)*ph,x=pl+ci*gw+(gw-bw)/2,y=pt+ph-bh;
-    s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2.5" fill="${col}"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2.5" fill="url(#ielts_barhi)"/>
-     <text x="${(x+bw/2).toFixed(1)}" y="${(y-3.5).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1e293b">${val}</text>
-     <text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+15}" text-anchor="middle" font-size="${cats.length>10?8.5:9.8}" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
+    s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2" fill="${col}"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2" fill="url(#ielts_barhi)"/>
+     <text x="${(x+bw/2).toFixed(1)}" y="${(y-3.5).toFixed(1)}" text-anchor="middle" font-size="8.6" font-weight="800" fill="#1e293b">${val}</text>
+     <text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+15}" text-anchor="middle" font-size="${cats.length>8?8.6:9.6}" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
    return s};
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${drawSub(v.panels[0],6,'#dc2626')}${drawSub(v.panels[1],pH+12,'#0d9488')}</svg>`}
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#f8fafc;border-radius:12px;border:1.5px solid #cbd5e1">${svgDefs()}${drawSub(v.panels[0],6,th[0])}${drawSub(v.panels[1],pH+12,th[1])}</svg>`}
  if(!Array.isArray(v.cats)||!Array.isArray(v.series)||!v.series.length)return'';
  const nc=v.cats.length,ns=v.series.length;
  /* 1) Horizontal Ranked Bar */
  if(v.layout=='horizontal'){
-  const W=600,pl=104,pr=36,pt=48,pb=44,rh=Math.max(30,ns*15+12),H=pt+nc*rh+pb,pw=W-pl-pr;
+  const W=600,pl=110,pr=42,pt=48,pb=44,rh=Math.max(30,ns*15+12),H=pt+nc*rh+pb,pw=W-pl-pr;
   const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
   const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
-  let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${nc*rh}" fill="#f8fbff" stroke="#cbd5e1"/>`;
-  for(let k=0;k<=4;k++){const val=Math.round(mx*k/4),x=pl+(val/mx)*pw;g+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.6:1}"/><text x="${x}" y="${H-pb+15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">${val}${esc(v.unit||'')}</text>`}
+  let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${nc*rh}" fill="#fafdff" stroke="#cbd5e1"/>`;
+  for(let k=0;k<=4;k++){const val=Math.round(mx*k/4),x=pl+(val/mx)*pw;g+=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="${k==0?'#334155':'#e2e8f0'}" stroke-width="${k==0?1.6:1}"/><text x="${x}" y="${H-pb+15}" text-anchor="middle" font-size="10.2" font-weight="700" fill="#334155">${val}${esc(v.unit||'')}</text>`}
   let bars='';
   v.cats.forEach((cat,ci)=>{
    const gy=pt+ci*rh+5,bh=Math.min(14,(rh-10)/ns);
-   bars+=`<text x="${pl-8}" y="${(gy+ns*bh/2+4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="#1e293b">${esc(cat)}</text>`;
-   v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bw=(val/mx)*pw,y=gy+si*(bh+2);
-    bars+=`<rect x="${pl}" y="${y.toFixed(1)}" width="${Math.max(2,bw).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}"/><rect x="${pl}" y="${y.toFixed(1)}" width="${Math.max(2,bw).toFixed(1)}" height="${(bh/2).toFixed(1)}" rx="2" fill="#fff" fill-opacity="0.2"/><text x="${(pl+bw+5).toFixed(1)}" y="${(y+bh-2).toFixed(1)}" font-size="9.5" font-weight="800" fill="#1e293b">${val}${esc(v.unit||'')}</text>`})});
-  const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*125},${H-10})"><rect width="12" height="12" rx="3" y="-10" fill="${s.c||PAL[i%PAL.length]}"/><text x="16" y="0" font-size="11" font-weight="700" fill="#1e293b">${esc(s.n)}</text></g>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${leg}</svg>`}
+   bars+=`<text x="${pl-8}" y="${(gy+ns*bh/2+4).toFixed(1)}" text-anchor="end" font-size="10.6" font-weight="800" fill="#1e293b">${esc(cat)}</text>`;
+   v.series.forEach((s,si)=>{const col=v.keepColors&&s.c?s.c:th[si%th.length],val=Number((s.v||[])[ci])||0,bw=(val/mx)*pw,y=gy+si*(bh+2);
+    bars+=`<rect x="${pl}" y="${y.toFixed(1)}" width="${Math.max(2,bw).toFixed(1)}" height="${bh.toFixed(1)}" rx="2.5" fill="${col}"/><rect x="${pl}" y="${y.toFixed(1)}" width="${Math.max(2,bw).toFixed(1)}" height="${(bh/2).toFixed(1)}" rx="2" fill="#fff" fill-opacity="0.18"/><text x="${(pl+bw+5).toFixed(1)}" y="${(y+bh-2).toFixed(1)}" font-size="9.4" font-weight="800" fill="#1e293b">${val}${esc(v.unit||'')}</text>`})});
+  const leg=v.series.map((s,i)=>`<g transform="translate(${pl+i*128},${H-10})"><rect width="12" height="12" rx="3" y="-10" fill="${v.keepColors&&s.c?s.c:th[i%th.length]}"/><text x="16" y="0" font-size="10.6" font-weight="700" fill="#1e293b">${esc(s.n)}</text></g>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #cbd5e1">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${leg}</svg>`}
  const rightLeg=ns<=5;
  const W=600,H=296,pl=54,pr=rightLeg?114:20,pt=48,pb=44,pw=W-pl-pr,ph=H-pt-pb,gw=pw/nc;
  const drawRightLeg=()=>{
-  if(!rightLeg)return v.series.map((s,i)=>`<g transform="translate(${pl+i*115},${H-10})"><rect width="11" height="11" rx="3" y="-9" fill="${s.c||PAL[i%PAL.length]}"/><text x="15" y="0" font-size="10.5" font-weight="700" fill="#1e293b">${esc(s.n)}</text></g>`).join('');
+  if(!rightLeg)return v.series.map((s,i)=>`<g transform="translate(${pl+i*115},${H-10})"><rect width="11" height="11" rx="3" y="-9" fill="${v.keepColors&&s.c?s.c:th[i%th.length]}"/><text x="15" y="0" font-size="10.4" font-weight="700" fill="#1e293b">${esc(s.n)}</text></g>`).join('');
   const lh=ns*22+14,ly=pt+(ph-lh)/2;
   return `<rect x="${pl+pw+10}" y="${ly.toFixed(1)}" width="96" height="${lh}" rx="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#ielts_sh)"/>`
-   +v.series.map((s,i)=>{const y=ly+17+i*22;return `<rect x="${pl+pw+18}" y="${y-9}" width="11" height="11" rx="2.5" fill="${s.c||PAL[i%PAL.length]}"/><text x="${pl+pw+34}" y="${y}" font-size="10" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,11))}</text>`}).join('')};
+   +v.series.map((s,i)=>{const y=ly+17+i*22;return `<rect x="${pl+pw+18}" y="${y-9}" width="11" height="11" rx="2.5" fill="${v.keepColors&&s.c?s.c:th[i%th.length]}"/><text x="${pl+pw+34}" y="${y}" font-size="9.8" font-weight="700" fill="#1e293b">${esc(String(s.n||'').slice(0,11))}</text>`}).join('')};
  /* 2) Stacked Bar */
  if(v.layout=='stacked'){
   const totals=v.cats.map((_,ci)=>v.series.reduce((a,s)=>a+(Number((s.v||[])[ci])||0),0));
   const mx=v.max||Math.ceil((Math.max(10,...totals)*1.1)/10)*10;
-  let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#f8fbff" stroke="#cbd5e1"/>`;
-  for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.6:1}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">${val}${esc(v.unit||'')}</text>`}
+  let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#fafdff" stroke="#cbd5e1"/>`;
+  for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph;g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#e2e8f0'}" stroke-width="${k==0?1.6:1}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.2" font-weight="700" fill="#334155">${val}${esc(v.unit||'')}</text>`}
   g+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ph}" stroke="#334155" stroke-width="1.6"/>`;
   let bars='';const bw=Math.min(54,gw*0.56);
   v.cats.forEach((cat,ci)=>{let acc=0;const x=pl+ci*gw+(gw-bw)/2;
-   v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,y=pt+ph-((acc+val)/mx)*ph;acc+=val;
+   v.series.forEach((s,si)=>{const col=v.keepColors&&s.c?s.c:th[si%th.length],val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,y=pt+ph-((acc+val)/mx)*ph;acc+=val;
+    const tCol=isLightHex(col)?'#0f172a':'#fff';
     bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" fill="${col}" stroke="#fff" stroke-width="1.2"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" fill="url(#ielts_barhi)"/>`;
-    if(bh>=15)bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y+bh/2+4).toFixed(1)}" text-anchor="middle" font-size="9.8" font-weight="800" fill="#fff">${val}${v.unit=='%'?'%':''}</text>`});
-   bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${drawRightLeg()}</svg>`}
+    if(bh>=16)bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${(y+bh/2+3.8).toFixed(1)}" text-anchor="middle" font-size="9.6" font-weight="800" fill="${tCol}">${val}${v.unit=='%'?'%':''}</text>`});
+   bars+=`<text x="${(x+bw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #cbd5e1">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${drawRightLeg()}</svg>`}
  /* 3) Vertical Grouped Bar */
  const allV=v.series.flatMap(s=>s.v||[]).map(Number).filter(x=>!isNaN(x));
  const mx=v.max||Math.ceil((Math.max(10,...allV)*1.15)/10)*10;
  const bw=Math.min(28,(gw-12)/ns);
- let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#f8fbff" stroke="#cbd5e1"/>`;
- for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph,uTxt=['$','£','€'].includes(v.unit)?(esc(v.unit)+val):(val+esc(v.unit||''));g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#dbeafe'}" stroke-width="${k==0?1.6:1}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.5" font-weight="700" fill="#334155">${uTxt}</text>`}
+ const hideBarVals=(nc*ns>10);
+ let g=`<rect x="${pl}" y="${pt}" width="${pw}" height="${ph}" fill="#fafdff" stroke="#cbd5e1"/>`;
+ for(let k=0;k<=5;k++){const val=Math.round(mx*k/5),y=pt+ph-(val/mx)*ph,uTxt=['$','£','€'].includes(v.unit)?(esc(v.unit)+val):(val+esc(v.unit||''));g+=`<line x1="${pl}" x2="${pl+pw}" y1="${y}" y2="${y}" stroke="${k==0?'#334155':'#e2e8f0'}" stroke-width="${k==0?1.6:1}"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="10.2" font-weight="700" fill="#334155">${uTxt}</text>`}
  g+=`<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${pt+ph}" stroke="#334155" stroke-width="1.6"/>`;
  let bars='';
  v.cats.forEach((cat,ci)=>{const gx=pl+ci*gw+(gw-bw*ns)/2;
-  v.series.forEach((s,si)=>{const col=s.c||PAL[si%PAL.length],val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,x=gx+si*bw,y=pt+ph-bh;
-   bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-1.5).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2.5" fill="${col}"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-1.5).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2.5" fill="url(#ielts_barhi)"/><text x="${(x+bw/2-0.8).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#1e293b">${val}</text>`});
-  bars+=`<text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${drawRightLeg()}</svg>`}
+  v.series.forEach((s,si)=>{const col=v.keepColors&&s.c?s.c:th[si%th.length],val=Number((s.v||[])[ci])||0,bh=(val/mx)*ph,x=gx+si*bw,y=pt+ph-bh;
+   bars+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-1.5).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2" fill="${col}"/><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${Math.max(4,bw-1.5).toFixed(1)}" height="${Math.max(1,bh).toFixed(1)}" rx="2" fill="url(#ielts_barhi)"/>${hideBarVals?'':`<text x="${(x+bw/2-0.8).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1e293b">${val}</text>`}`});
+  bars+=`<text x="${(pl+ci*gw+gw/2).toFixed(1)}" y="${pt+ph+18}" text-anchor="middle" font-size="${nc>5?9.6:10.4}" font-weight="800" fill="#1e293b">${esc(cat)}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #cbd5e1">${svgDefs()}${svgBanner(W,v.title)}${g}${bars}${drawRightLeg()}</svg>`}
 
 function pieSlices(vals,colors,cx,cy,r,donut){
  let ang=-Math.PI/2,out='',lbls='';const tot=vals.reduce((a,b)=>a+b,0)||100,placed=[];
- vals.forEach((val,i)=>{const da=(val/tot)*Math.PI*2,a2=ang+da,x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
-  const lg=da>Math.PI?1:0,ma=ang+da/2;
-  out+=`<path d="M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="#fff" stroke-width="1.6"/>`;
+ vals.forEach((val,i)=>{if(val<=0)return;const da=(val/tot)*Math.PI*2,a2=ang+da,x1=cx+r*Math.cos(ang),y1=cy+r*Math.sin(ang),x2=cx+r*Math.cos(a2),y2=cy+r*Math.sin(a2);
+  const lg=da>Math.PI?1:0,ma=ang+da/2,col=colors[i]||PAL[i%PAL.length];
+  out+=`<path d="M${cx} ${cy} L${x1.toFixed(1)} ${y1.toFixed(1)} A${r} ${r} 0 ${lg} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${col}" stroke="#fff" stroke-width="1.6"/>`;
   if(val>=9){
-   const rr=donut?r*0.74:r*0.62,lx=cx+rr*Math.cos(ma),ly=cy+rr*Math.sin(ma);
-   lbls+=`<rect x="${(lx-16).toFixed(1)}" y="${(ly-8).toFixed(1)}" width="32" height="15" rx="5" fill="#fff" fill-opacity="0.93" stroke="#cbd5e1" stroke-width="0.8"/><text x="${lx.toFixed(1)}" y="${(ly+3).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="800" fill="#0f172a">${val}%</text>`}
-  else if(val>0){
-   const ox1=cx+(r-3)*Math.cos(ma),oy1=cy+(r-3)*Math.sin(ma);
+   const rr=donut?r*0.73:r*0.60,lx=cx+rr*Math.cos(ma),ly=cy+rr*Math.sin(ma),light=isLightHex(col);
+   lbls+=`<text x="${lx.toFixed(1)}" y="${(ly+3.8).toFixed(1)}" text-anchor="middle" font-size="${r>=70?11.5:10}" font-weight="900" fill="${light?'#0f172a':'#fff'}" ${light?'':'style="text-shadow:0 1px 2px rgba(0,0,0,.35)"'}>${val}%</text>`}
+  else{
+   const ox1=cx+(r-2)*Math.cos(ma),oy1=cy+(r-2)*Math.sin(ma);
    let ox2=cx+(r+14)*Math.cos(ma),oy2=cy+(r+14)*Math.sin(ma);
-   for(const p of placed){if(Math.abs(ox2-p[0])<30&&Math.abs(oy2-p[1])<15){ox2+=ox2>=cx?22:-22;oy2+=oy2<cy?-6:6}}
+   for(const p of placed){if(Math.abs(ox2-p[0])<28&&Math.abs(oy2-p[1])<14){ox2+=ox2>=cx?20:-20;oy2+=oy2<cy?-6:6}}
    placed.push([ox2,oy2]);
    lbls+=`<line x1="${ox1.toFixed(1)}" y1="${oy1.toFixed(1)}" x2="${ox2.toFixed(1)}" y2="${oy2.toFixed(1)}" stroke="#475569" stroke-width="1"/><rect x="${(ox2-14).toFixed(1)}" y="${(oy2-7.5).toFixed(1)}" width="28" height="14" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="0.9"/><text x="${ox2.toFixed(1)}" y="${(oy2+2.8).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">${val}%</text>`}
   ang=a2});
@@ -2560,37 +2590,38 @@ function pieSlices(vals,colors,cx,cy,r,donut){
 
 function svgPies(v){
  if(!v||!Array.isArray(v.legend)||!Array.isArray(v.charts)||!v.charts.length)return'';
- const cols=v.legend.map((x,i)=>Array.isArray(x)?x[1]:PAL[i%PAL.length]);
+ const th=CHART_THEMES[(v.themeIdx!=null?v.themeIdx:strHash(v.title))%CHART_THEMES.length];
+ const cols=v.legend.map((x,i)=>(v.keepColors&&Array.isArray(x)&&x[1])?x[1]:th[i%th.length]);
  const names=v.legend.map(x=>Array.isArray(x)?x[0]:String(x));
  const nc=Math.min(4,v.charts.length);
  const yrPill=(cx,y,txt)=>{const w=Math.max(66,String(txt||'').length*7+20);return `<rect x="${(cx-w/2).toFixed(1)}" y="${y-14}" width="${w}" height="20" rx="10" fill="url(#ielts_hdr)"/><text x="${cx}" y="${y}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">${esc(txt||'')}</text>`};
  const legBox=(W,y)=>{
-  const step=Math.min(112,Math.floor((W-44)/Math.max(1,names.length))),totW=step*names.length+16,sx=Math.max(16,(W-totW)/2);
+  const step=Math.min(114,Math.floor((W-44)/Math.max(1,names.length))),totW=step*names.length+16,sx=Math.max(16,(W-totW)/2);
   return `<rect x="${sx.toFixed(1)}" y="${y-14}" width="${Math.min(W-32,totW).toFixed(1)}" height="24" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>`
-   +names.map((nm,i)=>`<g transform="translate(${(sx+10+i*step).toFixed(1)},${y+1})"><rect width="11" height="11" rx="2.5" y="-9" fill="${cols[i]}"/><text x="15" y="0" font-size="10" font-weight="700" fill="#1e293b">${esc(nm)}</text></g>`).join('')};
+   +names.map((nm,i)=>`<g transform="translate(${(sx+10+i*step).toFixed(1)},${y+1})"><rect width="11" height="11" rx="2.5" y="-9" fill="${cols[i]}"/><text x="15" y="0" font-size="9.8" font-weight="700" fill="#1e293b">${esc(nm)}</text></g>`).join('')};
  if(nc===4){
   const W=600,H=448,r=56,pos=[[165,144],[435,144],[165,320],[435,320]];
   const pies=v.charts.slice(0,4).map((ch,i)=>`${yrPill(pos[i][0],pos[i][1]-r-22,ch.t)}${pieSlices((ch.v||[]).map(Number),cols,pos[i][0],pos[i][1],r,!!v.donut)}${v.donut?`<text x="${pos[i][0]}" y="${pos[i][1]+4}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">${esc(ch.t||'')}</text>`:''}`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #bae6fd">${svgDefs()}${svgBanner(W,v.title)}${pies}${legBox(W,H-16)}</svg>`}
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #cbd5e1">${svgDefs()}${svgBanner(W,v.title)}${pies}${legBox(W,H-16)}</svg>`}
  if(nc===2&&v.centerLegend){
   const W=600,H=304,r=76,cy=182,lx=300,lh=names.length*22+16,ly=cy-lh/2;
-  const cLeg=`<rect x="${lx-56}" y="${ly.toFixed(1)}" width="112" height="${lh}" rx="10" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.3" filter="url(#ielts_sh)"/>`
-   +names.map((nm,i)=>{const y=ly+18+i*22;return `<rect x="${lx-47}" y="${y-9}" width="12" height="12" rx="3" fill="${cols[i]}"/><text x="${lx-30}" y="${y+1}" font-size="9.5" font-weight="800" fill="#1e293b">${esc(nm.slice(0,13))}</text>`}).join('');
+  const cLeg=`<rect x="${lx-58}" y="${ly.toFixed(1)}" width="116" height="${lh}" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#ielts_sh)"/>`
+   +names.map((nm,i)=>{const y=ly+18+i*22;return `<rect x="${lx-49}" y="${y-9}" width="12" height="12" rx="3" fill="${cols[i]}"/><text x="${lx-32}" y="${y+1}" font-size="9.4" font-weight="800" fill="#1e293b">${esc(nm.slice(0,14))}</text>`}).join('');
   const pies=`${yrPill(118,58,v.charts[0].t)}${pieSlices((v.charts[0].v||[]).map(Number),cols,118,cy,r,!!v.donut)}${yrPill(482,58,v.charts[1].t)}${pieSlices((v.charts[1].v||[]).map(Number),cols,482,cy,r,!!v.donut)}`;
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title)}${pies}${cLeg}</svg>`}
- const W=600,H=312,r=nc==3?60:72,cy=170;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #cbd5e1">${svgDefs()}${svgBanner(W,v.title)}${pies}${cLeg}</svg>`}
+ const W=600,H=312,r=nc==3?62:74,cy=170;
  const cxs=nc==1?[300]:nc==2?[170,430]:[106,300,494];
- const pies=v.charts.slice(0,3).map((ch,i)=>`${yrPill(cxs[i],58,ch.t)}${pieSlices((ch.v||[]).map(Number),cols,cxs[i],cy,r,!!v.donut)}${v.donut?`<text x="${cxs[i]}" y="${cy+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${esc(ch.t||'')}</text>`:''}`).join('');
- return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #93c5fd">${svgDefs()}${svgWatermark(W,H)}${svgBanner(W,v.title)}${pies}${legBox(W,H-18)}</svg>`}
+ const pies=v.charts.slice(0,3).map((ch,i)=>`${yrPill(cxs[i],58,ch.t)}${pieSlices((ch.v||[]).map(Number),cols,cxs[i],cy,r,!!v.donut)}${v.donut?`<text x="${cxs[i]}" y="${cy+4}" text-anchor="middle" font-size="11.2" font-weight="800" fill="#0f172a">${esc(ch.t||'')}</text>`:''}`).join('');
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#fff;border-radius:12px;border:1.5px solid #cbd5e1">${svgDefs()}${svgBanner(W,v.title)}${pies}${legBox(W,H-18)}</svg>`}
 
 function svgMixed(v){
  const inner=(x)=>x?renderT1Vis(x).replace(/border:1\.5px solid #[0-9a-fA-F]+/g,'border:1px solid #dbeafe'):'';
- if(v.top&&v.bottom)return `<div style="background:#fff;border-radius:12px;border:1.5px solid #93c5fd;padding:8px;display:flex;flex-direction:column;gap:8px">${inner(v.top)}${inner(v.bottom)}</div>`;
+ if(v.top&&v.bottom)return `<div style="background:#fff;border-radius:12px;border:1.5px solid #cbd5e1;padding:8px;display:flex;flex-direction:column;gap:8px">${inner(v.top)}${inner(v.bottom)}</div>`;
  const bar=v.bar?inner(v.bar):'',pie=v.pie?inner({kind:'pies',title:v.pie.title,legend:v.pie.legend,charts:[{t:'',v:v.pie.v}]}):'';
- return `<div style="background:#fff;border-radius:12px;border:1.5px solid #93c5fd;padding:8px;display:flex;flex-direction:column;gap:8px">${bar}${pie}</div>`}
+ return `<div style="background:#fff;border-radius:12px;border:1.5px solid #cbd5e1;padding:8px;display:flex;flex-direction:column;gap:8px">${bar}${pie}</div>`}
 
-/* Rich Publication Table with auto-matched Navy Header Icons & Mini Country/Dept Badges (IELMate style) */
-const TBL_FLAGS={france:['#0055a4','#fff','#ef4135','v'],italy:['#009246','#fff','#ce2b37','v'],ireland:['#169b62','#fff','#ff883e','v'],germany:['#111','#dd0000','#ffce00','h'],spain:['#aa151b','#f1bf00','#aa151b','h'],uk:['#012169','#c8102e','#fff','uk'],britain:['#012169','#c8102e','#fff','uk'],usa:['#b22234','#fff','#3c3b6e','us'],'united states':['#b22234','#fff','#3c3b6e','us'],japan:['#fff','#bc002d','#fff','dot'],korea:['#fff','#cd2e3a','#0047a0','dot'],china:['#de2910','#ffde00','#de2910','h'],india:['#ff9933','#fff','#138808','h'],brazil:['#009c3b','#ffdf00','#002776','dot'],australia:['#00008b','#fff','#ff0000','uk'],canada:['#ff0000','#fff','#ff0000','v'],poland:['#fff','#dc143c','#dc143c','h'],portugal:['#006600','#ff0000','#ff0000','v'],sweden:['#006aa7','#fecc00','#006aa7','h'],turkey:['#e30a17','#fff','#e30a17','dot'],nigeria:['#008751','#fff','#008751','v'],vietnam:['#da251d','#ffff00','#da251d','dot'],mexico:['#006847','#fff','#ce1126','v'],russia:['#fff','#0039a6','#d52b1e','h'],netherlands:['#ae1c28','#fff','#21468b','h']};
+/* Rich Publication Table with 4 visual styles, 45+ country flags & subject/category icons (IELMate style) */
+const TBL_FLAGS={france:['#0055a4','#fff','#ef4135','v'],italy:['#009246','#fff','#ce2b37','v'],ireland:['#169b62','#fff','#ff883e','v'],germany:['#111','#dd0000','#ffce00','h'],spain:['#aa151b','#f1bf00','#aa151b','h'],uk:['#012169','#c8102e','#fff','uk'],britain:['#012169','#c8102e','#fff','uk'],london:['#012169','#c8102e','#fff','uk'],usa:['#b22234','#fff','#3c3b6e','us'],'united states':['#b22234','#fff','#3c3b6e','us'],'new york':['#b22234','#fff','#3c3b6e','us'],japan:['#fff','#bc002d','#fff','dot'],tokyo:['#fff','#bc002d','#fff','dot'],korea:['#fff','#cd2e3a','#0047a0','dot'],seoul:['#fff','#cd2e3a','#0047a0','dot'],china:['#de2910','#ffde00','#de2910','h'],beijing:['#de2910','#ffde00','#de2910','h'],india:['#ff9933','#fff','#138808','h'],delhi:['#ff9933','#fff','#138808','h'],brazil:['#009c3b','#ffdf00','#002776','dot'],australia:['#00008b','#fff','#ff0000','uk'],sydney:['#00008b','#fff','#ff0000','uk'],melbourne:['#00008b','#fff','#ff0000','uk'],canada:['#ff0000','#fff','#ff0000','v'],poland:['#fff','#dc143c','#dc143c','h'],portugal:['#006600','#ff0000','#ff0000','v'],sweden:['#006aa7','#fecc00','#006aa7','h'],turkey:['#e30a17','#fff','#e30a17','dot'],nigeria:['#008751','#fff','#008751','v'],vietnam:['#da251d','#ffff00','#da251d','dot'],mexico:['#006847','#fff','#ce1126','v'],russia:['#fff','#0039a6','#d52b1e','h'],netherlands:['#ae1c28','#fff','#21468b','h'],amsterdam:['#ae1c28','#fff','#21468b','h'],singapore:['#ef3340','#fff','#fff','h'],norway:['#ba0c2f','#00205b','#ba0c2f','h'],denmark:['#c8102e','#fff','#c8102e','h'],copenhagen:['#c8102e','#fff','#c8102e','h'],switzerland:['#dc2626','#fff','#dc2626','dot'],zurich:['#dc2626','#fff','#dc2626','dot'],finland:['#fff','#003580','#fff','h'],austria:['#ed2939','#fff','#ed2939','h'],thailand:['#a51931','#2d2a4a','#a51931','h'],bangkok:['#a51931','#2d2a4a','#a51931','h'],indonesia:['#ce1126','#fff','#fff','h'],bangladesh:['#006a4e','#f42a41','#006a4e','dot'],paris:['#0055a4','#fff','#ef4135','v'],berlin:['#111','#dd0000','#ffce00','h'],madrid:['#aa151b','#f1bf00','#aa151b','h'],dubai:['#00732f','#fff','#111','h'],taiwan:['#fe0000','#000095','#fe0000','dot'],taipei:['#fe0000','#000095','#fe0000','dot'],ethiopia:['#078930','#fcdd09','#da121a','h'],colombia:['#fcd116','#003893','#ce1126','h'],chile:['#fff','#d52b1e','#0039a6','h'],israel:['#fff','#0038b8','#fff','h']};
 function miniFlag(txt){
  const s=String(txt||'').toLowerCase().trim();
  for(const [k,f] of Object.entries(TBL_FLAGS)){
@@ -2600,21 +2631,32 @@ function miniFlag(txt){
    if(f[3]=='us')return `<svg width="16" height="11" viewBox="0 0 18 12" style="vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="18" height="12" fill="#fff"/><rect width="18" height="2" fill="#b22234"/><rect y="4" width="18" height="2" fill="#b22234"/><rect y="8" width="18" height="2" fill="#b22234"/><rect width="8" height="6.5" fill="#3c3b6e"/></svg>`;
    if(f[3]=='uk')return `<svg width="16" height="11" viewBox="0 0 18 12" style="vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="18" height="12" fill="#012169"/><path d="M0 6 H18 M9 0 V12" stroke="#fff" stroke-width="3"/><path d="M0 6 H18 M9 0 V12" stroke="#c8102e" stroke-width="1.6"/></svg>`;
    return `<svg width="16" height="11" viewBox="0 0 18 12" style="vertical-align:-1px;margin-right:6px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.15)"><rect width="18" height="4" fill="${f[0]}"/><rect y="4" width="18" height="4" fill="${f[1]}"/><rect y="8" width="18" height="4" fill="${f[2]}"/></svg>`}}
+ if(/\b(english|language|french|spanish|german|japanese|korean)\b/.test(s))return `<span style="margin-right:5px">📖</span>`;
+ if(/\b(history|museum|louvre|heritage)\b/.test(s))return `<span style="margin-right:5px">🏛️</span>`;
+ if(/\b(math|physics|science|chemistry|biology|stem|data|ai|cloud|cyber)\b/.test(s))return `<span style="margin-right:5px">⚛️</span>`;
+ if(/\b(software|computer|ui|tech|telecom|smart)\b/.test(s))return `<span style="margin-right:5px">💻</span>`;
+ if(/\b(solar|wind|lithium|cobalt|nickel|energy)\b/.test(s))return `<span style="margin-right:5px">⚡</span>`;
+ if(/\b(emergency|health|clinic|pharmacy|imaging|outpatient)\b/.test(s))return `<span style="margin-right:5px">🏥</span>`;
  return ''}
 function tblHdrIcon(h){
  const s=String(h||'').toLowerCase();
- if(/country|nation|city|region|destination|place/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#93c5fd" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="3" ry="6.5" fill="none" stroke="#93c5fd" stroke-width="1.2"/><line x1="1.5" y1="8" x2="14.5" y2="8" stroke="#93c5fd" stroke-width="1.2"/></svg>`;
- if(/people|visitor|passenger|female|male|adult|child|student|population|million/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><circle cx="6" cy="5.5" r="2.3" fill="#fde047"/><path d="M2 13 C2 10,10 10,10 13" fill="#fde047"/><circle cx="11.5" cy="6.2" r="1.8" fill="#93c5fd"/><path d="M9.5 13 C9.5 10.8,14 10.8,14 13" fill="#93c5fd"/></svg>`;
- if(/change|growth|trend|rate|%|share/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><path d="M2 12 L6 8 L9 10 L14 4" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/><polygon points="11,4 14.5,3.5 14,7" fill="#4ade80"/></svg>`;
- if(/department|subject|sector|category|type|mode/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><polygon points="8,2 14,5.5 2,5.5" fill="#93c5fd"/><rect x="3" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="7" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="11" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="2" y="13" width="12" height="1.6" fill="#93c5fd"/></svg>`;
+ if(/country|nation|city|region|destination|place|origin/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><circle cx="8" cy="8" r="6.5" fill="none" stroke="#93c5fd" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="3" ry="6.5" fill="none" stroke="#93c5fd" stroke-width="1.2"/><line x1="1.5" y1="8" x2="14.5" y2="8" stroke="#93c5fd" stroke-width="1.2"/></svg>`;
+ if(/people|visitor|passenger|female|male|adult|child|student|population|million|learner|member/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><circle cx="6" cy="5.5" r="2.3" fill="#fde047"/><path d="M2 13 C2 10,10 10,10 13" fill="#fde047"/><circle cx="11.5" cy="6.2" r="1.8" fill="#93c5fd"/><path d="M9.5 13 C9.5 10.8,14 10.8,14 13" fill="#93c5fd"/></svg>`;
+ if(/change|growth|trend|rate|%|share|yield/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><path d="M2 12 L6 8 L9 10 L14 4" fill="none" stroke="#4ade80" stroke-width="1.8" stroke-linecap="round"/><polygon points="11,4 14.5,3.5 14,7" fill="#4ade80"/></svg>`;
+ if(/department|subject|sector|category|type|mode|service|field|skill/.test(s))return `<svg width="13" height="13" viewBox="0 0 16 16" style="vertical-align:-2px;margin-right:5px"><polygon points="8,2 14,5.5 2,5.5" fill="#93c5fd"/><rect x="3" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="7" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="11" y="6.5" width="2" height="6" fill="#e0f2fe"/><rect x="2" y="13" width="12" height="1.6" fill="#93c5fd"/></svg>`;
  return ''}
 function svgTable(v){
  if(!v||!Array.isArray(v.head)||!Array.isArray(v.rows))return'';
- return `<div style="background:#fff;color:#0f172a;border-radius:12px;padding:12px;border:1.5px solid #93c5fd">
-  ${v.title?`<div style="display:table;margin:0 auto 10px;padding:5px 18px;border-radius:99px;background:linear-gradient(90deg,#0369a1,#1d4ed8);color:#fff;font-weight:800;font-size:12px;box-shadow:0 2px 6px rgba(3,105,161,.22)">${esc(v.title)}</div>`:''}
-  <table style="width:100%;border-collapse:collapse;font-size:12.5px;border-radius:8px;overflow:hidden">
-   <thead><tr>${v.head.map((h,i)=>`<th style="background:linear-gradient(180deg,#1e40af,#1e3a8a);color:#fff;border:1px solid #93c5fd;padding:8px 10px;text-align:${i==0?'left':'center'};font-weight:800">${tblHdrIcon(h)}${esc(h)}</th>`).join('')}</tr></thead>
-   <tbody>${v.rows.map((r,ri)=>`<tr style="background:${ri%2?'#eff6ff':'#fff'}">${r.map((c,i)=>`<td style="border:1px solid #cbd5e1;padding:7px 10px;${i==0?'font-weight:800;background:'+(ri%2?'#dbeafe':'#f1f5f9')+';color:#1e3a8a;text-align:left':'text-align:center;font-weight:600;color:#0f172a'}">${i==0?miniFlag(c):''}${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+ const sty=v.style!=null?v.style:(strHash(v.title)%4);
+ const hdrBg=sty==1?'linear-gradient(180deg,#0369a1,#0c4a6e)':sty==2?'linear-gradient(180deg,#1e293b,#0f172a)':sty==3?'linear-gradient(180deg,#0f766e,#115e59)':'linear-gradient(180deg,#1e40af,#1e3a8a)';
+ const oddBg=sty==2?'#f1f5f9':sty==3?'#f0fdfa':'#eff6ff';
+ const firstBg=(ri)=>sty==1?(ri%2?'#b91c1c':'#dc2626'):sty==2?(ri%2?'#e2e8f0':'#f8fafc'):sty==3?(ri%2?'#ccfbf1':'#f0fdfa'):(ri%2?'#dbeafe':'#f1f5f9');
+ const firstTx=sty==1?'#fff':sty==3?'#134e4a':'#1e3a8a';
+ return `<div style="background:#fff;color:#0f172a;border-radius:12px;padding:12px;border:1.5px solid #cbd5e1">
+  ${v.title?`<div style="display:table;margin:0 auto 10px;padding:5px 18px;border-radius:99px;background:${hdrBg};color:#fff;font-weight:800;font-size:11.8px;box-shadow:0 2px 6px rgba(15,23,42,.18)">${esc(v.title)}</div>`:''}
+  <table style="width:100%;border-collapse:collapse;font-size:12.2px;border-radius:8px;overflow:hidden">
+   <thead><tr>${v.head.map((h,i)=>`<th style="background:${hdrBg};color:#fff;border:1px solid rgba(255,255,255,.22);padding:8px 10px;text-align:${i==0?'left':'center'};font-weight:800">${tblHdrIcon(h)}${esc(h)}</th>`).join('')}</tr></thead>
+   <tbody>${v.rows.map((r,ri)=>`<tr style="background:${ri%2?oddBg:'#fff'}">${r.map((c,i)=>`<td style="border:1px solid #cbd5e1;padding:7px 10px;${i==0?'font-weight:800;background:'+firstBg(ri)+';color:'+firstTx+';text-align:left':'text-align:center;font-weight:600;color:#0f172a'}">${i==0?miniFlag(c):''}${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>
   </table>
   ${v.note?`<div style="margin-top:6px;font-size:11px;color:#64748b;font-style:italic">${esc(v.note)}</div>`:''}
  </div>`}
@@ -2756,13 +2798,32 @@ function svgMapFree(v){
    const dots=isGard?`<circle cx="${x+10}" cy="${y+9}" r="2.2" fill="#f43f5e"/><circle cx="${x+w-10}" cy="${y+10}" r="2.2" fill="#f59e0b"/><circle cx="${x+12}" cy="${y+h-9}" r="2.2" fill="#a855f7"/><circle cx="${x+w-12}" cy="${y+h-9}" r="2.2" fill="#ec4899"/>`:'';
    return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${pal.bg}" fill-opacity="0.8" stroke="${pal.bd}" stroke-width="1.5" stroke-dasharray="4 2"/>${dots}<text x="${x+w/2}" y="${y+h/2+3.5}" text-anchor="middle" font-size="9" font-weight="800" fill="${pal.tx}">${lb}</text></g>`}
   const w=clamp(s.w||58,44,148),h=clamp(s.h||26,22,72),x=clamp(s.x||16,8,PW-w-8),y=clamp(s.y||16,10,PH-h-22);
-  const fsz=(rawLb.length>18||w<54)?7.8:8.6;
-  const rIc=(w>=48&&/\b(wc|toilet|restroom)\b/.test(lowLb))?`<circle cx="${x+9}" cy="${y+9}" r="5.5" fill="#0369a1"/><text x="${x+9}" y="${y+11.5}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff">WC</text>`
-   :(w>=58&&/\b(ticket|reception|enquiry|info)\b/.test(lowLb))?`<rect x="${x+4}" y="${y+5}" width="11" height="7" rx="1.5" fill="#d97706"/><circle cx="${x+9.5}" cy="${y+8.5}" r="1.4" fill="#fff"/>`
-   :(w>=56&&/\b(shop|store|gift|retail|mall)\b/.test(lowLb))?`<rect x="${x+4.5}" y="${y+6}" width="10" height="8" rx="1.5" fill="#2563eb"/><path d="M${x+6.5} ${y+6} A3 3 0 0 1 ${x+12.5} ${y+6}" fill="none" stroke="#1e3a8a" stroke-width="1.3"/>`
-   :(w>=56&&/\b(cafe|café|coffee|restaurant|food|dining)\b/.test(lowLb))?`<rect x="${x+4.5}" y="${y+6}" width="8" height="7" rx="1.5" fill="#92400e"/><path d="M${x+12.5} ${y+7.5} Q${x+15} ${y+9.5} ${x+12.5} ${y+11.5}" fill="none" stroke="#92400e" stroke-width="1.2"/>`
-   :'';
-  return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/><rect x="${x+1.5}" y="${y+1.5}" width="${Math.max(2,w-3)}" height="4" rx="2" fill="#fff" fill-opacity="0.45"/>${rIc}<foreignObject x="${x+(rIc?15:2)}" y="${y+1}" width="${Math.max(10,w-(rIc?17:4))}" height="${Math.max(10,h-2)}"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:800 ${fsz}px/1.15 Segoe UI,sans-serif;color:${pal.tx};overflow-wrap:break-word;word-break:normal;padding:1px 2px">${lb}</div></foreignObject></g>`};
+  const fsz=(rawLb.length>18||w<54)?7.6:8.4;
+  /* Chi tiết kiến trúc 2.5D mái nhà / biểu tượng chức năng chuẩn bản đồ IELTS (không còn hộp màu phẳng!) */
+  let arch='',rIc='';
+  if(/\b(hospital|medical|clinic|triage|pharmacy|ward|mri|x-ray|physio)\b/.test(lowLb)){
+   arch=`<rect x="${x+2}" y="${y+2}" width="${w-4}" height="${h-4}" rx="3" fill="#fff" fill-opacity="0.55"/>`;
+   rIc=`<rect x="${x+5}" y="${y+5}" width="11" height="11" rx="2.5" fill="#dc2626"/><path d="M${x+10.5} ${y+7.2} V${y+13.8} M${x+7.2} ${y+10.5} H${x+13.8}" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+  }else if(/\b(factory|mill|steel|industrial|warehouse|depot|works|boiler|shed)\b/.test(lowLb)){
+   arch=`<path d="M${x+2} ${y+8} L${x+w*0.25} ${y+2} V${y+8} L${x+w*0.5} ${y+2} V${y+8} L${x+w*0.75} ${y+2} V${y+8} L${x+w-2} ${y+2} V${y+8}" fill="#475569" fill-opacity="0.22"/><rect x="${x+w-9}" y="${y-4}" width="4.5" height="8" rx="1" fill="#475569"/>`;
+  }else if(/\b(hotel|apartment|dorm|villa|flat|tower|loft|condo|bungalow)\b/.test(lowLb)){
+   arch=`<rect x="${x+3}" y="${y+3}" width="${w-6}" height="5" rx="1.5" fill="${pal.bd}" fill-opacity="0.28"/><line x1="${x+4}" y1="${y+h-4}" x2="${x+w-4}" y2="${y+h-4}" stroke="${pal.bd}" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.55"/>`;
+  }else if(/\b(shop|store|mall|market|retail|boutique|supermarket|plaza|concourse|duty-free)\b/.test(lowLb)){
+   arch=`<path d="M${x+1} ${y+6} H${x+w-1}" stroke="${pal.bd}" stroke-width="4" stroke-dasharray="5 4" opacity="0.45"/>`;
+   rIc=w>=56?`<rect x="${x+4.5}" y="${y+7}" width="10" height="8" rx="1.5" fill="#2563eb"/><path d="M${x+6.5} ${y+7} A3 3 0 0 1 ${x+12.5} ${y+7}" fill="none" stroke="#1e3a8a" stroke-width="1.3"/>`:'';
+  }else if(/\b(cafe|café|coffee|restaurant|food|dining|canteen|barista)\b/.test(lowLb)){
+   arch=`<rect x="${x+2}" y="${y+2}" width="${w-4}" height="4" rx="2" fill="#ea580c" fill-opacity="0.4"/>`;
+   rIc=w>=54?`<rect x="${x+4.5}" y="${y+7}" width="8" height="7" rx="1.5" fill="#92400e"/><path d="M${x+12.5} ${y+8.5} Q${x+15} ${y+10.5} ${x+12.5} ${y+12.5}" fill="none" stroke="#92400e" stroke-width="1.2"/>`:'';
+  }else if(/\b(school|university|library|museum|gallery|college|lab|science|study|lecture|reading|classroom|stem|incubator)\b/.test(lowLb)){
+   arch=`<polygon points="${x+w/2},${y-3} ${x+w-6},${y+3} ${x+6},${y+3}" fill="${pal.bd}" fill-opacity="0.55"/>`;
+  }else if(/\b(cinema|arena|stadium|airport|gate|terminal|hub|sky train|theatre|stage|gym|sport)\b/.test(lowLb)){
+   arch=`<path d="M${x+4} ${y+5} Q${x+w/2} ${y-1} ${x+w-4} ${y+5}" fill="none" stroke="${pal.bd}" stroke-width="2" opacity="0.55"/>`;
+  }else if(w>=48&&/\b(wc|toilet|restroom)\b/.test(lowLb)){
+   rIc=`<circle cx="${x+9}" cy="${y+9}" r="5.5" fill="#0369a1"/><text x="${x+9}" y="${y+11.5}" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fff">WC</text>`;
+  }else if(w>=58&&/\b(ticket|reception|enquiry|info)\b/.test(lowLb)){
+   rIc=`<rect x="${x+4}" y="${y+5}" width="11" height="7" rx="1.5" fill="#d97706"/><circle cx="${x+9.5}" cy="${y+8.5}" r="1.4" fill="#fff"/>`;
+  }
+  return `<g filter="url(#ielts_sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${pal.bg}" stroke="${pal.bd}" stroke-width="1.6"/>${arch}<rect x="${x+1.5}" y="${y+1.5}" width="${Math.max(2,w-3)}" height="3.5" rx="1.5" fill="#fff" fill-opacity="0.4"/>${rIc}<foreignObject x="${x+(rIc?16:2)}" y="${y+2}" width="${Math.max(10,w-(rIc?18:4))}" height="${Math.max(10,h-3)}"><div xmlns="http://www.w3.org/1999/xhtml" style="display:flex;align-items:center;justify-content:center;height:100%;text-align:center;font:800 ${fsz}px/1.12 Segoe UI,sans-serif;color:${pal.tx};overflow-wrap:break-word;word-break:normal;padding:1px 2px">${lb}</div></foreignObject></g>`};
  const renderSide=(side,PW,PH)=>{
   const shapes=prepareShapes(side&&side.shapes,PW,PH),paths=(side&&side.paths)||[];
   const zones=shapes.filter(s=>s.shape=='zone'),rest=shapes.filter(s=>s.shape!='zone');
@@ -2962,6 +3023,60 @@ function procScene25D(txt){
    <rect x="44" y="16" width="18" height="26" rx="3" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/>
    <rect x="67" y="23" width="16" height="19" rx="3" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
    <path d="M26 11 L29 16 L32 11 M50 7 L53 12 L56 7" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>`;
+ /* 12b. EV Battery / Lithium Cells */
+ if(/battery|batteries|lithium|discharg|dismantl|new cell|cobalt/.test(s))
+  return `<ellipse cx="50" cy="60" rx="34" ry="5" fill="#0f172a" fill-opacity="0.13"/>
+   <rect x="18" y="18" width="64" height="38" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+   <rect x="28" y="12" width="12" height="6" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.3"/>
+   <rect x="60" y="12" width="12" height="6" rx="2" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.3"/>
+   <rect x="24" y="25" width="52" height="24" rx="3" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.2"/>
+   <polygon points="52,27 42,38 50,38 48,47 59,35 51,35" fill="#fde047" stroke="#ca8a04" stroke-width="0.9"/>`;
+ /* 12c. Solar Panel / Silicon Wafer */
+ if(/solar|photovoltaic|silicon|wafer|ingot|dop/.test(s))
+  return `<ellipse cx="50" cy="61" rx="36" ry="4.5" fill="#0f172a" fill-opacity="0.13"/>
+   <circle cx="80" cy="14" r="7.5" fill="#facc15" stroke="#d97706" stroke-width="1.3"/>
+   <polygon points="14,54 28,20 82,20 68,54" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.8"/>
+   <path d="M21 37 H75 M36 20 L22 54 M55 20 L41 54 M68 20 L54 54" stroke="#93c5fd" stroke-width="1.2"/>
+   <rect x="42" y="54" width="10" height="6" fill="#475569"/>`;
+ /* 12d. Bottling / Cartoning / Olive Oil / Juice / Milk */
+ if(/bottl|carton|jar|pasteuris|juice|oil|milk|dairy|bagg/.test(s))
+  return `<ellipse cx="50" cy="60" rx="36" ry="5" fill="#0f172a" fill-opacity="0.13"/>
+   <rect x="12" y="50" width="76" height="8" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+   ${[26,48,70].map((x,i)=>`<rect x="${x-7}" y="22" width="14" height="28" rx="3" fill="${i==1?'#f59e0b':'#22c55e'}" stroke="#14532d" stroke-width="1.5"/><rect x="${x-3.5}" y="13" width="7" height="9" rx="1.5" fill="#e2e8f0" stroke="#334155" stroke-width="1.3"/><rect x="${x-5}" y="30" width="10" height="10" rx="1.5" fill="#fff" fill-opacity="0.88"/>`).join('')}`;
+ /* 12e. Cheese Wheel / Curds / Ripening */
+ if(/cheese|curd|whey|ripen|salt/.test(s))
+  return `<ellipse cx="50" cy="58" rx="32" ry="6" fill="#0f172a" fill-opacity="0.14"/>
+   <path d="M20 34 V50 A30 10 0 0 0 80 50 V34 Z" fill="#f59e0b" stroke="#92400e" stroke-width="1.7"/>
+   <ellipse cx="50" cy="34" rx="30" ry="10" fill="#fde047" stroke="#92400e" stroke-width="1.7"/>
+   <polygon points="50,34 80,30 74,42" fill="#d97706" stroke="#92400e" stroke-width="1.3"/>
+   <circle cx="38" cy="33" r="3" fill="#f59e0b"/><circle cx="52" cy="39" r="2.2" fill="#f59e0b"/><circle cx="36" cy="46" r="2.5" fill="#d97706"/>`;
+ /* 12f. Industrial Paper Reel / Sheet Roll */
+ if(/paper|reel|sheet|bleach|press/.test(s))
+  return `<ellipse cx="50" cy="59" rx="34" ry="5" fill="#0f172a" fill-opacity="0.13"/>
+   <rect x="22" y="18" width="52" height="36" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+   <ellipse cx="32" cy="36" rx="10" ry="18" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+   <ellipse cx="32" cy="36" rx="4" ry="7" fill="#64748b"/>
+   <path d="M68 48 H90 V56 H54" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>`;
+ /* 12g. Reverse-Osmosis Membrane / Filtration Tubes */
+ if(/membrane|osmosis|brine|intake|purif|leach/.test(s))
+  return `<ellipse cx="50" cy="60" rx="36" ry="5" fill="#0f172a" fill-opacity="0.12"/>
+   ${[18,32,46].map(y=>`<rect x="18" y="${y}" width="64" height="10" rx="5" fill="#38bdf8" stroke="#0369a1" stroke-width="1.5"/><line x1="26" y1="${y+5}" x2="74" y2="${y+5}" stroke="#e0f2fe" stroke-width="1.5" stroke-dasharray="5 3"/>`).join('')}
+   <path d="M12 23 H18 M12 37 H18 M12 51 H18 M82 23 H88 M82 37 H88 M82 51 H88" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>`;
+ /* 12h. Butterfly / Frog / Bee / Silkworm */
+ if(/butterfly|monarch|wing|migrat/.test(s))
+  return `<ellipse cx="34" cy="26" rx="18" ry="13" fill="#f97316" stroke="#1e293b" stroke-width="2"/><ellipse cx="66" cy="26" rx="18" ry="13" fill="#f97316" stroke="#1e293b" stroke-width="2"/>
+   <ellipse cx="36" cy="44" rx="13" ry="10" fill="#fb923c" stroke="#1e293b" stroke-width="1.8"/><ellipse cx="64" cy="44" rx="13" ry="10" fill="#fb923c" stroke="#1e293b" stroke-width="1.8"/>
+   <rect x="47" y="18" width="6" height="34" rx="3" fill="#0f172a"/><circle cx="30" cy="24" r="3" fill="#fff"/><circle cx="70" cy="24" r="3" fill="#fff"/>`;
+ if(/frog|tadpole/.test(s))
+  return `<ellipse cx="50" cy="54" rx="32" ry="8" fill="#4ade80" stroke="#15803d" stroke-width="1.6"/>
+   <ellipse cx="50" cy="40" rx="20" ry="14" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+   <circle cx="40" cy="27" r="6" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/><circle cx="60" cy="27" r="6" fill="#22c55e" stroke="#14532d" stroke-width="1.5"/>
+   <circle cx="40" cy="27" r="2.5" fill="#0f172a"/><circle cx="60" cy="27" r="2.5" fill="#0f172a"/>`;
+ if(/bee|honey|wax|hive/.test(s))
+  return `<ellipse cx="52" cy="36" rx="22" ry="14" fill="#facc15" stroke="#1e293b" stroke-width="1.8"/>
+   <path d="M44 23 V49 M54 22 V50 M64 25 V47" stroke="#0f172a" stroke-width="4"/>
+   <ellipse cx="46" cy="18" rx="10" ry="7" fill="#e0f2fe" fill-opacity="0.85" stroke="#0284c7" stroke-width="1.3"/>
+   <ellipse cx="58" cy="18" rx="9" ry="6.5" fill="#e0f2fe" fill-opacity="0.85" stroke="#0284c7" stroke-width="1.3"/>`;
  /* 12. Water / Cloud / Reservoir / Rain */
  if(/water|river|ocean|rain|cloud|evapor|hydro|reservoir|dam|desalin|cool|condens/.test(s))
   return `<path d="M26 26 A12 12 0 0 1 48 18 A14 14 0 0 1 74 26 A9 9 0 0 1 72 40 H26 A9 9 0 0 1 26 26 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
@@ -4356,68 +4471,68 @@ if(typeof REAL_T1!='undefined'&&Array.isArray(REAL_T1)){
    {paths:[],shapes:[{shape:'trees',x:54,y:44,label:'Palm Grove'},{shape:'trees',x:202,y:52,label:'Woodland'},{shape:'zone',x:18,y:116,w:68,h:34,label:'Sandy Beach',c:'#fde047'}]},
    {paths:[{kind:'footpath',d:'M46 112 L132 76 L210 76'},{kind:'tan_road',d:'M132 152 L132 76',w:7}],shapes:[{shape:'houses',x:22,y:26,w:72,h:42,label:'West Cabins'},{shape:'rect',x:102,y:42,w:60,h:30,label:'Reception',c:'#2563eb'},{shape:'rect',x:102,y:12,w:60,h:24,label:'Restaurant',c:'#dc2626'},{shape:'houses',x:176,y:34,w:68,h:42,label:'East Villas'},{shape:'zone',x:18,y:116,w:64,h:30,label:'Swim Zone',c:'#38bdf8'},{shape:'dock',x:106,y:154,w:54,h:24,label:'Boat Pier'}]}],
   ['mp04','2026','Health','Hospital Floorplan','St. Mary Hospital Ground Floor: 2010 vs 2026','The plans below compare the ground-floor layout of St. Mary Hospital in 2010 and after major expansion in 2026.','2010','2026','floorplan',
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:92,h:38,label:'General Wards',c:'#2563eb'},{shape:'rect',x:152,y:16,w:92,h:38,label:'X-Ray Room',c:'#7c3aed'},{shape:'rect',x:16,y:82,w:84,h:36,label:'Pharmacy',c:'#16a34a'},{shape:'rect',x:156,y:82,w:88,h:36,label:'Waiting Area',c:'#f59e0b'},{shape:'parking',x:68,y:146,w:128,h:34,label:'Staff & Public Parking'}]},
-   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:102,h:38,label:'MRI & Imaging Wing',c:'#7c3aed'},{shape:'rect',x:142,y:14,w:104,h:38,label:'Emergency Triage',c:'#dc2626'},{shape:'rect',x:14,y:80,w:90,h:38,label:'24h Pharmacy',c:'#16a34a'},{shape:'rect',x:148,y:80,w:98,h:38,label:'Outpatient Clinic',c:'#2563eb'},{shape:'rect',x:16,y:146,w:102,h:34,label:'Bus Drop-Off Hub',c:'#0284c7'},{shape:'parking',x:138,y:146,w:108,h:34,label:'Multi-Storey P'}]}],
+   {paths:[{kind:'footpath',d:'M132 186 L132 60'}],shapes:[{shape:'rect',x:14,y:16,w:106,h:46,label:'General Wards',c:'#2563eb'},{shape:'rect',x:152,y:16,w:96,h:36,label:'X-Ray Room',c:'#7c3aed'},{shape:'rect',x:14,y:76,w:88,h:52,label:'Pharmacy',c:'#16a34a'},{shape:'circle',x:132,y:106,r:18,label:'Atrium',c:'#0284c7'},{shape:'rect',x:164,y:66,w:84,h:62,label:'Waiting Hall',c:'#f59e0b'},{shape:'parking',x:14,y:146,w:104,h:34,label:'Staff P'}]},
+   {paths:[{kind:'footpath',d:'M132 186 L132 16'}],shapes:[{shape:'rect',x:14,y:14,w:108,h:42,label:'MRI & Imaging',c:'#7c3aed'},{shape:'rect',x:142,y:14,w:106,h:42,label:'Emergency Triage',c:'#dc2626'},{shape:'rect',x:14,y:68,w:88,h:46,label:'24h Pharmacy',c:'#16a34a'},{shape:'rect',x:154,y:68,w:94,h:46,label:'Outpatient Clinic',c:'#2563eb'},{shape:'rect',x:14,y:134,w:96,h:42,label:'Bus Drop-Off',c:'#0284c7'},{shape:'parking',x:146,y:134,w:102,h:42,label:'Multi-Storey P'}]}],
   ['mp05','2026','Sports & Leisure','Sports Centre Map','Riverside Sports Centre: Present vs Proposed Plan','The plans show the existing layout of Riverside Sports Centre and the proposed redevelopment next year.','PRESENT','PROPOSED','floorplan',
-   {paths:[],shapes:[{shape:'zone',x:14,y:18,w:66,h:120,label:'Outdoor Courts',c:'#22c55e'},{shape:'rect',x:92,y:24,w:80,h:52,label:'25m Pool',c:'#0284c7'},{shape:'rect',x:92,y:92,w:80,h:38,label:'Small Gym',c:'#7c3aed'},{shape:'zone',x:184,y:18,w:66,h:120,label:'Outdoor Lawn',c:'#86efac'},{shape:'rect',x:92,y:148,w:80,h:30,label:'Reception',c:'#ea580c'}]},
+   {paths:[],shapes:[{shape:'zone',x:14,y:18,w:66,h:120,label:'Outdoor Tennis Courts',c:'#22c55e'},{shape:'rect',x:92,y:24,w:80,h:52,label:'25m Pool',c:'#0284c7'},{shape:'rect',x:92,y:92,w:80,h:38,label:'Small Gym',c:'#7c3aed'},{shape:'zone',x:184,y:18,w:66,h:120,label:'Outdoor Lawn',c:'#86efac'},{shape:'rect',x:92,y:148,w:80,h:30,label:'Reception',c:'#ea580c'}]},
    {paths:[],shapes:[{shape:'rect',x:14,y:18,w:68,h:62,label:'Leisure Pool',c:'#38bdf8'},{shape:'rect',x:14,y:90,w:68,h:50,label:'Changing Rooms',c:'#64748b'},{shape:'rect',x:92,y:18,w:80,h:54,label:'25m Pool',c:'#0284c7'},{shape:'rect',x:92,y:84,w:80,h:54,label:'Expanded Gym',c:'#7c3aed'},{shape:'rect',x:182,y:18,w:68,h:56,label:'Sports Hall',c:'#16a34a'},{shape:'rect',x:182,y:84,w:68,h:56,label:'Dance Studios',c:'#ec4899'},{shape:'rect',x:92,y:150,w:80,h:28,label:'Café & Shop',c:'#ea580c'}]}],
-  ['mp06','2026','Environment','Harbour Map','Port Haven Harbour: 2000 vs Today','The maps compare the layout of Port Haven harbour area in 2000 and today.','2000','TODAY','coastal',
-   {paths:[{kind:'tan_road',d:'M12 104 L252 104',w:8}],shapes:[{shape:'zone',x:16,y:18,w:88,h:46,label:'Disused Castle',c:'#94a3b8'},{shape:'rect',x:144,y:20,w:96,h:42,label:'Cargo Warehouses',c:'#64748b'},{shape:'dock',x:24,y:144,w:78,h:28,label:'Fishing Boats'},{shape:'dock',x:142,y:144,w:92,h:28,label:'Public Beach'}]},
-   {paths:[{kind:'tan_road',d:'M12 104 L252 104',w:8}],shapes:[{shape:'rect',x:16,y:18,w:94,h:46,label:'Heritage Hotel',c:'#7c3aed'},{shape:'rect',x:142,y:18,w:98,h:46,label:'Waterfront Dining',c:'#dc2626'},{shape:'dock',x:20,y:142,w:92,h:30,label:'Private Marina'},{shape:'dock',x:138,y:142,w:102,h:30,label:'Lifeboat & Beach'}]}],
+  ['mp06','2026','Environment','Harbour Map','Port Haven Harbour: 2000 vs Today','The maps compare the layout of Port Haven harbour area in 2000 and today.','2000','TODAY','harbour',
+   {paths:[{kind:'tan_road',d:'M8 118 Q132 106 256 118',w:8}],shapes:[{shape:'rect',x:14,y:28,w:78,h:46,label:'Disused Castle',c:'#64748b'},{shape:'trees',x:126,y:52,label:'Cliffs'},{shape:'rect',x:164,y:38,w:84,h:44,label:'Cargo Warehouses',c:'#475569'},{shape:'boat',x:62,y:168,label:'Fishing'},{shape:'dock',x:112,y:142,w:56,h:26,label:'Old Jetty'},{shape:'boat',x:208,y:170,label:''}]},
+   {paths:[{kind:'tan_road',d:'M8 118 Q132 106 256 118',w:8},{kind:'footpath',d:'M132 112 L132 142'}],shapes:[{shape:'rect',x:12,y:34,w:78,h:46,label:'Heritage Hotel',c:'#7c3aed'},{shape:'zone',x:98,y:38,w:56,h:42,label:'Sea Park',c:'#22c55e'},{shape:'rect',x:162,y:38,w:88,h:44,label:'Waterfront Dining',c:'#dc2626'},{shape:'dock',x:36,y:140,w:72,h:26,label:'Yacht Marina'},{shape:'boat',x:146,y:170,label:''},{shape:'dock',x:166,y:140,w:78,h:26,label:'Lifeboat Pier'}]}],
   ['mp07','2025','Education','School Campus Map','Oakwood High School: 1985 vs 2025','The two maps show how Oakwood High School campus developed between 1985 and 2025.','1985','2025','campus',
-   {paths:[{kind:'road',d:'M12 186 L252 186'}],shapes:[{shape:'rect',x:16,y:18,w:82,h:38,label:'Classrooms',c:'#2563eb'},{shape:'rect',x:144,y:18,w:96,h:38,label:'Library Block',c:'#7c3aed'},{shape:'zone',x:16,y:74,w:106,h:76,label:'Playing Fields',c:'#22c55e'},{shape:'parking',x:148,y:116,w:92,h:36,label:'Car Park'}]},
-   {paths:[{kind:'road',d:'M12 186 L252 186'}],shapes:[{shape:'rect',x:16,y:16,w:96,h:38,label:'STEM & Labs',c:'#2563eb'},{shape:'rect',x:136,y:16,w:108,h:38,label:'Learning Resource Ctr',c:'#7c3aed'},{shape:'rect',x:16,y:72,w:96,h:42,label:'Indoor Pool & Gym',c:'#0284c7'},{shape:'zone',x:138,y:72,w:104,h:42,label:'All-Weather Pitch',c:'#16a34a'},{shape:'parking',x:16,y:132,w:226,h:32,label:'Drop-Off Lane & Solar Parking'}]}],
+   {paths:[{kind:'road',d:'M12 186 L252 186'}],shapes:[{shape:'rect',x:16,y:18,w:82,h:38,label:'Classrooms',c:'#2563eb'},{shape:'rect',x:164,y:18,w:82,h:38,label:'Library',c:'#7c3aed'},{shape:'zone',x:16,y:76,w:78,h:82,label:'Playing Field',c:'#22c55e'},{shape:'trees',x:210,y:92,label:'Woods'},{shape:'parking',x:154,y:134,w:92,h:34,label:'Car Park'}]},
+   {paths:[{kind:'road',d:'M12 186 L252 186'},{kind:'footpath',d:'M132 184 L132 134'}],shapes:[{shape:'rect',x:14,y:14,w:92,h:38,label:'STEM & Labs',c:'#2563eb'},{shape:'rect',x:150,y:14,w:96,h:38,label:'Resource Hub',c:'#7c3aed'},{shape:'rect',x:14,y:72,w:72,h:46,label:'Indoor Pool',c:'#0284c7'},{shape:'rect',x:174,y:72,w:76,h:46,label:'Football Pitch',c:'#16a34a'},{shape:'parking',x:14,y:138,w:102,h:30,label:'Drop-Off Lane'},{shape:'rect',x:152,y:138,w:96,h:30,label:'Solar Car Park',c:'#475569'}]}],
   ['mp08','2025','Society','Museum Floorplan','National Science Museum: 1998 vs 2025','The floor plans illustrate modifications to the ground floor of the National Science Museum between 1998 and 2025.','1998','2025','floorplan',
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:104,h:44,label:'Fossil Gallery',c:'#d97706'},{shape:'rect',x:144,y:16,w:100,h:44,label:'Steam Engines',c:'#64748b'},{shape:'rect',x:16,y:86,w:92,h:40,label:'Ticket Office',c:'#2563eb'},{shape:'rect',x:148,y:86,w:96,h:40,label:'Storage Room',c:'#94a3b8'},{shape:'rect',x:82,y:146,w:98,h:32,label:'Main Entrance',c:'#16a34a'}]},
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:104,h:44,label:'Interactive VR Zone',c:'#7c3aed'},{shape:'rect',x:144,y:16,w:100,h:44,label:'Space & Robotics',c:'#2563eb'},{shape:'rect',x:16,y:86,w:100,h:40,label:'Gift Shop & Café',c:'#ea580c'},{shape:'rect',x:144,y:86,w:100,h:40,label:'IMAX Cinema',c:'#dc2626'},{shape:'rect',x:82,y:146,w:98,h:32,label:'Glass Atrium Entry',c:'#16a34a'}]}],
-  ['mp09','2025','City & Transport','Village Bypass Map','Maplewood Village: 1970 vs Present','The two maps depict changes in Maplewood village following construction of a northern bypass road between 1970 and today.','1970','PRESENT','town',
-   {paths:[{kind:'tan_road',d:'M12 108 L252 108',w:9}],shapes:[{shape:'zone',x:16,y:16,w:104,h:56,label:'Farmland',c:'#fde047'},{shape:'trees',x:196,y:44,label:'Oak Woods'},{shape:'houses',x:18,y:126,w:88,h:44,label:'Cottages'},{shape:'rect',x:144,y:128,w:96,h:40,label:'Village Store',c:'#2563eb'}]},
-   {paths:[{kind:'highway',d:'M12 22 L252 22',label:'Northern Bypass'},{kind:'tan_road',d:'M12 108 L252 108',w:8}],shapes:[{shape:'houses',x:16,y:42,w:98,h:46,label:'New Housing Estate'},{shape:'rect',x:144,y:42,w:100,h:46,label:'Business Park',c:'#7c3aed'},{shape:'rect',x:16,y:126,w:98,h:44,label:'Supermarket',c:'#dc2626'},{shape:'zone',x:144,y:126,w:100,h:44,label:'Community Park',c:'#22c55e'}]}],
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:146,h:36,label:'Fossil & Natural History Hall',c:'#d97706'},{shape:'rect',x:172,y:14,w:76,h:98,label:'Steam Engine Wing',c:'#64748b'},{shape:'rect',x:14,y:62,w:74,h:56,label:'Ticket Office',c:'#2563eb'},{shape:'circle',x:126,y:90,r:22,label:'Dome',c:'#7c3aed'},{shape:'rect',x:14,y:134,w:88,h:42,label:'Storage',c:'#94a3b8'},{shape:'rect',x:162,y:134,w:86,h:42,label:'Cloakroom',c:'#64748b'}]},
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:146,h:36,label:'Interactive VR & AI Gallery',c:'#7c3aed'},{shape:'rect',x:172,y:14,w:76,h:98,label:'Space & Robotics',c:'#2563eb'},{shape:'rect',x:14,y:62,w:74,h:56,label:'IMAX Cinema',c:'#dc2626'},{shape:'circle',x:126,y:90,r:22,label:'Atrium',c:'#0284c7'},{shape:'rect',x:14,y:134,w:92,h:42,label:'Gift Shop',c:'#16a34a'},{shape:'rect',x:158,y:134,w:90,h:42,label:'Science Café',c:'#ea580c'}]}],
+  ['mp09','2025','City & Transport','Village Bypass Map','Maplewood Village: 1970 vs Present','The two maps depict changes in Maplewood village following construction of a northern bypass road between 1970 and today.','1970','PRESENT','roadmap',
+   {paths:[{kind:'tan_road',d:'M10 120 Q110 92 254 128',w:10},{kind:'tan_road',d:'M124 106 L124 202',w:8}],shapes:[{shape:'zone',x:16,y:16,w:104,h:62,label:'Farmland',c:'#fde047'},{shape:'trees',x:196,y:44,label:'Oak Woods'},{shape:'houses',x:18,y:136,w:82,h:42,label:'Cottages'},{shape:'rect',x:148,y:136,w:88,h:38,label:'Village Store',c:'#2563eb'}]},
+   {paths:[{kind:'highway',d:'M8 22 L256 22',label:'Northern Bypass'},{kind:'tan_road',d:'M10 120 Q110 92 254 128',w:9},{kind:'tan_road',d:'M124 22 L124 202',w:8}],shapes:[{shape:'roundabout',x:124,y:106,r:10,label:''},{shape:'houses',x:16,y:40,w:90,h:48,label:'Housing Estate'},{shape:'rect',x:146,y:40,w:98,h:46,label:'Business Park',c:'#7c3aed'},{shape:'rect',x:16,y:136,w:90,h:42,label:'Supermarket',c:'#dc2626'},{shape:'zone',x:148,y:136,w:96,h:44,label:'Community Park',c:'#22c55e'}]}],
   ['mp10','2025','Travel & Tourism','Zoo Redesign Map','City Wildlife Park: 2005 vs 2025','The two maps below show how City Wildlife Park was reorganised between 2005 and 2025 to create larger natural habitats.','2005','2025','park',
-   {paths:[{kind:'footpath',d:'M132 178 L132 24'}],shapes:[{shape:'rect',x:16,y:20,w:88,h:42,label:'Small Cages',c:'#64748b'},{shape:'rect',x:156,y:20,w:88,h:42,label:'Reptile House',c:'#16a34a'},{shape:'rect',x:16,y:86,w:88,h:40,label:'Bird Aviary',c:'#0284c7'},{shape:'parking',x:156,y:136,w:88,h:34,label:'Car Park'}]},
-   {paths:[{kind:'footpath',d:'M132 178 L132 24'}],shapes:[{shape:'zone',x:14,y:16,w:102,h:56,label:'Open Savanna Zone',c:'#fde047'},{shape:'zone',x:148,y:16,w:98,h:56,label:'Rainforest Dome',c:'#22c55e'},{shape:'rect',x:16,y:92,w:96,h:42,label:'Education Centre',c:'#2563eb'},{shape:'rect',x:150,y:92,w:94,h:42,label:'Eco-Café & Shop',c:'#ea580c'},{shape:'station',x:120,y:150,label:'Shuttle Stop'}]}],
+   {paths:[{kind:'footpath',d:'M132 192 Q90 120 132 24'}],shapes:[{shape:'rect',x:14,y:20,w:78,h:40,label:'Small Cages',c:'#64748b'},{shape:'rect',x:166,y:20,w:80,h:40,label:'Reptile House',c:'#16a34a'},{shape:'oval',x:56,y:106,rx:36,ry:22,label:'Bird Aviary',c:'#0284c7'},{shape:'trees',x:208,y:96,label:'Woods'},{shape:'parking',x:146,y:146,w:98,h:34,label:'Car Park'}]},
+   {paths:[{kind:'footpath',d:'M132 192 Q90 120 132 24'}],shapes:[{shape:'zone',x:14,y:16,w:96,h:56,label:'Open Savanna',c:'#fde047'},{shape:'oval',x:194,y:44,rx:46,ry:26,label:'Rainforest Dome',c:'#22c55e'},{shape:'rect',x:14,y:102,w:84,h:40,label:'Education Ctr',c:'#2563eb'},{shape:'rect',x:158,y:102,w:88,h:40,label:'Eco-Café & Shop',c:'#ea580c'},{shape:'station',x:118,y:164,label:'Shuttle'}]}],
   ['mp11','2025','Work','Office Redesign Map','TechCorp Open-Plan Office: 2015 vs 2025','The floor plans compare an office layout in 2015 and its hybrid-work redesign in 2025.','2015','2025','floorplan',
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:104,h:48,label:'Private Manager Offices',c:'#475569'},{shape:'rect',x:144,y:16,w:100,h:48,label:'Server Room',c:'#64748b'},{shape:'rect',x:16,y:88,w:228,h:48,label:'Fixed Cubicle Rows (60 Desks)',c:'#2563eb'},{shape:'rect',x:16,y:150,w:228,h:28,label:'Reception & Print Room',c:'#ea580c'}]},
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:104,h:46,label:'Video Call Booths',c:'#7c3aed'},{shape:'rect',x:144,y:16,w:100,h:46,label:'Collab Lounge',c:'#16a34a'},{shape:'rect',x:16,y:84,w:116,h:48,label:'Hot-Desking Zone',c:'#2563eb'},{shape:'rect',x:148,y:84,w:96,h:48,label:'Quiet Focus Room',c:'#0284c7'},{shape:'rect',x:16,y:148,w:228,h:30,label:'Barista Café & Wellness Hub',c:'#ea580c'}]}],
-  ['mp12','2024','City & Transport','Train Station Map','Eastgate Railway Station: 1990 vs 2024','The two plans show the transformation of Eastgate Railway Station from 1990 to 2024.','1990','2024','floorplan',
-   {paths:[{kind:'rail_dash',d:'M12 34 L252 34'}],shapes:[{shape:'rect',x:16,y:48,w:100,h:36,label:'Platforms 1–2',c:'#475569'},{shape:'rect',x:144,y:48,w:100,h:36,label:'Coal Yard',c:'#64748b'},{shape:'rect',x:16,y:106,w:96,h:36,label:'Ticket Windows',c:'#2563eb'},{shape:'parking',x:144,y:106,w:100,h:36,label:'Taxi Rank'}]},
-   {paths:[{kind:'rail_dash',d:'M12 30 L252 30'},{kind:'rail_dash',d:'M12 44 L252 44'}],shapes:[{shape:'rect',x:16,y:54,w:228,h:30,label:'High-Speed Platforms 1–6',c:'#2563eb'},{shape:'rect',x:16,y:100,w:104,h:38,label:'Retail Concourse',c:'#16a34a'},{shape:'rect',x:140,y:100,w:104,h:38,label:'Metro Interchange',c:'#7c3aed'},{shape:'parking',x:16,y:152,w:108,h:28,label:'Bike Hub (500)'},{shape:'rect',x:140,y:152,w:104,h:28,label:'EV Bus Terminal',c:'#ea580c'}]}],
-  ['mp13','2024','Environment','Riverfront Map','Clearwater Riverfront Regeneration (1980 vs 2024)','The maps below show the regeneration of Clearwater riverfront district between 1980 and 2024.','1980','2024','coastal',
-   {paths:[{kind:'tan_road',d:'M12 102 L252 102',w:8}],shapes:[{shape:'rect',x:16,y:18,w:98,h:48,label:'Steel Works',c:'#475569'},{shape:'rect',x:146,y:18,w:98,h:48,label:'Shipping Sheds',c:'#64748b'},{shape:'dock',x:30,y:146,w:196,h:26,label:'Industrial Wharf'}]},
-   {paths:[{kind:'footpath',d:'M12 102 L252 102'}],shapes:[{shape:'rect',x:16,y:18,w:96,h:46,label:'Eco-Apartments',c:'#16a34a'},{shape:'rect',x:146,y:18,w:96,h:46,label:'Art Gallery & Lofts',c:'#7c3aed'},{shape:'zone',x:16,y:116,w:106,h:30,label:'Riverside Cycle Path',c:'#22c55e'},{shape:'dock',x:144,y:142,w:98,h:28,label:'Ferry Pier & Kayaks'}]}],
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:70,h:46,label:'Director 1',c:'#475569'},{shape:'rect',x:92,y:14,w:70,h:46,label:'Director 2',c:'#475569'},{shape:'rect',x:170,y:14,w:78,h:46,label:'Server Room',c:'#64748b'},{shape:'rect',x:14,y:76,w:234,h:56,label:'Fixed Cubicle Rows (60 Desks)',c:'#2563eb'},{shape:'rect',x:14,y:148,w:106,h:30,label:'Print Room',c:'#94a3b8'},{shape:'rect',x:138,y:148,w:110,h:30,label:'Reception',c:'#ea580c'}]},
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:82,h:44,label:'Video Booths',c:'#7c3aed'},{shape:'oval',x:148,y:36,rx:42,ry:22,label:'Collab Hub',c:'#16a34a'},{shape:'rect',x:14,y:72,w:136,h:54,label:'Hot-Desking Zone',c:'#2563eb'},{shape:'rect',x:162,y:72,w:86,h:54,label:'Focus Room',c:'#0284c7'},{shape:'rect',x:14,y:144,w:136,h:34,label:'Barista Café',c:'#ea580c'},{shape:'rect',x:162,y:144,w:86,h:34,label:'Wellness',c:'#16a34a'}]}],
+  ['mp12','2024','City & Transport','Train Station Map','Eastgate Railway Station: 1990 vs 2024','The two plans show the transformation of Eastgate Railway Station from 1990 to 2024.','1990','2024','rail_hub',
+   {paths:[{kind:'tan_road',d:'M12 184 L252 184',w:8}],shapes:[{shape:'rect',x:14,y:16,w:98,h:36,label:'Platforms 1–2',c:'#475569'},{shape:'rect',x:162,y:16,w:86,h:36,label:'Coal Yard',c:'#64748b'},{shape:'rect',x:16,y:118,w:86,h:38,label:'Ticket Office',c:'#2563eb'},{shape:'parking',x:146,y:118,w:100,h:38,label:'Taxi Rank'}]},
+   {paths:[{kind:'tan_road',d:'M12 184 L252 184',w:8}],shapes:[{shape:'rect',x:14,y:14,w:152,h:34,label:'High-Speed Platforms 1–6',c:'#2563eb'},{shape:'station',x:194,y:20,label:'Metro'},{shape:'rect',x:14,y:114,w:98,h:40,label:'Retail Concourse',c:'#16a34a'},{shape:'parking',x:122,y:118,w:58,h:36,label:'Bike P'},{shape:'rect',x:188,y:114,w:62,h:40,label:'EV Bus Hub',c:'#ea580c'}]}],
+  ['mp13','2024','Environment','Riverfront Map','Clearwater Riverfront Regeneration (1980 vs 2024)','The maps below show the regeneration of Clearwater riverfront district between 1980 and 2024.','1980','2024','river',
+   {paths:[{kind:'tan_road',d:'M10 156 L254 156',w:8}],shapes:[{shape:'zone',x:16,y:12,w:122,h:34,label:'Farmland',c:'#fde047'},{shape:'trees',x:206,y:26,label:'Woods'},{shape:'rect',x:16,y:100,w:96,h:42,label:'Steel Works',c:'#475569'},{shape:'rect',x:148,y:100,w:98,h:42,label:'Shipping Sheds',c:'#64748b'},{shape:'dock',x:102,y:62,w:62,h:22,label:'Coal Wharf'}]},
+   {paths:[{kind:'tan_road',d:'M10 156 L254 156',w:8},{kind:'footpath',d:'M132 156 L132 22'}],shapes:[{shape:'houses',x:16,y:10,w:88,h:36,label:'Eco-Villas'},{shape:'zone',x:164,y:10,w:84,h:36,label:'River Park',c:'#22c55e'},{shape:'bridge',x:108,y:60,w:48,h:18,label:'Footbridge'},{shape:'rect',x:16,y:102,w:92,h:40,label:'Eco-Apartments',c:'#16a34a'},{shape:'rect',x:154,y:102,w:94,h:40,label:'Art Gallery',c:'#7c3aed'},{shape:'dock',x:182,y:60,w:56,h:22,label:'Ferry Pier'}]}],
   ['mp14','2024','Society','Shopping Centre Map','Westfield Retail Centre: 2002 vs 2024','The floor plans compare the ground floor of Westfield Shopping Centre in 2002 and after redevelopment in 2024.','2002','2024','floorplan',
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:104,h:44,label:'Department Store',c:'#2563eb'},{shape:'rect',x:144,y:16,w:100,h:44,label:'Bookshop & CDs',c:'#7c3aed'},{shape:'rect',x:16,y:86,w:104,h:42,label:'Clothing Outlets',c:'#ea580c'},{shape:'rect',x:144,y:86,w:100,h:42,label:'Supermarket',c:'#16a34a'},{shape:'parking',x:44,y:146,w:176,h:32,label:'Surface Car Park'}]},
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:104,h:44,label:'Multiplex Cinema',c:'#dc2626'},{shape:'rect',x:144,y:16,w:100,h:44,label:'International Food Hall',c:'#ea580c'},{shape:'rect',x:16,y:86,w:104,h:42,label:'Lifestyle Boutiques',c:'#7c3aed'},{shape:'rect',x:144,y:86,w:100,h:42,label:'Fitness & Spa Club',c:'#16a34a'},{shape:'zone',x:44,y:146,w:176,h:32,label:'Open Plaza & Tram Stop',c:'#38bdf8'}]}],
-  ['mp15','2024','Sports & Leisure','Golf to Eco-Park Map','Meadowlands Estate: 1995 vs 2024','The maps show how Meadowlands private golf course was converted into a public ecological park between 1995 and 2024.','1995','2024','park',
-   {paths:[{kind:'road',d:'M12 184 L252 184'}],shapes:[{shape:'zone',x:16,y:16,w:228,h:94,label:'18-Hole Private Golf Course',c:'#86efac'},{shape:'rect',x:16,y:126,w:92,h:38,label:'Clubhouse',c:'#7c3aed'},{shape:'parking',x:148,y:126,w:96,h:38,label:'Members Car Park'}]},
-   {paths:[{kind:'road',d:'M12 184 L252 184'},{kind:'footpath',d:'M132 180 L132 24'}],shapes:[{shape:'zone',x:16,y:16,w:98,h:48,label:'Wetland Reserve',c:'#38bdf8'},{shape:'trees',x:196,y:44,label:'Native Woodland'},{shape:'zone',x:16,y:78,w:98,h:40,label:'Community Gardens',c:'#22c55e'},{shape:'rect',x:148,y:78,w:96,h:40,label:'Nature Visitor Ctr',c:'#2563eb'},{shape:'rect',x:16,y:134,w:98,h:34,label:'Organic Café',c:'#ea580c'},{shape:'parking',x:148,y:134,w:96,h:34,label:'Public Bike & EV P'}]}],
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:78,h:112,label:'Department Store',c:'#2563eb'},{shape:'rect',x:104,y:14,w:144,h:44,label:'Bookshop & CDs',c:'#7c3aed'},{shape:'rect',x:104,y:72,w:68,h:54,label:'Clothes',c:'#ea580c'},{shape:'rect',x:180,y:72,w:68,h:54,label:'Market',c:'#16a34a'},{shape:'parking',x:44,y:144,w:176,h:34,label:'Surface Car Park'}]},
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:78,h:112,label:'Multiplex Cinema',c:'#dc2626'},{shape:'rect',x:104,y:14,w:144,h:44,label:'International Food Hall',c:'#ea580c'},{shape:'rect',x:104,y:72,w:68,h:54,label:'Boutiques',c:'#7c3aed'},{shape:'rect',x:180,y:72,w:68,h:54,label:'Gym & Spa',c:'#16a34a'},{shape:'zone',x:44,y:144,w:176,h:34,label:'Open Plaza & Tram Stop',c:'#38bdf8'}]}],
+  ['mp15','2024','Sports & Leisure','Golf to Eco-Park Map','Meadowlands Estate: 1995 vs 2024','The maps show how Meadowlands private golf course was converted into a public ecological park between 1995 and 2024.','1995','2024','lakefront',
+   {paths:[{kind:'road',d:'M12 186 L252 186'}],shapes:[{shape:'zone',x:14,y:16,w:122,h:106,label:'18-Hole Golf Course',c:'#86efac'},{shape:'rect',x:16,y:134,w:76,h:36,label:'Clubhouse',c:'#7c3aed'},{shape:'parking',x:102,y:134,w:74,h:36,label:'Car Park'}]},
+   {paths:[{kind:'road',d:'M12 186 L252 186'},{kind:'footpath',d:'M74 182 Q96 106 146 84'}],shapes:[{shape:'trees',x:42,y:44,label:'Woodland'},{shape:'zone',x:74,y:18,w:76,h:48,label:'Community Garden',c:'#22c55e'},{shape:'rect',x:14,y:86,w:80,h:36,label:'Nature Visitor Ctr',c:'#2563eb'},{shape:'rect',x:14,y:136,w:76,h:34,label:'Organic Café',c:'#ea580c'},{shape:'parking',x:98,y:136,w:78,h:34,label:'EV & Bike P'}]}],
   ['mp16','2023','Education','Student Centre Map','University Student Hub: Before vs After Renovation','The plans illustrate changes made to a university student centre to add digital study spaces and social lounges.','BEFORE','AFTER','floorplan',
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:96,h:44,label:'Print Shop',c:'#64748b'},{shape:'rect',x:148,y:16,w:96,h:44,label:'Canteen',c:'#ea580c'},{shape:'rect',x:16,y:86,w:96,h:44,label:'Noticeboard Hall',c:'#94a3b8'},{shape:'rect',x:148,y:86,w:96,h:44,label:'Bookstore',c:'#2563eb'},{shape:'rect',x:80,y:148,w:102,h:30,label:'Main Lobby',c:'#16a34a'}]},
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:96,h:44,label:'24/7 Study Pods',c:'#7c3aed'},{shape:'rect',x:148,y:16,w:96,h:44,label:'Food Court & Café',c:'#ea580c'},{shape:'rect',x:16,y:86,w:96,h:44,label:'Startup Incubator',c:'#2563eb'},{shape:'rect',x:148,y:86,w:96,h:44,label:'Wellness & Counselling',c:'#16a34a'},{shape:'rect',x:80,y:148,w:102,h:30,label:'Digital Info Desk',c:'#0284c7'}]}],
-  ['mp17','2023','City & Transport','Suburban Town Map','Northbrook Suburb: 1975 vs 2023','The maps show the growth of Northbrook from a small farming settlement in 1975 into a connected commuter suburb by 2023.','1975','2023','town',
-   {paths:[{kind:'tan_road',d:'M12 112 L252 112',w:8}],shapes:[{shape:'zone',x:16,y:18,w:102,h:54,label:'Orchards',c:'#fde047'},{shape:'zone',x:146,y:18,w:98,h:54,label:'Dairy Farm',c:'#86efac'},{shape:'houses',x:22,y:130,w:88,h:40,label:'Farmhouses'},{shape:'trees',x:196,y:150,label:'Forest'}]},
-   {paths:[{kind:'tan_road',d:'M12 112 L252 112',w:9},{kind:'rail_dash',d:'M12 178 L252 178'}],shapes:[{shape:'houses',x:16,y:18,w:102,h:54,label:'Residential Villas'},{shape:'rect',x:146,y:18,w:98,h:54,label:'Primary School & Park',c:'#2563eb'},{shape:'rect',x:16,y:126,w:98,h:36,label:'Retail Plaza',c:'#ea580c'},{shape:'station',x:176,y:146,label:'Rail Station'}]}],
-  ['mp18','2023','Travel & Tourism','Convention Centre Map','Harbourview Convention Centre: 2010 vs 2025','The two plans show the expansion of Harbourview Convention Centre between 2010 and 2025.','2010','2025','floorplan',
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:108,h:54,label:'Main Hall (1,000)',c:'#2563eb'},{shape:'rect',x:144,y:16,w:100,h:54,label:'Meeting Rooms 1–4',c:'#7c3aed'},{shape:'rect',x:16,y:96,w:108,h:40,label:'Banquet Room',c:'#ea580c'},{shape:'parking',x:144,y:96,w:100,h:40,label:'Surface Lot'}]},
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:112,h:54,label:'Grand Arena (3,500)',c:'#2563eb'},{shape:'rect',x:142,y:16,w:102,h:54,label:'12 Breakout Suites',c:'#7c3aed'},{shape:'rect',x:16,y:92,w:108,h:42,label:'Media & Broadcast Hub',c:'#dc2626'},{shape:'rect',x:142,y:92,w:102,h:42,label:'Rooftop Sky Garden',c:'#16a34a'},{shape:'station',x:116,y:150,label:'Tram Link'}]}],
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:92,h:56,label:'Print Shop',c:'#64748b'},{shape:'rect',x:116,y:14,w:132,h:56,label:'Main Canteen',c:'#ea580c'},{shape:'rect',x:14,y:84,w:132,h:48,label:'Noticeboard Hall',c:'#94a3b8'},{shape:'rect',x:156,y:84,w:92,h:48,label:'Bookstore',c:'#2563eb'},{shape:'rect',x:78,y:148,w:108,h:30,label:'Main Lobby',c:'#16a34a'}]},
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:92,h:56,label:'24/7 Study Pods',c:'#7c3aed'},{shape:'rect',x:116,y:14,w:132,h:56,label:'Food Court & Café',c:'#ea580c'},{shape:'rect',x:14,y:84,w:132,h:48,label:'Startup Incubator',c:'#2563eb'},{shape:'rect',x:156,y:84,w:92,h:48,label:'Wellness Hub',c:'#16a34a'},{shape:'rect',x:78,y:148,w:108,h:30,label:'Digital Info Desk',c:'#0284c7'}]}],
+  ['mp17','2023','City & Transport','Suburban Town Map','Northbrook Suburb: 1975 vs 2023','The maps show the growth of Northbrook from a small farming settlement in 1975 into a connected commuter suburb by 2023.','1975','2023','crossroads',
+   {paths:[],shapes:[{shape:'zone',x:14,y:14,w:100,h:76,label:'Orchards',c:'#fde047'},{shape:'zone',x:150,y:14,w:98,h:76,label:'Dairy Farm',c:'#86efac'},{shape:'houses',x:16,y:126,w:92,h:54,label:'Farmhouses'},{shape:'trees',x:196,y:152,label:'Forest'}]},
+   {paths:[{kind:'rail_dash',d:'M12 186 L252 186'}],shapes:[{shape:'houses',x:14,y:14,w:100,h:76,label:'Residential Villas'},{shape:'rect',x:150,y:14,w:98,h:76,label:'Primary School & Park',c:'#2563eb'},{shape:'rect',x:14,y:126,w:98,h:42,label:'Retail Plaza',c:'#ea580c'},{shape:'station',x:176,y:148,label:'Rail Station'}]}],
+  ['mp18','2023','Travel & Tourism','Convention Centre Map','Harbourview Convention Centre: 2010 vs 2025','The two plans show the expansion of Harbourview Convention Centre between 2010 and 2025.','2010','2025','stadium',
+   {paths:[],shapes:[{shape:'oval',x:132,y:86,rx:64,ry:36,label:'Main Hall (1,000)',c:'#2563eb'},{shape:'rect',x:16,y:142,w:98,h:36,label:'Meeting Rooms',c:'#7c3aed'},{shape:'parking',x:148,y:142,w:98,h:36,label:'Surface Lot'}]},
+   {paths:[{kind:'rail_dash',d:'M12 194 L252 194'}],shapes:[{shape:'oval',x:132,y:76,rx:78,ry:42,label:'Grand Arena (3,500)',c:'#2563eb'},{shape:'rect',x:14,y:134,w:78,h:36,label:'Media Hub',c:'#dc2626'},{shape:'rect',x:100,y:134,w:66,h:36,label:'Sky Garden',c:'#16a34a'},{shape:'station',x:196,y:144,label:'Tram'}]}],
   ['mp19','2026','Environment','Botanical Garden Map','Royal Botanical Gardens: 1980 vs 2026','The maps compare the layout of the Royal Botanical Gardens in 1980 and 2026.','1980','2026','park',
    {paths:[],shapes:[{shape:'rect',x:16,y:18,w:88,h:42,label:'Old Conservatory',c:'#16a34a'},{shape:'zone',x:154,y:18,w:90,h:42,label:'Herb Garden',c:'#86efac'},{shape:'circle',x:132,y:102,r:22,label:'Duck Pond',c:'#38bdf8'},{shape:'trees',x:44,y:148,label:'Pine Grove'},{shape:'parking',x:152,y:146,w:92,h:32,label:'Car Park'}]},
-   {paths:[{kind:'footpath',d:'M132 178 L132 24'}],shapes:[{shape:'rect',x:16,y:16,w:94,h:44,label:'Tropical Glass Biome',c:'#16a34a'},{shape:'rect',x:148,y:16,w:96,h:44,label:'Seed Bank Lab',c:'#2563eb'},{shape:'circle',x:132,y:102,r:22,label:'Eco-Lake',c:'#0284c7'},{shape:'rect',x:16,y:142,w:94,h:34,label:'Canopy Walkway',c:'#7c3aed'},{shape:'rect',x:148,y:142,w:96,h:34,label:'Solar Shuttle Stop',c:'#ea580c'}]}],
-  ['mp20','2025','City & Transport','Ferry Terminal Map','Bayview Ferry Port: 2000 vs 2025','The maps show improvements made to Bayview Ferry Port between 2000 and 2025.','2000','2025','coastal',
-   {paths:[{kind:'tan_road',d:'M12 104 L252 104',w:8}],shapes:[{shape:'parking',x:16,y:20,w:102,h:44,label:'Car Waiting Queue'},{shape:'rect',x:146,y:20,w:96,h:44,label:'Small Ticket Hut',c:'#64748b'},{shape:'dock',x:76,y:146,w:112,h:28,label:'2 Diesel Ferry Berths'}]},
-   {paths:[{kind:'tan_road',d:'M12 104 L252 104',w:8},{kind:'rail_dash',d:'M12 22 L120 22'}],shapes:[{shape:'station',x:48,y:34,label:'Light Rail'},{shape:'rect',x:126,y:18,w:118,h:46,label:'Passenger Terminal & Lounge',c:'#2563eb'},{shape:'dock',x:16,y:142,w:106,h:30,label:'4 Electric Ferry Berths'},{shape:'dock',x:142,y:142,w:102,h:30,label:'Fast Hydrofoil Pier'}]}],
+   {paths:[{kind:'footpath',d:'M132 178 L132 24'}],shapes:[{shape:'oval',x:62,y:38,rx:46,ry:22,label:'Glass Biome',c:'#16a34a'},{shape:'rect',x:148,y:16,w:96,h:44,label:'Seed Bank Lab',c:'#2563eb'},{shape:'circle',x:132,y:102,r:22,label:'Eco-Lake',c:'#0284c7'},{shape:'rect',x:16,y:142,w:94,h:34,label:'Canopy Walk',c:'#7c3aed'},{shape:'rect',x:148,y:142,w:96,h:34,label:'Shuttle Stop',c:'#ea580c'}]}],
+  ['mp20','2025','City & Transport','Ferry Terminal Map','Bayview Ferry Port: 2000 vs 2025','The maps show improvements made to Bayview Ferry Port between 2000 and 2025.','2000','2025','bay',
+   {paths:[{kind:'tan_road',d:'M8 124 Q132 138 256 124',w:8}],shapes:[{shape:'boat',x:126,y:34,label:''},{shape:'dock',x:88,y:86,w:88,h:24,label:'2 Diesel Berths'},{shape:'parking',x:18,y:146,w:102,h:44,label:'Car Queue'},{shape:'rect',x:148,y:146,w:96,h:44,label:'Ticket Hut',c:'#64748b'}]},
+   {paths:[{kind:'tan_road',d:'M8 124 Q132 138 256 124',w:8},{kind:'rail_dash',d:'M12 194 L126 194'}],shapes:[{shape:'boat',x:92,y:28,label:''},{shape:'boat',x:184,y:38,label:''},{shape:'dock',x:44,y:84,w:78,h:24,label:'Electric Berths'},{shape:'dock',x:144,y:84,w:76,h:24,label:'Hydrofoil'},{shape:'station',x:44,y:152,label:'Light Rail'},{shape:'rect',x:122,y:144,w:124,h:44,label:'Passenger Terminal',c:'#2563eb'}]}],
   ['mp21','2026','Society','Art Gallery Map','Modern Art Gallery Ground Floor: 2005 vs 2026','The plans show the redesign of a city art gallery between 2005 and 2026.','2005','2026','floorplan',
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:104,h:48,label:'Oil Paintings Hall',c:'#7c3aed'},{shape:'rect',x:144,y:16,w:100,h:48,label:'Sculpture Room',c:'#64748b'},{shape:'rect',x:16,y:90,w:104,h:40,label:'Cloakroom',c:'#94a3b8'},{shape:'rect',x:144,y:90,w:100,h:40,label:'Admin Offices',c:'#475569'}]},
-   {paths:[],shapes:[{shape:'rect',x:16,y:16,w:104,h:48,label:'Digital Projection Hall',c:'#2563eb'},{shape:'rect',x:144,y:16,w:100,h:48,label:'Sculpture Courtyard',c:'#16a34a'},{shape:'rect',x:16,y:90,w:104,h:40,label:'Artisan Bookshop',c:'#ea580c'},{shape:'rect',x:144,y:90,w:100,h:40,label:'Workshop Studio',c:'#7c3aed'}]}],
-  ['mp22','2025','Housing & Ageing','Retirement Village Map','Sunnyvale Community Village: 1995 vs 2025','The two maps compare the layout of Sunnyvale residential community in 1995 and 2025.','1995','2025','town',
-   {paths:[{kind:'tan_road',d:'M12 108 L252 108',w:8}],shapes:[{shape:'houses',x:16,y:20,w:102,h:48,label:'Bungalows'},{shape:'zone',x:146,y:20,w:98,h:48,label:'Vegetable Plots',c:'#86efac'},{shape:'rect',x:16,y:126,w:96,h:40,label:'Post Office',c:'#2563eb'},{shape:'parking',x:146,y:126,w:98,h:40,label:'Bus Turning Bay'}]},
-   {paths:[{kind:'tan_road',d:'M12 108 L252 108',w:8}],shapes:[{shape:'houses',x:16,y:20,w:102,h:48,label:'Accessible Villas'},{shape:'rect',x:146,y:20,w:98,h:48,label:'Medical & Physio Ctr',c:'#dc2626'},{shape:'rect',x:16,y:126,w:96,h:40,label:'Social Club & Pool',c:'#0284c7'},{shape:'zone',x:146,y:126,w:98,h:40,label:'Sensory Park',c:'#22c55e'}]}],
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:146,h:48,label:'Classical Oil Paintings',c:'#7c3aed'},{shape:'rect',x:170,y:14,w:78,h:106,label:'Sculpture Hall',c:'#64748b'},{shape:'rect',x:14,y:76,w:70,h:46,label:'Cloakroom',c:'#94a3b8'},{shape:'rect',x:92,y:76,w:68,h:46,label:'Admin',c:'#475569'},{shape:'rect',x:78,y:144,w:108,h:34,label:'Main Lobby',c:'#2563eb'}]},
+   {paths:[],shapes:[{shape:'rect',x:14,y:14,w:146,h:48,label:'Digital Projection Hall',c:'#2563eb'},{shape:'zone',x:170,y:14,w:78,h:106,label:'Sculpture Garden',c:'#22c55e'},{shape:'rect',x:14,y:76,w:74,h:46,label:'Bookshop',c:'#ea580c'},{shape:'rect',x:96,y:76,w:64,h:46,label:'Workshop',c:'#7c3aed'},{shape:'rect',x:78,y:144,w:108,h:34,label:'Gallery Café',c:'#ea580c'}]}],
+  ['mp22','2025','Housing & Ageing','Retirement Village Map','Sunnyvale Community Village: 1995 vs 2025','The two maps compare the layout of Sunnyvale residential community in 1995 and 2025.','1995','2025','peninsula',
+   {paths:[{kind:'tan_road',d:'M8 108 L184 108',w:8}],shapes:[{shape:'houses',x:14,y:44,w:88,h:48,label:'Bungalows'},{shape:'zone',x:112,y:48,w:86,h:44,label:'Veg Plots',c:'#86efac'},{shape:'rect',x:16,y:124,w:84,h:38,label:'Post Office',c:'#2563eb'},{shape:'trees',x:146,y:144,label:'Pines'}]},
+   {paths:[{kind:'tan_road',d:'M8 108 L194 108',w:8}],shapes:[{shape:'houses',x:14,y:44,w:88,h:48,label:'Accessible Villas'},{shape:'rect',x:112,y:48,w:92,h:44,label:'Medical Clinic',c:'#dc2626'},{shape:'rect',x:16,y:124,w:86,h:38,label:'Social Pool',c:'#0284c7'},{shape:'zone',x:114,y:124,w:86,h:38,label:'Sensory Park',c:'#22c55e'}]}],
   ['mp23','2024','Travel & Tourism','Campsite Map','Pinecrest National Campsite: 1990 vs 2024','The maps show how Pinecrest campsite was upgraded to handle higher visitor demand between 1990 and 2024.','1990','2024','valley',
-   {paths:[{kind:'footpath',d:'M12 158 L252 158'}],shapes:[{shape:'trees',x:44,y:62,label:'Pine Woods'},{shape:'zone',x:92,y:58,w:88,h:52,label:'Open Tent Field',c:'#86efac'},{shape:'rect',x:194,y:86,w:52,h:34,label:'Shop',c:'#ea580c'}]},
-   {paths:[{kind:'tan_road',d:'M12 162 L252 162',w:8}],shapes:[{shape:'houses',x:16,y:44,w:78,h:42,label:'Eco-Glamping Pods'},{shape:'zone',x:104,y:44,w:68,h:42,label:'Tent Zone',c:'#22c55e'},{shape:'rect',x:182,y:44,w:64,h:42,label:'Solar Showers',c:'#0284c7'},{shape:'rect',x:16,y:106,w:104,h:34,label:'Ranger & Café Hub',c:'#ea580c'},{shape:'parking',x:144,y:106,w:102,h:34,label:'Campervan Bays'}]}],
-  ['mp24','2023','Work','Industrial Park Map','Millbrook Factory Site: 1985 vs 2023','The maps show the conversion of an old textile factory site in Millbrook into a mixed-use innovation district.','1985','2023','town',
-   {paths:[{kind:'rail_dash',d:'M12 178 L252 178'}],shapes:[{shape:'rect',x:16,y:18,w:108,h:56,label:'Textile Mill',c:'#475569'},{shape:'rect',x:144,y:18,w:100,h:56,label:'Chimney & Boiler',c:'#64748b'},{shape:'zone',x:16,y:96,w:228,h:56,label:'Storage Yard & Coal Heap',c:'#cbd5e1'}]},
-   {paths:[{kind:'rail_dash',d:'M12 178 L252 178'}],shapes:[{shape:'rect',x:16,y:18,w:108,h:54,label:'Creative Loft Offices',c:'#7c3aed'},{shape:'rect',x:144,y:18,w:100,h:54,label:'Design Museum',c:'#2563eb'},{shape:'zone',x:16,y:94,w:108,h:52,label:'Sculpture Park',c:'#22c55e'},{shape:'rect',x:144,y:94,w:100,h:52,label:'Artisan Market Hall',c:'#ea580c'}]}]
+   {paths:[{kind:'footpath',d:'M12 158 L252 158'}],shapes:[{shape:'trees',x:44,y:68,label:'Pine Woods'},{shape:'zone',x:92,y:62,w:88,h:52,label:'Open Tent Field',c:'#86efac'},{shape:'rect',x:194,y:88,w:52,h:34,label:'Shop',c:'#ea580c'}]},
+   {paths:[{kind:'tan_road',d:'M12 162 L252 162',w:8}],shapes:[{shape:'houses',x:16,y:54,w:78,h:42,label:'Glamping Pods'},{shape:'zone',x:104,y:54,w:68,h:42,label:'Tent Zone',c:'#22c55e'},{shape:'rect',x:182,y:54,w:64,h:42,label:'Showers',c:'#0284c7'},{shape:'rect',x:16,y:112,w:104,h:34,label:'Ranger & Café',c:'#ea580c'},{shape:'parking',x:144,y:112,w:102,h:34,label:'Campervan Bays'}]}],
+  ['mp24','2023','Work','Industrial Park Map','Millbrook Factory Site: 1985 vs 2023','The maps show the conversion of an old textile factory site in Millbrook into a mixed-use innovation district.','1985','2023','rail_hub',
+   {paths:[],shapes:[{shape:'rect',x:14,y:16,w:98,h:56,label:'Textile Mill',c:'#475569'},{shape:'rect',x:126,y:16,w:72,h:44,label:'Boiler',c:'#64748b'},{shape:'zone',x:116,y:118,w:130,h:62,label:'Coal Storage Yard',c:'#cbd5e1'}]},
+   {paths:[],shapes:[{shape:'rect',x:14,y:16,w:98,h:54,label:'Creative Lofts',c:'#7c3aed'},{shape:'rect',x:122,y:16,w:84,h:44,label:'Design Museum',c:'#2563eb'},{shape:'zone',x:116,y:116,w:62,h:64,label:'Sculpture Park',c:'#22c55e'},{shape:'rect',x:184,y:116,w:66,h:64,label:'Market Hall',c:'#ea580c'}]}]
  ];
 
  MAP_PACK.forEach(r=>{
@@ -4428,22 +4543,22 @@ if(typeof REAL_T1!='undefined'&&Array.isArray(REAL_T1)){
   add({id:'t1_p_'+id,yr,topic,src:`Actual Test ${yr} · ${stag}`,t:'Map (thay đổi bản đồ)',q:q+TAIL,aiData,vis:{kind:'map_free',terrain:ter,title,beforeTitle:bt,afterTitle:at,before:bef,after:aft}});
  });
 
- /* Two-Site Proposed Maps (+6 → total +30 Maps!) */
+ /* Two-Site Proposed Maps (+6 with 6 DIFFERENT terrains & road networks!) */
  const SITES_PACK=[
-  ['ms01','2026','Education','Proposed School Sites (S1 vs S2)','Brandford Town: Proposed New Secondary School (S1 vs S2)','The map shows two possible locations (S1 and S2) for building a new secondary school in the town of Brandford.','Countryside Park','Residential Zone','Town Centre','Industrial Park',102,58,286,128],
-  ['ms02','2026','Health','Proposed Hospital Sites (S1 vs S2)','Silverton District: Proposed Regional Hospital (S1 vs S2)','The map compares two proposed locations (S1 and S2) for constructing a new regional hospital serving Silverton.','Greenbelt Hills','Suburban Estates','City Centre','Business Zone',116,66,304,132],
-  ['ms03','2025','City & Transport','Proposed Park-and-Ride (S1 vs S2)','Elmwood City: Proposed Bus Interchange (S1 vs S2)','The map illustrates two candidate sites (S1 and S2) for a new electric park-and-ride bus interchange in Elmwood.','Highway Exit West','Housing Ring','Pedestrian Core','Rail Freight Yard',94,64,274,138],
-  ['ms04','2025','Sports & Leisure','Proposed Stadium Sites (S1 vs S2)','Riverton: Proposed Community Sports Arena (S1 vs S2)','The map shows two possible sites (S1 and S2) for building a 15,000-seat sports arena in Riverton.','Riverside Fields','North Housing','Old Market Square','Warehouse Belt',118,56,294,134],
-  ['ms05','2024','Environment','Proposed Solar Farm Sites (S1 vs S2)','Sunnydale Valley: Proposed Solar Power Park (S1 vs S2)','The map compares two proposed locations (S1 and S2) for a community solar power plant near Sunnydale.','Dry Scrubland','Village Homes','Town Hub','Quarry Zone',106,62,282,126],
-  ['ms06','2023','Travel & Tourism','Proposed Resort Sites (S1 vs S2)','Clearbay Peninsula: Proposed Eco-Resort (S1 vs S2)','The map shows two candidate locations (S1 and S2) for constructing a new eco-tourism resort on Clearbay Peninsula.','Coastal Pines','Fishing Village','Harbour Town','Port Depot',112,60,290,136]
+  ['ms01','2026','Education','Proposed School Sites (S1 vs S2)','Brandford Town: Proposed New Secondary School (S1 vs S2)','The map shows two possible locations (S1 and S2) for building a new secondary school in the town of Brandford.','two_sites','Countryside Park','Residential Zone','Town Centre','Industrial Park',102,58,286,128,[{kind:'tan_road',d:'M16 32 L268 134 L526 226',w:9},{kind:'tan_road',d:'M268 134 L526 56',w:8},{kind:'rail_dash',d:'M22 214 L268 134 L490 22'}]],
+  ['ms02','2026','Health','Proposed Hospital Sites (S1 vs S2)','Silverton District: Proposed Regional Hospital (S1 vs S2)','The map compares two proposed locations (S1 and S2) for constructing a new regional hospital serving Silverton.','river','Greenbelt Hills','Suburban Estates','City Centre','Business Zone',126,38,318,162,[{kind:'tan_road',d:'M14 166 L526 166',w:9},{kind:'tan_road',d:'M270 18 L270 242',w:8}]],
+  ['ms03','2025','City & Transport','Proposed Park-and-Ride (S1 vs S2)','Elmwood City: Proposed Bus Interchange (S1 vs S2)','The map illustrates two candidate sites (S1 and S2) for a new electric park-and-ride bus interchange in Elmwood.','crossroads','Highway Exit West','Housing Ring','Pedestrian Core','Rail Freight Yard',92,66,356,176,[{kind:'highway',d:'M12 130 L530 130'},{kind:'rail_dash',d:'M272 12 L272 248'}]],
+  ['ms04','2025','Sports & Leisure','Proposed Stadium Sites (S1 vs S2)','Riverton: Proposed Community Sports Arena (S1 vs S2)','The map shows two possible sites (S1 and S2) for building a 15,000-seat sports arena in Riverton.','lakefront','Riverside Fields','North Housing','Old Market Square','Warehouse Belt',112,72,268,174,[{kind:'tan_road',d:'M16 130 Q180 120 330 230',w:9},{kind:'tan_road',d:'M140 16 L140 240',w:8}]],
+  ['ms05','2024','Environment','Proposed Solar Farm Sites (S1 vs S2)','Sunnydale Valley: Proposed Solar Power Park (S1 vs S2)','The map compares two proposed locations (S1 and S2) for a community solar power plant near Sunnydale.','valley','Dry Scrubland','Village Homes','Town Hub','Quarry Zone',106,92,386,168,[{kind:'tan_road',d:'M16 196 L528 196',w:9},{kind:'rail_dash',d:'M16 146 Q270 176 528 146'}]],
+  ['ms06','2023','Travel & Tourism','Proposed Resort Sites (S1 vs S2)','Clearbay Peninsula: Proposed Eco-Resort (S1 vs S2)','The map shows two candidate locations (S1 and S2) for constructing a new eco-tourism resort on Clearbay Peninsula.','coastal','Coastal Pines','Fishing Village','Harbour Town','Port Depot',118,54,328,154,[{kind:'tan_road',d:'M14 128 Q260 104 528 134',w:9}]]
  ];
  SITES_PACK.forEach(r=>{
-  const [id,yr,topic,stag,title,q,z1,z2,c1,c2,x1,y1,x2,y2]=r;
-  const aiData=`Proposed Sites Map (${title}): S1 near ${z1} (outer road & rail corridor); S2 inside ${c1} surrounded by ${z2} and ${c2}.`;
+  const [id,yr,topic,stag,title,q,ter,z1,z2,c1,c2,x1,y1,x2,y2,paths]=r;
+  const aiData=`Proposed Sites Map (${title}): S1 near ${z1}; S2 inside ${c1} surrounded by ${z2} and ${c2}.`;
   add({id:'t1_p_'+id,yr,topic,src:`Actual Test ${yr} · ${stag}`,t:'Map (thay đổi bản đồ)',q:q+TAIL,aiData,
-   vis:{kind:'map_free',mode:'two_sites',terrain:'two_sites',title,beforeTitle:'PROPOSED LOCATIONS: S1 vs S2',scale:'2 km',
-    single:{paths:[{kind:'tan_road',d:'M16 32 L268 134 L526 226',w:9},{kind:'tan_road',d:'M268 134 L526 56',w:8},{kind:'rail_dash',d:'M22 214 L268 134 L490 22'}],
-     shapes:[{shape:'zone',x:26,y:18,w:170,h:96,label:z1,c:'#dcfce7'},{shape:'zone',x:196,y:76,w:168,h:118,label:z2,c:'#fef9c3'},{shape:'rect',x:246,y:116,w:88,h:38,label:c1,c:'#2563eb'},{shape:'rect',x:384,y:106,w:92,h:46,label:c2,c:'#64748b'},{shape:'station',x:230,y:160,label:'Station'},{shape:'pin',x:x1,y:y1,label:'S1',c:'#dc2626'},{shape:'pin',x:x2,y:y2,label:'S2',c:'#7c3aed'}]}}});
+   vis:{kind:'map_free',mode:'two_sites',terrain:ter,title,beforeTitle:'PROPOSED LOCATIONS: S1 vs S2',scale:'2 km',
+    single:{paths,
+     shapes:[{shape:'zone',x:26,y:24,w:168,h:84,label:z1,c:'#dcfce7'},{shape:'houses',x:198,y:86,w:132,h:78,label:z2},{shape:'rect',x:246,y:126,w:92,h:38,label:c1,c:'#2563eb'},{shape:'rect',x:388,y:96,w:96,h:46,label:c2,c:'#64748b'},{shape:'station',x:210,y:178,label:'Station'},{shape:'pin',x:x1,y:y1,label:'S1',c:'#dc2626'},{shape:'pin',x:x2,y:y2,label:'S2',c:'#7c3aed'}]}}});
  });
 
  /* 4. PROCESSES, LIFE CYCLES & CUTAWAYS (+26) */
@@ -5009,11 +5124,24 @@ function pgPractice(){
 H.ptab=d=>{PS.tab=d.v;pgPractice()};
 
 const inferYr=(s,i)=>{const m=String(s||'').match(/20(2[2-6])/);if(m)return '20'+m[1];return ['2026','2025','2024','2023'][i%4]};
+function interleaveBy(arr,keyFn){
+ const buckets=new Map();
+ arr.forEach(item=>{const k=keyFn(item);if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(item)});
+ const lists=[...buckets.values()],out=[];
+ let rem=true,idx=0;
+ while(rem){rem=false;for(const l of lists){if(idx<l.length){out.push(l[idx]);rem=true}}idx++}
+ return out}
 function allGalleryItems(){
  const ai=(typeof AI_GALLERY!='undefined'?AI_GALLERY:[]).map((x,i)=>({...x,yr:x.yr||'2026',topic:x.topic||(typeof findTopic=='function'?findTopic(x.q):'')||'General',_srcType:'ai'}));
- const t1=(typeof REAL_T1!='undefined'?REAL_T1:[]).map((x,i)=>({id:x.id,task:'1',yr:x.yr||inferYr(x.src,i),topic:x.topic||(typeof findTopic=='function'?findTopic(x.q):'')||'General',src:x.src,t:x.t,q:x.q,aiData:x.aiData||'',vis:x.vis||null,_srcType:'bank'}));
+ const rawT1=(typeof REAL_T1!='undefined'?REAL_T1:[]).map((x,i)=>({id:x.id,task:'1',yr:x.yr||inferYr(x.src,i),topic:x.topic||(typeof findTopic=='function'?findTopic(x.q):'')||'General',src:x.src,t:x.t,q:x.q,aiData:x.aiData||'',vis:x.vis||null,_srcType:'bank'}));
+ const t1Head=rawT1.slice(0,12);
+ const t1Rest=interleaveBy(
+  rawT1.slice(12).sort((a,b)=>Number(b.yr||0)-Number(a.yr||0)),
+  x=>x.vis?(x.vis.kind+(x.vis.layout?':'+x.vis.layout:'')):'letter'
+ );
+ const t1=[...t1Head,...t1Rest];
  const seen2=new Set();
- const t2=(typeof REAL_T2!='undefined'?REAL_T2:[]).map((x,i)=>{
+ const rawT2=(typeof REAL_T2!='undefined'?REAL_T2:[]).map((x,i)=>{
   seen2.add(String(x.q||'').trim().slice(0,55).toLowerCase());
   return {id:'t2_'+i,task:'2',yr:x.yr||inferYr(x.src,i),topic:x.topic||(typeof findTopic=='function'?findTopic(x.q):'')||'Society',src:x.src,t:x.t,q:x.q,aiData:'',vis:null,_srcType:'bank'}});
  if(typeof TOPIC_PROMPTS!='undefined'){
@@ -5022,7 +5150,8 @@ function allGalleryItems(){
    (arr||[]).forEach((x,j)=>{
     const key=String(x.q||'').trim().slice(0,55).toLowerCase();
     if(seen2.has(key))return;seen2.add(key);
-    t2.push({id:'t2p_'+(idx++),task:'2',yr:['2026','2025','2025','2024','2024','2023'][j%6],topic:tpk,src:'Cambridge/IDP · '+tpk,t:x.t||'Opinion',q:x.q,aiData:'',vis:null,_srcType:'bank'})})})}
+    rawT2.push({id:'t2p_'+(idx++),task:'2',yr:['2026','2025','2025','2024','2024','2023'][j%6],topic:tpk,src:'Cambridge/IDP · '+tpk,t:x.t||'Opinion',q:x.q,aiData:'',vis:null,_srcType:'bank'})})})}
+ const t2=interleaveBy(rawT2.sort((a,b)=>Number(b.yr||0)-Number(a.yr||0)),x=>x.topic||'General');
  return [...ai,...t1,...t2]}
 
 function galTypeMatch(item,fType){
@@ -5532,7 +5661,7 @@ const promptRef=()=>(S.p.trim()?`"${S.p.trim()}"`:'(xem kỹ toàn bộ đề b�
 const ASK={
  an:['🔍','Phân tích đề + dàn ý chuyên sâu','Dạng bài, bẫy mất điểm, dàn ý P-E-E-L & collocation chuẩn band',()=>`${T1s()}.\nĐề: ${promptRef()}\nĐóng vai giám khảo IELTS, phân tích sâu cho mục tiêu **Band ${BAND}**:\n`+(S.m=='1'?`1) **Xác định dạng bài, thì động từ & bẫy mất điểm hay gặp**.\n2) **Các Key Features bắt buộc chọn & cách nhóm thông minh** (so sánh nổi bật, xu hướng lớn, ngoại lệ đáng chú ý — KHÔNG liệt kê từng ô máy móc, KHÔNG bịa số ngoài đề).\n3) **2 mẫu Overview xuất sắc chuẩn Band ${BAND}** (chỉ nêu bức tranh lớn, không ghi số lẻ).\n4) **Dàn ý 4 đoạn chi tiết** (Introduction / Overview / Body 1 / Body 2 — hoặc thư GT đủ 3 ý) + **6 cấu trúc câu so sánh/xu hướng & 8 cụm từ vựng ăn điểm** gắn trực tiếp vào dữ liệu đề này.`:`1) **Phân tích đề & bẫy hay lạc đề**: liệt kê đủ mọi câu hỏi nhỏ bắt buộc trả lời (nếu bỏ sót sẽ bị trần Band 5.5 TR).\n2) **Lập trường (Thesis) sắc nét & nhất quán** + **ý phản biện/nhượng bộ (concession)** để tăng chiều sâu lập luận.\n3) **Dàn ý 4 đoạn theo P-E-E-L** (Intro ~45 từ, Body 1 ~95 từ, Body 2 ~95 từ, Conclusion ~40 từ = **~275 từ**): mỗi thân bài nêu rõ Topic Sentence → Giải thích chuỗi nguyên nhân–kết quả → Ví dụ cụ thể đời thực → Câu chốt.\n4) **Kho vũ khí Band ${BAND}**: 8 collocation học thuật C1 + 3 mẫu câu phức (nhượng bộ / điều kiện / mệnh đề quan hệ rút gọn) áp dụng thẳng vào đề này.`)],
  idea:['💡','Ý tưởng sâu, phản biện & từ vựng','Lập luận sắc nét, ví dụ thực tế, 10 collocation C1',()=>S.m=='1'?`${T1s()}.\nĐề: ${promptRef()}\nCho mục tiêu **Band ${BAND}**:\n1) Chỉ rõ **3–4 điểm so sánh/xu hướng đắt giá nhất** (gộp nhóm thế nào để tránh viết lan man).\n2) Viết **2 câu Overview chuẩn Band ${BAND}** theo 2 phong cách khác nhau.\n3) Đưa **10 cụm từ/cấu trúc ăn điểm LR & GRA** (gấp đôi, chiếm tỷ trọng lớn nhất, đảo chiều, vượt qua, giữ nguyên...) kèm câu mẫu gắn đúng số liệu đề.`:`${T1s()}.\nĐề: ${promptRef()}\nCho mục tiêu **Band ${BAND}**:\n1) Đưa **2 hướng lập trường rõ ràng**, mỗi hướng gồm **2 luận điểm sâu** (diễn giải theo chuỗi: Nguyên nhân → Cơ chế tác động → Hệ quả dài hạn) + **ví dụ đời thực cụ thể** (tránh ví dụ sáo rỗng) + **1 ý phản biện/nhượng bộ (Admittedly..., however...)**.\n2) Đưa **10 collocation học thuật & cụm paraphrase ăn điểm Band ${BAND}** (nghĩa Việt + câu áp dụng thẳng vào đề).`],
- tpl:['📖','Bài mẫu hoàn chỉnh + Dịch + Mở rộng Idea','Đúng chuẩn band đã chọn + bản dịch tiếng Việt + mở rộng ý tưởng',()=>{const bg=(typeof BAND_MODEL_GUIDE!='undefined'&&BAND_MODEL_GUIDE[BAND])||BAND_SPEC[BAND]||BAND_SPEC['7.0'];const vocLbl=+BAND<=6.0?'Từ vựng B1–B2 & Cấu trúc nền tảng dễ áp dụng':+BAND<=6.5?'Từ vựng B2 & Cấu trúc chuẩn Band 6.5':'Từ vựng C1–C2 & Cấu trúc câu phức ăn điểm';return `${T1s()}.\nĐề: ${promptRef()}\nHãy tạo bộ học liệu **BÀI MẪU ĐÚNG CHUẨN BAND ${BAND}** gồm đủ 4 mục sau:\n## 1. Bài mẫu tiếng Anh hoàn chỉnh (ĐÚNG TRÌNH ĐỘ BAND ${BAND})\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'175–210 từ (≥ 150 từ)':'275–310 từ (≥ 250 từ)'}. Viết đủ 4 đoạn hoàn chỉnh, KHÔNG viết tắt, KHÔNG để [...].\n- **QUY CHUẨN ĐỘ KHÓ BẮT BUỘC CHO BAND ${BAND} (BÁM SÁT ĐÚNG BAND, KHÔNG VIẾT VƯỢT BAND!)**:\n${bg}\n- Cuối bài ghi **[Số từ: ~XXX từ]**.\n## 2. Bản dịch tiếng Việt đầy đủ (theo từng đoạn)\n- Dịch sát nghĩa, tự nhiên từng đoạn (Mở bài / ${S.m=='1'?'Overview / Thân bài 1 / Thân bài 2':'Thân bài 1 / Thân bài 2 / Kết bài'}).\n## 3. Giải thích Idea & Hướng mở rộng lập luận\n- Giải thích ngắn mạch logic chọn ý của bài mẫu và gợi ý **2–3 ý tưởng mở rộng / góc nhìn thay thế**.\n## 4. ${vocLbl} (Band ${BAND})\n- Liệt kê **6 từ/cụm từ tiêu biểu đúng tầm Band ${BAND}** xuất hiện trong bài (kèm nghĩa Việt) và **2 cấu trúc câu** đáng học theo.`;}],
+ tpl:['📖','Bài mẫu hoàn chỉnh + Dịch + Mở rộng Idea','Đúng chuẩn band đã chọn + bản dịch tiếng Việt + ghi chú từ vựng lưu 1 chạm',()=>{const bg=(typeof BAND_MODEL_GUIDE!='undefined'&&BAND_MODEL_GUIDE[BAND])||BAND_SPEC[BAND]||BAND_SPEC['7.0'];const vocLbl=+BAND<=6.0?'Từ vựng B1–B2 dễ nhớ & Cấu trúc nền tảng':+BAND<=6.5?'Từ vựng B2 rõ ràng & Cấu trúc chuẩn Band 6.5':'Từ vựng C1 tự nhiên & Cấu trúc câu phức ăn điểm';return `${T1s()}.\nĐề: ${promptRef()}\nHãy tạo bộ học liệu **BÀI MẪU ĐÚNG CHUẨN BAND ${BAND}** gồm đủ 4 mục sau:\n## 1. Bài mẫu tiếng Anh hoàn chỉnh (ĐÚNG TRÌNH ĐỘ BAND ${BAND})\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'175–210 từ (≥ 150 từ)':'275–310 từ (≥ 250 từ)'}. Viết đủ 4 đoạn hoàn chỉnh, KHÔNG viết tắt, KHÔNG để [...].\n- **QUY CHUẨN ĐỘ KHÓ BẮT BUỘC CHO BAND ${BAND} (BÁM SÁT ĐÚNG BAND, ƯU TIÊN DIỄN ĐẠT TỰ NHIÊN DỄ NHỚ — KHÔNG NHỒI TỪ HIẾM KHIÊN CƯỠNG!)**:\n${bg}\n- Cuối bài ghi **[Số từ: ~XXX từ]**.\n## 2. Bản dịch tiếng Việt đầy đủ (theo từng đoạn)\n- Dịch sát nghĩa, tự nhiên từng đoạn (Mở bài / ${S.m=='1'?'Overview / Thân bài 1 / Thân bài 2':'Thân bài 1 / Thân bài 2 / Kết bài'}).\n## 3. Giải thích Idea & Hướng mở rộng lập luận\n- Giải thích ngắn mạch logic chọn ý của bài mẫu và gợi ý **2–3 ý tưởng mở rộng / góc nhìn thay thế**.\n## 4. Ghi chú từ vựng ăn điểm — ${vocLbl} (Band ${BAND})\n- Liệt kê đúng **6–8 từ/cụm từ tiêu biểu xuất hiện trong bài mẫu trên**, mỗi dòng đúng định dạng:\n- **từ/cụm từ tiếng Anh** | /phiên âm IPA/ | nghĩa tiếng Việt ngắn gọn | mẹo dùng trong bài viết`;}],
  para:['🔁','Luyện paraphrase mở bài','4 phiên bản Band 6.0 → 8.0 + giải thích kỹ thuật + bài tập',()=>`${T1s()}.\nĐề: ${promptRef()}\nViết **4 câu mở bài (Introduction)** tăng dần: **Band 6.0**, **Band 6.5**, **Band 7.0**, và **Band 8.0** (${S.m=='1'?'paraphrase đề chuẩn đơn vị & thời gian':'gồm Paraphrase đề + Thesis nêu lập trường rõ ràng'}).\nMỗi phiên bản chỉ rõ kỹ thuật đã dùng (danh từ hóa, đảo bị động/chủ động, đổi từ loại, collocation chính xác) và vì sao hơn band dưới 0.5–1.0 điểm. Cuối cùng cho 1 câu luyện tập nhỏ.`],
  rewrite:['⬆️','Nâng cấp bài viết','Viết lại đủ chữ + bản dịch tiếng Việt + đối chiếu nâng cấp',()=>{const tb=upBand();return `${T1s()}.\nĐề: ${promptRef()}\nBài gốc của học sinh (${wordsN(S.e)} từ):\n"""${S.e}"""\nHãy viết lại thành **BÀI HOÀN CHỈNH ĐẠT CHUẨN BAND ${tb}** giữ tối đa ý chính của học sinh:\n## 1. Bài viết lại chuẩn Band ${tb}\n- **Độ dài BẮT BUỘC**: ${S.m=='1'?'175–210 từ (tuyệt đối ≥ 150 từ)':'275–310 từ (tuyệt đối ≥ 250 từ)'}. Nếu bài gốc thiếu Overview/Conclusion, thiếu ví dụ hoặc thiếu chữ, hãy bổ sung hợp lý để đạt trọn vẹn Band ${tb}.\n- **Chuẩn Band ${tb}**: ${BAND_SPEC[tb]||BAND_SPEC['7.0']}\n- Ghi **[Số từ: ~XXX từ]** ở cuối bài.\n## 2. Bản dịch tiếng Việt (phần bài viết lại)\n- Dịch tự nhiên theo từng đoạn để học sinh so sánh sắc thái diễn đạt.\n## 3. Bảng đối chiếu 6–8 nâng cấp đắt giá & gợi ý mở rộng ý\n- Lập bảng: \`| Câu gốc | Câu nâng cấp Band ${tb} | Tiêu chí & Lý do ăn điểm |\`.\n- Thêm 2 gợi ý ngắn để mở rộng thêm lập luận / dẫn chứng cho bài hay hơn nữa.`;}],
  next:['🧩','Gợi ý câu tiếp theo thông minh','3 hướng viết tiếp (giải thích / ví dụ / phản biện) chuẩn band',()=>`${T1s()}.\nĐề: ${promptRef()}\nBài đang viết dở (${wordsN(S.e)} từ):\n"""${S.e}"""\nKHÔNG viết hộ cả bài. Hãy:\n1) Chẩn đoán nhanh đoạn hiện tại đang thiếu mắt xích nào theo chuẩn IELTS Band ${BAND} (${S.m=='1'?'Overview / so sánh số liệu nổi bật / nhóm thông tin / độ chính xác thì':'giải thích sâu Explain / ví dụ cụ thể Example / phản biện / câu chốt Link'}).\n2) Gợi ý **3 câu tiếng Anh nối tiếp cực tự nhiên** chuẩn **Band ${BAND}** (1 câu phát triển sâu, 1 câu ví dụ/dẫn chứng, 1 câu đối lập/kết nối) kèm giải thích ngắn cụm từ ăn điểm.`],
@@ -5599,7 +5728,7 @@ H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];const ttl=a
  const ckey=(k=='an'||k=='idea'||k=='tpl'||k=='para')&&!hasImg()&&S.p.trim()?('ask2_'+k+'_'+S.m+'_'+BAND+'_'+S.p.trim().slice(0,90)):null;
  if(k!='grade'){
   if(typeof stopModelTTS=='function')stopModelTTS();
-  CAT.aiTitle=ttl;CAT.aiHTML='';CAT.aiRaw='';if(typeof M_ST!='undefined'){M_ST.mode='read';M_ST.clz=null;M_ST.ans={};M_ST.checked=false}
+  CAT.aiTitle=ttl;CAT.aiHTML='';CAT.aiRaw='';if(typeof M_ST!='undefined'){M_ST.mode='read';M_ST.clz=null;M_ST.ans={};M_ST.checked=false;M_ST.lvl='';M_ST.busy=''}
   openCatStudio('ai');const el=$('#wo');
   return aiOut(a[3](),el,b,t=>{CAT.aiRaw=(k=='tpl'||k=='rewrite')?t:'';CAT.aiHTML=md(t);if(CAT.tab=='ai')drawCatStudio()},ASK_ROLE[k],ckey)}
  CAT.lastScore=null;CAT.gradeBody='';CAT.gradeHTML='';openCatStudio('grade');const el=$('#wo');
@@ -6324,7 +6453,79 @@ H.vbsave=d=>{
 /* --------------------------------------------------------------------
    #4. BÀI MẪU TƯƠNG TÁC: NGHE ĐỌC (UK/US) + ĐIỀN KHUYẾT COLLOCATION (CLOZE)
    -------------------------------------------------------------------- */
-const M_ST={mode:'read',accent:'en-GB',rate:0.95,playing:false,curP:-1,showBank:true,checked:false,clz:null,ans:{}};
+const M_ST={mode:'read',accent:'en-GB',rate:0.95,playing:false,curP:-1,showBank:true,checked:false,clz:null,ans:{},lvl:'',busy:''};
+
+/* Hộp Ghi chú Từ vựng ăn điểm dùng chung cho cả Speaking & Writing (có nút "+ Thêm vào sổ từ vựng" ngay kế bên từng từ) */
+function renderVocabNotesHTML(notes,title){
+ const list=(Array.isArray(notes)?notes:[]).filter(n=>n&&n.w&&/[A-Za-z]/.test(n.w));
+ if(!list.length)return '';
+ return `<div class="card pad mt" style="padding:10px 12px;background:var(--bg);border-color:rgba(37,99,235,.22)">
+  <div class="row between wrap gap mb">
+   <b class="sm" style="color:var(--pr)">📚 ${esc(title||'Ghi chú từ vựng ăn điểm')} (${list.length})</b>
+   <span class="mut" style="font-size:11.5px">Bấm nút kế bên để lưu thẳng vào Sổ từ vựng</span>
+  </div>
+  <div class="col" style="gap:7px">${list.map(n=>{
+   const w=String(n.w||'').trim(),ipa=String(n.ipa||'').trim(),vi=String(n.vi||'').trim(),tip=String(n.tip||'').trim();
+   const saved=typeof hasW=='function'&&hasW(w);
+   return `<div class="row between wrap gap" style="padding:7px 10px;background:var(--card);border:1px solid var(--bd);border-radius:10px;align-items:center">
+    <div class="grow" style="min-width:170px">
+     <div class="row wrap gap" style="gap:6px;align-items:center">
+      <b data-lookup="1" style="font-size:13.5px;color:var(--fg)">${esc(w)}</b>
+      ${ipa?`<span class="mut" style="font-size:12px;font-weight:600">${esc(ipa)}</span>`:''}
+      <button class="iconbtn" style="height:24px;min-width:24px;padding:0 5px;font-size:12px" data-a="say" data-w="${esc(w)}" title="Nghe phát âm">🔊</button>
+     </div>
+     ${vi?`<div class="sm" style="margin-top:2px;color:var(--fg)">${esc(vi)}</div>`:''}
+     ${tip?`<div class="mut" style="font-size:11.8px;margin-top:1px">💡 ${esc(tip)}</div>`:''}
+    </div>
+    <button class="btn sm ${saved?'ok':'sec'}" style="padding:4px 10px;font-size:12px;white-space:nowrap" data-a="msavew" data-w="${esc(w)}" data-ipa="${esc(ipa)}" data-vi="${esc(vi)}" data-tip="${esc(tip)}" ${saved?'disabled':''}>${saved?'✓ Đã lưu sổ từ':'＋ Thêm vào sổ từ vựng'}</button>
+   </div>`}).join('')}</div>
+ </div>`}
+
+/* Tách danh sách ghi chú từ vựng từ mục 4 của bài mẫu Writing để dựng nút "+ Thêm vào sổ từ vựng" */
+function extractModelVocabNotes(raw){
+ if(!raw)return [];
+ const txt=String(raw);
+ let sec='';
+ const m4=txt.match(/##\s*4\.[^\n]*\n([\s\S]+?)(?:\n##\s*5\.|$)/i);
+ if(m4)sec=m4[1];
+ else{
+  const mv=txt.match(/VOCAB:\s*([\s\S]+)$/i);
+  if(mv)sec=mv[1]}
+ if(!sec)return [];
+ const out=[],seen=new Set();
+ sec.split('\n').forEach(line=>{
+  const ln=line.trim();
+  if(!/^[-*•\d]/.test(ln))return;
+  const clean=ln.replace(/^[-*•\d.)\s]+/,'').trim();
+  if(!clean)return;
+  let w='',ipa='',vi='',tip='';
+  if(clean.includes('|')){
+   const p=clean.split('|').map(x=>x.replace(/[*`]/g,'').trim());
+   w=p[0]||'';ipa=p[1]||'';vi=p[2]||'';tip=p[3]||'';
+   if(ipa&&!/^\/.+\/$/.test(ipa)&&!vi){vi=ipa;ipa=''}
+  }else{
+   const mb=clean.match(/^\*\*([^*]+)\*\*\s*(?:\(([^)]*\/[^)]*)\))?\s*(?:[:—–-]\s*(.*))?$/);
+   if(mb){w=mb[1].trim();ipa=(mb[2]||'').trim();const rest=(mb[3]||'').trim();const sp=rest.split(/[|·;]/);vi=(sp[0]||'').trim();tip=(sp.slice(1).join(' · ')||'').trim()}
+   else{
+    const m2=clean.match(/^([A-Za-z][A-Za-z\s'’/-]{1,42})\s*(?:\(([^)]*\/[^)]*)\))?\s*[:—–-]\s*(.+)$/);
+    if(m2){w=m2[1].trim();ipa=(m2[2]||'').trim();vi=m2[3].trim()}}}
+  w=w.replace(/^["'`]+|["'`]+$/g,'').trim();
+  if(!w||!/[A-Za-z]{2,}/.test(w)||w.length>56)return;
+  if(/^(cấu trúc|structure|mẫu câu|lưu ý|note|ví dụ)/i.test(w))return;
+  const lk=w.toLowerCase();if(seen.has(lk))return;seen.add(lk);
+  out.push({w,ipa,vi,tip})});
+ return out.slice(0,10)}
+
+H.msavew=d=>{
+ const w=String(d.w||'').trim();if(!w)return;
+ if(hasW(w))return toast('"'+w+'" đã có trong Sổ từ vựng!');
+ V.unshift({word:w,pos:w.includes(' ')?'phrase':'vocab',ipa:d.ipa||'',vi:d.vi||'',example:d.tip||'',example_vi:'',synonyms:[],collocations:[],box:0,due:0});
+ saveV();
+ toast('💾 Đã thêm "'+w+'" vào Sổ từ vựng!');
+ const route=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';
+ if(route=='speaking'&&typeof drawSpkRoom=='function'&&SPK&&SPK.sess)drawSpkRoom();
+ else if(route=='write'&&typeof drawCatStudio=='function'&&typeof CAT!='undefined'&&CAT.tab=='ai')drawCatStudio();
+ drawNav(route)};
 
 function extractModelEnglish(raw){
  if(!raw)return [];
@@ -6386,21 +6587,34 @@ function speakModelFrom(paras,idx){
 function renderModelStudioSection(){
  const paras=extractModelEnglish(CAT.aiRaw);
  if(!paras.length)return '';
- const bar=`<div class="mbar">
-  <div class="row wrap gap" style="gap:6px">
-   <button class="btn sm ${M_ST.mode=='read'?'':'sec'}" data-a="mclztog" data-v="read">📖 Đọc &amp; Nghe</button>
-   <button class="btn sm ${M_ST.mode=='cloze'?'':'sec'}" data-a="mclztog" data-v="cloze">🧠 Điền khuyết từ C1/C2</button>
+ const hardB=Math.min(9.0,+BAND+0.5).toFixed(1);
+ const vNotes=extractModelVocabNotes(CAT.aiRaw);
+ const lvlBadge=M_ST.lvl=='easy'?`<span class="tag g" style="font-size:11.5px">🌿 Đang xem: Phiên bản dễ nhớ · Giữ Band ${BAND}</span>`:M_ST.lvl=='hard'?`<span class="tag r" style="font-size:11.5px">🔥 Đang xem: Phiên bản nâng cấp · Band ${hardB}+</span>`:'';
+ const bar=`<div class="mbar" style="flex-direction:column;align-items:stretch;gap:8px">
+  <div class="row between wrap gap" style="gap:6px">
+   <div class="row wrap gap" style="gap:6px">
+    <button class="btn sm ${M_ST.mode=='read'?'':'sec'}" data-a="mclztog" data-v="read">📖 Đọc &amp; Nghe</button>
+    <button class="btn sm ${M_ST.mode=='cloze'?'':'sec'}" data-a="mclztog" data-v="cloze">🧠 Điền khuyết từ C1/C2</button>
+   </div>
+   <div class="row wrap gap" style="gap:6px">
+    <button class="btn sm ${M_ST.playing?'':'sec'}" data-a="mtts">${M_ST.playing?'⏹ Dừng đọc':'🎧 Nghe bài mẫu'}</button>
+    <button class="btn sm ghost" style="padding:4px 8px;font-size:12px" data-a="mttsacc" title="Đổi giọng Anh-Anh / Anh-Mỹ">${M_ST.accent=='en-GB'?'🇬🇧 UK':'🇺🇸 US'}</button>
+    <button class="btn sm ghost" style="padding:4px 8px;font-size:12px" data-a="mttsspd" title="Đổi tốc độ đọc">${M_ST.rate}x</button>
+   </div>
   </div>
-  <div class="row wrap gap" style="gap:6px">
-   <button class="btn sm ${M_ST.playing?'':'sec'}" data-a="mtts">${M_ST.playing?'⏹ Dừng đọc':'🎧 Nghe bài mẫu'}</button>
-   <button class="btn sm ghost" style="padding:4px 8px;font-size:12px" data-a="mttsacc" title="Đổi giọng Anh-Anh / Anh-Mỹ">${M_ST.accent=='en-GB'?'🇬🇧 UK':'🇺🇸 US'}</button>
-   <button class="btn sm ghost" style="padding:4px 8px;font-size:12px" data-a="mttsspd" title="Đổi tốc độ đọc">${M_ST.rate}x</button>
+  <div class="row between wrap gap" style="gap:6px;padding-top:7px;border-top:1px dashed var(--bd)">
+   <div class="row wrap gap" style="gap:6px">
+    <button class="btn sm ${M_ST.lvl=='easy'?'ok':'sec'}" data-a="mrewrite" data-mode="easy" ${M_ST.busy?'disabled':''}>${M_ST.busy=='easy'?'⏳ AI đang viết lại…':'🌿 Viết lại từ &amp; câu dễ nhớ hơn (giữ Band '+BAND+')'}</button>
+    <button class="btn sm ${M_ST.lvl=='hard'?'':'sec'}" data-a="mrewrite" data-mode="hard" ${M_ST.busy?'disabled':''}>${M_ST.busy=='hard'?'⏳ AI đang nâng cấp…':'🔥 Viết lại khó / học thuật hơn (Band '+hardB+'+)'}</button>
+   </div>
+   ${lvlBadge}
   </div>
  </div>`;
+ const vNotesBox=vNotes.length?renderVocabNotesHTML(vNotes,'Ghi chú từ vựng ăn điểm trong bài mẫu'):'';
  if(M_ST.mode=='cloze'){
   if(!M_ST.clz||M_ST.clz.full!==paras.join('\n\n')){M_ST.clz=buildModelCloze(paras);M_ST.ans={};M_ST.checked=false}
   const C=M_ST.clz;
-  if(!C.blanks.length)return bar+'<div class="mut sm mb">Chưa tách được từ C1/C2 trong bài mẫu này.</div>';
+  if(!C.blanks.length)return bar+'<div class="mut sm mb">Chưa tách được từ C1/C2 trong bài mẫu này.</div>'+vNotesBox;
   // Render bài với ô trống
   let out='',pos=0,okCnt=0,wrongList=[];
   C.blanks.forEach((b,bi)=>{
@@ -6430,11 +6644,46 @@ function renderModelStudioSection(){
     </div>
     ${M_ST.checked?`<span class="tag ${okCnt>=C.blanks.length*0.8?'g':okCnt>=C.blanks.length*0.5?'o':'r'}" style="font-size:13px">Kết quả: ${okCnt}/${C.blanks.length} đúng (${Math.round(okCnt/C.blanks.length*100)}%)</span>`:''}
    </div>
-  </div>`}
+  </div>`+vNotesBox}
  // Chế độ Đọc & Nghe: nếu đang phát audio, hiện khung đoạn đang đọc highlight trực quan
  if(M_ST.playing){
-  return bar+`<div class="card pad mb" style="border-color:#f59e0b"><div class="mut sm mb">🎧 Đang đọc bài mẫu (${M_ST.accent=='en-GB'?'Anh–Anh':'Anh–Mỹ'} · ${M_ST.rate}x) — bấm đoạn bất kỳ để nghe lại đoạn đó:</div>${paras.map((p,i)=>`<div class="tts-p ${M_ST.curP==i?'cur':''}" data-lookup="1" data-a="mttsp" data-i="${i}" style="cursor:pointer">${esc(p)}</div>`).join('')}</div>`}
- return bar}
+  return bar+`<div class="card pad mb" style="border-color:#f59e0b"><div class="mut sm mb">🎧 Đang đọc bài mẫu (${M_ST.accent=='en-GB'?'Anh–Anh':'Anh–Mỹ'} · ${M_ST.rate}x) — bấm đoạn bất kỳ để nghe lại đoạn đó:</div>${paras.map((p,i)=>`<div class="tts-p ${M_ST.curP==i?'cur':''}" data-lookup="1" data-a="mttsp" data-i="${i}" style="cursor:pointer">${esc(p)}</div>`).join('')}</div>`+vNotesBox}
+ return bar+vNotesBox}
+
+H.mrewrite=async d=>{
+ if(M_ST.busy)return;
+ if(!S.p.trim()&&!hasImg())return toast('Chưa có đề bài để viết lại bài mẫu.');
+ stopModelTTS();
+ const mode=d.mode=='hard'?'hard':'easy';
+ const targetB=mode=='hard'?Math.min(9.0,+BAND+0.5).toFixed(1):BAND;
+ const prevEssay=extractModelEnglish(CAT.aiRaw).join('\n\n');
+ M_ST.busy=mode;drawCatStudio();
+ try{
+  const styleRule=mode=='easy'
+   ?`VIẾT LẠI bài mẫu bằng **TỪ VỰNG DỄ HIỂU, QUEN THUỘC, DỄ HỌC THUỘC & CÂU RÕ RÀNG GỌN GÀNG HƠN**, nhưng **BẮT BUỘC GIỮ VỮNG CHUẨN BAND ${BAND}**! (Đạt Band ${BAND} nhờ mạch lập luận sắc nét, liên kết tự nhiên, collocation phổ biến chính xác — TUYỆT ĐỐI tránh các từ quá hàn lâm/hiếm gặp khó nhớ).`
+   :`VIẾT LẠI & NÂNG CẤP bài mẫu lên phiên bản **KHÓ HƠN / HỌC THUẬT CAO CẤP HƠN (Band ${targetB}–9.0)**: sử dụng từ vựng C1–C2 tinh tế, collocations chuẩn bản xứ, câu phức đa dạng (mệnh đề phân từ, đảo ngữ tinh tế, danh từ hóa) và chiều sâu phân tích cao hơn.`;
+  const q=`${T1s()}.
+Đề bài: ${promptRef()}
+${prevEssay?`Bài mẫu trước đó để tham chiếu ý chính:\n"""${prevEssay}"""`:''}
+
+YÊU CẦU ĐẶC BIỆT: ${styleRule}
+
+Trình bày đủ 4 mục sau (tiếng Việt + bài mẫu tiếng Anh):
+## 1. Bài mẫu tiếng Anh hoàn chỉnh (${mode=='easy'?'Phiên bản dễ nhớ · Giữ Band '+BAND:'Phiên bản nâng cao · Band '+targetB+'+'})
+- **Độ dài BẮT BUỘC**: ${S.m=='1'?'175–210 từ (≥ 150 từ)':'275–310 từ (≥ 250 từ)'}. Đủ 4 đoạn hoàn chỉnh, KHÔNG viết tắt.
+- Cuối bài ghi **[Số từ: ~XXX từ]**.
+## 2. Bản dịch tiếng Việt đầy đủ (theo từng đoạn)
+## 3. Điểm hay về mạch lập luận & cách giữ/tăng band của phiên bản này (ngắn gọn 3 gạch đầu dòng)
+## 4. Ghi chú từ vựng ăn điểm (${mode=='easy'?'Dễ nhớ · Giữ Band '+BAND:'Nâng cao · Band '+targetB+'+'})
+Liệt kê đúng **6–8 từ/cụm từ tiêu biểu xuất hiện trong bài mẫu trên**, mỗi dòng đúng định dạng:
+- **từ/cụm từ tiếng Anh** | /phiên âm IPA/ | nghĩa tiếng Việt ngắn gọn | mẹo dùng trong bài viết`;
+  const r=await aiT(q,null,'long');
+  M_ST.lvl=mode;M_ST.clz=null;M_ST.ans={};M_ST.checked=false;
+  CAT.aiTitle=mode=='easy'?`🌿 Bài mẫu dễ nhớ hơn (Giữ Band ${BAND})`:`🔥 Bài mẫu nâng cấp khó hơn (Band ${targetB}+)`;
+  CAT.aiRaw=r.t;CAT.aiHTML=md(r.t);
+  toast(mode=='easy'?'🌿 Đã viết lại bài mẫu dễ nhớ hơn (vẫn giữ Band '+BAND+')!':'🔥 Đã nâng cấp bài mẫu khó & học thuật hơn!');
+ }catch(e){toast('⚠️ '+em(e).slice(0,95))}
+ M_ST.busy='';drawCatStudio()};
 
 function bindModelClozeInputs(){
  $$('.clz-inp').forEach(inp=>{
@@ -9855,7 +10104,18 @@ function drawSpkRoom(){
    ${qg?`<div class="card pad mt2" style="max-width:680px;margin:14px auto 0;text-align:left;background:var(--bg)">
     <div class="row between wrap gap mb"><b>⚡ Nhận xét nhanh câu ${ss.idx+1}</b>${qg.band?`<span class="tag g">Band ${esc(qg.band)}</span>`:''}</div>
     <div class="out sm" data-lookup="1">${md(qg.body||'')}</div>
-    ${qg.model?`<button class="btn sm sec mt" data-a="spksayq">🔊 Nghe câu mẫu Band ${BAND}</button>`:''}
+    ${qg.model?`<div class="sm mt" style="background:var(--okl);padding:10px 12px;border-radius:10px;border:1px solid rgba(22,163,74,.25);line-height:1.65" data-lookup="1">
+     <div class="row between wrap gap mb">
+      <strong style="color:var(--ok)">${esc(qg.modeLabel||'✨ Câu mẫu tự nhiên · dễ nhớ (Band '+BAND+')')}</strong>
+      <button class="btn sm sec" style="padding:2px 9px;font-size:11.5px" data-a="spksayq">🔊 Nghe câu mẫu</button>
+     </div>
+     <div>${esc(qg.model)}</div>
+     <div class="row wrap gap mt" style="gap:6px">
+      <button class="btn sm sec" style="padding:3px 9px;font-size:11.5px" data-a="spkrewrite" data-scope="q1" data-mode="easy" ${qg._busy?'disabled':''}>${qg._busy=='easy'?'⏳ Đang viết lại…':'🌿 Câu &amp; từ dễ nhớ hơn (giữ Band '+BAND+')'}</button>
+      <button class="btn sm sec" style="padding:3px 9px;font-size:11.5px" data-a="spkrewrite" data-scope="q1" data-mode="hard" ${qg._busy?'disabled':''}>${qg._busy=='hard'?'⏳ Đang nâng cấp…':'🔥 Câu &amp; từ khó hơn (Band '+Math.min(9,+BAND+0.5).toFixed(1)+'+)'}</button>
+     </div>
+    </div>`:''}
+    ${(typeof renderVocabNotesHTML=='function'&&qg.vocabNotes&&qg.vocabNotes.length)?renderVocabNotesHTML(qg.vocabNotes):''}
    </div>`:''}
   </div>`}
 
@@ -9968,9 +10228,9 @@ H.spkaihelp=async()=>{
  try{
   const r=await aiT(`Bạn là gia sư IELTS Speaking Band 9.0. Học viên luyện **Part ${it.part}** (mục tiêu Band ${BAND}) với câu hỏi:
 "${it.q}"${it.bul?'\nCue card: '+it.bul.join('; '):''}
-Hãy trả lời ngắn gọn bằng tiếng Việt + ví dụ tiếng Anh:
-1) **2 hướng trả lời tự nhiên** (mỗi hướng 3 gạch đầu dòng ngắn gọn + câu mở đầu tiếng Anh).
-2) **5 cụm từ / idiom Band ${BAND}** cực tự nhiên cho câu này (kèm nghĩa Việt).`,null,'fast');
+Hãy trả lời ngắn gọn bằng tiếng Việt + ví dụ tiếng Anh (ưu tiên từ vựng gần gũi, dễ nhớ, dễ phát âm khi nói — KHÔNG dùng từ hàn lâm khó thuộc):
+1) **2 hướng trả lời tự nhiên** (mỗi hướng 3 gạch đầu dòng ngắn gọn + câu mở đầu tiếng Anh dễ nói).
+2) **5 cụm từ / phrasal verb đời thường ăn điểm Band ${BAND}** cực tự nhiên, dễ nhớ cho câu này (kèm phiên âm IPA & nghĩa Việt).`,null,'fast');
   SPK.sess.aiHelp=r.t;
  }catch(e){SPK.sess.aiHelp='⚠️ '+em(e)}
  drawSpkRoom()};
@@ -10147,7 +10407,18 @@ function renderSpkReportHTML(ss){
      ${origAud?`<div class="row gap mb" style="align-items:center"><span class="sm b">🎙️ Giọng của bạn:</span><audio controls src="${origAud}" style="height:32px;flex:1"></audio></div>`:''}
      ${origTxt?`<div class="sm mb" style="background:var(--card);padding:9px 12px;border-radius:10px;border:1px solid var(--bd);line-height:1.65" data-lookup="1"><strong>Bạn đã nói:</strong> ${spkHighlightFillers(origTxt)}</div>`:''}
      ${qr.fixes?`<div class="sm mb" style="line-height:1.6"><strong>✏️ Sửa lỗi &amp; Nâng cấp:</strong> ${esc(qr.fixes)}</div>`:''}
-     ${qr.model?`<div class="sm" style="background:var(--okl);padding:10px 12px;border-radius:10px;border:1px solid rgba(22,163,74,.25);line-height:1.65" data-lookup="1"><div class="row between gap mb"><strong style="color:var(--ok)">✨ Bài mẫu tự nhiên Band ${BAND}</strong><button class="btn sm sec" style="padding:2px 9px;font-size:11.5px" data-a="spksaytxt" data-t="${esc(qr.model)}">🔊 Nghe mẫu</button></div>${esc(qr.model)}</div>`:''}
+     ${qr.model?`<div class="sm" style="background:var(--okl);padding:10px 12px;border-radius:10px;border:1px solid rgba(22,163,74,.25);line-height:1.65" data-lookup="1">
+      <div class="row between wrap gap mb">
+       <strong style="color:var(--ok)">${esc(qr.modeLabel||'✨ Bài mẫu tự nhiên · dễ nhớ (Band '+BAND+')')}</strong>
+       <button class="btn sm sec" style="padding:2px 9px;font-size:11.5px" data-a="spksaytxt" data-t="${esc(qr.model)}">🔊 Nghe mẫu</button>
+      </div>
+      <div>${esc(qr.model)}</div>
+      <div class="row wrap gap mt" style="gap:6px">
+       <button class="btn sm sec" style="padding:3px 9px;font-size:11.5px" data-a="spkrewrite" data-scope="all" data-ri="${ri}" data-mode="easy" ${qr._busy?'disabled':''}>${qr._busy=='easy'?'⏳ Đang viết lại…':'🌿 Câu &amp; từ dễ nhớ hơn (giữ Band '+BAND+')'}</button>
+       <button class="btn sm sec" style="padding:3px 9px;font-size:11.5px" data-a="spkrewrite" data-scope="all" data-ri="${ri}" data-mode="hard" ${qr._busy?'disabled':''}>${qr._busy=='hard'?'⏳ Đang nâng cấp…':'🔥 Câu &amp; từ khó hơn (Band '+Math.min(9,+BAND+0.5).toFixed(1)+'+)'}</button>
+      </div>
+     </div>`:''}
+     ${(typeof renderVocabNotesHTML=='function'&&Array.isArray(qr.vocabNotes)&&qr.vocabNotes.length)?renderVocabNotesHTML(qr.vocabNotes):''}
     </div>`}).join('')}</div>`:''}
   ${!jd&&g.body?`<div class="out mt" data-lookup="1">${md(g.body)}</div>`:''}
   <div class="row gap wrap mt2">
@@ -10182,18 +10453,73 @@ QUY TẮC CHẤM GẮT:
 Đánh giá ngắn gọn, sắc bén bằng tiếng Việt:
 1) **Band thực tế cho câu này** (ghi rõ: **Band X.X** — chỉ thẳng điểm yếu chí mạng về độ trôi chảy / phát âm / từ vựng / ngữ pháp).
 2) **Nhận xét Phát âm & Sửa 2–3 câu diễn đạt tự nhiên hơn** chuẩn Speaking.
-3) **Câu trả lời mẫu tự nhiên đúng tầm Band ${BAND}** (đặt trong khối \`MODEL:\` trên 1 đoạn tiếng Anh sạch).`;
+3) **Câu trả lời mẫu TỰ NHIÊN, TỪ VỰNG DỄ NHỚ mà vẫn ĐẠT ĐÚNG BAND ${BAND}** (đặt trong khối \`MODEL:\` trên 1 đoạn tiếng Anh sạch — ưu tiên ngôn ngữ nói đời thường trôi chảy, phrasal verb & collocation quen thuộc dễ nhớ, TUYỆT ĐỐI KHÔNG dùng từ hàn lâm khó đọc/khó thuộc).
+4) **Ghi chú 4–5 từ/cụm từ ăn điểm trong câu mẫu** đặt ngay sau khối \`VOCAB:\`, mỗi dòng đúng cấu trúc:
+\`- cụm từ tiếng Anh | /phiên âm IPA/ | nghĩa tiếng Việt ngắn | mẹo dùng ngắn\``;
   const r=await aiAudioGrade(makePrompt(true),blob?[{label:`Part ${it.part} Q${ss.idx+1}`,blob}]:[],false,makePrompt(false));
   const bm=r.t.match(/Band\s*([0-9](?:\.[05])?)/i);
-  const mm=r.t.match(/MODEL:\s*([\s\S]+?)(?:\n\n|$)/i);
+  const mm=r.t.match(/MODEL:\s*([\s\S]+?)(?:\n\s*VOCAB:|\n##|\n\n\d\)|$)/i);
+  const vm=r.t.match(/VOCAB:\s*([\s\S]+)$/i);
+  const vocabNotes=[];
+  if(vm){
+   vm[1].split('\n').forEach(ln=>{
+    const m=ln.replace(/^[-*•\d.)\s]+/,'').split('|').map(x=>x.replace(/[*`]/g,'').trim());
+    if(m[0]&&/[A-Za-z]/.test(m[0]))vocabNotes.push({w:m[0],ipa:m[1]||'',vi:m[2]||m[1]||'',tip:m[3]||''})})}
   let bNum=bm?safeSpkBand(bm[1]):null;
   if(r.mode=='text'&&wordsN(ans)<2)bNum=0;
   else if(wordsN(ans)>0&&wordsN(ans)<5&&bNum!=null&&bNum>3.0)bNum=2.5;
   const badge=r.mode=='audio'?'🎧 Nghe giọng thật · ':'';
-  ss.qGrades[ss.idx]={band:(badge+(bNum!=null?bNum.toFixed(1):'')).trim(),body:r.t,model:mm?mm[1].replace(/[*`"]/g,'').trim():''};
+  const cleanBody=r.t.replace(/MODEL:[\s\S]*$/i,'').trim();
+  ss.qGrades[ss.idx]={band:(badge+(bNum!=null?bNum.toFixed(1):'')).trim(),body:cleanBody||r.t,model:mm?mm[1].replace(/[*`"]/g,'').trim():'',vocabNotes,modeLabel:'✨ Câu mẫu tự nhiên · dễ nhớ (Band '+BAND+')'};
   toast(bNum===0?'🔇 Giám khảo chấm Band 0.0 (không có lời nói hợp lệ)':(r.mode=='audio'?'🎧 Đã nghe giọng thật & chấm câu '+(ss.idx+1):'✓ Đã chấm nhanh câu '+(ss.idx+1)));
  }catch(e){toast('⚠️ '+em(e).slice(0,95))}
  ss.grading=false;drawSpkRoom()};
+
+H.spkrewrite=async d=>{
+ if(!SPK.sess)return;
+ const ss=SPK.sess,scope=d.scope||'q1',mode=d.mode=='hard'?'hard':'easy';
+ let target=null,it=null,curModel='';
+ if(scope=='q1'){
+  target=ss.qGrades[ss.idx];it=ss.items[ss.idx];curModel=(target&&target.model)||'';
+ }else{
+  const ri=+d.ri,qs=ss.gradeRes&&ss.gradeRes.json&&ss.gradeRes.json.questions;
+  target=qs&&qs[ri];
+  const origIdx=(target&&target.qIndex!=null&&ss.items[target.qIndex])?target.qIndex:ri;
+  it=ss.items[origIdx]||{part:1,q:(target&&target.question)||''};
+  curModel=(target&&target.model)||'';
+ }
+ if(!target||!it||target._busy)return;
+ target._busy=mode;drawSpkRoom();
+ try{
+  const hardBand=Math.min(9.0,+BAND+0.5).toFixed(1);
+  const goal=mode=='easy'
+   ?`VIẾT LẠI câu trả lời mẫu bằng TỪ VỰNG DỄ HƠN, GẦN GŨI HƠN, CÂU NGẮN GỌN DỄ NHỚ & DỄ PHÁT ÂM HƠN — nhưng BẮT BUỘC GIỮ VỮNG CHẤT LƯỢNG BAND ${BAND}! (Đạt Band ${BAND} nhờ sự trôi chảy tự nhiên, phrasal verb & collocation đời thường dễ thuộc, ví dụ cụ thể — KHÔNG dùng từ hiếm/hàn lâm kiểu sách vở).`
+   :`VIẾT LẠI & NÂNG CẤP câu trả lời mẫu lên phiên bản KHÓ HƠN / CAO CẤP HƠN (Band ${hardBand}–9.0): dùng từ vựng C1–C2 giàu sắc thái, idioms tự nhiên chuẩn bản xứ và cấu trúc câu phức tinh tế hơn.`;
+  const q=`Bạn là gia sư IELTS Speaking Band 9.0.
+Câu hỏi Speaking Part ${it.part}: "${it.q}"${it.bul?'\nCue card: '+it.bul.join('; '):''}
+${curModel?`Câu mẫu hiện tại:\n"""${curModel}"""`:''}
+
+NHIỆM VỤ: ${goal}
+Độ dài phù hợp Part ${it.part} (${it.part==2?'160–210 từ (nói ~1.5–2 phút)':it.part==3?'60–90 từ':'40–65 từ'}).
+Trả về CHỈ 1 JSON object hợp lệ:
+{
+ "model":"1 đoạn câu trả lời mẫu tiếng Anh hoàn chỉnh, tự nhiên (không xuống dòng thừa)",
+ "vocabNotes":[
+  {"w":"từ/cụm từ hay trong câu mẫu trên","ipa":"/phiên âm IPA/","vi":"nghĩa tiếng Việt dễ hiểu","tip":"ghi chú ngắn cách dùng khi nói"}
+ ]
+}
+(Liệt kê đúng 4–5 mục trong "vocabNotes" là các cụm từ nổi bật xuất hiện ngay trong "model").`;
+  const r=await aiJ(q,false,0.45,'fast');
+  if(!r||!r.model)throw new Error('AI chưa trả về câu mẫu mới.');
+  target.model=String(r.model).trim();
+  target.modeLabel=mode=='easy'
+   ?`🌿 Phiên bản dễ nhớ · Giữ chuẩn Band ${BAND}`
+   :`🔥 Phiên bản nâng cao · Band ${hardBand}+`;
+  if(Array.isArray(r.vocabNotes)&&r.vocabNotes.length)target.vocabNotes=r.vocabNotes;
+  if(scope=='all'&&+d.ri===0&&ss.gradeRes)ss.gradeRes.modelEn=target.model;
+  toast(mode=='easy'?'🌿 Đã viết lại câu mẫu dễ nhớ hơn (giữ Band '+BAND+')!':'🔥 Đã nâng cấp câu mẫu khó & hay hơn!');
+ }catch(e){toast('⚠️ '+em(e).slice(0,95))}
+ target._busy='';drawSpkRoom()};
 
 H.spkgradeall=async()=>{
  if(!SPK.sess||SPK.sess.grading)return;
@@ -10253,10 +10579,10 @@ Trả về CHỈ 1 JSON object hợp lệ (không thêm chữ thừa ngoài JSON
   {"word":"từ tiếng Anh khó/sai từ bài nói","ipa":"/phiên âm IPA chuẩn/","tip":"Mẹo sửa phát âm, trọng âm, bật âm cuối bằng tiếng Việt"}
  ],
  "questions":[
-  {"qIndex":0,"band":"6.0","transcript":"chép chính xác lời thí sinh nói (để rỗng nếu im lặng)","fixes":"Chỉ ra lỗi sai cụ thể & cách nói tự nhiên hơn (tiếng Việt + ví dụ tiếng Anh)","model":"1 đoạn trả lời mẫu hoàn chỉnh tự nhiên bằng tiếng Anh đúng chuẩn Band ${BAND} cho câu hỏi này"}
+  {"qIndex":0,"band":"6.0","transcript":"chép chính xác lời thí sinh nói (để rỗng nếu im lặng)","fixes":"Chỉ ra lỗi sai cụ thể & cách nói tự nhiên hơn (tiếng Việt + ví dụ tiếng Anh)","model":"1 đoạn trả lời mẫu tiếng Anh TỰ NHIÊN, TỪ VỰNG DỄ NHỚ & DỄ PHÁT ÂM (tránh từ hàn lâm sách vở, ưu tiên phrasal verb & collocation đời thường tự nhiên) mà vẫn ĐẠT ĐÚNG BAND ${BAND} cho câu hỏi này","vocabNotes":[{"w":"cụm từ dễ nhớ ăn điểm trong model","ipa":"/phiên âm IPA/","vi":"nghĩa tiếng Việt","tip":"cách dùng ngắn"}]}
  ]
 }
-(Nếu "silent": true thì "scores" là 0 hết và "pronunciation" để []. Ngược lại liệt kê 5–6 từ trong "pronunciation" và trả đủ mục trong "questions" cho mọi câu thí sinh đã trả lời).`};
+(Nếu "silent": true thì "scores" là 0 hết và "pronunciation" để []. Ngược lại liệt kê 5–6 từ trong "pronunciation", trả đủ mục trong "questions" cho mọi câu thí sinh đã trả lời và kèm 4 từ/cụm từ dễ nhớ ăn điểm trong "vocabNotes" của từng câu).`};
 
   const r=await aiAudioGrade(buildPrompt(true),audioItems,true,buildPrompt(false));
   let jd=r.jsonObj||null,rawSc=null,body=r.t,modelEn='';
