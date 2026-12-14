@@ -10267,7 +10267,7 @@ const SPK={
  accent:_spkInitEx.lang,
  rate:Number(store.get('spk_rate_v1',0.98))||0.98,
  introOn:store.get('spk_intro_v1',true)!==false,
- aiVoiceOn:store.get('spk_aivoice_v1',true)!==false,
+ aiVoiceOn:store.get('spk_aivoice_v2',false)===true,
  exTalking:false,
  exLoading:false,
  exSource:'',
@@ -10278,7 +10278,6 @@ const SPK={
  _audioEl:null,
  _audioCache:new Map(),
  _ttsCool:{gemini:0,groq:0},
- _kok:{status:'idle',pct:0,inst:null,prom:null,err:'',q:[],busy:false},
  _voices:[],
  aiBusy:false,
  /* Active practice / exam session */
@@ -10305,9 +10304,19 @@ function spkLoadVoices(){
 try{
  if(typeof speechSynthesis!='undefined'){
   spkLoadVoices();
-  if(typeof speechSynthesis.addEventListener=='function')speechSynthesis.addEventListener('voiceschanged',spkLoadVoices);
-  else speechSynthesis.onvoiceschanged=spkLoadVoices}
+  if(typeof speechSynthesis.addEventListener=='function')speechSynthesis.addEventListener('voiceschanged',()=>{spkLoadVoices();spkSyncExBar()});
+  else speechSynthesis.onvoiceschanged=()=>{spkLoadVoices();spkSyncExBar()}}
 }catch(e){}
+
+function spkWaitVoicesReady(ms){
+ const vs=spkLoadVoices();
+ if(vs.length||typeof speechSynthesis=='undefined')return Promise.resolve(vs);
+ return new Promise(res=>{
+  let done=false;
+  const fin=()=>{if(done)return;done=true;clearTimeout(tm);res(spkLoadVoices())};
+  const tm=setTimeout(fin,ms||240);
+  if(typeof speechSynthesis.addEventListener=='function'){
+   speechSynthesis.addEventListener('voiceschanged',fin,{once:true})}})}
 
 function spkPickVoice(personaKey){
  const ex=spkGetExaminer(personaKey);
@@ -10339,96 +10348,13 @@ function spkPickVoice(personaKey){
  return best||enVs[0]}
 
 function spkVoiceTierLabel(v){
- if(SPK.exSource==='kokoro'||(SPK.aiVoiceOn&&SPK._kok.status==='ready'))return '✨ Giọng AI Studio (Kokoro)';
- if(SPK.aiVoiceOn&&SPK._kok.status==='loading')return `⏳ Tải Giọng AI (${SPK._kok.pct}%)`;
- if(SPK.exSource==='ai')return '✨ Giọng AI Studio';
+ if(SPK.exSource==='ai')return '✨ Giọng AI Cloud';
  if(!v||!v.name)return 'Giọng trình duyệt';
  const nm=v.name;
- if(/online\s*\(natural\)|\bnatural\b/i.test(nm))return 'Neural tự nhiên';
+ if(/online\s*\(natural\)|\bnatural\b/i.test(nm))return '✨ Azure Neural (Tự nhiên)';
  if(/google/i.test(nm))return 'Google Neural';
  if(/enhanced|premium|siri|neural/i.test(nm))return 'Giọng chuẩn HD';
  return 'Giọng hệ thống'}
-
-function spkAiBtnLabel(){
- if(!SPK.aiVoiceOn)return '🔊 Giọng máy';
- if(SPK._kok.status==='loading')return `⏳ Giọng AI (${SPK._kok.pct}%)`;
- if(SPK._kok.status==='err')return '⚠️ Giọng AI (Thử lại)';
- return '✨ Giọng AI: Bật'}
-
-function spkSyncAiIndicators(){
- const b=$('#spk_aibtn');
- if(b){b.textContent=spkAiBtnLabel();b.className='btn sm '+(SPK.aiVoiceOn&&SPK._kok.status!=='err'?'':'sec')}
- const g=$('#spk_gal_ai');
- if(g){
-  if(!SPK.aiVoiceOn)g.textContent='🔊 Đang dùng giọng trình duyệt';
-  else if(SPK._kok.status==='ready')g.textContent='✨ Giọng giám khảo AI Studio đã sẵn sàng';
-  else if(SPK._kok.status==='loading')g.textContent=`⏳ Đang tải Giọng AI người thật (lần đầu): ${SPK._kok.pct}%…`;
-  else if(SPK._kok.status==='err')g.textContent='⚠️ Chưa tải được Giọng AI — sẽ dùng giọng dự phòng';
-  else g.textContent='✨ Giọng giám khảo AI Studio chuẩn Anh–Anh'}
- spkSyncExBar()}
-
-/* ===== KOKORO-82M NEURAL STUDIO TTS (100% MIỄN PHÍ · CHẠY NGAY TRÊN TRÌNH DUYỆT · KHÔNG CẦN API KEY) ===== */
-function spkEnsureKokoro(){
- const k=SPK._kok;
- if(k.status==='ready'&&k.inst)return Promise.resolve(k.inst);
- if(k.prom)return k.prom;
- k.status='loading';k.pct=1;k.err='';
- spkSyncAiIndicators();
- k.prom=(async()=>{
-  try{
-   const mod=await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
-   if(!mod||!mod.KokoroTTS)throw new Error('Không khởi tạo được KokoroTTS');
-   let lastPct=1;
-   const inst=await mod.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-ONNX',{
-    dtype:'q8',
-    device:'wasm',
-    progress_callback:p=>{
-     if(p&&typeof p.progress==='number'&&isFinite(p.progress)){
-      const np=Math.max(lastPct,Math.min(99,Math.round(p.progress)));
-      if(np!==lastPct){lastPct=np;k.pct=np;spkSyncAiIndicators()}}}
-   });
-   k.inst=inst;k.pct=100;k.status='ready';k.prom=null;
-   spkSyncAiIndicators();
-   if(location.hash.startsWith('#/speaking'))toast('✨ Giọng giám khảo AI người thật đã sẵn sàng!');
-   if(SPK.sess)spkPrefetchSessionClips(SPK.sess);
-   return inst;
-  }catch(e){
-   k.status='err';k.err=String((e&&e.message)||e);k.prom=null;
-   spkSyncAiIndicators();
-   return null}})();
- return k.prom}
-
-function spkPumpKokoroQueue(){
- const k=SPK._kok;
- if(k.busy||!k.q.length||!k.inst)return;
- k.q.sort((a,b)=>(b.prio-a.prio)||(a.ts-b.ts));
- const job=k.q.shift();
- if(!job)return;
- if(job.signal&&job.signal.aborted){job.resolve(null);spkPumpKokoroQueue();return}
- if(SPK._audioCache.has(job.ck)){job.resolve({url:SPK._audioCache.get(job.ck),source:'kokoro'});spkPumpKokoroQueue();return}
- k.busy=true;
- Promise.resolve().then(()=>k.inst.generate(job.text,{voice:job.voice})).then(audio=>{
-  if(audio&&typeof audio.toBlob=='function'){
-   const blob=audio.toBlob();
-   const url=URL.createObjectURL(blob);
-   spkCacheAudio(job.ck,url);
-   job.resolve({url,source:'kokoro'})}
-  else job.resolve(null);
- }).catch(()=>{job.resolve(null)}).finally(()=>{
-  k.busy=false;
-  setTimeout(spkPumpKokoroQueue,0)})}
-
-function spkKokoroSynth(text,ex,prio,signal){
- const clean=String(text||'').trim();
- if(!clean)return Promise.resolve(null);
- const ck=ex.id+'|'+clean;
- if(SPK._audioCache.has(ck))return Promise.resolve({url:SPK._audioCache.get(ck),source:'kokoro'});
- if(SPK._kok.status!=='ready'||!SPK._kok.inst)return Promise.resolve(null);
- // Avoid queueing duplicate background prefetch jobs
- if(prio<=0&&SPK._kok.q.some(j=>j.ck===ck))return Promise.resolve(null);
- return new Promise(resolve=>{
-  SPK._kok.q.push({ck,text:clean,voice:ex.kokVoice||'bf_emma',prio:prio||0,ts:Date.now(),signal,resolve});
-  spkPumpKokoroQueue()})}
 
 function spkPcmToWav(pcmBytes,sampleRate){
  const sr=Number(sampleRate)||24000,numCh=1,bps=16;
@@ -10445,7 +10371,7 @@ function spkPcmToWav(pcmBytes,sampleRate){
 
 function spkCacheAudio(k,url){
  SPK._audioCache.set(k,url);
- if(SPK._audioCache.size>80){
+ if(SPK._audioCache.size>60){
   const firstKey=SPK._audioCache.keys().next().value;
   const oldUrl=SPK._audioCache.get(firstKey);
   SPK._audioCache.delete(firstKey);
@@ -10459,15 +10385,15 @@ async function spkFetchCloudNeuralAudio(text,ex,signal){
  const cfgKeys=(typeof cf=='function'&&cf().keys)||{};
  const now=Date.now();
 
- // Cloud Backup 1: Gemini Neural TTS (try 3.1 preview then 2.5 preview)
+ // Cloud TTS 1: Gemini Neural TTS (non-blocking, fast 4.5s timeout)
  const gemRaw=cfgKeys.gemini&&cfgKeys.gemini.key;
  if(gemRaw&&now>=(SPK._ttsCool.gemini||0)&&typeof pickKeys=='function'){
-  const gKeys=pickKeys('gemini',gemRaw).slice(0,2);
+  const gKeys=pickKeys('gemini',gemRaw).slice(0,1);
   let allBlocked=true;
   for(const key of gKeys){
    for(const modelId of ['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts']){
     if(signal&&signal.aborted)return null;
-    const ts=typeof makeTimeoutSignal=='function'?makeTimeoutSignal(6500,signal):{signal,clear(){}};
+    const ts=typeof makeTimeoutSignal=='function'?makeTimeoutSignal(4500,signal):{signal,clear(){}};
     try{
      const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+modelId+':generateContent',{
       method:'POST',
@@ -10497,14 +10423,14 @@ async function spkFetchCloudNeuralAudio(text,ex,signal){
     finally{ts.clear()}}}
   if(allBlocked)SPK._ttsCool.gemini=Date.now()+180000}
 
- // Cloud Backup 2: Groq Orpheus Neural TTS
+ // Cloud TTS 2: Groq Orpheus Neural TTS (non-blocking, fast 4s timeout)
  const groqRaw=cfgKeys.groq&&cfgKeys.groq.key;
  if(groqRaw&&now>=(SPK._ttsCool.groq||0)&&typeof pickKeys=='function'){
   const qKeys=pickKeys('groq',groqRaw).slice(0,1);
   let allBlocked=true;
   for(const key of qKeys){
    if(signal&&signal.aborted)return null;
-   const ts=typeof makeTimeoutSignal=='function'?makeTimeoutSignal(5500,signal):{signal,clear(){}};
+   const ts=typeof makeTimeoutSignal=='function'?makeTimeoutSignal(4000,signal):{signal,clear(){}};
    try{
     const res=await fetch('https://api.groq.com/openai/v1/audio/speech',{
      method:'POST',
@@ -10526,40 +10452,6 @@ async function spkFetchCloudNeuralAudio(text,ex,signal){
 
  return null}
 
-async function spkGetLineAudio(text,ex,prio,signal){
- const clean=String(text||'').trim();
- if(!clean||!SPK.aiVoiceOn)return null;
- const ck=ex.id+'|'+clean;
- if(SPK._audioCache.has(ck))return {url:SPK._audioCache.get(ck),source:SPK._kok.status==='ready'?'kokoro':'ai'};
- // Tier 1: Local Kokoro-82M Neural Studio (100% free, unlimited, human British/American)
- if(SPK._kok.status==='ready'&&SPK._kok.inst){
-  const kr=await spkKokoroSynth(clean,ex,prio,signal);
-  if(kr&&kr.url)return kr}
- else if(SPK._kok.status==='idle'||SPK._kok.status==='loading'){
-  const loadProm=spkEnsureKokoro();
-  // Wait for first-time download (up to 16s for active speech) so user gets real Studio voice!
-  if(prio>0){
-   const waited=await Promise.race([loadProm,new Promise(r=>setTimeout(()=>r('WAIT_TIMEOUT'),16000))]);
-   if(signal&&signal.aborted)return null;
-   if(waited&&waited!=='WAIT_TIMEOUT'&&SPK._kok.inst){
-    const kr=await spkKokoroSynth(clean,ex,prio,signal);
-    if(kr&&kr.url)return kr}}}
- // Tier 2: Cloud Neural TTS backup (Gemini / Groq)
- if(signal&&signal.aborted)return null;
- return spkFetchCloudNeuralAudio(clean,ex,signal)}
-
-function spkPrefetchSessionClips(ss){
- if(!SPK.aiVoiceOn||!ss||SPK._kok.status!=='ready'||!SPK._kok.inst)return;
- const ex=spkGetExaminer();
- // Always pre-cache "Thank you." & Part 2 end cue for instant 0ms playback on time-up!
- const lines=['Thank you.'];
- if(Array.isArray(ss.items)&&ss.items.some(x=>x&&x.part==2))lines.push('Thank you. That is two minutes.');
- // Also pre-cache next question's script while the user is answering!
- if(ss.idx+1<ss.items.length){
-  const nextLines=spkBuildExaminerScript(ss,ss.idx+1,ss.idx);
-  nextLines.slice(0,2).forEach(l=>lines.push(l))}
- lines.forEach(l=>spkKokoroSynth(l,ex,0,null))}
-
 function spkMaskExLine(txt){
  const ss=SPK.sess,it=ss&&ss.items[ss.idx];
  if(!txt)return '';
@@ -10572,10 +10464,7 @@ function spkMaskExLine(txt){
 function spkSyncExBar(){
  const bar=$('#spk_exbar'),ln=$('#spk_exline'),st=$('#spk_exst'),tr=$('#spk_extier');
  if(bar)bar.classList.toggle('talking',!!SPK.exTalking);
- if(st){
-  if(SPK.exLoading){
-   st.textContent=SPK._kok.status==='loading'?`Đang tải Giọng AI (${SPK._kok.pct}%)…`:'Đang tạo giọng AI…'}
-  else st.textContent=SPK.exTalking?'Đang nói…':'Sẵn sàng'}
+ if(st)st.textContent=SPK.exLoading?'Đang kết nối giọng…':(SPK.exTalking?'Đang nói…':'Sẵn sàng');
  if(tr){const v=spkPickVoice(SPK.persona);tr.textContent='· '+spkVoiceTierLabel(v)}
  if(ln){
   const txt=spkMaskExLine(SPK.exLine||'');
@@ -10592,46 +10481,50 @@ function spkStopExaminer(){
  spkSyncExBar()}
 
 function spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,onDone){
- const v=spkPickVoice(ex.id);
- SPK.exSource='browser';
- SPK.exLoading=false;
- SPK.exTalking=true;
- const step=i=>{
+ const startWithVoices=()=>{
   if(seq!==SPK._ttsSeq)return;
-  if(i>=arr.length){
-   SPK.exTalking=false;
-   spkSyncExBar();
-   if(typeof onDone=='function')onDone();
-   return}
-  const line=arr[i];
-  SPK.exLine=line;
-  spkSyncExBar();
-  try{
-   if(typeof speechSynthesis=='undefined'||typeof SpeechSynthesisUtterance=='undefined'){
-    SPK.exTalking=false;spkSyncExBar();
+  const v=spkPickVoice(ex.id);
+  SPK.exSource='browser';
+  SPK.exLoading=false;
+  SPK.exTalking=true;
+  const step=i=>{
+   if(seq!==SPK._ttsSeq)return;
+   if(i>=arr.length){
+    SPK.exTalking=false;
+    spkSyncExBar();
     if(typeof onDone=='function')onDone();
     return}
-   const u=new SpeechSynthesisUtterance(line);
-   u.lang=(v&&v.lang)||ex.lang||'en-GB';
-   u.rate=rate;
-   u.pitch=/online\s*\(natural\)|\bnatural\b|google/i.test((v&&v.name)||'')?1.0:(ex.gender==='m'?0.96:1.02);
-   if(v){try{u.voice=v}catch(e){}}
-   let settled=false;
-   const next=()=>{
-    if(settled||seq!==SPK._ttsSeq)return;
-    settled=true;
-    if(SPK._ttsTm){clearTimeout(SPK._ttsTm);SPK._ttsTm=null}
-    if(i+1<arr.length)SPK._ttsTm=setTimeout(()=>step(i+1),pauseMs);
-    else step(i+1)};
-   u.onend=next;
-   u.onerror=next;
-   const estMs=Math.max(5000,Math.min(28000,Math.round((line.length*88)/rate)+3500));
-   SPK._ttsTm=setTimeout(next,estMs);
-   speechSynthesis.speak(u);
-  }catch(e){
-   SPK.exTalking=false;spkSyncExBar();
-   if(typeof onDone=='function')onDone()}};
- step(0)}
+   const line=arr[i];
+   SPK.exLine=line;
+   spkSyncExBar();
+   try{
+    if(typeof speechSynthesis=='undefined'||typeof SpeechSynthesisUtterance=='undefined'){
+     SPK.exTalking=false;spkSyncExBar();
+     if(typeof onDone=='function')onDone();
+     return}
+    const u=new SpeechSynthesisUtterance(line);
+    u.lang=(v&&v.lang)||ex.lang||'en-GB';
+    u.rate=rate;
+    u.pitch=/online\s*\(natural\)|\bnatural\b|google/i.test((v&&v.name)||'')?1.0:(ex.gender==='m'?0.96:1.02);
+    if(v){try{u.voice=v}catch(e){}}
+    let settled=false;
+    const next=()=>{
+     if(settled||seq!==SPK._ttsSeq)return;
+     settled=true;
+     if(SPK._ttsTm){clearTimeout(SPK._ttsTm);SPK._ttsTm=null}
+     if(i+1<arr.length)SPK._ttsTm=setTimeout(()=>step(i+1),pauseMs);
+     else step(i+1)};
+    u.onend=next;
+    u.onerror=next;
+    const estMs=Math.max(5000,Math.min(28000,Math.round((line.length*88)/rate)+3500));
+    SPK._ttsTm=setTimeout(next,estMs);
+    speechSynthesis.speak(u);
+   }catch(e){
+    SPK.exTalking=false;spkSyncExBar();
+    if(typeof onDone=='function')onDone()}};
+  step(0)};
+ if(spkLoadVoices().length)startWithVoices();
+ else spkWaitVoicesReady(240).then(startWithVoices)}
 
 function spkSpeakQueue(lines,opts){
  opts=opts||{};
@@ -10641,76 +10534,61 @@ function spkSpeakQueue(lines,opts){
  const seq=SPK._ttsSeq;
  const ex=spkGetExaminer(opts.persona);
  const rate=Math.max(0.75,Math.min(1.25,Number(opts.rate||SPK.rate)||0.98));
- const pauseMs=opts.pauseMs!=null?opts.pauseMs:240;
+ const pauseMs=opts.pauseMs!=null?opts.pauseMs:260;
 
- if(!SPK.aiVoiceOn||typeof Audio=='undefined'){
+ const canCloud=SPK.aiVoiceOn&&typeof Audio!='undefined'&&typeof cf=='function'&&((cf().keys&&cf().keys.gemini&&cf().keys.gemini.key)||(cf().keys&&cf().keys.groq&&cf().keys.groq.key));
+ if(!canCloud){
   spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone);
   return}
 
+ const fullText=arr.join(' ');
  const ac=new AbortController();
  SPK._ttsAc=ac;
  SPK.exTalking=true;
- const prefetches=new Array(arr.length);
- const reqLine=idx=>{
-  if(idx>=arr.length)return Promise.resolve(null);
-  if(!prefetches[idx])prefetches[idx]=spkGetLineAudio(arr[idx],ex,2,ac.signal);
-  return prefetches[idx]};
+ SPK.exLoading=!SPK._audioCache.has(ex.id+'|'+fullText);
+ SPK.exLine=fullText;
+ spkSyncExBar();
 
- const playIdx=async i=>{
-  if(seq!==SPK._ttsSeq)return;
-  if(i>=arr.length){
-   SPK.exTalking=false;
-   SPK.exLoading=false;
-   spkSyncExBar();
-   if(SPK.sess)spkPrefetchSessionClips(SPK.sess);
-   if(typeof opts.onDone=='function')opts.onDone();
-   return}
-  const line=arr[i];
-  const cached=SPK._audioCache.has(ex.id+'|'+line);
-  SPK.exLine=line;
-  SPK.exLoading=!cached;
-  spkSyncExBar();
-  const res=await reqLine(i);
+ spkFetchCloudNeuralAudio(fullText,ex,ac.signal).then(res=>{
   if(seq!==SPK._ttsSeq)return;
   SPK.exLoading=false;
   if(!res||!res.url){
-   // Fallback remaining lines to browser neural voice
-   spkSpeakBrowserQueue(arr.slice(i),seq,ex,rate,pauseMs,opts.onDone);
+   spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone);
    return}
-  // Pipeline: immediately start generating the NEXT line while this line plays!
-  if(i+1<arr.length)reqLine(i+1);
   try{
    const audio=new Audio(res.url);
    audio.playbackRate=Math.max(0.8,Math.min(1.25,rate));
    SPK._audioEl=audio;
-   SPK.exSource=res.source||'kokoro';
+   SPK.exSource='ai';
    SPK.exTalking=true;
-   SPK.exLine=line;
+   SPK.exLine=fullText;
    spkSyncExBar();
    let done=false;
-   const advance=()=>{
+   const fin=()=>{
     if(done||seq!==SPK._ttsSeq)return;
     done=true;
     if(SPK._audioEl===audio)SPK._audioEl=null;
-    if(i+1<arr.length)SPK._ttsTm=setTimeout(()=>playIdx(i+1),pauseMs);
-    else playIdx(i+1)};
-   audio.onended=advance;
+    SPK.exTalking=false;
+    spkSyncExBar();
+    if(typeof opts.onDone=='function')opts.onDone()};
+   audio.onended=fin;
    audio.onerror=()=>{
     if(done||seq!==SPK._ttsSeq)return;
     done=true;
     if(SPK._audioEl===audio)SPK._audioEl=null;
-    spkSpeakBrowserQueue(arr.slice(i),seq,ex,rate,pauseMs,opts.onDone)};
+    spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone)};
    const p=audio.play();
    if(p&&typeof p.catch=='function'){
     p.catch(()=>{
      if(done||seq!==SPK._ttsSeq)return;
      done=true;
      if(SPK._audioEl===audio)SPK._audioEl=null;
-     spkSpeakBrowserQueue(arr.slice(i),seq,ex,rate,pauseMs,opts.onDone)})}
+     spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone)})}
   }catch(e){
-   spkSpeakBrowserQueue(arr.slice(i),seq,ex,rate,pauseMs,opts.onDone)}};
-
- playIdx(0)}
+   spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone)}
+ }).catch(()=>{
+  if(seq!==SPK._ttsSeq)return;
+  spkSpeakBrowserQueue(arr,seq,ex,rate,pauseMs,opts.onDone)})}
 
 function spkSpeak(txt,opts){
  const raw=String(txt||'').trim();
@@ -10822,7 +10700,7 @@ function spkRenderExBarHTML(ss){
  const v=spkPickVoice(ex.id);
  const tier=spkVoiceTierLabel(v);
  const lineTxt=spkMaskExLine(SPK.exLine||'');
- const stTxt=SPK.exLoading?(SPK._kok.status==='loading'?`Đang tải Giọng AI (${SPK._kok.pct}%)…`:'Đang tạo giọng AI…'):(SPK.exTalking?'Đang nói…':'Sẵn sàng');
+ const stTxt=SPK.exLoading?'Đang kết nối giọng…':(SPK.exTalking?'Đang nói…':'Sẵn sàng');
  return `<div class="spk-exbar ${SPK.exTalking?'talking':''}" id="spk_exbar">
   <div class="spk-exav" title="${esc(ex.label)}">${ex.av}</div>
   <div class="grow" style="min-width:0">
@@ -10978,7 +10856,6 @@ function spkLaunchSession(title,items,isExam,startIdx){
  SPK.exLine='';
  SPK.view='room';
  drawSpeaking();
- if(SPK.aiVoiceOn)spkEnsureKokoro();
  spkSpeakQueue(spkBuildExaminerScript(SPK.sess,idx,-1));
  spkStartCountdown()}
 
@@ -11020,7 +10897,6 @@ function spkGoQuestion(newIdx){
    RENDER TRANG CHÍNH SPEAKING
    ==================================================================== */
 function pgSpeaking(){
- if(SPK.aiVoiceOn&&SPK._kok.status==='idle')spkEnsureKokoro();
  if(SPK.view=='room'&&SPK.sess)return drawSpkRoom();
  drawSpeaking()}
 
@@ -11136,7 +11012,6 @@ function drawSpeaking(){
   <div>
    <h1>🎙️ Luyện IELTS Speaking</h1>
    <div class="mut">Forecast Q3-2026 (${p1List.length} chủ đề Part 1 · ${p2List.length} Cue Cards Part 2/3), ${SPK_MOCKS.length} Full Mock Tests, thu âm &amp; AI chấm 4 tiêu chí.</div>
-   <div class="sm mt" style="color:var(--pr);font-weight:700" id="spk_gal_ai">${!SPK.aiVoiceOn?'🔊 Đang dùng giọng trình duyệt':(SPK._kok.status==='ready'?'✨ Giọng giám khảo AI Studio đã sẵn sàng':(SPK._kok.status==='loading'?`⏳ Đang tải Giọng AI người thật (lần đầu): ${SPK._kok.pct}%…`:'✨ Giọng giám khảo AI Studio chuẩn Anh–Anh'))}</div>
   </div>
   <div class="row gap wrap">
    <div class="im-mode">
@@ -11267,7 +11142,6 @@ function drawSpkRoom(){
    <div class="row gap wrap">
     <select id="spk_persona" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px" title="Chọn giọng giám khảo">${Object.values(SPK_EXAMINERS).map(ex=>`<option value="${ex.id}" ${SPK.persona==ex.id?'selected':''}>${esc(ex.label)}</option>`).join('')}</select>
     <select id="spk_rate" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px" title="Tốc độ nói của giám khảo"><option value="0.88" ${SPK.rate<=0.91?'selected':''}>🐢 0.88x Chậm rõ</option><option value="0.98" ${SPK.rate>0.91&&SPK.rate<1.04?'selected':''}>🎙️ 0.98x Chuẩn thi</option><option value="1.08" ${SPK.rate>=1.04?'selected':''}>⚡ 1.08x Tự nhiên</option></select>
-    <button id="spk_aibtn" class="btn sm ${SPK.aiVoiceOn&&SPK._kok.status!=='err'?'':'sec'}" data-a="spkaivoice" title="Bật Giọng AI Studio (Kokoro Neural — 100% miễn phí, không cần API key) hoặc chuyển giọng máy">${esc(spkAiBtnLabel())}</button>
     <button class="btn sm ${SPK.introOn?'':'sec'}" data-a="spkintro" title="Bật/tắt lời chào, giới thiệu chủ đề & chuyển Part như thi thật">${SPK.introOn?'🎭 Lời dẫn: Bật':'🎭 Lời dẫn: Tắt'}</button>
    </div>
   </div>
@@ -11323,23 +11197,6 @@ H.spkreplayfull=()=>{
  const ss=SPK.sess;
  spkSpeakQueue(spkBuildExaminerScript(ss,ss.idx,ss.idx===0?-1:ss.idx-1,{forceIntro:true}))};
 H.spkskipex=()=>{spkStopExaminer();toast('⏩ Đã bỏ qua lời dẫn — bạn có thể bắt đầu ngay!')};
-H.spkaivoice=()=>{
- if(SPK.aiVoiceOn&&SPK._kok.status==='err'){
-  SPK._kok.status='idle';SPK._kok.err='';
-  spkEnsureKokoro();
-  toast('⏳ Đang tải lại Giọng AI Studio (Kokoro Neural)…');
-  drawSpkRoom();return}
- SPK.aiVoiceOn=!SPK.aiVoiceOn;
- store.set('spk_aivoice_v1',SPK.aiVoiceOn);
- spkStopExaminer();
- if(SPK.aiVoiceOn){
-  spkEnsureKokoro();
-  toast(SPK._kok.status==='ready'?'✨ Đã bật Giọng AI Studio người thật!':'⏳ Đang tải Giọng AI người thật (lần đầu duy nhất)…');
-  drawSpkRoom();
-  if(!SPK.rec){const ex=spkGetExaminer();spkSpeakQueue([`Hello. My name is ${ex.name}, and I'll be your examiner today.`])}
- }else{
-  toast('🔊 Đã chuyển sang giọng trình duyệt (phát tức thì)');
-  drawSpkRoom()}};
 H.spkintro=()=>{
  SPK.introOn=!SPK.introOn;
  store.set('spk_intro_v1',SPK.introOn);
