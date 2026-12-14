@@ -2234,9 +2234,34 @@ function renderWPopRes(r){
  const p=$('#wpop');if(p){const rc=p.getBoundingClientRect();if(rc.bottom>innerHeight-10)p.style.top=Math.max(10,innerHeight-rc.height-12)+'px'}}
 
 async function fetchWordInfo(w){
- const ex=hasW(w)||AIC.get('v_'+w.toLowerCase());if(ex)return ex;
- let r=await aiJ(`Từ/cụm tiếng Anh trong IELTS Writing: "${w}". Trả về CHỈ JSON: {"word":"${w}","ipa":"IPA","pos":"loại từ","vi":"nghĩa tiếng Việt ngắn gọn sát ngữ cảnh IELTS","example":"1 câu ví dụ chuẩn IELTS Writing","example_vi":"dịch tiếng Việt câu ví dụ","synonyms":["3-4 từ đồng nghĩa"],"collocations":["2-3 collocation"]}`,false,null,'vocab','v_'+w.toLowerCase());
+ const ex=hasW(w)||AIC.get('v_'+w.toLowerCase());if(ex&&ex.example_vi&&(ex.synonyms||[]).length)return ex;
+ let r=await aiJ(`Từ/cụm tiếng Anh trong IELTS: "${w}". Trả về CHỈ JSON: {"word":"${w}","ipa":"IPA","pos":"noun|verb|adj|adv|phrase","vi":"nghĩa tiếng Việt ngắn gọn sát ngữ cảnh IELTS","example":"1 câu ví dụ tiếng Anh chuẩn IELTS","example_vi":"dịch tiếng Việt câu ví dụ","synonyms":["3-4 từ đồng nghĩa"],"collocations":["2-3 collocation"]}`,false,null,'vocab','v_'+w.toLowerCase());
  if(Array.isArray(r))r=r[0];r.word=r.word||w;return r}
+
+async function enrichSavedWord(obj){
+ if(!obj||!obj.word)return;
+ const w=String(obj.word).trim(),lk=w.toLowerCase();
+ const refresh=()=>{const rt=(location.hash.replace(/^#\/?/,'').split('/')[0])||'';if(rt=='vocab'&&typeof vlist=='function'&&typeof VS!='undefined'&&VS.t=='list')vlist();if($('#vdrawer')&&$('#vdrawer').classList.contains('open'))drawVDrawer()};
+ const imgJob=(typeof genVocabImg=='function'&&!obj.img)?genVocabImg(obj,false).then(u=>{if(u){saveV();refresh()}}).catch(()=>{}):Promise.resolve();
+ const needAi=!obj.example_vi||!(obj.synonyms&&obj.synonyms.length)||!obj.pos||obj.pos=='vocab';
+ const aiJob=(needAi&&typeof chain=='function'&&chain('fast').length)?(async()=>{
+  try{
+   let r=AIC.get('v_'+lk);
+   if(Array.isArray(r))r=r[0];
+   if(!r||!r.example_vi||!(r.synonyms&&r.synonyms.length)){
+    r=await aiJ(`Từ/cụm tiếng Anh trong IELTS: "${w}". Trả về CHỈ JSON: {"word":"${w}","ipa":"IPA","pos":"noun|verb|adj|adv|phrase","vi":"nghĩa tiếng Việt ngắn gọn sát ngữ cảnh IELTS","example":"1 câu ví dụ tiếng Anh chuẩn IELTS","example_vi":"dịch tiếng Việt câu ví dụ","synonyms":["3-4 từ đồng nghĩa"],"collocations":["2-3 collocation"]}`,false,null,'vocab','v_'+lk);
+    if(Array.isArray(r))r=r[0]}
+   if(!r||typeof r!='object')return;
+   if(r.pos)obj.pos=r.pos;
+   if(r.ipa)obj.ipa=r.ipa;
+   if(r.vi&&!obj.vi)obj.vi=r.vi;
+   if(r.example)obj.example=r.example;
+   if(r.example_vi)obj.example_vi=r.example_vi;
+   if(Array.isArray(r.synonyms)&&r.synonyms.length)obj.synonyms=r.synonyms;
+   if(Array.isArray(r.collocations)&&r.collocations.length)obj.collocations=r.collocations;
+   saveV();refresh();
+  }catch(e){}})():Promise.resolve();
+ await Promise.all([imgJob,aiJob])}
 
 H.wplook=async(d,b)=>{
  if(!WPOP_W)return;
@@ -2255,7 +2280,7 @@ H.wpsave=async(d,b)=>{
   const r=WPOP_DATA||await fetchWordInfo(WPOP_W);
   WPOP_DATA=r;
   const w=r.word||WPOP_W;
-  if(!hasW(w)){V.unshift({word:w,pos:r.pos||'',ipa:r.ipa||'',vi:r.vi||'',example:r.example||'',example_vi:r.example_vi||'',synonyms:r.synonyms||[],collocations:r.collocations||[],box:0,due:0});saveV();drawNav((location.hash.replace(/^#\/?/,'').split('/')[0])||'home');if($('#vdrawer')&&$('#vdrawer').classList.contains('open'))drawVDrawer()}
+  if(!hasW(w)){const obj={word:w,pos:r.pos||'',ipa:r.ipa||'',vi:r.vi||'',example:r.example||'',example_vi:r.example_vi||'',synonyms:r.synonyms||[],collocations:r.collocations||[],box:0,due:0};V.unshift(obj);saveV();enrichSavedWord(obj);drawNav((location.hash.replace(/^#\/?/,'').split('/')[0])||'home');if($('#vdrawer')&&$('#vdrawer').classList.contains('open'))drawVDrawer()}
   renderWPopRes(r);toast('✓ Đã lưu "'+w+'" vào sổ từ vựng!')
  }catch(e){
   const m=prompt('AI đang bận — nhập nhanh nghĩa tiếng Việt cho "'+WPOP_W+'" để lưu vào sổ:');
@@ -6691,9 +6716,11 @@ function extractModelVocabNotes(raw){
 H.msavew=d=>{
  const w=String(d.w||'').trim();if(!w)return;
  if(hasW(w))return toast('"'+w+'" đã có trong Sổ từ vựng!');
- V.unshift({word:w,pos:w.includes(' ')?'phrase':'vocab',ipa:d.ipa||'',vi:d.vi||'',example:d.tip||'',example_vi:'',synonyms:[],collocations:[],box:0,due:0});
+ const obj={word:w,pos:w.includes(' ')?'phrase':'',ipa:d.ipa||'',vi:d.vi||'',example:'',example_vi:'',synonyms:[],collocations:[],box:0,due:0};
+ V.unshift(obj);
  saveV();
- toast('💾 Đã thêm "'+w+'" vào Sổ từ vựng!');
+ toast('💾 Đã thêm "'+w+'" — đang tự bổ sung ví dụ, đồng nghĩa & ảnh minh họa…');
+ if(typeof enrichSavedWord=='function')enrichSavedWord(obj);
  const route=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';
  if(route=='speaking'&&typeof drawSpkRoom=='function'&&SPK&&SPK.sess)drawSpkRoom();
  else if(route=='write'&&typeof drawCatStudio=='function'&&typeof CAT!='undefined'&&CAT.tab=='ai')drawCatStudio();
@@ -10584,7 +10611,7 @@ H.spkretry=()=>{if(!SPK.sess)return;const s=SPK.sess;spkLaunchSession(s.title,s.
 H.spkhelp=()=>{if(!SPK.sess)return;SPK.sess.helpOpen=true;SPK.paused=true;if(SPK.rec)spkStopAudio();drawSpkRoom()};
 H.spkhelpclose=()=>{if(!SPK.sess)return;SPK.sess.helpOpen=false;SPK.paused=false;drawSpkRoom()};
 H.spkhtab=d=>{if(!SPK.sess)return;SPK.sess.helpTab=d.v;drawSpkRoom()};
-H.spksavew=d=>{if(!d.w)return;if(hasW(d.w))return toast('"'+d.w+'" đã có trong Sổ từ!');V.unshift({word:d.w,pos:'phrase',ipa:'',vi:d.m||'',example:'',example_vi:'',synonyms:[],collocations:[],box:0,due:0});saveV();toast('💾 Đã lưu "'+d.w+'" vào Sổ từ!');drawSpkRoom()};
+H.spksavew=d=>{if(!d.w)return;if(hasW(d.w))return toast('"'+d.w+'" đã có trong Sổ từ!');const obj={word:d.w,pos:d.w.includes(' ')?'phrase':'',ipa:'',vi:d.m||'',example:'',example_vi:'',synonyms:[],collocations:[],box:0,due:0};V.unshift(obj);saveV();if(typeof enrichSavedWord=='function')enrichSavedWord(obj);toast('💾 Đã lưu "'+d.w+'" — đang bổ sung đầy đủ ví dụ & ảnh…');drawSpkRoom()};
 H.spksaymodel=()=>{if(SPK.sess&&SPK.sess.gradeRes&&SPK.sess.gradeRes.modelEn)spkSpeak(SPK.sess.gradeRes.modelEn)};
 H.spksayq=()=>{const qg=SPK.sess&&SPK.sess.qGrades[SPK.sess.idx];if(qg&&qg.model)spkSpeak(qg.model)};
 
