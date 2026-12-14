@@ -699,6 +699,23 @@ html[data-theme=dark] .spk-cue{background:linear-gradient(180deg,#2b2214,#231c10
 .spk-dots{display:inline-flex;align-items:flex-end;gap:4px;height:20px;vertical-align:middle}
 .spk-dots i{width:5px;height:6px;border-radius:99px;background:#cbd5e1;transition:height .09s,background .12s}
 .spk-dots.on i{background:#dc2626}
+.spk-exbar{display:flex;align-items:center;gap:12px;text-align:left;max-width:680px;margin:0 auto 14px;padding:11px 14px;border-radius:15px;border:1.5px solid var(--bd);background:linear-gradient(135deg,var(--bg),var(--card));transition:border-color .18s,box-shadow .18s}
+.spk-exbar.talking{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+.spk-exav{width:42px;height:42px;border-radius:50%;background:var(--prl);border:2px solid var(--bd);display:grid;place-items:center;font-size:22px;flex-shrink:0;position:relative}
+.spk-exbar.talking .spk-exav{border-color:#2563eb;background:rgba(37,99,235,.12)}
+.spk-exwave{display:none;align-items:flex-end;gap:2.5px;height:14px;margin-left:4px}
+.spk-exbar.talking .spk-exwave{display:inline-flex}
+.spk-exwave i{width:3px;height:5px;border-radius:99px;background:#2563eb;animation:exwv .7s ease-in-out infinite}
+.spk-exwave i:nth-child(2){animation-delay:.14s}
+.spk-exwave i:nth-child(3){animation-delay:.28s}
+.spk-exwave i:nth-child(4){animation-delay:.42s}
+@keyframes exwv{0%,100%{height:4px}50%{height:14px}}
+.spk-exline{font-size:13px;color:var(--mut);line-height:1.45;margin-top:2px;font-style:italic}
+.spk-exbar.talking .spk-exline{color:var(--tx);font-style:normal}
+.spk-exbar .spk-skip{display:none}
+.spk-exbar.talking .spk-skip{display:inline-flex}
+.spk-exctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+@media(max-width:600px){.spk-exbar{flex-wrap:wrap;gap:8px;padding:10px 11px}.spk-exctl{width:100%;justify-content:flex-end}}
 .spk-helpfab{position:fixed;right:22px;bottom:22px;z-index:44;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:10px 16px;font:800 14px/1 inherit;cursor:pointer;box-shadow:0 6px 20px rgba(15,23,42,.15);display:flex;align-items:center;gap:7px}
 .spk-helpfab:hover{border-color:var(--pr);color:var(--pr)}
 .spk-drawer{position:fixed;right:0;top:0;bottom:0;width:410px;max-width:94vw;background:var(--card);border-left:1.5px solid var(--bd);box-shadow:-10px 0 36px rgba(15,23,42,.22);z-index:96;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .22s ease}
@@ -10226,6 +10243,16 @@ let SPK_AI_TOPICS=store.get('spk_ai_v1',[]);
 if(!Array.isArray(SPK_AI_TOPICS))SPK_AI_TOPICS=[];
 const saveSpkH=()=>store.set('spk_hist_v1',SPK_HIST.slice(0,80));
 
+const SPK_EXAMINERS={
+ uk_f:{id:'uk_f',name:'Sarah',av:'👩‍🏫',flag:'🇬🇧',lang:'en-GB',gender:'f',label:'🇬🇧 Sarah · Nữ Anh (UK)',short:'Anh (UK)',prefer:['sonia','libby','maisie','google uk english female','serena','kate','martha','amy','emma','stephanie','hazel']},
+ uk_m:{id:'uk_m',name:'James',av:'👨‍🏫',flag:'🇬🇧',lang:'en-GB',gender:'m',label:'🇬🇧 James · Nam Anh (UK)',short:'Anh (UK)',prefer:['ryan','thomas','google uk english male','daniel','oliver','arthur','brian','george']},
+ au_f:{id:'au_f',name:'Emily',av:'👩‍💼',flag:'🇦🇺',lang:'en-AU',gender:'f',label:'🇦🇺 Emily · Nữ Úc (AU)',short:'Úc (AU)',prefer:['natasha','freya','annette','google australian','karen','catherine']},
+ us_f:{id:'us_f',name:'Emma',av:'👩‍🏫',flag:'🇺🇸',lang:'en-US',gender:'f',label:'🇺🇸 Emma · Nữ Mỹ (US)',short:'Mỹ (US)',prefer:['jenny','aria','ava','michelle','google us english','samantha','allison','joanna','zira']},
+ us_m:{id:'us_m',name:'David',av:'👨‍💼',flag:'🇺🇸',lang:'en-US',gender:'m',label:'🇺🇸 David · Nam Mỹ (US)',short:'Mỹ (US)',prefer:['guy','andrew','brian','christopher','steffan','alex','matthew','david']}
+};
+const _spkSavedPersona=store.get('spk_persona_v1','uk_f');
+const _spkInitEx=SPK_EXAMINERS[_spkSavedPersona]||SPK_EXAMINERS.uk_f;
+
 const SPK={
  view:'gallery',        // 'gallery' | 'room' | 'history'
  mode:'topic',          // 'topic' | 'test'
@@ -10236,7 +10263,15 @@ const SPK={
  mSort:'untaken',
  mPage:1,
  selId:'',
- accent:'en-GB',
+ persona:_spkInitEx.id,
+ accent:_spkInitEx.lang,
+ rate:Number(store.get('spk_rate_v1',0.94))||0.94,
+ introOn:store.get('spk_intro_v1',true)!==false,
+ exTalking:false,
+ exLine:'',
+ _ttsSeq:0,
+ _ttsTm:null,
+ _voices:[],
  aiBusy:false,
  /* Active practice / exam session */
  sess:null,             // {title, isExam, items:[{part,q,bul,dirs,vocab,topic}], idx, phase, secs, maxSecs, notes, ans:[], audioUrls:[], showQ, helpOpen, helpTab, aiHelp:'', grading, gradeRes}
@@ -10251,20 +10286,260 @@ const SPK={
  _raf:null
 };
 
+function spkGetExaminer(key){return SPK_EXAMINERS[key||SPK.persona]||SPK_EXAMINERS.uk_f}
+function spkLoadVoices(){
+ try{
+  if(typeof speechSynthesis=='undefined')return [];
+  const vs=speechSynthesis.getVoices()||[];
+  if(vs.length)SPK._voices=vs;
+  return SPK._voices.length?SPK._voices:vs;
+ }catch(e){return []}}
+try{
+ if(typeof speechSynthesis!='undefined'){
+  spkLoadVoices();
+  if(typeof speechSynthesis.addEventListener=='function')speechSynthesis.addEventListener('voiceschanged',spkLoadVoices);
+  else speechSynthesis.onvoiceschanged=spkLoadVoices}
+}catch(e){}
+
+function spkPickVoice(personaKey){
+ const ex=spkGetExaminer(personaKey);
+ const vs=spkLoadVoices();
+ if(!vs.length)return null;
+ const enVs=vs.filter(v=>v&&v.lang&&/^en\b/i.test(v.lang));
+ if(!enVs.length)return null;
+ const femRe=/\b(female|woman|sonia|libby|maisie|serena|kate|martha|amy|emma|natasha|freya|karen|jenny|aria|ava|michelle|samantha|allison|joanna|salli|hazel|zira|susan|victoria|fiona|moira|tessa|claire|catherine|stephanie)\b/i;
+ const malRe=/\b(male|man|ryan|thomas|daniel|oliver|arthur|brian|george|guy|andrew|christopher|steffan|alex|matthew|david|mark|james|liam|william|fred|lee)\b/i;
+ const locNorm=ex.lang.toLowerCase();
+ let best=null,bestScore=-1e9;
+ for(const v of enVs){
+  const nm=(v.name||'').toLowerCase();
+  const lg=(v.lang||'').toLowerCase().replace('_','-');
+  let sc=0;
+  if(/online\s*\(natural\)|\bnatural\b/i.test(nm))sc+=125;
+  else if(/google\s+(uk|us|australian)\s+english/i.test(nm))sc+=96;
+  else if(/\b(neural|wavenet|enhanced|premium|siri)\b/i.test(nm))sc+=82;
+  else if(v.localService===false)sc+=40;
+  if(/\b(desktop|espeak|compact|speechapi)\b/i.test(nm))sc-=38;
+  const pIdx=ex.prefer.findIndex(p=>nm.includes(p));
+  if(pIdx>=0)sc+=72-pIdx*3;
+  if(lg===locNorm)sc+=36;
+  else if(lg.startsWith(locNorm.slice(0,5)))sc+=30;
+  else if(lg.startsWith('en'))sc+=8;
+  if(ex.gender==='f'){if(femRe.test(nm))sc+=22;else if(malRe.test(nm))sc-=18}
+  else{if(malRe.test(nm))sc+=22;else if(femRe.test(nm))sc-=18}
+  if(sc>bestScore){bestScore=sc;best=v}}
+ return best||enVs[0]}
+
+function spkVoiceTierLabel(v){
+ if(!v||!v.name)return 'Giọng trình duyệt';
+ const nm=v.name;
+ if(/online\s*\(natural\)|\bnatural\b/i.test(nm))return 'Neural tự nhiên';
+ if(/google/i.test(nm))return 'Google Neural';
+ if(/enhanced|premium|siri|neural/i.test(nm))return 'Giọng chuẩn HD';
+ return 'Giọng hệ thống'}
+
+function spkSyncExBar(){
+ const bar=$('#spk_exbar'),ln=$('#spk_exline'),st=$('#spk_exst');
+ if(bar)bar.classList.toggle('talking',!!SPK.exTalking);
+ if(st)st.textContent=SPK.exTalking?'Đang nói…':'Sẵn sàng';
+ if(ln){
+  const ss=SPK.sess,it=ss&&ss.items[ss.idx];
+  let txt=SPK.exLine||'';
+  if(txt&&ss&&!ss.showQ&&it&&txt.trim()===String(it.q||'').trim()){
+   txt='🎧 Đang đọc câu hỏi (ẩn như thi thật — bấm 👁 Hiện câu hỏi để xem)…'}
+  ln.textContent=txt||'Bấm 🔊 Nghe câu hỏi hoặc 🎭 Đọc lời dẫn để nghe lại giám khảo.'}}
+
+function spkStopExaminer(){
+ SPK._ttsSeq++;
+ if(SPK._ttsTm){clearTimeout(SPK._ttsTm);SPK._ttsTm=null}
+ SPK.exTalking=false;
+ try{if(typeof speechSynthesis!='undefined')speechSynthesis.cancel()}catch(e){}
+ spkSyncExBar()}
+
+function spkSpeakQueue(lines,opts){
+ opts=opts||{};
+ const arr=(Array.isArray(lines)?lines:[lines]).map(x=>String(x||'').trim()).filter(Boolean);
+ spkStopExaminer();
+ if(!arr.length){if(typeof opts.onDone=='function')opts.onDone();return}
+ const seq=SPK._ttsSeq;
+ const ex=spkGetExaminer(opts.persona);
+ const v=spkPickVoice(ex.id);
+ const rate=Math.max(0.75,Math.min(1.25,Number(opts.rate||SPK.rate)||0.94));
+ const pauseMs=opts.pauseMs!=null?opts.pauseMs:360;
+ SPK.exTalking=true;
+ const step=i=>{
+  if(seq!==SPK._ttsSeq)return;
+  if(i>=arr.length){
+   SPK.exTalking=false;
+   spkSyncExBar();
+   if(typeof opts.onDone=='function')opts.onDone();
+   return}
+  const line=arr[i];
+  SPK.exLine=line;
+  spkSyncExBar();
+  try{
+   if(typeof speechSynthesis=='undefined'||typeof SpeechSynthesisUtterance=='undefined'){
+    SPK.exTalking=false;spkSyncExBar();
+    if(typeof opts.onDone=='function')opts.onDone();
+    return}
+   const u=new SpeechSynthesisUtterance(line);
+   u.lang=(v&&v.lang)||ex.lang||'en-GB';
+   u.rate=rate;
+   u.pitch=/online\s*\(natural\)|\bnatural\b|google/i.test((v&&v.name)||'')?1.0:(ex.gender==='m'?0.96:1.02);
+   if(v){try{u.voice=v}catch(e){}}
+   let settled=false;
+   const next=()=>{
+    if(settled||seq!==SPK._ttsSeq)return;
+    settled=true;
+    if(SPK._ttsTm){clearTimeout(SPK._ttsTm);SPK._ttsTm=null}
+    if(i+1<arr.length)SPK._ttsTm=setTimeout(()=>step(i+1),pauseMs);
+    else step(i+1)};
+   u.onend=next;
+   u.onerror=next;
+   // Fallback safety timeout in case browser speechSynthesis drops onend
+   const estMs=Math.max(5000,Math.min(28000,Math.round((line.length*88)/rate)+3500));
+   SPK._ttsTm=setTimeout(next,estMs);
+   speechSynthesis.speak(u);
+  }catch(e){
+   SPK.exTalking=false;spkSyncExBar();
+   if(typeof opts.onDone=='function')opts.onDone()}};
+ step(0)}
+
+function spkSpeak(txt,opts){
+ const raw=String(txt||'').trim();
+ if(!raw)return;
+ spkSpeakQueue([raw],opts)}
+
+function spkTimeGreeting(){
+ const h=new Date().getHours();
+ return h<12?'Good morning':(h<18?'Good afternoon':'Good evening')}
+
+function spkCleanTopic(raw){
+ const s=String(raw||'').replace(/^[^\w]+/,'').replace(/\s*\([^)]*\)\s*$/,'').replace(/\s+/g,' ').trim();
+ if(!s)return 'this topic';
+ const low=s.toLowerCase();
+ const map={
+  'work & studies':'work and your studies',
+  'work and studies':'work and your studies',
+  'hometown':'your hometown',
+  'home & accommodation':'where you live',
+  'home and accommodation':'where you live',
+  'daily routine':'your daily routine',
+  'free time':'your free time',
+  'weather':'the weather',
+  'family':'your family',
+  'friends':'your friends'
+ };
+ if(map[low])return map[low];
+ return low.replace(/\s*&\s*/g,' and ')}
+
+function spkPart2Subject(raw){
+ const s=String(raw||'').replace(/\s+/g,' ').trim();
+ if(!s)return 'this topic';
+ const stripped=s.replace(/^(describe|talk about)\s+/i,'').replace(/[.?!]+$/,'').trim();
+ return stripped||s}
+
+function spkBuildExaminerScript(ss,idx,prevIdx,opts){
+ opts=opts||{};
+ if(!ss||!ss.items||!ss.items[idx])return [];
+ const it=ss.items[idx],prev=(prevIdx>=0&&ss.items[prevIdx])?ss.items[prevIdx]:null;
+ const useIntro=opts.forceIntro?true:!!SPK.introOn;
+ const ex=spkGetExaminer();
+ const greet=spkTimeGreeting();
+ const topicP1=spkCleanTopic(it.topic);
+ const p2Subj=spkPart2Subject(it.topic||it.q);
+ const p2Prompt=String(it.q||'').trim().replace(/^(describe|talk about)\b/i,m=>m.toLowerCase()).replace(/[.?!]+$/,'');
+ const p2Bul=(it.bul&&it.bul.length)?'You should say: '+it.bul.map(b=>String(b||'').replace(/[.?!]+$/,'').trim()).join(', ')+'.':'';
+
+ if(!useIntro){
+  if(it.part==2&&ss.phase=='prep')return [it.q,p2Bul].filter(Boolean);
+  return [it.q]}
+
+ // 1) Start of session (prevIdx === -1)
+ if(prevIdx<0){
+  if(it.part==1){
+   if(ss.isExam){
+    return [
+     `${greet}. My name is ${ex.name}, and I will be your IELTS Speaking examiner today.`,
+     `This is a simulated IELTS Speaking test with three parts. Please speak clearly and naturally.`,
+     `Now, in this first part, I'd like to ask you some questions about yourself. Let's talk about ${topicP1}.`,
+     it.q]}
+   if(idx===0){
+    return [
+     `${greet}. My name is ${ex.name}, and I'll be your examiner for this Part 1 practice.`,
+     `Let's talk about ${topicP1}.`,
+     it.q]}
+   return [`Let's talk about ${topicP1}.`,it.q]}
+  if(it.part==2){
+   return [
+    `${greet}. My name is ${ex.name}. Welcome to IELTS Speaking Part 2.`,
+    `I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say, and you can make some notes if you wish.`,
+    `Here is your topic. I'd like you to ${p2Prompt}.`,
+    p2Bul,
+    `Your one minute of preparation time starts now.`
+   ].filter(Boolean)}
+  // Standalone Part 3 start
+  return [
+   `${greet}. My name is ${ex.name}. Let's begin IELTS Speaking Part 3.`,
+   `In this part, I'd like to discuss some more general questions related to ${p2Subj}.`,
+   it.q]}
+
+ // 2) Jumping backwards — keep it clean & quick
+ if(idx<prevIdx)return [it.q];
+
+ // 3) Moving forward within or across Parts
+ if(it.part==1){
+  if(prev&&prev.part==1&&prev.topic&&it.topic&&prev.topic!==it.topic){
+   return [`Thank you. Now let's move on to a different topic. Let's talk about ${topicP1}.`,it.q]}
+  const cues=['Thank you.','Alright.','Okay.','I see.','Right.'];
+  return [cues[idx%cues.length],it.q]}
+
+ if(it.part==2){
+  const lines=[];
+  if(prev&&prev.part==1)lines.push(`Thank you. That is the end of Part 1.`);
+  lines.push(`Now, I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you have one minute to prepare, and you can make some notes if you wish.`);
+  lines.push(`I'd like you to ${p2Prompt}.`);
+  if(p2Bul)lines.push(p2Bul);
+  lines.push(`Your one minute of preparation time starts now.`);
+  return lines}
+
+ // Part 3
+ if(prev&&prev.part==2){
+  return [
+   `Thank you. That is the end of Part 2.`,
+   `We've been talking about ${p2Subj}, and now I'd like to discuss with you some more general questions related to this.`,
+   it.q]}
+ const p3Cues=['Thank you. Let\'s look at another aspect of this.','That\'s an interesting point.','Alright, moving on.','I see. Now let\'s consider this question.'];
+ return [p3Cues[idx%p3Cues.length],it.q]}
+
+function spkRenderExBarHTML(ss){
+ const ex=spkGetExaminer();
+ const v=spkPickVoice(ex.id);
+ const tier=spkVoiceTierLabel(v);
+ const it=ss&&ss.items[ss.idx];
+ let lineTxt=SPK.exLine||'';
+ if(lineTxt&&ss&&!ss.showQ&&it&&lineTxt.trim()===String(it.q||'').trim()){
+  lineTxt='🎧 Đang đọc câu hỏi (ẩn như thi thật — bấm 👁 Hiện câu hỏi để xem)…'}
+ return `<div class="spk-exbar ${SPK.exTalking?'talking':''}" id="spk_exbar">
+  <div class="spk-exav" title="${esc(ex.label)}">${ex.av}</div>
+  <div class="grow" style="min-width:0">
+   <div class="row wrap" style="gap:6px;align-items:center">
+    <b style="font-size:13.5px">${ex.flag} Giám khảo ${esc(ex.name)}</b>
+    <span class="tag n" style="font-size:11px;padding:1px 7px" id="spk_exst">${SPK.exTalking?'Đang nói…':'Sẵn sàng'}</span>
+    <span class="mut" style="font-size:11px" title="${esc(v?v.name:'Trình duyệt mặc định')}">· ${esc(tier)}</span>
+    <span class="spk-exwave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+   </div>
+   <div class="spk-exline" id="spk_exline">${esc(lineTxt||'Bấm 🔊 Nghe câu hỏi hoặc 🎭 Đọc lời dẫn để nghe lại giám khảo.')}</div>
+  </div>
+  <div class="spk-exctl">
+   <button class="btn sm sec spk-skip" data-a="spkskipex">⏩ Bỏ qua lời dẫn</button>
+   <button class="btn sm sec" data-a="spkreplayfull" ${SPK.rec?'disabled':''} title="Nghe lại cả lời chào / dẫn đề của giám khảo">🎭 Lời dẫn</button>
+   <button class="btn sm sec" data-a="spkreplay" ${SPK.rec?'disabled':''} title="Chỉ nghe lại câu hỏi hiện tại">🔊 Câu hỏi</button>
+  </div>
+ </div>`}
+
 function spkAllP1(){return [...SPK_AI_TOPICS.filter(x=>x.kind=='p1'),...(typeof SPK_P1!='undefined'?SPK_P1:[])]}
 function spkAllP2(){return [...SPK_AI_TOPICS.filter(x=>x.kind=='p2'),...(typeof SPK_P2!='undefined'?SPK_P2:[])]}
-
-function spkSpeak(txt){
- try{
-  speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(String(txt||''));
-  u.lang=SPK.accent||'en-GB';
-  u.rate=0.95;
-  const vs=speechSynthesis.getVoices()||[];
-  const v=vs.find(x=>x.lang&&x.lang.startsWith(u.lang))||vs.find(x=>x.lang&&x.lang.startsWith('en'));
-  if(v)u.voice=v;
-  speechSynthesis.speak(u);
- }catch(e){}}
 
 function spkStopTimers(){
  if(SPK._tm){clearInterval(SPK._tm);SPK._tm=null}
@@ -10283,16 +10558,15 @@ function spkStopAudio(){
  const d=$('#spk_dots');if(d)d.classList.remove('on')}
 
 function stopSpeakingSession(){
- spkStopTimers();spkStopAudio();
+ spkStopTimers();spkStopAudio();spkStopExaminer();
  if(SPK._gradeWatch){clearTimeout(SPK._gradeWatch);SPK._gradeWatch=null}
  if(SPK._gradeAc){try{SPK._gradeAc.abort(new DOMException('Đã hủy chấm bài','AbortError'))}catch(e){}SPK._gradeAc=null}
- if(SPK.sess){SPK.sess.grading=false;SPK.sess.gradeStatus=''}
- try{speechSynthesis.cancel()}catch(e){}}
+ if(SPK.sess){SPK.sess.grading=false;SPK.sess.gradeStatus=''}}
 
 function spkStartCountdown(){
  spkStopTimers();
  SPK._tm=setInterval(()=>{
-  if(!SPK.sess||SPK.paused)return;
+  if(!SPK.sess||SPK.paused||SPK.exTalking)return;
   if(SPK.sess.secs>0){
    SPK.sess.secs--;
    const r=$('#spk_ring_v');if(r)r.textContent=SPK.sess.secs;
@@ -10301,7 +10575,9 @@ function spkStartCountdown(){
      toast('⏰ Hết 1 phút chuẩn bị — bắt đầu nói Part 2 (2 phút)!');
      spkEnterSpeakPhase()}
     else if(SPK.sess.phase=='speak'){
+     const it=SPK.sess.items[SPK.sess.idx];
      spkStopAudio();spkStopTimers();
+     if(SPK.introOn)spkSpeakQueue([it&&it.part==2?'Thank you. That is two minutes.':'Thank you.']);
      toast('⏰ Hết giờ cho câu này! Bấm Lưu câu trả lời hoặc Tiếp tục.');
      drawSpkRoom()}}}}
  ,1000)}
@@ -10312,6 +10588,7 @@ async function spkToggleMic(){
   spkStopAudio();
   drawSpkRoom();
   return}
+ spkStopExaminer();
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  SPK.rec=true;SPK.paused=false;SPK._recStart=Date.now();
  const idx=SPK.sess.idx;
@@ -10393,26 +10670,34 @@ function spkLaunchSession(title,items,isExam,startIdx){
   showQ:!isExam,helpOpen:false,helpTab:'outline',aiHelp:'',grading:false,gradeRes:null,qGrades:{}
  };
  SPK.paused=false;
+ SPK.exLine='';
  SPK.view='room';
  drawSpeaking();
- spkSpeak(items[idx].q);
+ spkSpeakQueue(spkBuildExaminerScript(SPK.sess,idx,-1));
  spkStartCountdown()}
 
 function spkEnterSpeakPhase(){
  if(!SPK.sess)return;
+ spkStopExaminer();
  const it=SPK.sess.items[SPK.sess.idx];
  SPK.sess.phase='speak';
  SPK.sess.secs=it.part==2?120:(it.part==3?60:45);
  SPK.sess.maxSecs=SPK.sess.secs;
  SPK.paused=false;
  drawSpkRoom();
+ if(it.part==2&&SPK.introOn){
+  spkSpeakQueue([
+   `Alright. Remember you have one to two minutes for this, so don't worry if I stop you. I'll tell you when the time is up.`,
+   `Can you start speaking now, please?`
+  ])}
  spkStartCountdown()}
 
 function spkGoQuestion(newIdx){
  if(!SPK.sess)return;
- spkStopAudio();spkStopTimers();
+ spkStopAudio();spkStopTimers();spkStopExaminer();
  const n=SPK.sess.items.length;
  if(newIdx<0||newIdx>=n)return;
+ const prevIdx=SPK.sess.idx;
  SPK.sess.idx=newIdx;
  const it=SPK.sess.items[newIdx];
  SPK.sess.phase=it.part==2?'prep':'speak';
@@ -10420,8 +10705,9 @@ function spkGoQuestion(newIdx){
  SPK.sess.maxSecs=SPK.sess.secs;
  SPK.sess.helpOpen=false;SPK.sess.aiHelp='';
  SPK.paused=false;
+ SPK.exLine='';
  drawSpkRoom();
- spkSpeak(it.q);
+ spkSpeakQueue(spkBuildExaminerScript(SPK.sess,newIdx,prevIdx));
  spkStartCountdown()}
 
 /* ====================================================================
@@ -10569,6 +10855,7 @@ function drawSpkRoom(){
   stageHTML=renderSpkReportHTML(ss)}
  else if(ss.phase=='prep'&&it.part==2){
   stageHTML=`<div class="spk-stage">
+   ${spkRenderExBarHTML(ss)}
    <div class="tag o mb">⏱ PART 2 · CHUẨN BỊ 1 PHÚT</div>
    <h2 style="margin:6px 0 14px">You have 1 minute to prepare</h2>
    <div class="spk-cue" style="text-align:left;max-width:620px;margin:0 auto 14px">
@@ -10588,9 +10875,9 @@ function drawSpkRoom(){
   </div>`}
  else{
   stageHTML=`<div class="spk-stage">
+   ${spkRenderExBarHTML(ss)}
    <div class="row between wrap gap mb" style="justify-content:center">
     <span class="tag ${it.part==2?'o':'r'}">PART ${it.part} · CÂU ${ss.idx+1}/${ss.items.length}</span>
-    <button class="btn sm sec" data-a="spkreplay" ${SPK.rec?'disabled':''}>🔊 Nghe giám khảo đọc</button>
     <button class="btn sm sec" data-a="spktogq">${ss.showQ?'🙈 Ẩn câu hỏi':'👁 Hiện câu hỏi'}</button>
    </div>
    ${ss.showQ?`<div style="max-width:660px;margin:8px auto 14px;text-align:${it.part==2?'left':'center'}">
@@ -10666,8 +10953,10 @@ function drawSpkRoom(){
  <div class="spk-room">
   <div class="row between wrap gap mb">
    <div class="row gap"><button class="btn sm sec" data-a="spkback">‹ Thoát</button><b>${esc(ss.title)}</b>${ss.isExam?'<span class="tag r">EXAM SIMULATION</span>':''}</div>
-   <div class="row gap">
-    <select id="spk_acc" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px"><option value="en-GB" ${SPK.accent=='en-GB'?'selected':''}>🇬🇧 Giọng Anh (UK)</option><option value="en-US" ${SPK.accent=='en-US'?'selected':''}>🇺🇸 Giọng Mỹ (US)</option></select>
+   <div class="row gap wrap">
+    <select id="spk_persona" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px" title="Chọn giọng giám khảo">${Object.values(SPK_EXAMINERS).map(ex=>`<option value="${ex.id}" ${SPK.persona==ex.id?'selected':''}>${esc(ex.label)}</option>`).join('')}</select>
+    <select id="spk_rate" class="inp" style="width:auto;padding:5px 9px;font-size:12.5px" title="Tốc độ nói của giám khảo"><option value="0.85" ${SPK.rate<=0.88?'selected':''}>🐢 0.85x Chậm rõ</option><option value="0.94" ${SPK.rate>0.88&&SPK.rate<1.0?'selected':''}>🎙️ 0.94x Chuẩn thi</option><option value="1.04" ${SPK.rate>=1.0?'selected':''}>⚡ 1.04x Tự nhiên</option></select>
+    <button class="btn sm ${SPK.introOn?'':'sec'}" data-a="spkintro" title="Bật/tắt lời chào, giới thiệu chủ đề & chuyển Part như thi thật">${SPK.introOn?'🎭 Lời dẫn: Bật':'🎭 Lời dẫn: Tắt'}</button>
    </div>
   </div>
   ${!ss.isExam&&!ss.gradeRes?`<div class="spk-stepper">${ss.items.map((x,i)=>`<button class="spk-step ${i==ss.idx?'cur':wordsN(ss.ans[i])>=5?'done':''}" data-a="spkjmp" data-i="${i}" title="Part ${x.part} · Câu ${i+1}">${i+1}</button>`).join('')}</div>`:''}
@@ -10675,7 +10964,16 @@ function drawSpkRoom(){
  </div>
  ${drawerHTML}`;
 
- if($('#spk_acc'))$('#spk_acc').onchange=e=>{SPK.accent=e.target.value};
+ if($('#spk_persona'))$('#spk_persona').onchange=e=>{
+  const ex=spkGetExaminer(e.target.value);
+  SPK.persona=ex.id;SPK.accent=ex.lang;
+  store.set('spk_persona_v1',ex.id);
+  drawSpkRoom();
+  if(!SPK.rec)spkSpeakQueue([`Hello. My name is ${ex.name}, and I will be your IELTS Speaking examiner today.`])};
+ if($('#spk_rate'))$('#spk_rate').onchange=e=>{
+  SPK.rate=Number(e.target.value)||0.94;
+  store.set('spk_rate_v1',SPK.rate);
+  toast('🎙️ Đã đổi tốc độ giám khảo: '+SPK.rate+'x')};
  if($('#spk_notes'))$('#spk_notes').oninput=e=>{ss.notes=e.target.value};
  if($('#spk_ta'))$('#spk_ta').oninput=e=>{ss.ans[ss.idx]=e.target.value;const w=$('#spk_wc');if(w)w.textContent=wordsN(e.target.value)+' từ'}}
 
@@ -10701,7 +10999,22 @@ H.spksel=d=>{SPK.selId=d.id;drawSpeaking()};
 H.spkclr=()=>{SPK.qtr='all';SPK.search='';drawSpeaking()};
 H.spkhist=()=>{stopSpeakingSession();SPK.view='history';drawSpeaking()};
 H.spkback=()=>{stopSpeakingSession();SPK.view='gallery';SPK.sess=null;drawSpeaking()};
-H.spkreplay=()=>{if(!SPK.sess)return;const it=SPK.sess.items[SPK.sess.idx];spkSpeak(it.q)};
+H.spkreplay=()=>{
+ if(!SPK.sess)return;
+ const it=SPK.sess.items[SPK.sess.idx];
+ if(it.part==2&&SPK.sess.phase=='prep'&&it.bul&&it.bul.length){
+  spkSpeakQueue([it.q,'You should say: '+it.bul.join(', ')+'.']);return}
+ spkSpeakQueue([it.q])};
+H.spkreplayfull=()=>{
+ if(!SPK.sess)return;
+ const ss=SPK.sess;
+ spkSpeakQueue(spkBuildExaminerScript(ss,ss.idx,ss.idx===0?-1:ss.idx-1,{forceIntro:true}))};
+H.spkskipex=()=>{spkStopExaminer();toast('⏩ Đã bỏ qua lời dẫn — bạn có thể bắt đầu ngay!')};
+H.spkintro=()=>{
+ SPK.introOn=!SPK.introOn;
+ store.set('spk_intro_v1',SPK.introOn);
+ toast(SPK.introOn?'🎭 Đã bật lời chào & dẫn đề giám khảo chuẩn thi thật':'🔇 Đã tắt lời dẫn — giám khảo chỉ đọc thẳng câu hỏi');
+ drawSpkRoom()};
 H.spktogq=()=>{if(!SPK.sess)return;SPK.sess.showQ=!SPK.sess.showQ;drawSpkRoom()};
 H.spkgospeak=()=>spkEnterSpeakPhase();
 H.spkmic=()=>spkToggleMic();
@@ -10709,7 +11022,7 @@ H.spkprev=()=>SPK.sess&&spkGoQuestion(SPK.sess.idx-1);
 H.spknext=()=>SPK.sess&&spkGoQuestion(SPK.sess.idx+1);
 H.spkjmp=d=>SPK.sess&&spkGoQuestion(+d.i);
 H.spkretry=()=>{if(!SPK.sess)return;const s=SPK.sess;spkLaunchSession(s.title,s.items,s.isExam,0)};
-H.spkhelp=()=>{if(!SPK.sess)return;SPK.sess.helpOpen=true;SPK.paused=true;if(SPK.rec)spkStopAudio();drawSpkRoom()};
+H.spkhelp=()=>{if(!SPK.sess)return;SPK.sess.helpOpen=true;SPK.paused=true;spkStopExaminer();if(SPK.rec)spkStopAudio();drawSpkRoom()};
 H.spkhelpclose=()=>{if(!SPK.sess)return;SPK.sess.helpOpen=false;SPK.paused=false;drawSpkRoom()};
 H.spkhtab=d=>{if(!SPK.sess)return;SPK.sess.helpTab=d.v;drawSpkRoom()};
 H.spksavew=d=>{if(!d.w)return;if(hasW(d.w))return toast('"'+d.w+'" đã có trong Sổ từ!');const obj={word:d.w,pos:d.w.includes(' ')?'phrase':'',ipa:'',vi:d.m||'',example:'',example_vi:'',synonyms:[],collocations:[],box:0,due:0};V.unshift(obj);saveV();if(typeof enrichSavedWord=='function')enrichSavedWord(obj);toast('💾 Đã lưu "'+d.w+'" — đang bổ sung đầy đủ ví dụ & ảnh…');drawSpkRoom()};
@@ -10944,7 +11257,7 @@ function renderSpkReportHTML(ss){
     </div>`}).join('')}</div>`:''}
   ${!jd&&g.body?`<div class="out mt" data-lookup="1">${md(g.body)}</div>`:''}
   <div class="row gap wrap mt2">
-   ${g.modelEn?`<button class="btn sm" data-a="spksaymodel">🔊 Nghe bài mẫu tiêu biểu (${SPK.accent=='en-GB'?'UK':'US'})</button>`:''}
+   ${g.modelEn?`<button class="btn sm" data-a="spksaymodel">🔊 Nghe bài mẫu tiêu biểu (${esc(spkGetExaminer().short)})</button>`:''}
    <button class="btn sm sec" data-a="spkretry">🔄 Luyện lại bộ này</button>
    <button class="btn sm sec" data-a="spkback">🎙️ Chọn đề khác</button>
   </div>
@@ -10960,7 +11273,7 @@ H.spkcancel=()=>{
 
 H.spkgrade1=async()=>{
  if(!SPK.sess||SPK.sess.grading)return;
- spkStopAudio();
+ spkStopAudio();spkStopExaminer();
  const ss=SPK.sess,it=ss.items[ss.idx],ans=(ss.ans[ss.idx]||'').trim();
  const blob=ss.audioBlobs[ss.idx]||null;
  const lowMic=!!(ss.silentClips&&ss.silentClips[ss.idx]);
@@ -11064,7 +11377,7 @@ Trả về CHỈ 1 JSON object hợp lệ:
 
 H.spkgradeall=async()=>{
  if(!SPK.sess||SPK.sess.grading)return;
- spkStopAudio();spkStopTimers();
+ spkStopAudio();spkStopTimers();spkStopExaminer();
  const ss=SPK.sess;
  let pairs=ss.items.map((it,i)=>({
   qIndex:i,part:it.part,q:it.q,a:(ss.ans[i]||'').trim(),blob:ss.audioBlobs[i]||null,
