@@ -744,6 +744,7 @@ function md(s){const L=esc(s).split('\n');let o='',ul=0,ol=0,tb=[];const cl=()=>
   if(/^\|.*\|$/.test(t)){cl();tb.push(t);continue}else ft();
   let m;
   if(!t){cl();continue}
+  if(/^```[a-zA-Z0-9_-]*$/.test(t)){cl();continue}
   if(m=t.match(/^(#{1,4})\s*(.+)$/)){cl();o+=(m[1].length<=2?'<h3>':'<h4>')+inl(m[2])+(m[1].length<=2?'</h3>':'</h4>');continue}
   if(m=t.match(/^[-*•]\s+(.+)$/)){if(ol){o+='</ol>';ol=0}if(!ul){o+='<ul>';ul=1}o+='<li>'+inl(m[1])+'</li>';continue}
   if(m=t.match(/^\d+[.)]\s+(.+)$/)){if(ul){o+='</ul>';ul=0}if(!ol){o+='<ol>';ol=1}o+='<li>'+inl(m[1])+'</li>';continue}
@@ -10592,13 +10593,14 @@ QUY TẮC CHẤM GẮT:
 Đánh giá ngắn gọn, sắc bén bằng tiếng Việt:
 1) **Band thực tế cho câu này** (ghi rõ: **Band X.X** — chỉ thẳng điểm yếu chí mạng về độ trôi chảy / phát âm / từ vựng / ngữ pháp).
 2) **Nhận xét Phát âm & Sửa 2–3 câu diễn đạt tự nhiên hơn** chuẩn Speaking.
-3) **Câu trả lời mẫu TỰ NHIÊN, TỪ VỰNG DỄ NHỚ mà vẫn ĐẠT ĐÚNG BAND ${BAND}** (đặt trong khối \`MODEL:\` trên 1 đoạn tiếng Anh sạch — ưu tiên ngôn ngữ nói đời thường trôi chảy, phrasal verb & collocation quen thuộc dễ nhớ, TUYỆT ĐỐI KHÔNG dùng từ hàn lâm khó đọc/khó thuộc).
-4) **Ghi chú 4–5 từ/cụm từ ăn điểm trong câu mẫu** đặt ngay sau khối \`VOCAB:\`, mỗi dòng đúng cấu trúc:
+3) **Câu trả lời mẫu TỰ NHIÊN, TỪ VỰNG DỄ NHỚ mà vẫn ĐẠT ĐÚNG BAND ${BAND}**: viết ngay sau dòng \`MODEL:\` trên 1 đoạn tiếng Anh sạch (ưu tiên ngôn ngữ nói đời thường trôi chảy, phrasal verb & collocation quen thuộc dễ nhớ, TUYỆT ĐỐI KHÔNG dùng khung code \`\`\` và KHÔNG dùng từ hàn lâm khó đọc/khó thuộc).
+4) **Ghi chú 4–5 từ/cụm từ ăn điểm trong câu mẫu**: viết ngay sau dòng \`VOCAB:\` (KHÔNG dùng khung code \`\`\`), mỗi dòng đúng cấu trúc:
 \`- cụm từ tiếng Anh | /phiên âm IPA/ | nghĩa tiếng Việt ngắn | mẹo dùng ngắn\``;
   const r=await aiAudioGrade(makePrompt(true),blob?[{label:`Part ${it.part} Q${ss.idx+1}`,blob}]:[],false,makePrompt(false),{signal:ac.signal,deadline:Date.now()+totMs});
-  const bm=r.t.match(/Band\s*([0-9](?:\.[05])?)/i);
-  const mm=r.t.match(/MODEL:\s*([\s\S]+?)(?:\n\s*VOCAB:|\n##|\n\n\d\)|$)/i);
-  const vm=r.t.match(/VOCAB:\s*([\s\S]+)$/i);
+  const rawTxt=String(r.t||'').replace(/```[a-zA-Z0-9_-]*\n?/g,'').replace(/```/g,'');
+  const bm=rawTxt.match(/Band\s*([0-9](?:\.[05])?)/i);
+  const mm=rawTxt.match(/MODEL:\s*([\s\S]+?)(?:\n\s*(?:#{1,4}\s*)?(?:\d+[.)]\s*)?(?:\*\*)?\s*(?:VOCAB:|Ghi chú|Từ vựng)|$)/i);
+  const vm=rawTxt.match(/VOCAB:\s*([\s\S]+)$/i);
   const vocabNotes=[];
   if(vm){
    vm[1].split('\n').forEach(ln=>{
@@ -10608,8 +10610,13 @@ QUY TẮC CHẤM GẮT:
   if(r.mode=='text'&&wordsN(ans)<2)bNum=0;
   else if(wordsN(ans)>0&&wordsN(ans)<5&&bNum!=null&&bNum>3.0)bNum=2.5;
   const badge=r.mode=='audio'?'🎧 Nghe giọng thật · ':'';
-  const cleanBody=r.t.replace(/MODEL:[\s\S]*$/i,'').trim();
-  ss.qGrades[ss.idx]={band:(badge+(bNum!=null?bNum.toFixed(1):'')).trim(),body:cleanBody||r.t,model:mm?mm[1].replace(/[*`"]/g,'').trim():'',vocabNotes,modeLabel:'✨ Câu mẫu tự nhiên · dễ nhớ (Band '+BAND+')'};
+  let cleanBody=rawTxt
+   .replace(/(?:\n|^)\s*(?:#{1,4}\s*)?(?:\d+[.)]\s*)?(?:\*\*)?\s*(?:Câu trả lời mẫu|Câu mẫu|Bài mẫu|Sample answer)[^\n]*\n*\s*MODEL:[\s\S]*$/i,'')
+   .replace(/MODEL:[\s\S]*$/i,'')
+   .replace(/(?:\n|^)\s*(?:#{1,4}\s*)?(?:\d+[.)]\s*)?(?:\*\*)?\s*(?:Câu trả lời mẫu|Câu mẫu|Bài mẫu|Sample answer)[^\n]*$/i,'')
+   .replace(/VOCAB:[\s\S]*$/i,'')
+   .trim();
+  ss.qGrades[ss.idx]={band:(badge+(bNum!=null?bNum.toFixed(1):'')).trim(),body:cleanBody||rawTxt,model:mm?mm[1].replace(/[*`"]/g,'').trim():'',vocabNotes,modeLabel:'✨ Câu mẫu tự nhiên · dễ nhớ (Band '+BAND+')'};
   toast(bNum===0?'🔇 Giám khảo chấm Band 0.0 (không có lời nói hợp lệ)':(r.mode=='audio'?'🎧 Đã nghe giọng thật & chấm câu '+(ss.idx+1):'✓ Đã chấm nhanh câu '+(ss.idx+1)));
  }catch(e){if(!(typeof isUserAbort=='function'&&isUserAbort(e)))toast('⚠️ '+em(e).slice(0,110))}
  finally{
