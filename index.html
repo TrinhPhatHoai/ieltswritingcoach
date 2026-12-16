@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>IELTS Writing Coach</title>
+<title>IELTS Writing &amp; Speaking</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1063,10 +1063,13 @@ html[data-theme=dark] .vc-chip.syn{color:#93c5fd}
 /* 1. Collapsible Desktop Sidebar (252px <-> 76px Icon Rail with Tooltips) */
 :root{--side:252px}
 .side{width:var(--side);padding:16px 12px;transition:width .28s var(--ease),padding .28s var(--ease),transform .28s var(--ease);overflow-x:visible}
-.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 4px 16px;margin-bottom:4px;border-bottom:1px solid var(--bd)}
-.brand{padding:2px 4px!important;margin:0;gap:11px;min-width:0;overflow:hidden}
-.brand-txt{white-space:nowrap;overflow:hidden;transition:opacity .2s,width .2s}
-.side-tog{width:32px;height:32px;flex:none;border-radius:10px;border:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 75%,var(--card));color:var(--mut);cursor:pointer;display:grid;place-items:center;transition:all .2s var(--ease)}
+.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 14px;margin-bottom:4px;border-bottom:1px solid var(--bd)}
+.brand{padding:2px!important;margin:0;gap:10px;min-width:0;flex:1;overflow:visible}
+.brand .logo{width:38px;height:38px;border-radius:12px;flex:none}
+.brand-txt{display:flex;flex-direction:column;line-height:1.1;min-width:0;transition:opacity .2s}
+.brand-txt b{font-size:16.5px;font-weight:900;letter-spacing:.03em;color:var(--pr);display:block}
+.brand-txt small{font-size:10.2px;font-weight:800;letter-spacing:.045em;color:var(--tx);opacity:.86;margin-top:3px;white-space:nowrap;display:block}
+.side-tog{width:30px;height:30px;flex:none;border-radius:10px;border:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 75%,var(--card));color:var(--mut);cursor:pointer;display:grid;place-items:center;transition:all .2s var(--ease)}
 .side-tog:hover{color:var(--pr);border-color:color-mix(in srgb,var(--pr) 42%,var(--bd));background:var(--prl);transform:scale(1.06)}
 .side-tog svg{width:16px;height:16px;transition:transform .28s var(--ease)}
 .ni{gap:11px;padding:9px 11px;margin-bottom:2px}
@@ -1179,7 +1182,7 @@ body.gated{background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(225,29,72,
 <div class="app">
  <aside class="side" id="side">
   <div class="side-head">
-   <a class="brand" href="#/home"><span class="logo" id="logo"></span><span class="brand-txt"><b>IELTS</b> Studio</span></a>
+   <a class="brand" href="#/home"><span class="logo" id="logo"></span><span class="brand-txt"><b>IELTS</b><small>WRITING &amp; SPEAKING</small></span></a>
    <button class="side-tog" id="side_tog" data-a="sidetog" title="Thu gọn / Mở rộng thanh bên" aria-label="Thu gọn thanh bên"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
   </div>
   <nav id="snav"></nav>
@@ -2850,13 +2853,13 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=RO
  document.body.classList.remove('nav');document.body.classList.toggle('in-write',k=='write');if(k!='write')document.body.classList.remove('focus');
  if(typeof USER!='undefined'&&!USER){
   document.body.classList.add('gated');
-  document.title='Đăng nhập · IELTS Writing Coach';
+  document.title='Đăng nhập · IELTS Writing & Speaking';
   if(typeof AUTH_READY!='undefined'&&!AUTH_READY){
    $('#m').innerHTML='<div class="auth-wrap"><div class="card pad" style="text-align:center;padding:36px 24px"><div style="font-size:38px">🎓</div><div class="b mt">Đang tải tài khoản…</div></div></div>';
    return}
   ROUTES.account&&ROUTES.account();return}
  document.body.classList.remove('gated');
- $('#ptitle').textContent=TITLES[k];document.title=TITLES[k]+' · IELTS Writing Coach';drawNav(k);updTop();window.scrollTo(0,0);
+ $('#ptitle').textContent=TITLES[k];document.title=TITLES[k]+' · IELTS Writing & Speaking';drawNav(k);updTop();window.scrollTo(0,0);
  if(typeof trackPresence=='function')trackPresence(k);
  try{ROUTES[k](arg)}catch(e){console.error(e);$('#m').innerHTML='<div class="card pad err">Lỗi hiển thị: '+esc(e.message)+'</div>'}
  const _pgEl=$('#m');if(_pgEl){_pgEl.classList.remove('pg-anim');void _pgEl.offsetWidth;_pgEl.classList.add('pg-anim')}
@@ -6876,7 +6879,7 @@ function needInput(k){if(!S.p.trim()&&!hasImg()){toast('Hãy nhập đề bài h
  if((k=='grade'||k=='rewrite'||k=='next')&&wordsN(S.e)<15){toast('Hãy viết ít nhất vài câu trước đã.');return true}return false}
 const ASK_ROLE={an:'long',idea:'long',tpl:'long',para:'fast',rewrite:'long',next:'fast',grade:'grade'};
 H.ask=async(d,b)=>{const k=d.k;if(needInput(k))return;const a=ASK[k];const ttl=a[0]+' '+(k=='rewrite'?'Nâng cấp lên Band '+upBand():a[1]);
- const ckey=(k=='an'||k=='idea'||k=='tpl'||k=='para')&&!hasImg()&&S.p.trim()?((k=='tpl'?'ask5_':'ask3_')+k+'_'+S.m+'_'+BAND+'_'+S.p.trim().slice(0,90)):null;
+ const ckey=(k=='an'||k=='idea'||k=='tpl'||k=='para')&&!hasImg()&&S.p.trim()?((k=='tpl'?'ask6_':'ask3_')+k+'_'+S.m+'_'+BAND+'_'+S.p.trim().slice(0,90)):null;
  if(k=='tpl'&&typeof aiRunModelAnalyzer=='function'){
   if(typeof stopModelTTS=='function')stopModelTTS();
   CAT.aiTitle='📖 Mổ xẻ Bài mẫu chuẩn Band '+BAND;CAT.aiHTML='';CAT.aiRaw='';CAT.modelJson=null;
@@ -7141,7 +7144,14 @@ H.rnd=async(d,b)=>{
 H.newp=()=>{if(S.e.trim()&&!confirm('Bắt đầu bài mới? Bài hiện tại sẽ được lưu vào lịch sử (nếu đủ dài).'))return;setPrompt('',{m:S.m})};
 H.focus=()=>document.body.classList.toggle('focus');
 H.savehist=()=>{if(!S.e.trim())return toast('Chưa có nội dung để lưu.');saveEntry();toast('💾 Đã lưu vào Lịch sử');updTop()};
-H.copyout=()=>{const t=($('#wo')?$('#wo').innerText:'')||S.e;copyText(t,()=>toast(t.trim()?'✓ Đã copy':'Chưa có nội dung để copy'))};
+H.copyout=()=>{
+ if(typeof CAT!='undefined'&&CAT.tab=='ai'&&CAT.modelJson&&CAT.modelJson.full_model_answer){
+  const clean=String(CAT.modelJson.full_model_answer).trim();
+  const wc=wordsN(clean);
+  copyText(clean,()=>{if(typeof notify=='function')notify('Đã copy bài mẫu tiếng Anh!',`Đủ chính xác ${wc} từ (không dính nút giao diện)`,'ok');else toast('✓ Đã copy bài mẫu ('+wc+' từ)')});
+  return}
+ const t=($('#wo')?$('#wo').innerText:'')||S.e;
+ copyText(t,()=>toast(t.trim()?'✓ Đã copy':'Chưa có nội dung để copy'))};
 H.aiwords=async(d,b)=>{if(needInput('x'))return;b.disabled=true;try{const r=await aiJ(`Đề IELTS Writing: ${promptRef()}. Mục tiêu band ${BAND}. Trả về CHỈ JSON mảng 8 phần tử {"word":"","ipa":"","pos":"","vi":"","example":"","example_vi":"","synonyms":[],"collocations":[]}: từ/collocation học thuật chuẩn IELTS Band ${BAND} hữu ích để viết đề này.`);let n=0;r.forEach(x=>{if(x&&x.word&&!hasW(x.word)){x.box=0;x.due=0;V.unshift(x);n++}});saveV();toast('✓ Đã thêm '+n+' từ vào sổ từ vựng');drawNav('write')}catch(e){toast('Lỗi: '+em(e).slice(0,80))}b.disabled=false};
 
 function pgWrite(){const t1=S.m=='1';if(!S.p.trim())W_EDIT=true;W_ITOP=null;
@@ -7896,8 +7906,14 @@ function speakModelFrom(paras,idx){
  u.onerror=()=>{stopModelTTS();if(CAT.tab=='ai')drawCatStudio()};
  speechSynthesis.speak(u)}
 
+function getModelEnglishParas(){
+ if(typeof CAT!='undefined'&&CAT.modelJson&&CAT.modelJson.full_model_answer){
+  const ps=String(CAT.modelJson.full_model_answer).split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+  if(ps.length)return ps}
+ return extractModelEnglish(CAT.aiRaw)}
+
 function renderModelStudioSection(){
- const paras=extractModelEnglish(CAT.aiRaw);
+ const paras=getModelEnglishParas();
  if(!paras.length)return '';
  const hardB=Math.min(9.0,+BAND+0.5).toFixed(1);
  const lvlBadge=M_ST.lvl=='easy'?`<span class="tag g" style="font-size:11.5px">🌿 Đang xem: Phiên bản dễ nhớ · Giữ Band ${BAND}</span>`:M_ST.lvl=='hard'?`<span class="tag r" style="font-size:11.5px">🔥 Đang xem: Phiên bản nâng cấp · Band ${hardB}+</span>`:'';
@@ -7909,6 +7925,7 @@ function renderModelStudioSection(){
     <button class="btn sm ${M_ST.mode=='cloze'?'':'sec'}" data-a="mclztog" data-v="cloze">🧠 Điền khuyết từ C1/C2</button>
    </div>
    <div class="row wrap gap" style="gap:6px">
+    <button class="btn sm sec" data-a="mcopy" title="Copy nguyên văn bài mẫu tiếng Anh sạch sẽ">📋 Copy bài mẫu (${wordsN(CAT.modelJson&&CAT.modelJson.full_model_answer||paras.join('\n\n'))} từ)</button>
     <button class="btn sm ${M_ST.playing?'':'sec'}" data-a="mtts">${M_ST.playing?'⏹ Dừng đọc':'🎧 Nghe bài mẫu'}</button>
     <button class="btn sm ghost" style="padding:4px 8px;font-size:12px" data-a="mttsacc" title="Đổi giọng Anh-Anh / Anh-Mỹ">${M_ST.accent=='en-GB'?'🇬🇧 UK':'🇺🇸 US'}</button>
     <button class="btn sm ghost" style="padding:4px 8px;font-size:12px" data-a="mttsspd" title="Đổi tốc độ đọc">${M_ST.rate}x</button>
@@ -7997,6 +8014,11 @@ function bindModelClozeInputs(){
  $$('.clz-inp').forEach(inp=>{
   inp.oninput=e=>{M_ST.ans[+e.target.dataset.bi]=e.target.value}})}
 
+H.mcopy=()=>{
+ const raw=(typeof CAT!='undefined'&&CAT.modelJson&&CAT.modelJson.full_model_answer)?String(CAT.modelJson.full_model_answer).trim():extractModelEnglish(CAT.aiRaw).join('\n\n').trim();
+ if(!raw)return toast('Chưa có bài mẫu để copy.');
+ const wc=wordsN(raw);
+ copyText(raw,()=>{if(typeof notify=='function')notify('Đã copy bài mẫu tiếng Anh!',`Đủ chính xác ${wc} từ · Dán trực tiếp không lẫn chữ thừa`,'ok');else toast('✓ Đã copy bài mẫu ('+wc+' từ)')})};
 H.mclztog=d=>{stopModelTTS();M_ST.mode=d.v;drawCatStudio()};
 H.mstruct=()=>{M_ST.mode='read';M_ST.structOn=!M_ST.structOn;toast(M_ST.structOn?'🔬 Đã bật Phân tích cấu trúc bài mẫu (Thesis · Topic · Support · Linking · Collocation)':'Đã tắt Phân tích cấu trúc');drawCatStudio()};
 H.mclzbank=()=>{M_ST.showBank=!M_ST.showBank;drawCatStudio()};
@@ -8022,13 +8044,13 @@ H.mclzsave=()=>{
  if(added.length){saveV();toast('💾 Đã lưu '+added.length+' từ — đang tự bổ sung nghĩa, IPA, ví dụ & ảnh…');if(typeof batchEnrichImportedWords=='function')batchEnrichImportedWords(added,true,true);drawNav(location.hash.replace(/^#\/?/,'').split('/')[0]||'write')}
  else toast('Các từ này đã có trong Sổ từ rồi!')};
 H.mtts=()=>{
- const paras=extractModelEnglish(CAT.aiRaw);
+ const paras=getModelEnglishParas();
  if(!paras.length)return toast('Chưa có bài mẫu tiếng Anh để đọc.');
  if(M_ST.playing){stopModelTTS();drawCatStudio();return}
  speakModelFrom(paras,0)};
-H.mttsp=d=>{const paras=extractModelEnglish(CAT.aiRaw);if(!paras.length)return;try{speechSynthesis.cancel()}catch(e){}speakModelFrom(paras,+d.i)};
-H.mttsacc=()=>{M_ST.accent=M_ST.accent=='en-GB'?'en-US':'en-GB';if(M_ST.playing){const i=Math.max(0,M_ST.curP);try{speechSynthesis.cancel()}catch(e){}speakModelFrom(extractModelEnglish(CAT.aiRaw),i)}else drawCatStudio()};
-H.mttsspd=()=>{const sp=[0.85,0.95,1.1,1.25];M_ST.rate=sp[(sp.indexOf(M_ST.rate)+1)%sp.length];if(M_ST.playing){const i=Math.max(0,M_ST.curP);try{speechSynthesis.cancel()}catch(e){}speakModelFrom(extractModelEnglish(CAT.aiRaw),i)}else drawCatStudio()};
+H.mttsp=d=>{const paras=getModelEnglishParas();if(!paras.length)return;try{speechSynthesis.cancel()}catch(e){}speakModelFrom(paras,+d.i)};
+H.mttsacc=()=>{M_ST.accent=M_ST.accent=='en-GB'?'en-US':'en-GB';if(M_ST.playing){const i=Math.max(0,M_ST.curP);try{speechSynthesis.cancel()}catch(e){}speakModelFrom(getModelEnglishParas(),i)}else drawCatStudio()};
+H.mttsspd=()=>{const sp=[0.85,0.95,1.1,1.25];M_ST.rate=sp[(sp.indexOf(M_ST.rate)+1)%sp.length];if(M_ST.playing){const i=Math.max(0,M_ST.curP);try{speechSynthesis.cancel()}catch(e){}speakModelFrom(getModelEnglishParas(),i)}else drawCatStudio()};
 
 
 /* --------------------------------------------------------------------
@@ -15842,23 +15864,59 @@ async function aiRunModelAnalyzer(input,opts){
   prompt:input.prompt||'',
   target_band:tb
  };
+ const isT1=/task\s*1/i.test(payload.skill),isT2=/task\s*2/i.test(payload.skill),isSpk2=/speaking\s*part\s*2/i.test(payload.skill);
+ const minWords=isT2?255:(isT1?155:(isSpk2?150:0));
+ const targetRange=isT2?'275–315':(isT1?'175–210':(isSpk2?'175–220':'55–95'));
  const cal=typeof getBandCalibrationGuide=='function'?'\n\n'+getBandCalibrationGuide(tb):'';
  const extraStyle=opts.styleInstruction?'\nEXTRA CALIBRATION NOTE: '+opts.styleInstruction:'';
- const userMsg=`INPUT JSON:\n${JSON.stringify(payload,null,2)}${cal}${extraStyle}\n\nGenerate a realistic model answer calibrated STRICTLY to target_band ${tb.toFixed(1)} (distinct ideas, vocabulary tier, and sentence complexity appropriate for Band ${tb.toFixed(1)} — do NOT reuse a higher/lower band style). You MUST fill ALL fields in the OUTPUT SCHEMA:\n1. full_model_answer + structural_breakdown (each paragraph with vietnamese_translation & exact_substring highlights).\n2. vietnamese_translation (complete natural Vietnamese translation matching every paragraph).\n3. idea_explanation_and_expansion (logic_summary_vi + 2-3 expansion_ideas with useful_phrases_en).\n4. vocabulary_notes (6-8 useful words/phrases taken directly from the model answer with IPA, meaning_vi, and usage_tip).\n5. why_this_gets_target_band_vi.\nReturn ONLY valid JSON.`;
- const ck=opts.cacheKey||(!opts.styleInstruction&&input.prompt?('ma5_'+payload.skill+'_'+tb.toFixed(1)+'_'+(typeof aiHashKey=='function'?aiHashKey(input.prompt):String(input.prompt).slice(0,85))):null);
+ const lenRule=minWords?`\nMANDATORY REAL WORD COUNT RULE (STRICTLY VERIFIED BY CODE): The English text in BOTH "full_model_answer" AND the sum of all "structural_breakdown[i].text" MUST contain ${targetRange} REAL English words (STRICT MINIMUM: ${minWords} words — NEVER write a short summary!). Every body paragraph must be fully developed (at least ${isT2?'90–110':'55–75'} words each).`:'';
+ const userMsg=`INPUT JSON:\n${JSON.stringify(payload,null,2)}${cal}${extraStyle}${lenRule}\n\nGenerate a realistic model answer calibrated STRICTLY to target_band ${tb.toFixed(1)} (distinct ideas, vocabulary tier, and sentence complexity appropriate for Band ${tb.toFixed(1)} — do NOT reuse a higher/lower band style). You MUST fill ALL fields in the OUTPUT SCHEMA:\n1. full_model_answer + structural_breakdown (each paragraph verbatim matching full_model_answer, with vietnamese_translation & exact_substring highlights).\n2. vietnamese_translation (complete natural Vietnamese translation matching every paragraph).\n3. idea_explanation_and_expansion (logic_summary_vi + 2-3 expansion_ideas with useful_phrases_en).\n4. vocabulary_notes (6-8 useful words/phrases taken directly from the model answer with IPA, meaning_vi, and usage_tip).\n5. why_this_gets_target_band_vi.\nReturn ONLY valid JSON.`;
+ const ck=opts.cacheKey||(!opts.styleInstruction&&input.prompt?('ma6_'+payload.skill+'_'+tb.toFixed(1)+'_'+(typeof aiHashKey=='function'?aiHashKey(input.prompt):String(input.prompt).slice(0,85))):null);
+ const syncModelText=obj=>{
+  if(!obj||typeof obj!='object')return obj;
+  const brkText=Array.isArray(obj.structural_breakdown)?obj.structural_breakdown.map(p=>String(p&&p.text||'').trim()).filter(Boolean).join('\n\n'):'';
+  const rawFull=String(obj.full_model_answer||'').trim();
+  const wcFull=wordsN(rawFull),wcBrk=wordsN(brkText);
+  if(wcBrk>wcFull){obj.full_model_answer=brkText}
+  else if(wcFull>0&&(!Array.isArray(obj.structural_breakdown)||!obj.structural_breakdown.length)){
+   obj.structural_breakdown=rawFull.split(/\n\s*\n/).filter(Boolean).map((tx,i)=>({paragraph_label:'Đoạn '+(i+1),text:tx.trim(),highlights:[]}))}
+  else if(wcFull>wcBrk+15&&Array.isArray(obj.structural_breakdown)){
+   // Đồng bộ lại các đoạn bị cắt ngắn trong structural_breakdown theo full_model_answer đầy đủ
+   const ps=rawFull.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+   if(ps.length===obj.structural_breakdown.length){
+    obj.structural_breakdown.forEach((p,i)=>{if(wordsN(ps[i])>wordsN(p.text||''))p.text=ps[i]})}}
+  // LUÔN đếm từ thực tế bằng wordsN — TUYỆT ĐỐI không tin số word_count do AI tự khai!
+  obj.word_count=wordsN(obj.full_model_answer||'');
+  return obj};
  if(ck&&!opts.fresh&&typeof AIC!='undefined'){
   const cached=AIC.get(ck);
-  if(cached&&typeof cached=='object'&&(cached.vietnamese_translation||cached.vocabulary_notes||(Array.isArray(cached.structural_breakdown)&&cached.structural_breakdown.some(p=>p&&p.vietnamese_translation))))return{...cached,_fromCache:true}}
- const r=await aiJ(userMsg,false,AI_PROMPT_TEMP.MODEL_ANALYZER,'long',opts.fresh?null:ck,{
+  if(cached&&typeof cached=='object'&&(cached.vietnamese_translation||cached.vocabulary_notes||(Array.isArray(cached.structural_breakdown)&&cached.structural_breakdown.some(p=>p&&p.vietnamese_translation)))){
+   const fixedC=syncModelText({...cached,_fromCache:true});
+   if(!minWords||fixedC.word_count>=minWords)return fixedC}}
+ let r=await aiJ(userMsg,false,AI_PROMPT_TEMP.MODEL_ANALYZER,'long',null,{
   signal:opts.signal,
   deadline:opts.deadline,
   systemInstruction:PROMPT_MODEL_ANALYZER,
   includeImages:true
  });
  if(!r||typeof r!='object'||(!r.full_model_answer&&!Array.isArray(r.structural_breakdown)))throw new Error('AI chưa trả về JSON bài mẫu hợp lệ.');
- if(!r.full_model_answer&&Array.isArray(r.structural_breakdown)){
-  r.full_model_answer=r.structural_breakdown.map(p=>p.text||'').filter(Boolean).join('\n\n')}
- r.word_count=r.word_count||wordsN(r.full_model_answer||'');
+ r=syncModelText(r);
+ // Tự động gọi mở rộng ngay nếu AI viết thực tế dưới chuẩn tối thiểu IELTS (Task 1 < 155 từ, Task 2 < 255 từ, Speaking P2 < 150 từ)
+ if(minWords&&r.word_count<minWords){
+  try{
+   const needMore=Math.max(40,(isT2?285:(isT1?185:180))-r.word_count);
+   const expandMsg=`${userMsg}\n\nCRITICAL LENGTH CORRECTION: Your previous draft was ONLY ${r.word_count} actual words, which FAILS the IELTS minimum (${minWords} words)! Add at least +${needMore} real English words by expanding the body paragraphs with concrete details, data comparisons/examples, and fuller explanations so that "full_model_answer" AND the joined "structural_breakdown[i].text" genuinely reach ${targetRange} real English words (at least ${minWords} words). Keep exact Band ${tb.toFixed(1)} level and include FULL Vietnamese translation, idea_explanation_and_expansion, and vocabulary_notes.\nPrevious short draft to expand:\n"""${r.full_model_answer}"""`;
+   const r2=await aiJ(expandMsg,false,0.45,'long',null,{
+    signal:opts.signal,
+    deadline:opts.deadline,
+    systemInstruction:PROMPT_MODEL_ANALYZER,
+    includeImages:true
+   });
+   if(r2&&typeof r2=='object'){
+    syncModelText(r2);
+    if(r2.word_count>r.word_count)r=r2}
+  }catch(_ex){}}
+ if(ck&&!opts.fresh&&typeof AIC!='undefined'&&(!minWords||r.word_count>=minWords))AIC.set(ck,r);
  return r}
 
 /* ====================================================================
@@ -16231,7 +16289,7 @@ function renderModelAnalyzerHTML(data,opts){
  return `<div class="ms-box" data-lookup="1">
   ${data._fromCache?`<div class="row between wrap gap mb" style="padding:6px 10px;border-radius:10px;background:var(--okl);border:1px solid rgba(22,163,74,.25);font-size:12px"><span style="color:var(--ok);font-weight:700">⚡ Đã tải tức thì từ Bộ nhớ đệm bài mẫu (0 tốn lượt AI)</span></div>`:''}
   <div class="row between wrap gap mb">
-   <b style="font-size:14.5px;color:var(--pr)">🔬 Mổ xẻ Bài mẫu · Band ${esc(tb)} (${data.word_count||wordsN(data.full_model_answer)} từ)</b>
+   <b style="font-size:14.5px;color:var(--pr)">🔬 Mổ xẻ Bài mẫu · Band ${esc(tb)} (${wordsN(data.full_model_answer||brk.map(p=>p.text||'').join(' '))} từ thực tế)</b>
    <span class="tag g">Band ${esc(tb)}</span>
   </div>
   <div class="ms-leg mb">${Object.values(MA_TAGS).map(t=>`<span class="ma-hl ${t.cls}">${t.lbl}</span>`).join('')}</div>
