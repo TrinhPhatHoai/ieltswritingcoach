@@ -4395,19 +4395,56 @@ function unwrapAiItems(r){
  if(r&&r.prompt)return[r];
  return []}
 
+function ensureFullTask1Prompt(rawPrompt,vis,tp){
+ const rubric='Summarise the information by selecting and reporting the main features, and make comparisons where relevant.';
+ let p=String(rawPrompt||'').replace(/\s+/g,' ').trim();
+ const descOnly=p.replace(/summari[sz]e\s+the\s+information[\s\S]*$/i,'').trim();
+ const descWords=(descOnly.match(/[A-Za-z]{2,}/g)||[]).length;
+ if(descWords>=10){
+  return /summari[sz]e\s+the\s+information/i.test(p)?p:(p+'\n'+rubric)}
+ // Nếu AI trả thiếu câu mô tả đề bài (chỉ còn câu "Summarise..."), tự dựng lại câu mở đề chuẩn Cambridge từ chính dữ liệu biểu đồ
+ const kindNm=v=>{
+  if(!v)return 'chart';
+  if(v.kind=='line')return 'line graph';
+  if(v.kind=='bar')return 'bar chart';
+  if(v.kind=='pies')return (v.charts&&v.charts.length>1)?'pie charts':'pie chart';
+  if(v.kind=='table')return 'table';
+  if(v.kind=='map_free'||v.kind=='map')return 'maps';
+  if(v.kind=='process'||v.kind=='cutaway')return 'diagram';
+  return 'chart'};
+ const cleanT=s=>String(s||'').replace(/\.+$/,'').trim();
+ let intro='';
+ if(vis&&vis.kind=='mixed'){
+  const a=vis.top||vis.bar,b=vis.bottom||vis.pie;
+  const t1=cleanT(a&&a.title)||'the first set of figures',t2=cleanT(b&&b.title)||'the second set of figures';
+  intro=`The ${kindNm(a)} below shows ${t1}, while the ${kindNm(b)} illustrates ${t2}.`;
+ }else if(vis&&(vis.kind=='map_free'||vis.kind=='map')){
+  intro=`The ${vis.mode=='two_sites'?'map':'maps'} below show ${cleanT(vis.title)||'the redevelopment of a local area'}.`;
+ }else if(vis&&(vis.kind=='process'||vis.kind=='cutaway')){
+  intro=`The diagram below illustrates ${cleanT(vis.title)||'the stages involved in a production process'}.`;
+ }else if(vis){
+  intro=`The ${kindNm(vis)} below gives information about ${cleanT(vis.title)||String(tp||'an academic dataset').split(' (')[0]}.`;
+ }else{
+  intro=`The charts below give information about ${String(tp||'the main statistical trends').split(' (')[0]}.`}
+ return intro+'\n'+rubric}
+
 let AI_GALLERY=store.get('iel_ai_gallery_v1',[]);
 if(!Array.isArray(AI_GALLERY))AI_GALLERY=[];
-// Tự động chuẩn hóa & sửa dữ liệu cho mọi biểu đồ AI đã lưu trước đó (không để biểu đồ trống hoặc 0, 0, 0!)
+// Tự động chuẩn hóa & sửa dữ liệu + câu đề bị thiếu cho mọi đề AI đã lưu trước đó
 (()=>{
  let changed=false;
  AI_GALLERY.forEach(it=>{
   if(it&&it.vis){
    const before=JSON.stringify(it.vis);
    it.vis=normalizeT1Vis(it.vis,(it.aiData||'')+' '+(it.q||''));
-   if(JSON.stringify(it.vis)!==before)changed=true}});
+   if(JSON.stringify(it.vis)!==before)changed=true}
+  if(it&&it.task=='1'&&it.q){
+   const fixedQ=ensureFullTask1Prompt(it.q,it.vis,it.t);
+   if(fixedQ!==it.q){it.q=fixedQ;changed=true}}});
  if(changed)store.set('iel_ai_gallery_v1',AI_GALLERY);
  if(typeof S!='undefined'&&S&&S.customVis){
-  S.customVis=normalizeT1Vis(S.customVis,(S.aiData||'')+' '+(S.p||''))}})();
+  S.customVis=normalizeT1Vis(S.customVis,(S.aiData||'')+' '+(S.p||''));
+  if(S.m=='1'&&S.p)S.p=ensureFullTask1Prompt(S.p,S.customVis,S.t)}})();
 function saveAiGallery(items,task){
  let added=0;
  (items||[]).forEach(it=>{
@@ -4457,17 +4494,26 @@ async function aiGenOne(task='2',type='all',kw=''){
  const kwLine=kw?`Chủ đề người dùng yêu cầu: "${kw}". `:'Hãy TỰ SÁNG TẠO hoàn toàn một bối cảnh thực tế mới lạ, chuẩn đề thi Cambridge/IDP (TUYỆT ĐỐI KHÔNG sao chép các đề mẫu quen thuộc). ';
  const avoidList=typeof getRecentTopics=='function'?getRecentTopics('t1',15):AIF.seen.slice(-15);
  const avoid=avoidList.length?`\nCẤM TRÙNG các chủ đề đã tạo gần đây (recent_topics):\n- ${avoidList.join('\n- ')}\n`:'';
- const q=`[Nonce #${Date.now()}-${Math.floor(Math.random()*99999)}] Bạn là chuyên gia biên soạn đề thi IELTS Writing Task 1 của Cambridge Assessment English. Hãy TỰ TẠO 1 đề thi Task 1 MỚI HOÀN TOÀN thuộc dạng "${tp}". ${kwLine}${avoid}
-Trả về CHỈ JSON hợp lệ:
-{"source":"🤖 AI tự tạo mới · Cambridge Style","type":"${tp}","prompt":"Đề bài tiếng Anh chuẩn thi thật kèm câu Summarise the information by selecting and reporting the main features, and make comparisons where relevant.","imageQuery":"từ khóa tìm ảnh biểu đồ","aiData":"Tóm tắt đầy đủ số liệu & đặc điểm nổi bật","examiner_hidden_notes":{"must_include_overview_trends":["xu hướng tổng quan 1","xu hướng tổng quan 2"],"key_data_comparisons":["so sánh nổi bật"]},"vis":<ĐỐI TƯỢNG VẼ HÌNH THEO MẪU>}
-YÊU CẦU HÌNH VẼ "vis":
+ const q=`[Nonce #${Date.now()}-${Math.floor(Math.random()*99999)}] You are an official Cambridge IELTS Academic Writing Task 1 Test Writer.
+Create ONE 100% ORIGINAL Task 1 prompt of type "${tp}". ${kw?`Requested topic focus: "${kw}".`:'Invent a completely fresh real-world topic, place, or dataset (do NOT copy famous textbook prompts).'}
+${avoid}
+STRICT REQUIREMENT FOR "prompt" FIELD:
+- MUST be 2–3 complete English sentences (35–65 words total).
+- Sentence 1 MUST explicitly describe what EACH chart/map/diagram shows (exact subject, place/groups, units, and time period — for Mixed charts describe BOTH charts clearly: "The [chart 1] below shows ..., while the [chart 2] illustrates ...").
+- Final sentence MUST be: "Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+- NEVER output ONLY "Summarise the information..." without the full description sentence!
+
+Return ONLY valid JSON:
+{"source":"Cambridge Academic Style","type":"${tp}","prompt":"The [chart 1] below shows [full detailed description with units & years], while the [chart 2] illustrates [full second chart description]. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.","imageQuery":"short English search query","aiData":"Complete accurate summary of all data points and key features for examiner grading","examiner_hidden_notes":{"must_include_overview_trends":["overview trend 1","overview trend 2"],"key_data_comparisons":["key comparison 1"]},"vis":<VISUAL OBJECT FOLLOWING SCHEMA BELOW>}
+VISUAL SCHEMA FOR "vis":
 ${visSchemaHint(sub,mode)}`;
  const role=MAP_TERRAINS.has(sub)?'search':'fast';
  let r=await aiJ(q,wantSearch,0.75,role);
  let items=unwrapAiItems(r);
  const one=items[0]||(Array.isArray(r)?r[0]:r);
  if(one&&one.vis&&one.vis.kind=='map_free'&&!one.vis.terrain)one.vis.terrain=sub;
- if(one&&one.vis)one.vis=normalizeT1Vis(one.vis,(one.aiData||'')+' '+(one.prompt||''));
+ if(one&&one.vis)one.vis=normalizeT1Vis(one.vis,(one.aiData||'')+' '+(one.prompt||one.prompt_text||''));
+ if(one)one.prompt=ensureFullTask1Prompt(one.prompt||one.prompt_text||'',one.vis,tp);
  if(one&&one.examiner_hidden_notes)one.hiddenNotes=one.examiner_hidden_notes;
  if(one){one.freshAi=true;one.generatedAt=Date.now();one.source=`🤖 AI tự tạo mới (${new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}) · ${tp.split(' (')[0]}`}
  if(one&&one.prompt){recordSeen([one]);if(typeof recordRecentTopic=='function')recordRecentTopic('t1',one.vis&&one.vis.title||one.prompt.slice(0,80));saveAiGallery([one],'1')}
@@ -15180,6 +15226,7 @@ async function aiGenerateWritingTask1(opts){
  const topicLbl=(r.topic_category?r.topic_category+': ':'')+((cfg&&cfg.title)||r.prompt_text.slice(0,70));
  recordRecentTopic('t1',topicLbl);
  const nowStr=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+ const fullPrompt=typeof ensureFullTask1Prompt=='function'?ensureFullTask1Prompt(r.prompt_text,vis,mapTask1Label(ct)):String(r.prompt_text).trim();
  return {
   freshAi:true,
   generatedAt:Date.now(),
@@ -15187,7 +15234,7 @@ async function aiGenerateWritingTask1(opts){
   type:mapTask1Label(ct),
   chart_type:ct,
   topic_category:r.topic_category||'',
-  prompt:String(r.prompt_text).trim(),
+  prompt:fullPrompt,
   aiData,
   vis,
   chart_config:cfg,
