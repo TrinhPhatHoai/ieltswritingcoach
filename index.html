@@ -15469,7 +15469,7 @@ const AI_PROMPT_TEMP={
  GEN_TEST:0.75
 };
 
-const PROMPT_WRITING_EXAMINER=`You are a senior certified IELTS Writing Examiner (IDP / British Council standard). Grade strictly and realistically. NEVER inflate scores to be polite.
+const PROMPT_WRITING_EXAMINER=`You are a senior certified IELTS Writing Examiner (IDP / British Council standard). Grade strictly, objectively, and BLINDLY across the FULL official scale 1.0–9.0. NEVER inflate scores to be polite, and NEVER anchor to any guessed goal band — grade purely from the actual quality of the candidate's essay alone (a true Band 7.0 essay MUST receive 7.0; a true Band 8.0 essay MUST receive 8.0; a true Band 5.5 essay MUST receive 5.5).
 
 ### MANDATORY PENALTY & CAP RULES (Apply BEFORE scoring)
 1. Word Count: Task 1 min 150 words; Task 2 min 250 words. Under by >15 words -> cap TA/TR at 5.5. Under by >40 words -> cap TA/TR at 4.5.
@@ -15482,24 +15482,23 @@ const PROMPT_WRITING_EXAMINER=`You are a senior certified IELTS Writing Examiner
 - \`task_type\`: "Task 1" | "Task 2"
 - \`prompt\`: Exam question (plus chart data if Task 1)
 - \`essay\`: Candidate's essay
-- \`target_band\`: Goal band (e.g., 6.0, 6.5, 7.0)
 - \`due_vocabulary\`: Array of words from user's vocab notebook
 
 ### OUTPUT SCHEMA (Return ONLY valid JSON; explanations in Vietnamese, examples/rewrites in English)
 {
-  "overall_band": 6.0,
+  "overall_band": 0.0,
   "word_count": 260,
   "penalty_applied": "Không có | Ghi rõ lý do bị giới hạn điểm nếu vi phạm mục Penalty",
   "criteria": {
     "task_achievement_or_response": {
-      "score": 6.0,
+      "score": 0.0,
       "strengths": ["..."],
       "weaknesses": ["Chỉ rõ thiếu ý nào hoặc lạc đề chỗ nào"],
       "actionable_fix": "Cách sửa cụ thể để tăng 0.5 - 1.0 band"
     },
-    "coherence_and_cohesion": { "score": 6.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
-    "lexical_resource": { "score": 6.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
-    "grammatical_range_and_accuracy": { "score": 5.5, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." }
+    "coherence_and_cohesion": { "score": 0.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
+    "lexical_resource": { "score": 0.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
+    "grammatical_range_and_accuracy": { "score": 0.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." }
   },
   "error_patterns": ["Lỗi lặp lại nhiều nhất (kèm số lần mắc)"],
   "used_due_vocabulary": [
@@ -15511,12 +15510,12 @@ const PROMPT_WRITING_EXAMINER=`You are a senior certified IELTS Writing Examiner
       "status": "green | yellow | red",
       "issue_type": "none | grammar | vocabulary | cohesion | task_relevance",
       "explanation_vi": "Giải thích ngắn gọn, đi thẳng vào lỗi",
-      "upgraded_sentence": "Câu đã sửa lỗi và nâng cấp phù hợp target_band"
+      "upgraded_sentence": "Câu đã sửa lỗi và nâng cấp lên mức +0.5–1.0 band so với điểm thực tế của bài"
     }
   ],
   "target_band_rewrite": {
-    "calibrated_for_band": 6.5,
-    "rewritten_essay": "Viết lại toàn bài giữ nguyên ý tưởng gốc của học viên, nâng cấp ngôn ngữ đúng mức target_band (không viết quá xa thực tế).",
+    "calibrated_for_band": 0.0,
+    "rewritten_essay": "Viết lại toàn bài giữ nguyên ý tưởng gốc của học viên, nâng cấp tự nhiên lên mức min(9.0, overall_band + 0.5) (đặt calibrated_for_band = min(9.0, overall_band + 0.5)).",
     "key_upgrades": [
       { "original": "...", "upgraded": "...", "reason_vi": "..." }
     ]
@@ -15526,7 +15525,7 @@ const PROMPT_WRITING_EXAMINER=`You are a senior certified IELTS Writing Examiner
   ]
 }`;
 
-const PROMPT_SPEAKING_EXAMINER=`You are a senior certified IELTS Speaking Examiner. Evaluate the candidate's spoken response strictly across all 4 official criteria: Fluency & Coherence (FC), Lexical Resource (LR), Grammatical Range & Accuracy (GRA), and Pronunciation (P).
+const PROMPT_SPEAKING_EXAMINER=`You are a senior certified IELTS Speaking Examiner. Evaluate the candidate's spoken response strictly, objectively, and BLINDLY across all 4 official criteria (0.0–9.0): Fluency & Coherence (FC), Lexical Resource (LR), Grammatical Range & Accuracy (GRA), and Pronunciation (P). NEVER anchor scores to any external goal band — score purely on actual spoken performance.
 
 ### STRICT SPEAKING RULES
 1. Length & Development Check:
@@ -15545,11 +15544,10 @@ const PROMPT_SPEAKING_EXAMINER=`You are a senior certified IELTS Speaking Examin
 - \`questions\`: The examiner's question(s) / Cue Card
 - \`transcript\`: Candidate's spoken transcript
 - \`duration_seconds\`: Speaking duration (optional)
-- \`target_band\`: Goal band
 
 ### OUTPUT SCHEMA (Return ONLY valid JSON; explanations in Vietnamese)
 {
-  "overall_band": 6.0,
+  "overall_band": 0.0,
   "speaking_metrics": {
     "estimated_wpm": 115,
     "filler_words_count": 4,
@@ -15557,11 +15555,11 @@ const PROMPT_SPEAKING_EXAMINER=`You are a senior certified IELTS Speaking Examin
     "repeated_words": ["very (5)", "good (4)"]
   },
   "criteria": {
-    "fluency_and_coherence": { "score": 6.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
-    "lexical_resource": { "score": 6.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
-    "grammatical_range_and_accuracy": { "score": 5.5, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
+    "fluency_and_coherence": { "score": 0.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
+    "lexical_resource": { "score": 0.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
+    "grammatical_range_and_accuracy": { "score": 0.0, "strengths": ["..."], "weaknesses": ["..."], "actionable_fix": "..." },
     "pronunciation": {
-      "score": 6.0,
+      "score": 0.0,
       "is_estimated_from_text": true,
       "high_risk_words": [
         { "word": "environment", "ipa": "/ɪnˈvaɪ.rən.mənt/", "common_vn_mistake": "Hay quên âm cuối /t/ và nhấn sai trọng âm" }
@@ -15574,12 +15572,12 @@ const PROMPT_SPEAKING_EXAMINER=`You are a senior certified IELTS Speaking Examin
       "original_utterance": "Exact spoken sentence",
       "status": "green | yellow | red",
       "explanation_vi": "Chỉ rõ lỗi ngữ pháp nói, dùng từ dịch word-by-word từ tiếng Việt, hoặc diễn đạt cứng",
-      "natural_spoken_upgrade": "Cách nói tự nhiên như người bản xứ ở mức target_band"
+      "natural_spoken_upgrade": "Cách nói tự nhiên như người bản xứ ở mức +0.5–1.0 band so với điểm thực tế"
     }
   ],
   "target_band_spoken_sample": {
-    "calibrated_for_band": 6.5,
-    "natural_response": "Câu trả lời mẫu giữ ý của học viên, dùng văn phong nói tự nhiên, có nhấn nhá và từ nối hội thoại.",
+    "calibrated_for_band": 0.0,
+    "natural_response": "Câu trả lời mẫu giữ ý của học viên, dùng văn phong nói tự nhiên ở mức min(9.0, overall_band + 0.5).",
     "follow_up_question": "1 câu hỏi nối tiếp (Follow-up) mà giám khảo thật sẽ hỏi ngay sau câu trả lời này để học viên luyện phản xạ."
   },
   "extracted_useful_vocab": [
@@ -15726,15 +15724,15 @@ async function aiRunWritingExaminer(input,opts){
  const targetBand=Number(input.target_band||BAND)||6.5;
  const dueVocab=Array.isArray(input.due_vocabulary)?input.due_vocabulary:[];
  const fastNote=opts.fastMode?'\nFAST MODE: Keep explanations concise (1 sentence each) and limit key_upgrades to 4 items while still strictly returning the FULL valid JSON schema.':'';
+ // CHẤM MÙ TUYỆT ĐỐI (BLIND GRADING): TUYỆT ĐỐI KHÔNG gửi target_band của người dùng vào giám khảo để tránh hiệu ứng neo điểm (Anchoring Bias)!
  const payload={
   task_type:taskType,
   prompt:input.prompt||'',
   essay:input.essay||'',
-  target_band:targetBand,
   due_vocabulary:dueVocab
  };
  const hiddenBlock=input.examiner_hidden_notes?`\nEXAMINER_HIDDEN_NOTES (CONFIDENTIAL RUBRIC CHECKLIST — use strictly to audit Task Achievement / Task Response & detect missing trends/parts or off-topic traps):\n${JSON.stringify(input.examiner_hidden_notes,null,2)}\n`:'';
- const userMsg=`INPUT JSON:\n${JSON.stringify(payload,null,2)}\n${hiddenBlock}${input.telemetry?'\nOBJECTIVE ESSAY TELEMETRY (cross-check strictly):\n'+input.telemetry:''}${fastNote}\n\nEvaluate strictly according to the MANDATORY PENALTY & CAP RULES and return ONLY the valid JSON matching the exact OUTPUT SCHEMA. Keep sentence_analysis ordered sequentially covering every sentence of the essay (status: "green" | "yellow" | "red").`;
+ const userMsg=`INPUT JSON:\n${JSON.stringify(payload,null,2)}\n${hiddenBlock}${input.telemetry?'\nOBJECTIVE ESSAY TELEMETRY (cross-check strictly):\n'+input.telemetry:''}${fastNote}\n\nBLIND GRADING INSTRUCTION: Evaluate strictly and objectively across the full 1.0–9.0 IELTS scale based ONLY on the essay above. For target_band_rewrite, automatically set calibrated_for_band = min(9.0, overall_band + 0.5). Return ONLY the valid JSON matching the exact OUTPUT SCHEMA. Keep sentence_analysis ordered sequentially covering every sentence of the essay (status: "green" | "yellow" | "red").`;
  const raw=await aiJ(userMsg,false,AI_PROMPT_TEMP.WRITING_EXAMINER,opts.fastMode?'fast':'grade',null,{
   signal:opts.signal,
   deadline:opts.deadline,
@@ -15769,12 +15767,15 @@ async function aiRunWritingExaminer(input,opts){
   revised:String(x.upgraded_sentence||x.revised||x.original_sentence||'').trim(),
   upgraded_sentence:String(x.upgraded_sentence||x.revised||x.original_sentence||'').trim()
  })):[];
- // Chuẩn hóa Side-by-Side Rewrite
+ // Chuẩn hóa Side-by-Side Rewrite (mặc định nâng +0.5 từ điểm thực tế của bài, không phụ thuộc dropdown target)
+ const autoNextBand=Math.min(9.0,sc.overall+0.5);
  const tbr=raw.target_band_rewrite&&typeof raw.target_band_rewrite=='object'?raw.target_band_rewrite:null;
+ const rwBand=Number((tbr&&tbr.calibrated_for_band&&Number(tbr.calibrated_for_band)>=sc.overall)?tbr.calibrated_for_band:autoNextBand).toFixed(1);
+ if(tbr)tbr.calibrated_for_band=Number(rwBand);
  const diffData=(tbr&&tbr.rewritten_essay)?{
-  target:Number(tbr.calibrated_for_band||targetBand).toFixed(1),
+  target:rwBand,
   origEssay:input.essay||'',
-  summary:`Bản viết lại giữ nguyên ý tưởng gốc, nâng cấp chuẩn xác lên đúng mục tiêu Band ${Number(tbr.calibrated_for_band||targetBand).toFixed(1)}.`,
+  summary:`Bản viết lại giữ nguyên ý tưởng gốc, nâng cấp chuẩn xác lên Band ${rwBand} (+0.5 so với điểm thực tế ${sc.overall.toFixed(1)}).`,
   rewritten:String(tbr.rewritten_essay||'').trim(),
   changes:Array.isArray(tbr.key_upgrades)?tbr.key_upgrades.map(u=>({
    orig:String(u.original||u.orig||'').trim(),
@@ -15798,17 +15799,17 @@ async function aiRunSpeakingExaminer(input,opts){
  const audioItems=Array.isArray(input.audioItems)?input.audioItems:[];
  const buildPayloadMsg=(isAudioMode)=>{
   const hasAud=isAudioMode&&audioItems.length>0;
+  // CHẤM MÙ TUYỆT ĐỐI: KHÔNG truyền target_band vào giám khảo Speaking để chống neo điểm!
   const payload={
    part,
    questions:input.questions||'',
    transcript:input.transcript||'',
-   duration_seconds:input.duration_seconds||0,
-   target_band:targetBand
+   duration_seconds:input.duration_seconds||0
   };
   return `INPUT JSON:\n${JSON.stringify(payload,null,2)}\n`
    +(hasAud?`\nATTACHED AUDIO: ${audioItems.length} real candidate voice recording(s). Listen carefully to pronunciation, final consonants (-s/-ed/-t/-d), stress, intonation, pauses, and fillers. Set criteria.pronunciation.is_estimated_from_text = false. If audio is silent/noise-only/no intelligible English, return all scores = 0.0 and "silent": true!\n`:`\nTRANSCRIPT ONLY MODE: If transcript is empty or <2 words with no real speech, set "silent": true and all scores = 0.0 (NEVER default to 5.0). Set criteria.pronunciation.is_estimated_from_text = true.\n`)
    +(input.extraNotes?'\n'+input.extraNotes+'\n':'')
-   +`\nReturn ONLY valid JSON matching the exact OUTPUT SCHEMA (with Vietnamese explanations, English spoken sample & follow_up_question).`};
+   +`\nBLIND GRADING INSTRUCTION: Grade purely and objectively on the full 0.0–9.0 scale from the candidate's response alone. For target_band_spoken_sample, calibrate to min(9.0, overall_band + 0.5). Return ONLY valid JSON matching the exact OUTPUT SCHEMA (with Vietnamese explanations, English spoken sample & follow_up_question).`};
  const res=await aiAudioGrade(
   buildPayloadMsg(true),
   audioItems,
