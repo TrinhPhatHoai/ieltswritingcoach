@@ -14672,19 +14672,31 @@ function initRoamPet(){
   try{actor.releasePointerCapture(e.pointerId)}catch(err){}
   if(RPET.dragMoved){
    actor.classList.remove('drag');
-   // Hạ cánh nhẹ nhàng xuống mặt sàn
+   actor.classList.add('idle');
+   // Rơi từ từ, bồng bềnh nhẹ nhàng xuống mặt sàn (độc lập tần số quét 60/120Hz)
    const b2=getRoamPetBounds();
-   RPET.x=Math.max(b2.minX,Math.min(b2.maxX,RPET.x));
-   const fall=()=>{
-    if(RPET.dragging)return;
-    RPET.y=Math.max(0,RPET.y-Math.max(6,RPET.y*0.2));
-    actor.style.transform=`translate3d(${Math.round(RPET.x)}px,${-Math.round(RPET.y)}px,0)`;
+   const baseX=Math.max(b2.minX,Math.min(b2.maxX,RPET.x));
+   RPET.x=baseX;
+   let prevT=0,elapsed=0;
+   const fall=ts=>{
+    if(RPET.dragging){actor.classList.remove('idle');return}
+    const dt=prevT?Math.min(0.05,(ts-prevT)/1000):0.016;
+    prevT=ts;elapsed+=dt;
+    // Tốc độ rơi êm dịu ~110px/s, chậm dần khi gần chạm đất
+    const spd=RPET.y<70?(52+RPET.y*0.85):112;
+    RPET.y=Math.max(0,RPET.y-spd*dt);
+    const sway=Math.sin(elapsed*4.4)*Math.min(14,RPET.y*0.14);
+    const drawX=Math.max(b2.minX,Math.min(b2.maxX,baseX+sway));
+    RPET.x=drawX;
+    actor.style.transform=`translate3d(${Math.round(drawX)}px,${-Math.round(RPET.y)}px,0)`;
     if(RPET.y>0.5)requestAnimationFrame(fall);
     else{
      RPET.y=0;
+     actor.style.transform=`translate3d(${Math.round(RPET.x)}px,0,0)`;
+     actor.classList.remove('idle');
      actor.classList.add('hop');
      setTimeout(()=>actor.classList.remove('hop'),520);
-     showRoamPetBubble('Hạ cánh an toàn! Đi khám phá tiếp nào 🐾',2400)}};
+     showRoamPetBubble('Hạ cánh êm ái! Đi khám phá tiếp nào 🐾',2400)}};
    requestAnimationFrame(fall);
    return}
   // Xử lý Chạm đơn / Chạm đúp (Double Tap)
