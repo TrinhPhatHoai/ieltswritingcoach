@@ -13,9 +13,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="IELTS Writing &amp; Speaking · AI Studio">
 <meta property="og:description" content="Chấm bài Writing &amp; Speaking chuẩn giám khảo IDP/BC, Whisper AI, Bản đồ nhiệt từng câu &amp; Từ vựng 3D.">
+<meta property="og:image" content="./icon-512.png">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/svg+xml" href="./icon.svg">
-<link rel="apple-touch-icon" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1081,7 +1083,7 @@ html[data-theme=dark] .vc-chip.syn{color:#93c5fd}
 .side{width:var(--side);padding:16px 12px;transition:width .28s var(--ease),padding .28s var(--ease),transform .28s var(--ease);overflow-x:visible}
 .side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 14px;margin-bottom:4px;border-bottom:1px solid var(--bd)}
 .brand{padding:2px!important;margin:0;gap:10px;min-width:0;flex:1;overflow:visible}
-.brand .logo{width:38px;height:38px;border-radius:12px;flex:none}
+.brand .logo{width:38px;height:38px;border-radius:12px;flex:none;overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.28)}
 .brand-txt{display:flex;flex-direction:column;line-height:1.1;min-width:0;transition:opacity .2s}
 .brand-txt b{font-size:16.5px;font-weight:900;letter-spacing:.03em;color:var(--pr);display:block}
 .brand-txt small{font-size:10.2px;font-weight:800;letter-spacing:.045em;color:var(--tx);opacity:.86;margin-top:3px;white-space:nowrap;display:block}
@@ -1312,33 +1314,33 @@ html[data-theme=dark] .ui-i.i-monitor,html[data-theme=dark] .ui-i.i-clock,html[d
    ===================================================================== */
 :root{
  --lg-bg:#e8effa;
- --lg-glass:linear-gradient(145deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.52) 55%,rgba(255,255,255,.66) 100%);
- --lg-glass-hi:linear-gradient(145deg,rgba(255,255,255,.90) 0%,rgba(255,255,255,.68) 100%);
- --lg-glass-sub:rgba(255,255,255,.46);
- --lg-chrome:linear-gradient(180deg,rgba(255,255,255,.76) 0%,rgba(255,255,255,.58) 100%);
- --lg-bd:rgba(255,255,255,.82);
+ --lg-glass:linear-gradient(145deg,rgba(255,255,255,.94) 0%,rgba(247,250,255,.86) 55%,rgba(255,255,255,.90) 100%);
+ --lg-glass-hi:linear-gradient(145deg,rgba(255,255,255,.97) 0%,rgba(248,250,255,.92) 100%);
+ --lg-glass-sub:rgba(241,245,252,.78);
+ --lg-chrome:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(246,249,255,.92) 100%);
+ --lg-bd:rgba(255,255,255,.86);
  --lg-bd-out:rgba(15,23,42,.08);
  --lg-bd-sub:rgba(15,23,42,.075);
- --lg-spec:inset 0 1.5px 0 rgba(255,255,255,.96),inset 1px 0 0 rgba(255,255,255,.62),inset 0 -1px 0 rgba(15,23,42,.05);
- --lg-sh:0 10px 30px rgba(30,41,59,.08),0 2px 6px rgba(30,41,59,.04);
- --lg-sh-hi:0 18px 44px rgba(30,41,59,.13),0 4px 12px rgba(30,41,59,.05);
+ --lg-spec:inset 0 1.5px 0 rgba(255,255,255,.98),inset 1px 0 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(15,23,42,.05);
+ --lg-sh:0 8px 24px rgba(30,41,59,.07),0 1px 4px rgba(30,41,59,.04);
+ --lg-sh-hi:0 14px 36px rgba(30,41,59,.12),0 3px 10px rgba(30,41,59,.05);
  --r:22px;
 }
 html[data-theme=dark]{
- --lg-bg:#050814;
- --lg-glass:linear-gradient(145deg,rgba(255,255,255,.105) 0%,rgba(255,255,255,.04) 48%,rgba(255,255,255,.065) 100%);
- --lg-glass-hi:linear-gradient(145deg,rgba(255,255,255,.15) 0%,rgba(255,255,255,.06) 100%);
- --lg-glass-sub:rgba(255,255,255,.045);
- --lg-chrome:linear-gradient(180deg,rgba(24,32,56,.68) 0%,rgba(12,17,32,.60) 100%);
- --lg-bd:rgba(255,255,255,.18);
+ --lg-bg:#060a14;
+ --lg-glass:linear-gradient(145deg,rgba(24,32,54,.92) 0%,rgba(14,20,36,.88) 55%,rgba(20,28,48,.90) 100%);
+ --lg-glass-hi:linear-gradient(145deg,rgba(30,40,66,.95) 0%,rgba(18,25,44,.92) 100%);
+ --lg-glass-sub:rgba(255,255,255,.048);
+ --lg-chrome:linear-gradient(180deg,rgba(20,28,48,.95) 0%,rgba(12,17,32,.93) 100%);
+ --lg-bd:rgba(255,255,255,.15);
  --lg-bd-out:rgba(255,255,255,.07);
- --lg-bd-sub:rgba(255,255,255,.11);
- --lg-spec:inset 0 1px 0 rgba(255,255,255,.26),inset 1px 0 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(0,0,0,.42);
- --lg-sh:0 14px 38px rgba(0,0,0,.46),0 2px 8px rgba(0,0,0,.28);
- --lg-sh-hi:0 22px 54px rgba(0,0,0,.62),0 4px 14px rgba(0,0,0,.35);
+ --lg-bd-sub:rgba(255,255,255,.10);
+ --lg-spec:inset 0 1px 0 rgba(255,255,255,.22),inset 1px 0 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.40);
+ --lg-sh:0 10px 28px rgba(0,0,0,.42),0 2px 6px rgba(0,0,0,.25);
+ --lg-sh-hi:0 16px 40px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.32);
 }
 
-/* Luminous Static Ambient Light Mesh (provides real color depth behind glass) */
+/* Luminous Static Ambient Light Mesh (cached single GPU layer, 0 scroll lag) */
 body{
  background-color:var(--lg-bg);
  background-image:none;
@@ -1350,27 +1352,26 @@ body::before{
  inset:0;
  z-index:-1;
  pointer-events:none;
+ transform:translateZ(0);
  background:
-  radial-gradient(ellipse 58% 48% at 8% 6%,rgba(244,63,94,.20),transparent 62%),
-  radial-gradient(ellipse 54% 46% at 92% 10%,rgba(56,189,248,.22),transparent 60%),
-  radial-gradient(ellipse 52% 48% at 78% 88%,rgba(139,92,246,.18),transparent 62%),
-  radial-gradient(ellipse 48% 42% at 16% 86%,rgba(16,185,129,.14),transparent 60%),
+  radial-gradient(ellipse 58% 48% at 8% 6%,rgba(244,63,94,.18),transparent 62%),
+  radial-gradient(ellipse 54% 46% at 92% 10%,rgba(56,189,248,.20),transparent 60%),
+  radial-gradient(ellipse 52% 48% at 78% 88%,rgba(139,92,246,.16),transparent 62%),
+  radial-gradient(ellipse 48% 42% at 16% 86%,rgba(16,185,129,.12),transparent 60%),
   var(--lg-bg);
 }
 html[data-theme=dark] body::before{
  background:
-  radial-gradient(ellipse 54% 46% at 10% 4%,rgba(244,63,94,.26),transparent 60%),
-  radial-gradient(ellipse 52% 44% at 90% 8%,rgba(56,189,248,.22),transparent 58%),
-  radial-gradient(ellipse 56% 48% at 76% 92%,rgba(124,58,237,.26),transparent 62%),
-  radial-gradient(ellipse 44% 38% at 18% 88%,rgba(16,185,129,.16),transparent 58%),
-  radial-gradient(circle at 50% 45%,#0b1124 0%,#050814 100%);
+  radial-gradient(ellipse 54% 46% at 10% 4%,rgba(244,63,94,.24),transparent 60%),
+  radial-gradient(ellipse 52% 44% at 90% 8%,rgba(56,189,248,.20),transparent 58%),
+  radial-gradient(ellipse 56% 48% at 76% 92%,rgba(124,58,237,.24),transparent 62%),
+  radial-gradient(ellipse 44% 38% at 18% 88%,rgba(16,185,129,.14),transparent 58%),
+  radial-gradient(circle at 50% 45%,#0b1124 0%,#060a14 100%);
 }
 
-/* Floating Liquid Glass Sidebar (macOS Tahoe Style on Desktop) */
+/* Floating Liquid Glass Sidebar (macOS Tahoe Style · ZERO backdrop-filter lag) */
 .side{
  background:var(--lg-chrome);
- backdrop-filter:blur(22px) saturate(190%);
- -webkit-backdrop-filter:blur(22px) saturate(190%);
  border:1px solid var(--lg-bd);
  box-shadow:var(--lg-spec),var(--lg-sh);
  contain:layout style;
@@ -1418,13 +1419,11 @@ html[data-theme=dark] body::before{
  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(225,29,72,.38);
 }
 
-/* Floating Liquid Glass Topbar */
+/* Floating Liquid Glass Topbar (ZERO backdrop-filter lag) */
 .top{
  background:var(--lg-chrome);
- backdrop-filter:blur(20px) saturate(190%);
- -webkit-backdrop-filter:blur(20px) saturate(190%);
  border:1px solid var(--lg-bd);
- box-shadow:var(--lg-spec),0 8px 26px rgba(15,23,42,.08);
+ box-shadow:var(--lg-spec),0 8px 24px rgba(15,23,42,.08);
  contain:layout style;
 }
 html[data-theme=dark] .top{
@@ -1450,11 +1449,9 @@ html[data-theme=dark] .top{
 }
 .top.scrolled{box-shadow:var(--lg-spec),var(--lg-sh-hi)}
 
-/* Primary Liquid Glass Surfaces (Main Cards, Studio, Speaking Booth, Vocab) */
+/* Primary Liquid Glass Surfaces (Specular Rim Lighting · ZERO backdrop-filter lag) */
 .card,.bento-kpi,.spk-stage,.vh-hero,.vh-dock,.vh-stat,.stat-mini,.wr-bar,.im-toolbar,.buddy-card,.tm-banner{
  background:var(--lg-glass);
- backdrop-filter:blur(16px) saturate(180%);
- -webkit-backdrop-filter:blur(16px) saturate(180%);
  border:1px solid var(--lg-bd);
  box-shadow:var(--lg-spec),var(--lg-sh);
 }
@@ -1528,21 +1525,17 @@ html:not([data-theme=dark]) .ai-btn{
  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),0 10px 24px rgba(225,29,72,.35);
 }
 
-/* Floating Overlays: Notifications, Popovers, Drawers, Modals & Mobile Liquid Dock */
+/* Floating Overlays: Notifications, Popovers, Drawers, Modals & Mobile Liquid Dock (0 lag) */
 .ntf,.wpop,.ctut-drawer,.vdrawer,.spk-drawer,.modal .mb{
  background:var(--lg-chrome);
- backdrop-filter:blur(24px) saturate(200%);
- -webkit-backdrop-filter:blur(24px) saturate(200%);
  border:1px solid var(--lg-bd);
  box-shadow:var(--lg-spec),var(--lg-sh-hi);
 }
-.modal{background:rgba(6,10,22,.48);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{background:rgba(6,10,22,.62)}
 .bnav{
  background:transparent!important;
- backdrop-filter:none!important;
- -webkit-backdrop-filter:none!important;
  border:1px solid var(--lg-bd);
- box-shadow:var(--lg-spec),0 16px 40px rgba(0,0,0,.32);
+ box-shadow:var(--lg-spec),0 14px 34px rgba(0,0,0,.32);
  isolation:isolate;
 }
 .bnav::before{
@@ -1551,8 +1544,6 @@ html:not([data-theme=dark]) .ai-btn{
  inset:0;
  border-radius:inherit;
  background:var(--lg-chrome);
- backdrop-filter:blur(22px) saturate(195%);
- -webkit-backdrop-filter:blur(22px) saturate(195%);
  z-index:-1;
  pointer-events:none;
 }
@@ -1660,8 +1651,6 @@ html:not([data-theme=dark]) .gmode-seg button.on{
  background:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.10) 100%)!important;
  border:1px solid rgba(255,255,255,.34)!important;
  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.42),0 6px 18px rgba(0,0,0,.16)!important;
- backdrop-filter:blur(12px) saturate(170%);
- -webkit-backdrop-filter:blur(12px) saturate(170%);
 }
 .bh-btn-w{
  background:linear-gradient(180deg,#ffffff 0%,#eef2f9 100%)!important;
@@ -1682,11 +1671,14 @@ html:not([data-theme=dark]) .gmode-seg button.on{
 }
 .fc-face{
  background:var(--lg-chrome);
- backdrop-filter:blur(18px) saturate(185%);
- -webkit-backdrop-filter:blur(18px) saturate(185%);
  border:1px solid var(--lg-bd);
  box-shadow:var(--lg-spec),var(--lg-sh-hi);
 }
+/* Compact Responsive Admin Table (fits 100% inside Desktop viewport without horizontal clipping) */
+.atbl th{padding:9px 10px;font-size:11px}
+.atbl td{padding:9px 10px;font-size:13.5px}
+.adm-acts{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.adm-acts .btn.sm{padding:5px 9px;font-size:12px;border-radius:10px;white-space:nowrap}
 .spk-mic-btn{
  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,transparent 52%),linear-gradient(135deg,#16a34a,#059669);
  border:1px solid rgba(255,255,255,.36);
@@ -10338,20 +10330,20 @@ function drawAdmin(){
    <select class="inp" id="admf" style="width:auto"><option value="all">Tất cả (${ADM.list.length})</option><option value="online">🟢 Đang online (${onN})</option><option value="user">Học viên</option><option value="admin">Admin</option><option value="locked">Đang khóa</option></select>
   </div>
   <div class="card tscroll">
-   ${filtered.length?`<table class="atbl"><thead><tr><th>Tài khoản</th><th>Online lần cuối</th><th>Mục tiêu</th><th>Band TB</th><th>Bài viết</th><th>Từ vựng</th><th>Hoạt động</th><th style="text-align:right">Thao tác</th></tr></thead><tbody>
+   ${filtered.length?`<table class="atbl"><thead><tr><th>Tài khoản</th><th>Online lần cuối</th><th>Band / Mục tiêu</th><th>Tiến độ</th><th>Chuỗi ngày</th><th style="text-align:right">Thao tác</th></tr></thead><tbody>
    ${filtered.sort((a,b)=>{const sa=isSuperAdminObj(a.u)?2:isUserOnline(a.u.id)?1:0,sb=isSuperAdminObj(b.u)?2:isUserOnline(b.u.id)?1:0;if(sb!=sa)return sb-sa;return getUserLastOnline(b.u)-getUserLastOnline(a.u)}).map(({u,st})=>{const self=USER&&u.id==USER.id,on=ONLINE_MAP.get(u.id);const onPg=on&&typeof TITLES!='undefined'?(TITLES[on.page]||on.page):'';const loTs=getUserLastOnline(u),lo=fmtLastOnline(loTs);return `<tr>
-    <td><div class="row gap"><span class="uav" style="position:relative">${esc(u.avatar_emoji||'🎓')}${on?'<i class="on-dot" style="position:absolute;right:-2px;bottom:-2px;border:2px solid var(--card)"></i>':''}</span><div><div class="b">${esc(u.full_name||'(Chưa đặt tên)')} ${on?'<span class="tag g">● Online</span>':''} ${roleBadgeHTML(u)} ${u.locked?'<span class="tag o">🔒 Khóa</span>':''} ${self?'<span class="tag n">Bạn</span>':''}</div><div class="mut sm">${esc(u.email||u.id)}${onPg?' · đang ở <b>'+esc(onPg)+'</b>':''}</div></div></div></td>
-    <td>${on?`<div class="b sm ok">🟢 Đang online</div><div class="mut" style="font-size:12px">${onPg?'📍 '+esc(onPg):'Trực tuyến'}</div>`:`<div class="b sm">${esc(lo.rel)}</div><div class="mut" style="font-size:12px">${esc(lo.abs||'Chưa ghi nhận')}</div>`}</td>
-    <td><span class="tag n">Band ${esc(u.target_band||'6.5')}</span></td>
-    <td><span class="score ${st.avg==null?'na':bandCls(st.avg,+(u.target_band||6.5))}" style="display:inline-block;padding:3px 9px;font-size:14px">${st.avg==null?'–':st.avg.toFixed(1)}</span></td>
-    <td><b>${st.essays}</b> <span class="mut sm">(${st.scored} chấm)</span></td>
-    <td><b>${st.vocab}</b> <span class="mut sm">(${st.mast} thuộc)</span></td>
-    <td><div class="sm">🔥 ${st.streak} ngày</div><div class="mut" style="font-size:12px">${st.lastDay||'Chưa có'}</div></td>
-    <td style="text-align:right;white-space:nowrap">
-     <button class="btn sm" data-a="admview" data-id="${u.id}">Xem</button>
-     ${canLockUser(u)?`<button class="btn sm sec" data-a="admlock" data-id="${u.id}">${u.locked?'Mở khóa':'Khóa'}</button>`:''}
-     ${canChangeRole(u)?`<button class="btn sm sec" data-a="admrole" data-id="${u.id}">${u.role=='admin'?'Hạ học viên':'Cấp Admin'}</button>`:''}
-     ${canWipeUser(u)?`<button class="btn sm ghost" style="color:var(--er);border-color:rgba(239,68,68,.35)" data-a="admwipe" data-id="${u.id}">Xóa dữ liệu</button>`:''}
+    <td><div class="row gap" style="gap:9px;min-width:0"><span class="uav" style="position:relative;width:34px;height:34px;font-size:17px">${esc(u.avatar_emoji||'🎓')}${on?'<i class="on-dot" style="position:absolute;right:-2px;bottom:-2px;border:2px solid var(--card)"></i>':''}</span><div style="min-width:0"><div class="b" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">${esc(u.full_name||'(Chưa đặt tên)')} ${on?'<span class="tag g">● Online</span>':''} ${roleBadgeHTML(u)} ${u.locked?'<span class="tag o">Khóa</span>':''} ${self?'<span class="tag n">Bạn</span>':''}</div><div class="mut sm" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(u.email||u.id)}">${esc(u.email||u.id)}</div></div></div></td>
+    <td style="white-space:nowrap">${on?`<div class="b sm ok">🟢 Đang online</div><div class="mut" style="font-size:11.5px;max-width:140px;overflow:hidden;text-overflow:ellipsis">${onPg?esc(onPg):'Trực tuyến'}</div>`:`<div class="b sm">${esc(lo.rel)}</div><div class="mut" style="font-size:11.5px">${esc(lo.abs||'Chưa ghi nhận')}</div>`}</td>
+    <td style="white-space:nowrap"><div class="row" style="gap:6px"><span class="score ${st.avg==null?'na':bandCls(st.avg,+(u.target_band||6.5))}" style="display:inline-block;padding:2px 8px;font-size:13.5px;min-width:34px;text-align:center">${st.avg==null?'–':st.avg.toFixed(1)}</span><span class="tag n" style="font-size:11.5px">MT ${esc(u.target_band||'6.5')}</span></div></td>
+    <td style="white-space:nowrap"><div class="sm"><b>${st.essays}</b> bài <span class="mut">(${st.scored} chấm)</span></div><div class="mut" style="font-size:11.5px"><b>${st.vocab}</b> từ (${st.mast} thuộc)</div></td>
+    <td style="white-space:nowrap"><div class="sm">🔥 ${st.streak} ngày</div><div class="mut" style="font-size:11.5px">${st.lastDay||'Chưa có'}</div></td>
+    <td style="text-align:right">
+     <div class="adm-acts">
+      <button class="btn sm" data-a="admview" data-id="${u.id}">Xem</button>
+      ${canLockUser(u)?`<button class="btn sm sec" data-a="admlock" data-id="${u.id}">${u.locked?'Mở khóa':'Khóa'}</button>`:''}
+      ${canChangeRole(u)?`<button class="btn sm sec" data-a="admrole" data-id="${u.id}">${u.role=='admin'?'Hạ học viên':'Cấp Admin'}</button>`:''}
+      ${canWipeUser(u)?`<button class="btn sm ghost" style="color:var(--pr);border:1px solid rgba(239,68,68,.35)" data-a="admwipe" data-id="${u.id}">Xóa dữ liệu</button>`:''}
+     </div>
     </td>
    </tr>`}).join('')}</tbody></table>`:empty('users','Không tìm thấy tài khoản phù hợp','Thử đổi từ khóa tìm kiếm hoặc bộ lọc.')}
   </div>`;
@@ -16302,7 +16294,7 @@ ROUTES.settings=pgSettings;
 /* ====================================================================
    KHỞI ĐỘNG
    ==================================================================== */
-$('#logo').innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
+$('#logo').innerHTML='<img src="./icon-192.png" alt="IELTS Studio" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.outerHTML=\'<svg width=24 height=24 viewBox=0\\x200\\x2024\\x2024 fill=none stroke=#fff stroke-width=2 stroke-linecap=round stroke-linejoin=round><path d=M12\\x2020h9/><path d=M16.5\\x203.5a2.1\\x202.1\\x200\\x20013\\x203L7\\x2019l-4\\x201\\x201-4z/></svg>\'">';
 applyTheme();$('#gb').value=BAND;$('#gb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);if(typeof QP_ST!='undefined'){QP_ST.promptKey='';QP_ST.coachData=null}updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud();if(typeof drawContextualTutor=='function')drawContextualTutor();toast('🎯 Đã chuyển mục tiêu sang Band '+BAND+' — Ý tưởng, Bài mẫu & Gia sư AI sẽ tự động căn chuẩn theo Band '+BAND+'!');const rk=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';if(rk=='write'||rk=='templates'||rk=='home'||rk=='speaking'||rk=='roadmap')route()};
 window.addEventListener('beforeunload',()=>{try{saveS()}catch(e){}});
 queueMicrotask(()=>{route();if(typeof initAuth=='function')initAuth()});

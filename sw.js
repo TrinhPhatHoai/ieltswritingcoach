@@ -1,6 +1,6 @@
 /* IELTS Writing & Speaking — Smart PWA Service Worker (Network-First + Instant Offline Fallback) */
-const CACHE_NAME = 'ielts-studio-pwa-v1';
-const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'ielts-studio-pwa-v2';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './favicon.png', './icon-192.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
