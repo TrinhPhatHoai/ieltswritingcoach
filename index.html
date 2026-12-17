@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IELTS Writing &amp; Speaking</title>
+<meta name="description" content="Luyện IELTS Writing, Speaking Whisper AI &amp; Từ vựng 3D chuẩn Cambridge/IDP với AI chấm điểm ±0.5 band.">
+<meta name="theme-color" content="#070b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IELTS Studio">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IELTS Writing &amp; Speaking · AI Studio">
+<meta property="og:description" content="Chấm bài Writing &amp; Speaking chuẩn giám khảo IDP/BC, Whisper AI, Bản đồ nhiệt từng câu &amp; Từ vựng 3D.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16294,6 +16306,9 @@ $('#logo').innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none
 applyTheme();$('#gb').value=BAND;$('#gb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);if(typeof QP_ST!='undefined'){QP_ST.promptKey='';QP_ST.coachData=null}updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud();if(typeof drawContextualTutor=='function')drawContextualTutor();toast('🎯 Đã chuyển mục tiêu sang Band '+BAND+' — Ý tưởng, Bài mẫu & Gia sư AI sẽ tự động căn chuẩn theo Band '+BAND+'!');const rk=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';if(rk=='write'||rk=='templates'||rk=='home'||rk=='speaking'||rk=='roadmap')route()};
 window.addEventListener('beforeunload',()=>{try{saveS()}catch(e){}});
 queueMicrotask(()=>{route();if(typeof initAuth=='function')initAuth()});
+if('serviceWorker' in navigator&&/^https?:$/i.test(location.protocol)){
+ window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+}
 
 
 /* ====================================================================
