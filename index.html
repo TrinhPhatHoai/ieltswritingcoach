@@ -25,7 +25,7 @@
 :root{--bg:#f5f7fb;--card:#ffffff;--tx:#0f172a;--mut:#64748b;--bd:rgba(15,23,42,.085);--pr:#e11d48;--pr2:#be123c;--pr-grad:linear-gradient(135deg,#e11d48 0%,#f43f5e 100%);--prl:rgba(225,29,72,.08);--ok:#16a34a;--okl:rgba(22,163,74,.1);--wr:#d97706;--wrl:rgba(217,119,6,.1);--info:#2563eb;--infol:rgba(37,99,235,.09);--sh:0 1px 2px rgba(15,23,42,.04),0 4px 16px rgba(15,23,42,.045);--sh2:0 12px 34px rgba(15,23,42,.11),0 2px 8px rgba(15,23,42,.05);--sh-pr:0 8px 22px rgba(225,29,72,.26);--ease:cubic-bezier(.22,1,.36,1);--r:18px;--side:242px}
 html[data-theme=dark]{--bg:#090c14;--card:#121726;--tx:#f1f5f9;--mut:#94a3b8;--bd:rgba(255,255,255,.085);--pr:#f43f5e;--pr2:#e11d48;--pr-grad:linear-gradient(135deg,#f43f5e 0%,#e11d48 100%);--prl:rgba(244,63,94,.14);--ok:#22c55e;--okl:rgba(34,197,94,.14);--wr:#f59e0b;--wrl:rgba(245,158,11,.14);--info:#60a5fa;--infol:rgba(96,165,250,.14);--sh:0 1px 2px rgba(0,0,0,.35),0 6px 20px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.04);--sh2:0 16px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);--sh-pr:0 8px 24px rgba(244,63,94,.3);color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
+html{overflow-x:clip;max-width:100%}
 body{margin:0;background:var(--bg);background-image:radial-gradient(ellipse 80% 50% at 15% -10%,color-mix(in srgb,var(--pr) 9%,transparent),transparent 65%),radial-gradient(ellipse 65% 45% at 88% -8%,color-mix(in srgb,var(--info) 8%,transparent),transparent 60%);background-attachment:fixed;color:var(--tx);font:15px/1.6 "Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;max-width:100%}
 ::-webkit-scrollbar{width:7px;height:7px}
 ::-webkit-scrollbar-track{background:transparent}
@@ -532,7 +532,7 @@ body.gated .page{max-width:100%;padding:24px;display:grid;place-items:center;min
 .tscroll{overflow-x:auto}
 .sc-mini{display:inline-flex;gap:4px;flex-wrap:wrap;font-size:11.5px}
 .sc-mini span{background:var(--bg);border-radius:6px;padding:1px 6px;font-weight:700}
-.on-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(22,163,74,.22);animation:onpulse 2s infinite}
+.on-dot{width:9px;height:9px;border-radius:50%;background:#16a34a;display:inline-block;flex:none;box-shadow:0 0 0 3px rgba(22,163,74,.25)}
 @keyframes onpulse{0%,100%{box-shadow:0 0 0 2px rgba(22,163,74,.28)}50%{box-shadow:0 0 0 6px rgba(22,163,74,.05)}}
 .on-list{display:flex;flex-wrap:wrap;gap:10px}
 .on-chip{display:flex;align-items:center;gap:10px;padding:9px 13px;border:1px solid rgba(22,163,74,.32);background:var(--okl);border-radius:13px;cursor:pointer;transition:.14s;min-width:210px}
@@ -1313,63 +1313,50 @@ html[data-theme=dark] .ui-i.i-monitor,html[data-theme=dark] .ui-i.i-clock,html[d
    Engineered for 60-144fps smoothness (static ambient mesh, zero loops)
    ===================================================================== */
 :root{
- --lg-bg:#e8effa;
- --lg-glass:linear-gradient(145deg,rgba(255,255,255,.94) 0%,rgba(247,250,255,.86) 55%,rgba(255,255,255,.90) 100%);
- --lg-glass-hi:linear-gradient(145deg,rgba(255,255,255,.97) 0%,rgba(248,250,255,.92) 100%);
- --lg-glass-sub:rgba(241,245,252,.78);
- --lg-chrome:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(246,249,255,.92) 100%);
- --lg-bd:rgba(255,255,255,.86);
- --lg-bd-out:rgba(15,23,42,.08);
- --lg-bd-sub:rgba(15,23,42,.075);
- --lg-spec:inset 0 1.5px 0 rgba(255,255,255,.98),inset 1px 0 0 rgba(255,255,255,.68),inset 0 -1px 0 rgba(15,23,42,.05);
- --lg-sh:0 8px 24px rgba(30,41,59,.07),0 1px 4px rgba(30,41,59,.04);
- --lg-sh-hi:0 14px 36px rgba(30,41,59,.12),0 3px 10px rgba(30,41,59,.05);
- --r:22px;
+ --lg-bg:#eef2f9;
+ --lg-glass:#ffffff;
+ --lg-glass-hi:#ffffff;
+ --lg-glass-sub:#f4f7fc;
+ --lg-chrome:#ffffff;
+ --lg-bd:rgba(15,23,42,.09);
+ --lg-bd-out:transparent;
+ --lg-bd-sub:rgba(15,23,42,.08);
+ --lg-spec:inset 0 1px 0 rgba(255,255,255,.95);
+ --lg-sh:0 4px 14px rgba(15,23,42,.06);
+ --lg-sh-hi:0 10px 24px rgba(15,23,42,.10);
+ --r:20px;
 }
 html[data-theme=dark]{
- --lg-bg:#060a14;
- --lg-glass:linear-gradient(145deg,rgba(24,32,54,.92) 0%,rgba(14,20,36,.88) 55%,rgba(20,28,48,.90) 100%);
- --lg-glass-hi:linear-gradient(145deg,rgba(30,40,66,.95) 0%,rgba(18,25,44,.92) 100%);
- --lg-glass-sub:rgba(255,255,255,.048);
- --lg-chrome:linear-gradient(180deg,rgba(20,28,48,.95) 0%,rgba(12,17,32,.93) 100%);
- --lg-bd:rgba(255,255,255,.15);
- --lg-bd-out:rgba(255,255,255,.07);
- --lg-bd-sub:rgba(255,255,255,.10);
- --lg-spec:inset 0 1px 0 rgba(255,255,255,.22),inset 1px 0 0 rgba(255,255,255,.09),inset 0 -1px 0 rgba(0,0,0,.40);
- --lg-sh:0 10px 28px rgba(0,0,0,.42),0 2px 6px rgba(0,0,0,.25);
- --lg-sh-hi:0 16px 40px rgba(0,0,0,.55),0 4px 12px rgba(0,0,0,.32);
+ --lg-bg:#080c16;
+ --lg-glass:#111829;
+ --lg-glass-hi:#161f35;
+ --lg-glass-sub:#0d1322;
+ --lg-chrome:#111829;
+ --lg-bd:rgba(255,255,255,.11);
+ --lg-bd-out:transparent;
+ --lg-bd-sub:rgba(255,255,255,.08);
+ --lg-spec:inset 0 1px 0 rgba(255,255,255,.14);
+ --lg-sh:0 6px 18px rgba(0,0,0,.32);
+ --lg-sh-hi:0 12px 28px rgba(0,0,0,.44);
 }
 
-/* Luminous Static Ambient Light Mesh (cached single GPU layer, 0 scroll lag) */
+/* Lightweight Top Ambient Glow (non-fixed, painted once -> 0 alpha-blend scroll lag) */
 body{
  background-color:var(--lg-bg);
- background-image:none;
+ background-image:
+  radial-gradient(ellipse 60% 420px at 14% 0%,rgba(244,63,94,.11),transparent 70%),
+  radial-gradient(ellipse 56% 420px at 88% 0%,rgba(56,189,248,.12),transparent 70%);
+ background-repeat:no-repeat;
+ background-attachment:scroll;
  position:relative;
 }
-body::before{
- content:"";
- position:fixed;
- inset:0;
- z-index:-1;
- pointer-events:none;
- transform:translateZ(0);
- background:
-  radial-gradient(ellipse 58% 48% at 8% 6%,rgba(244,63,94,.18),transparent 62%),
-  radial-gradient(ellipse 54% 46% at 92% 10%,rgba(56,189,248,.20),transparent 60%),
-  radial-gradient(ellipse 52% 48% at 78% 88%,rgba(139,92,246,.16),transparent 62%),
-  radial-gradient(ellipse 48% 42% at 16% 86%,rgba(16,185,129,.12),transparent 60%),
-  var(--lg-bg);
-}
-html[data-theme=dark] body::before{
- background:
-  radial-gradient(ellipse 54% 46% at 10% 4%,rgba(244,63,94,.24),transparent 60%),
-  radial-gradient(ellipse 52% 44% at 90% 8%,rgba(56,189,248,.20),transparent 58%),
-  radial-gradient(ellipse 56% 48% at 76% 92%,rgba(124,58,237,.24),transparent 62%),
-  radial-gradient(ellipse 44% 38% at 18% 88%,rgba(16,185,129,.14),transparent 58%),
-  radial-gradient(circle at 50% 45%,#0b1124 0%,#060a14 100%);
+html[data-theme=dark] body{
+ background-image:
+  radial-gradient(ellipse 58% 440px at 14% 0%,rgba(244,63,94,.18),transparent 70%),
+  radial-gradient(ellipse 56% 440px at 88% 0%,rgba(56,189,248,.15),transparent 70%);
 }
 
-/* Floating Liquid Glass Sidebar (macOS Tahoe Style · ZERO backdrop-filter lag) */
+/* Floating Liquid Glass Sidebar (Opaque fast-blit surface · 120fps smooth) */
 .side{
  background:var(--lg-chrome);
  border:1px solid var(--lg-bd);
@@ -1489,22 +1476,11 @@ html:not([data-theme=dark]) .buddy-card{
  box-shadow:var(--lg-spec);
 }
 
-/* Inner Glass Wells & Writing Studio Integration */
+/* Inner Wells (flat crisp 1px border, zero shadow overhead) */
 .kv,.spk-crit,.spk-qcard,.vdi,.hm-detail,.spk-exbar,.spk-qitem,.pbox,.psec,.st-rhead,.mbar,.sc,.spk-tel>div,.spk-strip,.hm-essay,.deb-log,.pod-script,.tm-col,.ai-btn,.ck,.li{
  background:var(--lg-glass-sub);
  border-color:var(--lg-bd-sub);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.16);
-}
-html:not([data-theme=dark]) .kv,
-html:not([data-theme=dark]) .spk-crit,
-html:not([data-theme=dark]) .spk-qcard,
-html:not([data-theme=dark]) .spk-exbar,
-html:not([data-theme=dark]) .spk-qitem,
-html:not([data-theme=dark]) .pbox,
-html:not([data-theme=dark]) .psec,
-html:not([data-theme=dark]) .sc,
-html:not([data-theme=dark]) .ai-btn{
- box-shadow:inset 0 1px 0 rgba(255,255,255,.85);
+ box-shadow:none;
 }
 .st-rhead,.st-rtabs{
  background:transparent;
@@ -1579,15 +1555,7 @@ html:not([data-theme=dark]) .bnav{
 .btn.sec,.iconbtn,.upill,.top select,.draft-pill,.vh-pill:not(.on),.spk-chip:not(.on),.burger{
  background:var(--lg-glass-hi);
  border:1px solid var(--lg-bd);
- box-shadow:var(--lg-spec),0 3px 10px rgba(15,23,42,.06);
-}
-html:not([data-theme=dark]) .btn.sec,
-html:not([data-theme=dark]) .iconbtn,
-html:not([data-theme=dark]) .upill,
-html:not([data-theme=dark]) .top select,
-html:not([data-theme=dark]) .burger{
- border-color:rgba(255,255,255,.92);
- outline:1px solid rgba(15,23,42,.075);
+ box-shadow:var(--lg-spec);
 }
 .btn.sec:hover:not(:disabled),.iconbtn:hover,.upill:hover,.top select:hover{
  border-color:color-mix(in srgb,var(--pr) 42%,var(--lg-bd));
@@ -1688,6 +1656,22 @@ html:not([data-theme=dark]) .gmode-seg button.on{
  background:linear-gradient(180deg,rgba(255,255,255,.26) 0%,transparent 52%),linear-gradient(135deg,#dc2626,#e11d48);
 }
 @media(max-width:768px){.tm-diff{grid-template-columns:1fr}.buddy-card{padding:14px}.buddy-stage{width:88px;height:88px}.buddy-stage svg{width:70px;height:70px}.deb-msg{max-width:95%}}
+
+/* Zero-Hitch Hover & Instant Interaction Engine (eliminates 1-frame GPU layer promotion stutter on mouseover) */
+.btn:after{display:none!important}
+.card,.bento-kpi,.bento-act,.vc-card,.im-card,.spk-mock,.spk-qitem,.gcard,.stat-mini,.vh-stat,.qcard,.tool,.tcard,.btn,.iconbtn,.upill,.top select,.ni,.ni .ic,.side-tog,.ai-btn,.ai-btn .e,.tabs button,.seg button,.im-mode button,.vh-tabs button{
+ transition:background-color .12s ease,border-color .12s ease,color .12s ease,opacity .12s ease!important;
+}
+.btn:hover:not(:disabled),.im-go:hover,.spk-start:hover,.spk-mic-btn:hover,.iconbtn:hover,.top select:hover,.upill:hover,.side-tog:hover,
+.ni:hover,.ni:hover .ic,.brand:hover .logo,.bento-act:hover,.bento-act:hover:after,.bento-act:hover .ba-ic,.bento-act:hover .ba-arr,
+.bento-kpi:hover,.bento-kpi:hover .bk-ic,.stat-mini:hover,.stat-mini:hover .si,.vh-stat:hover,.vh-stat:hover .vh-sic,
+.qcard:hover,.qcard:hover .qic,.vc-card:hover,.im-card:hover,.spk-mock:hover,.spk-qitem:hover,.gcard:hover,.tool:hover,.tcard:hover,.mcard:hover,.tile:hover,.sc:hover,.hot-card:hover,.on-chip:hover,.buddy-stage:hover,.vimg-wrap:hover img{
+ transform:none!important;
+ filter:none!important;
+}
+.btn:hover:not(:disabled):not(.sec):not(.ghost):not(.bh-btn-w):not(.bh-btn-g){opacity:.92}
+.bento-act:hover{opacity:.95}
+.im-card,.vc-card,.vcard,.spk-mock,.spk-qitem{content-visibility:visible!important}
 </style>
 </head>
 <body class="gated">
