@@ -1672,6 +1672,19 @@ html:not([data-theme=dark]) .gmode-seg button.on{
 .btn:hover:not(:disabled):not(.sec):not(.ghost):not(.bh-btn-w):not(.bh-btn-g){opacity:.92}
 .bento-act:hover{opacity:.95}
 .im-card,.vc-card,.vcard,.spk-mock,.spk-qitem{content-visibility:visible!important}
+
+/* Account Locked Full-Screen Modal Overlay */
+.lock-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,10,20,.9);pointer-events:all}
+.lock-card{width:100%;max-width:460px;background:var(--card);border:1.5px solid rgba(239,68,68,.48);border-radius:24px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55);animation:modalPop .2s var(--ease) both}
+.lock-ic{width:74px;height:74px;margin:0 auto 14px;border-radius:22px;display:grid;place-items:center;font-size:36px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;box-shadow:0 12px 28px rgba(220,38,38,.36)}
+.lock-card h2{margin:0 0 8px;font-size:23px;font-weight:900;color:var(--er);letter-spacing:-.02em}
+.lock-who{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);font-size:12.5px;font-weight:700;color:var(--tx);margin:4px 0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lock-desc{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--mut)}
+.lock-cd-box{background:rgba(239,68,68,.09);border:1px solid rgba(239,68,68,.3);border-radius:16px;padding:13px 16px;margin-bottom:16px}
+.lock-cd-row{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:700;color:var(--tx);margin-bottom:10px}
+.lock-cd-num{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:10px;background:#ef4444;color:#fff;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.lock-cd-bar{height:6px;border-radius:99px;background:rgba(239,68,68,.2);overflow:hidden}
+.lock-cd-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#f59e0b);transition:width .95s linear}
 </style>
 </head>
 <body class="gated">
@@ -3355,7 +3368,7 @@ function say(w){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtteranc
 function modal(html){const m=$('#modal');m.innerHTML='<div class="mb">'+html+'</div>';m.classList.remove('hide');m.onclick=e=>{if(e.target==m)closeModal()}}
 function closeModal(){$('#modal').classList.add('hide')}
 H.close=closeModal;
-document.addEventListener('keydown',e=>{if(e.key=='Escape'){closeModal();closeVDrawer();hideWPop()}});
+document.addEventListener('keydown',e=>{if(typeof _LOCKING_OUT!='undefined'&&_LOCKING_OUT)return;if(e.key=='Escape'){closeModal();closeVDrawer();hideWPop()}});
 
 /* ---- dữ liệu người dùng ---- */
 let HIST=store.get('hist',[]),ACTV=store.get('activity',{}),GOAL=store.get('goal',250);
@@ -3434,6 +3447,10 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=RO
  if(typeof podStopAudio=='function'&&k!='vocab')podStopAudio();
  if(typeof stopSpeakingSession=='function'&&k!='speaking')stopSpeakingSession();
  document.body.classList.remove('nav');document.body.classList.toggle('in-write',k=='write');document.body.classList.toggle('in-vocab',k=='vocab');if(k!='write')document.body.classList.remove('focus');
+ if(typeof isAccountLockedNow=='function'&&isAccountLockedNow()){
+  document.body.classList.add('gated');
+  if(typeof ensureLockedPopup=='function')ensureLockedPopup();
+  return}
  if(typeof USER!='undefined'&&!USER){
   document.body.classList.add('gated');
   document.title='Đăng nhập · IELTS Writing & Speaking';
@@ -3444,13 +3461,14 @@ function route(){const h=location.hash.replace(/^#\/?/,'').split('/');const k=RO
  document.body.classList.remove('gated');
  $('#ptitle').textContent=TITLES[k];document.title=TITLES[k]+' · IELTS Writing & Speaking';drawNav(k);updTop();window.scrollTo(0,0);
  if(typeof trackPresence=='function')trackPresence(k);
+ if(typeof checkAccountLocked=='function')checkAccountLocked(false);
  try{ROUTES[k](arg)}catch(e){console.error(e);$('#m').innerHTML='<div class="card pad err">Lỗi hiển thị: '+esc(e.message)+'</div>'}
  const _pgEl=$('#m');if(_pgEl){_pgEl.classList.remove('pg-anim');requestAnimationFrame(()=>{_pgEl.classList.add('pg-anim')})}
  try{if(typeof ensureCTutDOM=='function'){ensureCTutDOM();if(typeof CTUT!='undefined'&&CTUT&&CTUT.open&&typeof drawContextualTutor=='function')drawContextualTutor()}}catch(e){}}
 let _topEl=null,_topSc=false;
 window.addEventListener('scroll',()=>{const sc=window.scrollY>8;if(sc===_topSc)return;_topSc=sc;if(!_topEl)_topEl=$('.top');if(_topEl)_topEl.classList.toggle('scrolled',sc)},{passive:true});
 window.addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=H[b.dataset.a];if(f){if(b.tagName=='A')e.preventDefault();f(b.dataset,b,e)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(typeof _LOCKING_OUT!='undefined'&&_LOCKING_OUT&&b.dataset.a!='locklogoutnow')return;const f=H[b.dataset.a];if(f){if(b.tagName=='A')e.preventDefault();f(b.dataset,b,e)}});
 
 /* ====================================================================
    AI (bọc lại các hàm có sẵn)
@@ -9760,32 +9778,85 @@ async function expireSessionLogout(sbInst){
   if(typeof notify=='function')notify('Phiên đăng nhập đã hết hạn','Bạn đã rời khỏi web quá 30 phút. Vui lòng đăng nhập lại.','warn',5000);
   else toast('⏰ Đã tự đăng xuất sau hơn 30 phút rời khỏi web.')
  }finally{_EXPIRING=false}}
-async function forceLockLogout(reason,sbInst){
+async function finalizeLockLogout(reason,sbInst){
+ clearInterval(_LOCK_INT);clearTimeout(_LOCK_TM);_LOCK_INT=null;_LOCK_TM=null;
  if(_EXPIRING)return;
  _EXPIRING=true;
  try{
   stopPresence();
-  const sb=sbInst||SB;
+  const sb=sbInst||_LOCK_SB||SB;
   if(sb&&sb.auth)await sb.auth.signOut().catch(()=>{});
+  try{Object.keys(localStorage).forEach(k=>{if(/^sb-.*-auth-token/i.test(k))localStorage.removeItem(k)})}catch(e){}
   resetLocalUserData();
   store.set('last_active_at',0);_LAST_ACT_MEM=0;
   USER=null;PROF=null;SHARED_AI=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;ONLINE_MAP.clear();
-  AUTH_EXPIRED_MSG=reason||'🔒 Tài khoản của bạn đã bị quản trị viên khóa. Liên hệ Admin để được mở khóa.';
+  AUTH_EXPIRED_MSG=reason||_LOCK_REASON||'🔒 Tài khoản của bạn đã bị quản trị viên khóa. Liên hệ Admin để được mở khóa.';
+  const ov=document.getElementById('lock_overlay');if(ov)ov.remove();
+  _LOCKING_OUT=false;_LOCK_SB=null;_CLOUD_LOAD_P=null;
   updUserPill();route();
-  if(typeof notify=='function')notify('Tài khoản đã bị khóa',AUTH_EXPIRED_MSG,'err',7000);
-  else toast(AUTH_EXPIRED_MSG)
- }finally{_EXPIRING=false}}
-let _LOCK_CHK_AT=0;
+ }finally{_LOCKING_OUT=false;_EXPIRING=false}}
+let _LOCKING_OUT=false,_LOCK_CD_SEC=5,_LOCK_INT=null,_LOCK_TM=null,_LOCK_REASON='',_LOCK_WHO='',_LOCK_SB=null,_LOCK_CHK_AT=0,_CLOUD_LOAD_P=null;
+const isAccountLockedNow=()=>!!(_LOCKING_OUT||(PROF&&PROF.locked&&!isSuperAdmin()));
+function ensureLockedPopup(){
+ if(!_LOCKING_OUT)return;
+ let ov=document.getElementById('lock_overlay');
+ if(!ov){
+  ov=document.createElement('div');
+  ov.id='lock_overlay';
+  ov.className='lock-ov';
+  ov.innerHTML=`<div class="lock-card" role="alertdialog" aria-modal="true" aria-labelledby="lock_tit">
+   <div class="lock-ic">🔒</div>
+   <h2 id="lock_tit">Tài khoản đã bị khóa</h2>
+   ${_LOCK_WHO?`<div class="lock-who">👤 ${esc(_LOCK_WHO)}</div>`:''}
+   <p class="lock-desc">${esc(_LOCK_REASON||'Tài khoản của bạn đã bị quản trị viên khóa quyền truy cập. Mọi thao tác trên hệ thống đã bị tạm dừng.')}</p>
+   <div class="lock-cd-box">
+    <div class="lock-cd-row"><span>Tự động đăng xuất sau</span><span class="lock-cd-num" id="lock_cd_n">${_LOCK_CD_SEC}</span><span>giây…</span></div>
+    <div class="lock-cd-bar"><i id="lock_cd_bar" style="width:${Math.max(0,Math.min(100,_LOCK_CD_SEC*20))}%"></i></div>
+   </div>
+   <button type="button" class="btn full" data-a="locklogoutnow">🚪 Đăng xuất ngay</button>
+  </div>`;
+  document.body.appendChild(ov)}
+ const nEl=document.getElementById('lock_cd_n');if(nEl)nEl.textContent=String(Math.max(0,_LOCK_CD_SEC));
+ const bEl=document.getElementById('lock_cd_bar');if(bEl)bEl.style.width=Math.max(0,Math.min(100,_LOCK_CD_SEC*20))+'%'}
+function triggerLockedPopup(reason,sbInst){
+ if(isSuperAdmin())return;
+ if(_LOCKING_OUT){ensureLockedPopup();return}
+ _LOCKING_OUT=true;SYNC_LOCK=true;clearTimeout(SYNC_TM);SYNC_TM=null;
+ _LOCK_REASON=reason||'Tài khoản của bạn đã bị quản trị viên khóa quyền truy cập. Vui lòng liên hệ Admin để được mở khóa.';
+ _LOCK_SB=sbInst||SB;
+ const nm=(PROF&&PROF.full_name)||(USER&&USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||'';
+ const em=(USER&&USER.email)||(PROF&&PROF.email)||'';
+ _LOCK_WHO=nm&&em&&nm!=em?`${nm} (${em})`:(em||nm);
+ _LOCK_CD_SEC=5;
+ try{stopPresence()}catch(e){}
+ try{hideWPop();closeModal()}catch(e){}
+ try{if(typeof stopModelTTS=='function')stopModelTTS()}catch(e){}
+ try{if(typeof podStopAudio=='function')podStopAudio()}catch(e){}
+ try{if(typeof stopSpeakingSession=='function')stopSpeakingSession()}catch(e){}
+ try{const dr=$('#ctut_drawer');if(dr)dr.classList.remove('open')}catch(e){}
+ document.body.classList.add('gated');
+ ensureLockedPopup();
+ requestAnimationFrame(()=>{const bEl=document.getElementById('lock_cd_bar');if(bEl)bEl.style.width='0%'});
+ clearInterval(_LOCK_INT);clearTimeout(_LOCK_TM);
+ _LOCK_INT=setInterval(()=>{
+  _LOCK_CD_SEC=Math.max(0,_LOCK_CD_SEC-1);
+  ensureLockedPopup();
+  if(_LOCK_CD_SEC<=0)finalizeLockLogout(_LOCK_REASON,_LOCK_SB)
+ },1000);
+ _LOCK_TM=setTimeout(()=>finalizeLockLogout(_LOCK_REASON,_LOCK_SB),5200)}
+H.locklogoutnow=()=>finalizeLockLogout(_LOCK_REASON,_LOCK_SB);
 async function checkAccountLocked(force){
- if(!SB||!USER||_EXPIRING||isSuperAdmin())return false;
+ if(!SB||!USER||_EXPIRING||_LOCKING_OUT||isSuperAdmin())return false;
  const now=Date.now();
- if(!force&&now-_LOCK_CHK_AT<20000)return false;
+ if(!force&&now-_LOCK_CHK_AT<4000)return false;
  _LOCK_CHK_AT=now;
  try{
-  const {data,error}=await SB.from('profiles').select('locked,role,email').eq('id',USER.id).maybeSingle();
-  if(!error&&data&&data.locked&&!isSuperAdminObj(data)){
-   await forceLockLogout('🔒 Tài khoản của bạn đã bị quản trị viên khóa.');
-   return true}
+  const {data,error}=await SB.from('profiles').select('locked,role,email,full_name').eq('id',USER.id).maybeSingle();
+  if(!error&&data){
+   PROF={...(PROF||{}),...data};
+   if(data.locked&&!isSuperAdminObj(data)){
+    triggerLockedPopup('Tài khoản của bạn đã bị quản trị viên khóa quyền truy cập. Vui lòng liên hệ Admin để được mở khóa.',SB);
+    return true}}
  }catch(e){}
  return false}
 async function pingLastSeen(force){
@@ -9812,10 +9883,11 @@ async function getSB(){
  SB=sdk.createClient(SUPA_URL,SUPA_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  SB.auth.onAuthStateChange(async(ev,sess)=>{
   if(ev=='PASSWORD_RECOVERY'){USER=sess&&sess.user||null;AUTH_READY=true;RECOVERY=true;touchActivity(true);updUserPill();nav('account');toast('🔐 Hãy đặt mật khẩu mới bên dưới');return}
+  if(_LOCKING_OUT||_EXPIRING)return;
   if(sess&&sess.user&&(ev=='INITIAL_SESSION'||ev=='TOKEN_REFRESHED')&&!isOAuthReturn()&&isSessionExpired()){
    AUTH_READY=true;await expireSessionLogout(SB);return}
   const prev=USER&&USER.id;USER=sess&&sess.user||null;AUTH_READY=true;
-  if(USER&&USER.id!=prev){AUTH_EXPIRED_MSG='';touchActivity(true);const ok=await loadCloudAndMerge(false);if(!ok||!USER)return;updUserPill();const hk=location.hash.replace(/^#\/?/,'').split('/')[0];if((hk=='account'||/access_token=|type=/.test(location.hash))&&!RECOVERY)nav('home');else route()}
+  if(USER&&USER.id!=prev){AUTH_EXPIRED_MSG='';touchActivity(true);const ok=await loadCloudAndMerge(false);if(!ok||_LOCKING_OUT||!USER)return;updUserPill();const hk=location.hash.replace(/^#\/?/,'').split('/')[0];if((hk=='account'||/access_token=|type=/.test(location.hash))&&!RECOVERY)nav('home');else route()}
   else if(!USER){if(prev)resetLocalUserData();PROF=null;SYNC_ST='idle';updUserPill();route()}
   else updUserPill()});
  return SB}
@@ -9891,30 +9963,33 @@ function pushCloudNow(){
  pushCloud(false)}
 
 async function loadCloudAndMerge(showToast){
- if(!SB||!USER)return;
- SYNC_ST='syncing';updUserPill();
- try{
-  const prevOwner=store.get('uid_owner','');
-  const isDiffUser=(prevOwner!==USER.id);
-  if(isDiffUser){resetLocalUserData();store.set('uid_owner',USER.id)}
-  const [{data:pr,error:pe},{data:ud,error:ue}]=await Promise.all([
-   SB.from('profiles').select('*').eq('id',USER.id).maybeSingle(),
-   SB.from('user_data').select('*').eq('user_id',USER.id).maybeSingle()]);
-  if(pe&&!/does not exist/i.test(pe.message))throw pe;
-  if(ue)throw ue;
-  try{const {data:acfg}=await SB.from('app_config').select('ai_cfg').eq('id','global').maybeSingle();
-   if(acfg&&acfg.ai_cfg&&acfg.ai_cfg.keys&&Object.keys(acfg.ai_cfg.keys).length)SHARED_AI=acfg.ai_cfg}catch(e){}
-  if(typeof loadCommunityBankCloud=='function')loadCommunityBankCloud();
-  const defName=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'';
-  if(pr){PROF=pr;
-   if(pr.locked&&!isSuperAdminObj(pr)){
-    await forceLockLogout('🔒 Tài khoản của bạn đã bị quản trị viên khóa. Liên hệ Admin để được mở khóa.',SB);
-    return false}
-   if(!pr.email&&USER.email){PROF.email=USER.email;SB.from('profiles').update({email:USER.email}).eq('id',USER.id).then(()=>{})}
-   if(pr.target_band){BAND=String(pr.target_band);store.set('band',BAND);if($('#gb'))$('#gb').value=BAND}
-   if(pr.daily_goal){GOAL=+pr.daily_goal||250;store.set('goal',GOAL)}}
-  else{PROF={id:USER.id,full_name:defName,email:USER.email||'',avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL,role:'user',locked:false};
-   await SB.from('profiles').upsert({id:USER.id,full_name:defName,email:USER.email||'',avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL})}
+ if(!SB||!USER)return false;
+ if(_LOCKING_OUT)return false;
+ if(_CLOUD_LOAD_P&&!showToast)return _CLOUD_LOAD_P;
+ const run=(async()=>{
+  SYNC_ST='syncing';updUserPill();
+  try{
+   const prevOwner=store.get('uid_owner','');
+   const isDiffUser=(prevOwner!==USER.id);
+   if(isDiffUser){resetLocalUserData();store.set('uid_owner',USER.id)}
+   const [{data:pr,error:pe},{data:ud,error:ue}]=await Promise.all([
+    SB.from('profiles').select('*').eq('id',USER.id).maybeSingle(),
+    SB.from('user_data').select('*').eq('user_id',USER.id).maybeSingle()]);
+   if(pe&&!/does not exist/i.test(pe.message))throw pe;
+   if(ue)throw ue;
+   const defName=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'';
+   if(pr){PROF=pr;
+    if(pr.locked&&!isSuperAdminObj(pr)){
+     triggerLockedPopup('Tài khoản của bạn đã bị quản trị viên khóa quyền truy cập. Vui lòng liên hệ Admin để được mở khóa.',SB);
+     return false}
+    if(!pr.email&&USER.email){PROF.email=USER.email;SB.from('profiles').update({email:USER.email}).eq('id',USER.id).then(()=>{})}
+    if(pr.target_band){BAND=String(pr.target_band);store.set('band',BAND);if($('#gb'))$('#gb').value=BAND}
+    if(pr.daily_goal){GOAL=+pr.daily_goal||250;store.set('goal',GOAL)}}
+   else{PROF={id:USER.id,full_name:defName,email:USER.email||'',avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL,role:'user',locked:false};
+    await SB.from('profiles').upsert({id:USER.id,full_name:defName,email:USER.email||'',avatar_emoji:'🎓',target_band:BAND,daily_goal:GOAL})}
+   try{const {data:acfg}=await SB.from('app_config').select('ai_cfg').eq('id','global').maybeSingle();
+    if(acfg&&acfg.ai_cfg&&acfg.ai_cfg.keys&&Object.keys(acfg.ai_cfg.keys).length)SHARED_AI=acfg.ai_cfg}catch(e){}
+   if(typeof loadCommunityBankCloud=='function')loadCommunityBankCloud();
   let wipedRemotely=false;
   if(ud){
    SYNC_LOCK=true;
@@ -9953,12 +10028,15 @@ async function loadCloudAndMerge(showToast){
   if(wipedRemotely){
    if(typeof notify=='function')notify('Dữ liệu tài khoản đã được đặt lại','Admin tối cao đã xóa trắng dữ liệu học tập của tài khoản này về trạng thái mới.','warn',6000);
    else toast('🧹 Admin tối cao đã đặt lại dữ liệu tài khoản về trạng thái mới.')}
-  else if(showToast)toast('☁️ Đã đồng bộ dữ liệu thành công!')
-  return true
- }catch(e){
-  SYNC_LOCK=false;SYNC_ST='err';updUserPill();
-  if(showToast)toast('⚠️ Lỗi đồng bộ: '+String(e.message||e).slice(0,90));
-  return true}}
+   else if(showToast)toast('☁️ Đã đồng bộ dữ liệu thành công!')
+   return true
+  }catch(e){
+   SYNC_LOCK=false;SYNC_ST='err';updUserPill();
+   if(PROF&&PROF.locked&&!isSuperAdmin()){triggerLockedPopup('Tài khoản của bạn đã bị quản trị viên khóa quyền truy cập.',SB);return false}
+   if(showToast)toast('⚠️ Lỗi đồng bộ: '+String(e.message||e).slice(0,90));
+   return true}})();
+ _CLOUD_LOAD_P=run;
+ try{return await run}finally{if(_CLOUD_LOAD_P===run)_CLOUD_LOAD_P=null}}
 
 async function pushCloud(showToast){
  if(!SB||!USER)return;
@@ -9999,12 +10077,13 @@ async function initAuth(){
  try{const sb=await getSB();if(!sb){AUTH_READY=true;route();return}
   const {data}=await sb.auth.getSession();
   const sessUser=data&&data.session&&data.session.user||null;
+  if(_LOCKING_OUT||_EXPIRING)return;
   if(sessUser&&!isOAuthReturn()&&isSessionExpired()){
    AUTH_READY=true;await expireSessionLogout(sb);return}
   USER=sessUser;AUTH_READY=true;
-  if(USER){touchActivity(true);await loadCloudAndMerge(false)}
+  if(USER){touchActivity(true);const ok=await loadCloudAndMerge(false);if(!ok||_LOCKING_OUT||!USER)return}
   updUserPill();route()}
- catch(e){AUTH_READY=true;updUserPill();route()}}
+ catch(e){AUTH_READY=true;if(!_LOCKING_OUT){updUserPill();route()}}}
 
 ['pointerdown','keydown','touchstart'].forEach(ev=>{
  window.addEventListener(ev,()=>{if(USER&&!_EXPIRING){if(isSessionExpired(false))expireSessionLogout();else touchActivity(false)}},{passive:true})});
@@ -10016,7 +10095,7 @@ document.addEventListener('visibilitychange',()=>{
  else if(document.visibilityState=='visible'){if(isSessionExpired(true))expireSessionLogout();else{touchActivity(true);pingLastSeen(false);checkAccountLocked(true)}}});
 window.addEventListener('focus',()=>{if(USER&&!_EXPIRING){if(isSessionExpired(true))expireSessionLogout();else checkAccountLocked(false)}});
 window.addEventListener('pagehide',()=>{if(USER&&!_EXPIRING){touchActivity(true);pingLastSeen(false)}});
-setInterval(()=>{if(USER&&!_EXPIRING){if(isSessionExpired(true))expireSessionLogout();else checkAccountLocked(false)}},25000);
+setInterval(()=>{if(USER&&!_EXPIRING){if(isSessionExpired(true))expireSessionLogout();else if(_LOCKING_OUT)ensureLockedPopup();else checkAccountLocked(false)}},10000);
 
 /* ---- giao diện Tài khoản ---- */
 function pgAccount(){
@@ -10206,7 +10285,10 @@ function startPresence(){
   PRES_CH.on('presence',{event:'leave'},syncPresenceState);
   PRES_CH.on('broadcast',{event:'admin_lock_user'},({payload})=>{
    if(!USER||!payload||payload.target_id!==USER.id||isSuperAdmin())return;
-   if(payload.locked)forceLockLogout('🔒 Tài khoản của bạn vừa bị quản trị viên khóa.')});
+   if(payload.locked)triggerLockedPopup('Tài khoản của bạn vừa bị quản trị viên khóa quyền truy cập. Vui lòng liên hệ Admin để được mở khóa.',SB)});
+  PRES_CH.on('postgres_changes',{event:'UPDATE',schema:'public',table:'profiles',filter:'id=eq.'+USER.id},({new:row})=>{
+   if(!USER||!row||isSuperAdminObj(row))return;
+   if(row.locked)triggerLockedPopup('Tài khoản của bạn vừa bị quản trị viên khóa quyền truy cập. Vui lòng liên hệ Admin để được mở khóa.',SB)});
   PRES_CH.on('broadcast',{event:'admin_wipe_user'},({payload})=>{
    if(!USER||!payload||payload.target_id!==USER.id)return;
    const wt=+payload.wiped_at||Date.now();
