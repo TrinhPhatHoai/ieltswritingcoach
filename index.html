@@ -9760,6 +9760,34 @@ async function expireSessionLogout(sbInst){
   if(typeof notify=='function')notify('Phiên đăng nhập đã hết hạn','Bạn đã rời khỏi web quá 30 phút. Vui lòng đăng nhập lại.','warn',5000);
   else toast('⏰ Đã tự đăng xuất sau hơn 30 phút rời khỏi web.')
  }finally{_EXPIRING=false}}
+async function forceLockLogout(reason,sbInst){
+ if(_EXPIRING)return;
+ _EXPIRING=true;
+ try{
+  stopPresence();
+  const sb=sbInst||SB;
+  if(sb&&sb.auth)await sb.auth.signOut().catch(()=>{});
+  resetLocalUserData();
+  store.set('last_active_at',0);_LAST_ACT_MEM=0;
+  USER=null;PROF=null;SHARED_AI=null;SYNC_ST='idle';RECOVERY=false;ADM.list=[];ADM.sel=null;ONLINE_MAP.clear();
+  AUTH_EXPIRED_MSG=reason||'🔒 Tài khoản của bạn đã bị quản trị viên khóa. Liên hệ Admin để được mở khóa.';
+  updUserPill();route();
+  if(typeof notify=='function')notify('Tài khoản đã bị khóa',AUTH_EXPIRED_MSG,'err',7000);
+  else toast(AUTH_EXPIRED_MSG)
+ }finally{_EXPIRING=false}}
+let _LOCK_CHK_AT=0;
+async function checkAccountLocked(force){
+ if(!SB||!USER||_EXPIRING||isSuperAdmin())return false;
+ const now=Date.now();
+ if(!force&&now-_LOCK_CHK_AT<20000)return false;
+ _LOCK_CHK_AT=now;
+ try{
+  const {data,error}=await SB.from('profiles').select('locked,role,email').eq('id',USER.id).maybeSingle();
+  if(!error&&data&&data.locked&&!isSuperAdminObj(data)){
+   await forceLockLogout('🔒 Tài khoản của bạn đã bị quản trị viên khóa.');
+   return true}
+ }catch(e){}
+ return false}
 async function pingLastSeen(force){
  if(!SB||!USER)return;
  const now=Date.now();
@@ -9787,7 +9815,7 @@ async function getSB(){
   if(sess&&sess.user&&(ev=='INITIAL_SESSION'||ev=='TOKEN_REFRESHED')&&!isOAuthReturn()&&isSessionExpired()){
    AUTH_READY=true;await expireSessionLogout(SB);return}
   const prev=USER&&USER.id;USER=sess&&sess.user||null;AUTH_READY=true;
-  if(USER&&USER.id!=prev){AUTH_EXPIRED_MSG='';touchActivity(true);await loadCloudAndMerge(false);updUserPill();const hk=location.hash.replace(/^#\/?/,'').split('/')[0];if((hk=='account'||/access_token=|type=/.test(location.hash))&&!RECOVERY)nav('home');else route()}
+  if(USER&&USER.id!=prev){AUTH_EXPIRED_MSG='';touchActivity(true);const ok=await loadCloudAndMerge(false);if(!ok||!USER)return;updUserPill();const hk=location.hash.replace(/^#\/?/,'').split('/')[0];if((hk=='account'||/access_token=|type=/.test(location.hash))&&!RECOVERY)nav('home');else route()}
   else if(!USER){if(prev)resetLocalUserData();PROF=null;SYNC_ST='idle';updUserPill();route()}
   else updUserPill()});
  return SB}
@@ -9880,8 +9908,8 @@ async function loadCloudAndMerge(showToast){
   const defName=(USER.user_metadata&&(USER.user_metadata.full_name||USER.user_metadata.name))||(USER.email||'').split('@')[0]||'';
   if(pr){PROF=pr;
    if(pr.locked&&!isSuperAdminObj(pr)){
-    await SB.auth.signOut().catch(()=>{});resetLocalUserData();USER=null;PROF=null;SYNC_ST='idle';updUserPill();route();
-    toast('🔒 Tài khoản của bạn đã bị quản trị viên khóa.');return}
+    await forceLockLogout('🔒 Tài khoản của bạn đã bị quản trị viên khóa. Liên hệ Admin để được mở khóa.',SB);
+    return false}
    if(!pr.email&&USER.email){PROF.email=USER.email;SB.from('profiles').update({email:USER.email}).eq('id',USER.id).then(()=>{})}
    if(pr.target_band){BAND=String(pr.target_band);store.set('band',BAND);if($('#gb'))$('#gb').value=BAND}
    if(pr.daily_goal){GOAL=+pr.daily_goal||250;store.set('goal',GOAL)}}
@@ -9926,9 +9954,11 @@ async function loadCloudAndMerge(showToast){
    if(typeof notify=='function')notify('Dữ liệu tài khoản đã được đặt lại','Admin tối cao đã xóa trắng dữ liệu học tập của tài khoản này về trạng thái mới.','warn',6000);
    else toast('🧹 Admin tối cao đã đặt lại dữ liệu tài khoản về trạng thái mới.')}
   else if(showToast)toast('☁️ Đã đồng bộ dữ liệu thành công!')
+  return true
  }catch(e){
   SYNC_LOCK=false;SYNC_ST='err';updUserPill();
-  if(showToast)toast('⚠️ Lỗi đồng bộ: '+String(e.message||e).slice(0,90))}}
+  if(showToast)toast('⚠️ Lỗi đồng bộ: '+String(e.message||e).slice(0,90));
+  return true}}
 
 async function pushCloud(showToast){
  if(!SB||!USER)return;
@@ -9983,10 +10013,10 @@ window.addEventListener('scroll',()=>{const n=Date.now();if(n-_scrActT<2000)retu
 document.addEventListener('visibilitychange',()=>{
  if(!USER||_EXPIRING)return;
  if(document.visibilityState=='hidden'){touchActivity(true);pingLastSeen(false)}
- else if(document.visibilityState=='visible'){if(isSessionExpired(true))expireSessionLogout();else{touchActivity(true);pingLastSeen(false)}}});
-window.addEventListener('focus',()=>{if(USER&&!_EXPIRING&&isSessionExpired(true))expireSessionLogout()});
+ else if(document.visibilityState=='visible'){if(isSessionExpired(true))expireSessionLogout();else{touchActivity(true);pingLastSeen(false);checkAccountLocked(true)}}});
+window.addEventListener('focus',()=>{if(USER&&!_EXPIRING){if(isSessionExpired(true))expireSessionLogout();else checkAccountLocked(false)}});
 window.addEventListener('pagehide',()=>{if(USER&&!_EXPIRING){touchActivity(true);pingLastSeen(false)}});
-setInterval(()=>{if(USER&&!_EXPIRING&&isSessionExpired(true))expireSessionLogout()},30000);
+setInterval(()=>{if(USER&&!_EXPIRING){if(isSessionExpired(true))expireSessionLogout();else checkAccountLocked(false)}},25000);
 
 /* ---- giao diện Tài khoản ---- */
 function pgAccount(){
@@ -9996,6 +10026,7 @@ function pgAccount(){
   <div class="auth-wrap">
    <div class="card pad" style="padding:26px 24px">
     <div style="text-align:center;margin-bottom:14px"><div style="font-size:42px">🎓</div><h2 style="margin-top:4px">${AUTH_TAB=='signup'?'Tạo tài khoản mới':AUTH_TAB=='forgot'?'Khôi phục mật khẩu':'Đăng nhập'}</h2><div class="mut sm">Lưu trữ và đồng bộ bài viết, điểm band, sổ từ vựng của bạn</div></div>
+    ${AUTH_EXPIRED_MSG?`<div class="card pad mb" style="border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1);color:var(--er);font-size:13.5px;font-weight:600;line-height:1.5">${esc(AUTH_EXPIRED_MSG)}</div>`:''}
     <div class="tabs mb"><button data-a="authtab" data-v="login" class="${AUTH_TAB=='login'?'on':''}">Đăng nhập</button><button data-a="authtab" data-v="signup" class="${AUTH_TAB=='signup'?'on':''}">Đăng ký</button><button data-a="authtab" data-v="forgot" class="${AUTH_TAB=='forgot'?'on':''}">Quên MK</button></div>
     ${AUTH_TAB!='forgot'?`<button class="gbtn" id="gbtn" data-a="glogin">${G_ICON} Tiếp tục với Google</button><div class="orline">hoặc dùng Email</div>`:''}
     ${AUTH_TAB=='signup'?`<label class="l">Họ và tên</label><input class="inp" id="a_name" placeholder="VD: Nguyễn Minh Anh" autocomplete="name">`:''}
@@ -10070,7 +10101,7 @@ H.authsub=async()=>{
    const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
    if(error)throw error;
    AUTH_EXPIRED_MSG='';touchActivity(true);
-   USER=data.user;await loadCloudAndMerge(false);toast('✓ Đăng nhập thành công!');nav('home')}
+   USER=data.user;const ok=await loadCloudAndMerge(false);if(!ok||!USER){btn.disabled=false;return}toast('✓ Đăng nhập thành công!');nav('home')}
   else if(AUTH_TAB=='signup'){
    const full_name=($('#a_name').value||'').trim()||email.split('@')[0];
    const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{full_name}}});
@@ -10173,6 +10204,9 @@ function startPresence(){
   PRES_CH.on('presence',{event:'sync'},syncPresenceState);
   PRES_CH.on('presence',{event:'join'},syncPresenceState);
   PRES_CH.on('presence',{event:'leave'},syncPresenceState);
+  PRES_CH.on('broadcast',{event:'admin_lock_user'},({payload})=>{
+   if(!USER||!payload||payload.target_id!==USER.id||isSuperAdmin())return;
+   if(payload.locked)forceLockLogout('🔒 Tài khoản của bạn vừa bị quản trị viên khóa.')});
   PRES_CH.on('broadcast',{event:'admin_wipe_user'},({payload})=>{
    if(!USER||!payload||payload.target_id!==USER.id)return;
    const wt=+payload.wiped_at||Date.now();
@@ -10194,6 +10228,7 @@ function startPresence(){
 function trackPresence(pageKey){
  if(!USER)return;
  pingLastSeen(false);
+ checkAccountLocked(false);
  if(!PRES_CH||!PRES_READY)return;
  try{PRES_CH.track(buildPresencePayload(pageKey))}catch(e){}}
 
@@ -10401,12 +10436,30 @@ H.admlock=async d=>{const u=ADM.list.find(x=>x.id==d.id);if(!u)return;
  if(!canLockUser(u))return toast('🛡️ Không thể khóa/mở khóa tài khoản này (quyền Admin tối cao được bảo vệ).');
  const nv=!u.locked;
  if(!confirm((nv?'Khóa':'Mở khóa')+' tài khoản "'+(u.full_name||u.email)+'"?'))return;
- try{const sb=await getSB();const {error}=await sb.from('profiles').update({locked:nv}).eq('id',u.id);if(error)throw error;u.locked=nv;toast(nv?'🔒 Đã khóa tài khoản':'🔓 Đã mở khóa tài khoản');drawAdmin()}catch(e){toast('Lỗi: '+e.message)}};
+ try{
+  const sb=await getSB();
+  const {data:row,error}=await sb.from('profiles').update({locked:nv}).eq('id',u.id).select('id,locked').maybeSingle();
+  if(error)throw error;
+  if(!row||Boolean(row.locked)!==nv)throw new Error('Không lưu được trạng thái khóa vào Supabase (hãy chạy lại file supabase_admin.sql trong SQL Editor).');
+  u.locked=nv;
+  if(nv&&PRES_CH&&PRES_READY&&typeof PRES_CH.send=='function'){
+   PRES_CH.send({type:'broadcast',event:'admin_lock_user',payload:{target_id:u.id,locked:true,by:(USER&&USER.email)||'admin'}}).catch(()=>{})}
+  toast(nv?'🔒 Đã khóa tài khoản & đá khỏi phiên hiện tại':'🔓 Đã mở khóa tài khoản');
+  drawAdmin();
+ }catch(e){toast('Lỗi: '+(e.message||e))}};
 H.admrole=async d=>{const u=ADM.list.find(x=>x.id==d.id);if(!u)return;
  if(!canChangeRole(u))return toast('👑 Chỉ tài khoản Admin tối cao mới có quyền cấp/hạ vai trò Admin.');
  const nv=u.role=='admin'?'user':'admin';
  if(!confirm((nv=='admin'?'Cấp quyền Admin phụ cho':'Hạ về Học viên cho')+' "'+(u.full_name||u.email)+'"?'))return;
- try{const sb=await getSB();const {error}=await sb.from('profiles').update({role:nv}).eq('id',u.id);if(error)throw error;u.role=nv;toast(nv=='admin'?'🛡️ Đã cấp quyền Admin phụ':'👤 Đã đổi về Học viên');drawAdmin()}catch(e){toast('Lỗi: '+e.message)}};
+ try{
+  const sb=await getSB();
+  const {data:row,error}=await sb.from('profiles').update({role:nv}).eq('id',u.id).select('id,role').maybeSingle();
+  if(error)throw error;
+  if(!row||row.role!==nv)throw new Error('Không lưu được vai trò vào Supabase (hãy chạy lại file supabase_admin.sql trong SQL Editor).');
+  u.role=nv;
+  toast(nv=='admin'?'🛡️ Đã cấp quyền Admin phụ':'👤 Đã đổi về Học viên');
+  drawAdmin();
+ }catch(e){toast('Lỗi: '+(e.message||e))}};
 
 H.admwipe=d=>{
  if(!isSuperAdmin())return toast('👑 Chỉ tài khoản Admin tối cao mới có quyền xóa dữ liệu người dùng.');
