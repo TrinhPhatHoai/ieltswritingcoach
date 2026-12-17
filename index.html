@@ -1245,6 +1245,23 @@ body.gated{background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(225,29,72,
 .tabs button,.vh-tabs button,.st-rtabs button,.im-mode button,.vh-pill,.gmode-seg button,.seg button{display:inline-flex;align-items:center;justify-content:center;gap:2px}
 .iconbtn .ui-i{width:17px;height:17px}
 .sbadge .ui-i{width:14px;height:14px;margin-right:4px;color:#f97316}
+/* Semantic Vibrant Icon Colors (avoid flat monochrome icons in hero/tabs/secondary buttons) */
+.ui-i.i-flame{color:#fb923c}
+.ui-i.i-target,.ui-i.i-write,.ui-i.i-arena,.ui-i.i-ban,.ui-i.i-thermo,.ui-i.i-trash{color:#f43f5e}
+.ui-i.i-speaking,.ui-i.i-brain,.ui-i.i-puzzle,.ui-i.i-palette,.ui-i.i-microscope,.ui-i.i-moon{color:#8b5cf6}
+.ui-i.i-monitor,.ui-i.i-clock,.ui-i.i-practice,.ui-i.i-vocab,.ui-i.i-bookOpen,.ui-i.i-image,.ui-i.i-layers,.ui-i.i-roadmap{color:#2563eb}
+html[data-theme=dark] .ui-i.i-monitor,html[data-theme=dark] .ui-i.i-clock,html[data-theme=dark] .ui-i.i-practice,html[data-theme=dark] .ui-i.i-vocab,html[data-theme=dark] .ui-i.i-bookOpen,html[data-theme=dark] .ui-i.i-image,html[data-theme=dark] .ui-i.i-layers,html[data-theme=dark] .ui-i.i-roadmap{color:#38bdf8}
+.ui-i.i-sparkles,.ui-i.i-zap,.ui-i.i-bulb,.ui-i.i-trophy,.ui-i.i-award,.ui-i.i-crown,.ui-i.i-sun{color:#f59e0b}
+.ui-i.i-check,.ui-i.i-trend,.ui-i.i-headphones,.ui-i.i-gamepad,.ui-i.i-play{color:#10b981}
+.ui-i.i-scale,.ui-i.i-barChart,.ui-i.i-message,.ui-i.i-save,.ui-i.i-refresh{color:#6366f1}
+.bh-kicker .ui-i{width:14px;height:14px}
+.bh-kicker .ui-i.i-flame{color:#fb923c}
+.bh-kicker .ui-i.i-target{color:#fb7185}
+.bh-kicker .ui-i.i-clock{color:#38bdf8}
+.bh-btn-w .ui-i{color:#e11d48}
+.bh-btn-g .ui-i.i-speaking{color:#c4b5fd}
+.bh-btn-g .ui-i.i-monitor{color:#7dd3fc}
+.btn:not(.sec):not(.ghost):not(.bh-btn-w):not(.bh-btn-g) .ui-i,.vh-pill.on .ui-i,.bnav a.on .ui-i{color:currentColor}
 .bnav a{gap:3px}
 .bnav .bic{width:34px;height:30px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--tx) 5%,transparent);color:var(--mut);transition:all .2s var(--ease);margin-bottom:1px}
 .bnav .bic svg{width:17px;height:17px;stroke-width:2}
@@ -2921,7 +2938,7 @@ const IC={
  list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'
 };
 const icSvg=k=>IC[k]?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${IC[k]}</svg>`:'';
-const ic=(k,cls)=>`<span class="ui-i${cls?' '+cls:''}">${icSvg(k)}</span>`;
+const ic=(k,cls)=>`<span class="ui-i i-${k}${cls?' '+cls:''}">${icSvg(k)}</span>`;
 const hIc=(k,cls)=>`<span class="h-ic${cls?' '+cls:''}">${icSvg(k)}</span>`;
 const empty=(e,t,d,btn)=>`<div class="empty"><div class="em">${IC[e]?icSvg(e):e}</div><h3>${t}</h3><p>${d||''}</p>${btn||''}</div>`;
 function notify(title,sub,kind,durMs){
