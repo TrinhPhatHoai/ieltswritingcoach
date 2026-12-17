@@ -43,7 +43,7 @@ h1,h2,h3,h4{margin:0;line-height:1.3}
 .ni .bdg{margin-left:auto;background:var(--pr);color:#fff;border-radius:20px;font-size:11px;padding:0 7px;line-height:18px;font-weight:700}
 .side-foot{margin-top:auto;padding:12px;background:var(--bg);border-radius:14px;font-size:13px}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 96%,transparent);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:10px 24px;min-height:58px}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:10px;padding:10px 24px;min-height:58px}
 .top h2{font-size:17px;font-weight:700;letter-spacing:-.2px}
 .top .sp{flex:1}
 .burger{display:none;border:1px solid var(--bd);background:var(--card);border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer}
@@ -535,7 +535,7 @@ body.gated .page{max-width:100%;padding:24px;display:grid;place-items:center;min
 .wpop-res .vi{font-weight:700;font-size:14px;margin:2px 0}
 
 /* ===== mobile bottom navigation ===== */
-.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:48;background:color-mix(in srgb,var(--card) 97%,transparent);border-top:1px solid var(--bd);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(15,23,42,.08)}
+.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:48;background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(15,23,42,.08)}
 .bnav a,.bnav button{flex:1;border:0;background:transparent;color:var(--mut);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 2px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer;position:relative;min-width:0}
 .bnav a .bic,.bnav button .bic{font-size:20px;line-height:1.1}
 .bnav a.on{color:var(--pr);background:var(--prl)}
@@ -971,8 +971,8 @@ html[data-theme=dark] .vc-chip.syn{color:#93c5fd}
 .stat-strip>*:nth-child(4),.vh-stats>*:nth-child(4),.im-grid>*:nth-child(4),.vc-grid>*:nth-child(4),.spk-mock-grid>*:nth-child(4),.gcards>*:nth-child(4),.crit-cards>*:nth-child(4){animation-delay:120ms}
 .im-grid>*:nth-child(n+5),.vc-grid>*:nth-child(n+5),.spk-mock-grid>*:nth-child(n+5),.gcards>*:nth-child(n+5){animation-delay:150ms}
 
-/* Clean GPU-Friendly Sidebar & Topbar (No heavy blur(20px) full-screen readbacks) */
-.side{background:var(--card);padding:18px 13px;transition:transform .28s var(--ease)}
+/* Frosted Sidebar & Topbar */
+.side{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);padding:18px 13px;transition:transform .28s var(--ease)}
 .brand{padding:6px 10px 16px;font-size:19.5px;font-weight:800;letter-spacing:-.03em}
 .brand .logo{background:var(--pr-grad);border-radius:14px;box-shadow:var(--sh-pr);transition:transform .24s var(--ease)}
 .brand:hover .logo{transform:rotate(-5deg) scale(1.06)}
@@ -984,8 +984,8 @@ html[data-theme=dark] .vc-chip.syn{color:#93c5fd}
 .ni .ic{transition:transform .2s var(--ease)}
 .ni:hover .ic{transform:scale(1.12)}
 .side-foot{background:color-mix(in srgb,var(--bg) 78%,var(--card));border:1px solid var(--bd);border-radius:16px;padding:13px}
-.top{background:color-mix(in srgb,var(--card) 96%,transparent);padding:10px 26px;min-height:62px;transition:box-shadow .22s var(--ease),background .22s var(--ease)}
-.top.scrolled{box-shadow:0 8px 26px rgba(15,23,42,.08);background:var(--card)}
+.top{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);padding:10px 26px;min-height:62px;transition:box-shadow .22s var(--ease),background .22s var(--ease)}
+.top.scrolled{box-shadow:0 8px 26px rgba(15,23,42,.08);background:color-mix(in srgb,var(--card) 92%,transparent)}
 .top h2{font-size:17.5px;font-weight:800;letter-spacing:-.025em}
 .top select,.iconbtn{border-radius:12px;transition:all .18s var(--ease)}
 .iconbtn:hover,.top select:hover{border-color:color-mix(in srgb,var(--pr) 42%,var(--bd));background:color-mix(in srgb,var(--pr) 5%,var(--card));transform:translateY(-1px)}
@@ -1035,7 +1035,7 @@ html[data-theme=dark] .vc-chip.syn{color:#93c5fd}
 .tabs,.seg,.im-mode{border:1px solid var(--bd);border-radius:14px;padding:4px}
 .tabs button,.seg button,.im-mode button{border-radius:10px;transition:all .18s var(--ease)}
 .tabs button.on,.seg button.on,.im-mode button.on{box-shadow:0 2px 10px rgba(15,23,42,.09)}
-.bar i,.vh-pbar i,.fc-hud-bar i{background:linear-gradient(90deg,var(--pr),#f59e0b,#16a34a)}
+.bar i,.vh-pbar i,.fc-hud-bar i{background:linear-gradient(90deg,var(--pr),#f59e0b,#16a34a,var(--pr));background-size:200% 100%;animation:barShine 4s linear infinite}
 .sc{border:1px solid var(--bd);border-radius:16px;animation:scorePop .38s var(--ease) both;transition:transform .18s var(--ease)}
 .sc:hover{transform:translateY(-2px)}
 .sc:nth-child(2){animation-delay:45ms}.sc:nth-child(3){animation-delay:90ms}.sc:nth-child(4){animation-delay:135ms}.sc:nth-child(5){animation-delay:180ms}
@@ -1050,12 +1050,12 @@ html[data-theme=dark] .vc-chip.syn{color:#93c5fd}
 .spk-qitem:hover{transform:translateX(3px);border-color:color-mix(in srgb,var(--pr) 38%,var(--bd))}
 .wr-bar{border-radius:16px;padding:11px 16px}
 .psec{border-radius:0 14px 14px 0;transition:background .18s var(--ease),border-color .18s var(--ease)}
-.modal{background:rgba(9,12,20,.62);animation:fadeIn .18s var(--ease)}
+.modal{background:rgba(9,12,20,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:fadeIn .18s var(--ease)}
 .modal .mb{border:1px solid var(--bd);border-radius:24px;animation:modalPop .28s var(--ease) both}
-#toast div{background:rgba(15,23,42,.95);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 18px;animation:toastIn .28s var(--ease) both}
+#toast div{background:rgba(15,23,42,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 18px;animation:toastIn .28s var(--ease) both}
 .upill{border-radius:99px;transition:all .18s var(--ease)}
 .upill:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,42,.08)}
-.bnav{background:color-mix(in srgb,var(--card) 97%,transparent)}
+.bnav{backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
 .bnav a{transition:color .16s,background .16s,transform .16s}
 .bnav a:active{transform:scale(.92)}
 
@@ -1105,7 +1105,7 @@ html[data-theme=dark] .vc-chip.syn{color:#93c5fd}
 
 /* 2. Rich Floating Notification Popup Stack (Top-Right) */
 #notif-stack{position:fixed;top:72px;right:20px;z-index:260;display:flex;flex-direction:column;gap:10px;width:min(365px,calc(100vw - 24px));pointer-events:none}
-.ntf{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:12px;padding:13px 14px 15px;border-radius:16px;background:var(--card);border:1px solid var(--bd);box-shadow:0 16px 40px rgba(15,23,42,.18),0 2px 8px rgba(15,23,42,.08);animation:ntfIn .34s var(--ease) both}
+.ntf{pointer-events:auto;position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:12px;padding:13px 14px 15px;border-radius:16px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--bd);box-shadow:0 16px 40px rgba(15,23,42,.18),0 2px 8px rgba(15,23,42,.08);animation:ntfIn .34s var(--ease) both}
 html[data-theme=dark] .ntf{background:rgba(18,24,39,.94);border-color:rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.55)}
 .ntf.out{animation:ntfOut .24s var(--ease) forwards}
 .ntf-ic{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:17px;font-weight:800}
@@ -1129,16 +1129,19 @@ html[data-theme=dark] .ntf{background:rgba(18,24,39,.94);border-color:rgba(255,2
 @media(max-width:640px){#notif-stack{top:12px;right:12px;left:12px;width:auto}}
 
 /* 3. Dramatic Bento Aurora Dashboard Home */
-.bento-hero{position:relative;overflow:hidden;border-radius:26px;padding:28px 30px;margin-bottom:18px;color:#fff;background:radial-gradient(circle at 92% 10%,rgba(244,63,94,.42),transparent 42%),radial-gradient(circle at 46% 110%,rgba(99,102,241,.42),transparent 45%),linear-gradient(135deg,#0f172a 0%,#1e1b4b 48%,#881337 100%);box-shadow:0 20px 50px rgba(15,23,42,.22);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.bento-hero{position:relative;overflow:hidden;border-radius:26px;padding:28px 30px;margin-bottom:18px;color:#fff;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 48%,#881337 100%);box-shadow:0 20px 50px rgba(15,23,42,.22);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.bento-hero:before,.bento-hero:after{content:"";position:absolute;border-radius:50%;filter:blur(48px);pointer-events:none;opacity:.55;animation:auroraDrift 9s ease-in-out infinite}
+.bento-hero:before{width:280px;height:280px;right:-60px;top:-90px;background:#f43f5e}
+.bento-hero:after{width:240px;height:240px;left:35%;bottom:-110px;background:#6366f1;animation-delay:-4s}
 .bento-hero>*{position:relative;z-index:2}
-.bh-kicker{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:10px}
+.bh-kicker{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:12px;font-weight:700;letter-spacing:.02em;margin-bottom:10px}
 .bento-hero h1{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;color:#fff;margin:0 0 8px}
 .bh-sub{color:rgba(241,245,249,.84);font-size:14.5px;margin:0 0 18px;max-width:520px}
 .bh-ctas{display:flex;gap:10px;flex-wrap:wrap}
 .bh-btn-w{background:#fff!important;color:#0f172a!important;box-shadow:0 8px 24px rgba(0,0,0,.22)!important;font-weight:800!important;border-radius:13px!important;padding:11px 20px!important}
-.bh-btn-g{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:none!important;border-radius:13px!important;padding:11px 18px!important}
+.bh-btn-g{background:rgba(255,255,255,.14)!important;color:#fff!important;border:1px solid rgba(255,255,255,.26)!important;backdrop-filter:blur(10px);box-shadow:none!important;border-radius:13px!important;padding:11px 18px!important}
 .bh-btn-g:hover{background:rgba(255,255,255,.24)!important}
-.bh-ring{width:136px;height:136px;position:relative;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.09);border-radius:50%;border:1px solid rgba(255,255,255,.16)}
+.bh-ring{width:136px;height:136px;position:relative;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.07);border-radius:50%;border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px)}
 .bh-ring svg{width:120px;height:120px;transform:rotate(-90deg)}
 .bh-ring .bh-rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .bh-ring .bh-rv b{font-size:28px;font-weight:900;line-height:1;letter-spacing:-.03em}
@@ -1153,7 +1156,7 @@ html[data-theme=dark] .ntf{background:rgba(18,24,39,.94);border-color:rgba(255,2
 .bento-act.ba-ind{background:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%)}
 .bento-act.ba-eme{background:linear-gradient(135deg,#059669 0%,#14b8a6 100%)}
 .ba-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
-.ba-ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:21px;transition:transform .25s var(--ease)}
+.ba-ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);display:grid;place-items:center;font-size:21px;transition:transform .25s var(--ease)}
 .bento-act:hover .ba-ic{transform:scale(1.1) rotate(-6deg)}
 .ba-arr{font-size:18px;font-weight:800;opacity:.82;transition:transform .22s var(--ease)}
 .bento-act:hover .ba-arr{transform:translateX(5px);opacity:1}
@@ -1170,7 +1173,7 @@ html[data-theme=dark] .ntf{background:rgba(18,24,39,.94);border-color:rgba(255,2
 
 /* 4. Upgraded Auth Aurora Backdrop & Floating Mobile Dock */
 body.gated{background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(225,29,72,.22),transparent 55%),radial-gradient(ellipse 70% 60% at 85% 90%,rgba(79,70,229,.22),transparent 55%),var(--bg)}
-.auth-wrap .card{border-radius:26px;box-shadow:0 24px 60px rgba(15,23,42,.16)}
+.auth-wrap .card{border-radius:26px;box-shadow:0 24px 60px rgba(15,23,42,.16);backdrop-filter:blur(20px)}
 .spk-stage{border-radius:24px!important;border:1px solid var(--bd)!important;box-shadow:var(--sh)!important}
 
 .tpl-side{position:sticky;top:76px}
@@ -1190,101 +1193,24 @@ body.gated{background:radial-gradient(ellipse 80% 60% at 20% 10%,rgba(225,29,72,
  .bnav a.on{background:var(--pr-grad);color:#fff;box-shadow:0 4px 12px rgba(225,29,72,.3)}
  .page,body.in-write .page{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
 }
-/* ===== 6 Signature Features: Arena (Examiner, Debate, Taboo), Vocab Podcast, Time Machine, Study Buddy 2.0 ===== */
+/* ===== 6 Signature Features: Arena (Examiner, Debate, Taboo), Vocab Podcast, Time Machine, Study Buddy ===== */
 @keyframes buddyFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes buddySleep{0%,100%{transform:translateY(0) scale(1);opacity:.35}50%{transform:translateY(-10px) scale(1.15);opacity:1}}
-@keyframes buddyWalk{0%,100%{transform:translateY(0) rotate(0deg) scaleY(1)}25%{transform:translateY(-5px) rotate(-3.5deg) scaleY(1.03)}50%{transform:translateY(0) rotate(0deg) scaleY(.97)}75%{transform:translateY(-5px) rotate(3.5deg) scaleY(1.03)}}
-@keyframes buddyHop{0%{transform:translateY(0) scale(1,1)}30%{transform:translateY(-18px) scale(.94,1.08)}60%{transform:translateY(0) scale(1.09,.91)}80%{transform:translateY(-6px) scale(.98,1.03)}100%{transform:translateY(0) scale(1,1)}}
-@keyframes buddySpin{0%{transform:translateY(0) rotate(0deg) scale(1)}35%{transform:translateY(-22px) rotate(180deg) scale(1.12)}70%{transform:translateY(-8px) rotate(360deg) scale(1.04)}100%{transform:translateY(0) rotate(360deg) scale(1)}}
-@keyframes buddyDangle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
-@keyframes petTailWag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}
-@keyframes petEarTwitch{0%,86%,100%{transform:rotate(0deg)}90%{transform:rotate(-8deg)}94%{transform:rotate(5deg)}}
-@keyframes petBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@keyframes petWingFlap{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-14deg)}}
-@keyframes petAuraSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-@keyframes petHeartUp{0%{opacity:1;transform:translate(-50%,0) scale(.7)}60%{opacity:1;transform:translate(calc(-50% + var(--dx,0px)),-34px) scale(1.15)}100%{opacity:0;transform:translate(calc(-50% + var(--dx,0px)),-54px) scale(.85)}}
 @keyframes tabooFlash{0%,100%{box-shadow:0 0 0 0 rgba(225,29,72,0)}35%{box-shadow:0 0 0 5px rgba(225,29,72,.38)}}
 
-/* SVG internal animated parts */
-.pet-tail{transform-box:fill-box;transform-origin:15% 80%;animation:petTailWag 1.35s ease-in-out infinite}
-.pet-ear-l{transform-box:fill-box;transform-origin:70% 90%;animation:petEarTwitch 4.5s ease-in-out infinite}
-.pet-ear-r{transform-box:fill-box;transform-origin:30% 90%;animation:petEarTwitch 5.1s ease-in-out infinite}
-.pet-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:petBlink 4.2s ease-in-out infinite}
-.pet-wing-l{transform-box:fill-box;transform-origin:90% 35%;animation:petWingFlap 1.9s ease-in-out infinite}
-.pet-wing-r{transform-box:fill-box;transform-origin:10% 35%;animation:petWingFlap 1.9s ease-in-out infinite reverse}
-.pet-aura{transform-box:fill-box;transform-origin:50% 50%;animation:petAuraSpin 14s linear infinite}
-
-/* Study Buddy Sanctuary Card on Home */
-.buddy-card{position:relative;overflow:hidden;border-radius:24px;padding:18px 20px;margin-bottom:18px;background:linear-gradient(135deg,color-mix(in srgb,#6366f1 11%,var(--card)),var(--card) 50%,color-mix(in srgb,#f43f5e 9%,var(--card)));border:1px solid var(--bd);box-shadow:var(--sh);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.buddy-stage{width:124px;height:124px;border-radius:26px;flex:none;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,#a5b4fc 26%,var(--bg)),var(--bg));border:1.5px solid var(--bd);display:grid;place-items:center;position:relative;cursor:pointer;transition:transform .2s var(--ease),border-color .2s;user-select:none}
-.buddy-stage:hover{transform:scale(1.05);border-color:color-mix(in srgb,var(--pr) 45%,var(--bd))}
-.buddy-stage:active{transform:scale(.96)}
-.buddy-stage svg{width:104px;height:104px;animation:buddyFloat 3s ease-in-out infinite;overflow:visible}
+/* Study Buddy Card on Home */
+.buddy-card{position:relative;overflow:hidden;border-radius:22px;padding:18px 20px;margin-bottom:18px;background:linear-gradient(135deg,color-mix(in srgb,#6366f1 10%,var(--card)),var(--card) 52%,color-mix(in srgb,#10b981 10%,var(--card)));border:1px solid var(--bd);box-shadow:var(--sh);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.buddy-stage{width:108px;height:108px;border-radius:24px;flex:none;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,#818cf8 22%,var(--bg)),var(--bg));border:1.5px solid var(--bd);display:grid;place-items:center;position:relative;cursor:pointer;transition:transform .2s var(--ease)}
+.buddy-stage:hover{transform:scale(1.05)}
+.buddy-stage svg{width:86px;height:86px;animation:buddyFloat 3.2s ease-in-out infinite}
 .buddy-stage.sad svg{animation:none;filter:saturate(.65);transform:translateY(4px)}
-.buddy-stage.hop svg{animation:buddyHop .55s var(--ease)}
-.buddy-zzz{position:absolute;top:8px;right:10px;font-size:13px;font-weight:900;color:#6366f1;animation:buddySleep 2.2s ease-in-out infinite;pointer-events:none}
-.buddy-info{flex:1;min-width:230px}
+.buddy-zzz{position:absolute;top:8px;right:10px;font-size:13px;font-weight:900;color:#6366f1;animation:buddySleep 2.2s ease-in-out infinite}
+.buddy-info{flex:1;min-width:220px}
 .buddy-bubble{display:inline-block;margin-top:6px;padding:7px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);font-size:13px;line-height:1.45}
-.buddy-meters{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px}
-.buddy-meter{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--mut)}
-.buddy-mbar{width:64px;height:6px;border-radius:99px;background:var(--bd);overflow:hidden}
-.buddy-mbar i{display:block;height:100%;border-radius:99px;transition:width .3s var(--ease)}
-.buddy-accs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.buddy-acc{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.15s}
+.buddy-accs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.buddy-acc{border:1px solid var(--bd);background:var(--card);border-radius:99px;padding:3px 10px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.15s}
 .buddy-acc.on{background:var(--prl);border-color:var(--pr);color:var(--pr)}
 .buddy-acc.lock{opacity:.48;cursor:not-allowed}
-.buddy-acts{display:flex;flex-direction:column;gap:6px;min-width:146px}
-
-/* Pet Wardrobe Modal */
-.wd-top{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,#6366f1 10%,var(--bg)),var(--bg));border:1px solid var(--bd);margin-bottom:14px}
-.wd-preview{width:170px;height:170px;margin:0 auto;border-radius:24px;background:radial-gradient(circle at 50% 32%,color-mix(in srgb,#818cf8 26%,var(--card)),var(--card));border:1.5px solid var(--bd);display:grid;place-items:center;position:relative;cursor:pointer;box-shadow:var(--sh)}
-.wd-preview svg{width:148px;height:148px;animation:buddyFloat 3s ease-in-out infinite;overflow:visible}
-.wd-colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.wd-swatch{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;border:1.5px solid var(--bd);background:var(--card);font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
-.wd-swatch.on{border-color:var(--pr);background:var(--prl);color:var(--pr)}
-.wd-swatch i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
-.wd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:9px;margin-top:10px}
-.wd-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:11px 8px;border-radius:14px;border:1.5px solid var(--bd);background:var(--card);cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative}
-.wd-item:hover:not(.lock){transform:translateY(-2px);border-color:var(--pr);box-shadow:var(--sh)}
-.wd-item.on{border-color:var(--pr);background:var(--prl);box-shadow:0 4px 14px rgba(214,52,43,.16)}
-.wd-item.lock{opacity:.54;cursor:not-allowed;background:var(--bg)}
-.wd-item .wd-ic{font-size:24px;line-height:1.1}
-.wd-item .wd-nm{font-size:12px;font-weight:700;line-height:1.3}
-.wd-item .wd-rq{font-size:10.5px;color:var(--mut);font-weight:600}
-@media(max-width:640px){.wd-top{grid-template-columns:1fr;text-align:center}.buddy-acts{width:100%;flex-direction:row;flex-wrap:wrap}.buddy-acts>*{flex:1;min-width:120px}}
-
-/* Roaming Interactive Web Pet (Ultra-Light Cached GPU Texture · Zero Taskbar/MPO Stutter) */
-.rpet-wrap{position:fixed;left:0;bottom:0;width:0;height:0;pointer-events:none;z-index:46;overflow:visible}
-body.gated .rpet-wrap,body.cd-exam .rpet-wrap{display:none!important}
-.rpet-actor{position:fixed;left:0;bottom:18px;width:84px;height:84px;pointer-events:auto;cursor:grab;user-select:none;touch-action:none;contain:layout style;display:flex;align-items:flex-end;justify-content:center}
-.rpet-actor:active{cursor:grabbing}
-.rpet-sprite{width:82px;height:82px;position:relative;display:grid;place-items:center}
-.rpet-sprite img{width:82px;height:82px;display:block;pointer-events:none;user-select:none}
-.rpet-actor.flip .rpet-sprite img{transform:scaleX(-1)}
-.rpet-actor.walk .rpet-sprite{animation:buddyWalk .62s ease-in-out infinite}
-.rpet-actor.idle .rpet-sprite{animation:none}
-.rpet-actor.sleep .rpet-sprite{animation:none;opacity:.82;transform:translateY(4px)}
-.rpet-actor.hop .rpet-sprite{animation:buddyHop .56s var(--ease)!important}
-.rpet-actor.spin .rpet-sprite{animation:buddySpin .75s var(--ease)!important}
-.rpet-actor.drag .rpet-sprite{animation:buddyDangle .48s ease-in-out infinite!important}
-.rpet-actor.paused .rpet-sprite{animation:none!important}
-body.win-idle .buddy-stage svg,body.win-idle .buddy-stage svg *,body.win-idle .wd-preview svg,body.win-idle .wd-preview svg *{animation-play-state:paused!important}
-.rpet-shadow{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:50px;height:10px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(15,23,42,.28),transparent 72%);pointer-events:none}
-.rpet-actor.drag .rpet-shadow{opacity:.2;transform:translateX(-50%) scale(.6)}
-.rpet-bubble{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--tx);border:1.5px solid var(--bd);border-radius:14px;padding:7px 11px;font-size:12px;font-weight:700;line-height:1.4;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;box-shadow:var(--sh2);pointer-events:none;opacity:0;transition:opacity .22s,transform .22s}
-.rpet-bubble.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
-.rpet-bubble:after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:var(--card);border-right:1.5px solid var(--bd);border-bottom:1.5px solid var(--bd)}
-.rpet-menu{position:absolute;bottom:92px;left:50%;transform:translateX(-50%) scale(.92);display:flex;align-items:center;gap:4px;padding:5px 6px;border-radius:99px;background:var(--card);border:1.5px solid var(--bd);box-shadow:var(--sh2);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;white-space:nowrap;z-index:5}
-.rpet-menu.open{opacity:1;pointer-events:auto;transform:translateX(-50%) scale(1)}
-.rpet-menu button{border:0;background:var(--bg);color:var(--tx);border-radius:99px;padding:5px 9px;font-size:11.5px;font-weight:700;cursor:pointer;transition:.13s;display:inline-flex;align-items:center;gap:4px}
-.rpet-menu button:hover{background:var(--pr);color:#fff}
-.rpet-fx{position:absolute;left:50%;top:12px;font-size:17px;pointer-events:none;animation:petHeartUp .95s ease-out forwards;z-index:6}
-@media(max-width:768px){
- .rpet-actor{bottom:78px;width:70px;height:70px}
- .rpet-sprite,.rpet-sprite img{width:68px;height:68px}
- .rpet-bubble{bottom:76px;max-width:200px;font-size:11.5px}
- .rpet-menu{bottom:78px}
-}
 
 /* Be the Examiner */
 .ex-sent{display:inline;padding:3px 6px;border-radius:7px;cursor:pointer;line-height:2.05;transition:background .15s,box-shadow .15s;border-bottom:2px solid transparent}
@@ -14073,748 +13999,153 @@ ROUTES.speaking=pgSpeaking;
    ==================================================================== */
 
 /* ====================================================================
-   #6. STUDY BUDDY 2.0 — THÚ CƯNG TƯƠNG TÁC 4 LOÀI · 19 PHỤ KIỆN · ĐI DẠO TOÀN WEB
+   #6. STUDY BUDDY — THÚ CƯNG TIẾN HÓA (CÚ HỌC THUẬT / CÂY TRI THỨC)
    ==================================================================== */
-const BUD_ST=store.get('buddy_v1',{type:'cat',skin:0,acc:['round_glass','scarf'],xpBonus:0,name:'',roam:true,mood:86,energy:84,pets:0,petDay:'',petDayXp:0});
+const BUD_ST=store.get('buddy_v1',{type:'owl',acc:[],xpBonus:0,name:''});
 if(!Array.isArray(BUD_ST.acc))BUD_ST.acc=[];
-if(!['owl','cat','dog','tree'].includes(BUD_ST.type))BUD_ST.type='owl';
-if(typeof BUD_ST.skin!='number')BUD_ST.skin=0;
-if(typeof BUD_ST.roam!='boolean')BUD_ST.roam=true;
-if(typeof BUD_ST.mood!='number')BUD_ST.mood=85;
-if(typeof BUD_ST.energy!='number')BUD_ST.energy=82;
-if(typeof BUD_ST.pets!='number')BUD_ST.pets=0;
-const saveBud=()=>{store.set('buddy_v1',BUD_ST);if(typeof syncRoamPetVisual=='function')syncRoamPetVisual()};
-
-const BUD_SPECIES={
- owl:{id:'owl',ic:'🦉',label:'Cú Học Thuật',defName:'Cú Mọt Sách',
-  skins:[
-   {nm:'Tím Mộng Mơ',body:'#6366f1',dark:'#4338ca',belly:'#ede9fe',accent:'#f59e0b'},
-   {nm:'Tuyết Trắng',body:'#e2e8f0',dark:'#94a3b8',belly:'#ffffff',accent:'#fb923c'},
-   {nm:'Hoàng Kim',body:'#d97706',dark:'#b45309',belly:'#fef3c7',accent:'#f43f5e'}
-  ],
-  stages:['Trứng Cú Non','Cú Tập Sự','Cú Học Giả','Giáo Sư Cú','Đại Sư Cú 9.0'],
-  anchors:{headY:20,eyeY:43,neckY:62,propX:77,propY:65}},
- cat:{id:'cat',ic:'🐱',label:'Mèo IELTS',defName:'Mochi',
-  skins:[
-   {nm:'Cam Mướp',body:'#fb923c',dark:'#c2410c',belly:'#fff7ed',accent:'#f43f5e'},
-   {nm:'Tuxedo Đen',body:'#334155',dark:'#0f172a',belly:'#f8fafc',accent:'#fb7185'},
-   {nm:'Trắng Kem',body:'#fef3c7',dark:'#d97706',belly:'#ffffff',accent:'#ec4899'}
-  ],
-  stages:['Mèo Con Mắt Tròn','Mèo Mọt Sách','Mèo Quý Tộc','Mèo Học Bá','Hoàng Đế Mèo 9.0'],
-  anchors:{headY:17,eyeY:41,neckY:59,propX:77,propY:67}},
- dog:{id:'dog',ic:'🐶',label:'Cún Corgi',defName:'Bơ Corgi',
-  skins:[
-   {nm:'Corgi Vàng',body:'#f59e0b',dark:'#b45309',belly:'#fffbeb',accent:'#ef4444'},
-   {nm:'Shiba Nâu Đỏ',body:'#ea580c',dark:'#9a3412',belly:'#ffedd5',accent:'#2563eb'},
-   {nm:'Husky Xám',body:'#64748b',dark:'#334155',belly:'#f8fafc',accent:'#38bdf8'}
-  ],
-  stages:['Cún Con Lém Lỉnh','Cún Năng Động','Cún Thủ Khoa','Cún Tiến Sĩ','Thần Khuyển 9.0'],
-  anchors:{headY:17,eyeY:42,neckY:60,propX:77,propY:67}},
- tree:{id:'tree',ic:'🌱',label:'Cây Tri Thức',defName:'Mầm Xanh',
-  skins:[
-   {nm:'Xanh Ngọc',body:'#22c55e',dark:'#15803d',belly:'#dcfce7',accent:'#d97706'},
-   {nm:'Anh Đào Hồng',body:'#f472b6',dark:'#be185d',belly:'#fce7f3',accent:'#ec4899'},
-   {nm:'Thu Vàng',body:'#eab308',dark:'#a16207',belly:'#fef9c3',accent:'#ea580c'}
-  ],
-  stages:['Hạt Mầm Nhỏ','Chồi Non Xanh','Cây Tán Rộng','Cây Nở Hoa','Cổ Thụ Ánh Sáng'],
-  anchors:{headY:12,eyeY:41,neckY:63,propX:77,propY:64}}
-};
-
-const BUD_SLOTS=[
- {id:'head',ic:'🎩',nm:'Mũ & Đội đầu'},
- {id:'eye',ic:'👓',nm:'Mắt kính'},
- {id:'neck',ic:'🧣',nm:'Cổ & Trang phục'},
- {id:'prop',ic:'✨',nm:'Cầm tay & Hào quang'}
-];
-
-const BUD_ACCS=[
- // Slot 1: Headgear (6 items)
- {id:'bow',slot:'head',ic:'🎀',nm:'Nơ Đỏ Dễ Thương',lv:1},
- {id:'cap_sport',slot:'head',ic:'🧢',nm:'Mũ Lưỡi Trai',lv:1},
- {id:'beret',slot:'head',ic:'🎨',nm:'Mũ Nồi Nghệ Sĩ',lv:2},
- {id:'cap',slot:'head',ic:'🎓',nm:'Mũ Cử Nhân IELTS',lv:2},
- {id:'wizard',slot:'head',ic:'🧙',nm:'Mũ Phù Thủy Từ Vựng',lv:3},
- {id:'crown',slot:'head',ic:'👑',nm:'Vương Miện 9.0',lv:5},
- // Slot 2: Eyewear (4 items)
- {id:'round_glass',slot:'eye',ic:'🤓',nm:'Kính Tròn Học Bá',lv:1},
- {id:'glass',slot:'eye',ic:'🕶️',nm:'Kính Râm Ngầu',lv:2},
- {id:'star_glass',slot:'eye',ic:'⭐',nm:'Kính Ngôi Sao',lv:3},
- {id:'monocle',slot:'eye',ic:'🧐',nm:'Kính Quý Tộc',lv:4},
- // Slot 3: Neck & Outfit (4 items)
- {id:'scarf',slot:'neck',ic:'🧣',nm:'Khăn Quàng Đỏ',lv:1},
- {id:'bowtie',slot:'neck',ic:'👔',nm:'Nơ Cổ Quý Ông',lv:2},
- {id:'cape',slot:'neck',ic:'🦸',nm:'Áo Choàng Band 8',lv:3},
- {id:'medal',slot:'neck',ic:'🏅',nm:'Huy Chương Vàng',lv:4},
- // Slot 4: Props & Aura (5 items)
- {id:'book',slot:'prop',ic:'📘',nm:'Sách IELTS Mini',lv:1},
- {id:'coffee',slot:'prop',ic:'☕',nm:'Ly Cà Phê Học Bài',lv:2},
- {id:'aura',slot:'prop',ic:'✨',nm:'Hào Quang C2',lv:3},
- {id:'wings',slot:'prop',ic:'🪽',nm:'Cánh Thiên Thần',lv:4},
- {id:'flame',slot:'prop',ic:'🔥',nm:'Vòng Lửa Bất Bại',lv:5}
-];
+const saveBud=()=>store.set('buddy_v1',BUD_ST);
 
 function awardBuddyXp(pts,reason){
  BUD_ST.xpBonus=(BUD_ST.xpBonus||0)+Math.max(1,pts||10);
- BUD_ST.mood=Math.min(100,(BUD_ST.mood||80)+6);
- BUD_ST.energy=Math.min(100,(BUD_ST.energy||80)+5);
  saveBud();
- if(typeof roamPetCelebrate=='function')roamPetCelebrate(`+${pts} XP! Tuyệt quá bạn ơi!`);
- if(reason&&typeof notify=='function')notify(`+${pts} XP cho ${BUD_ST.name||BUD_SPECIES[BUD_ST.type].defName}!`,reason,'ai',3000)}
+ if(reason&&typeof notify=='function')notify(`+${pts} XP cho Study Buddy!`,reason,'ai',3000)}
+
+const BUD_ACCS=[
+ {id:'glass',ic:'🕶️',nm:'Kính tri thức',lv:2},
+ {id:'cap',ic:'🎓',nm:'Mũ cử nhân',lv:3},
+ {id:'scarf',ic:'🧣',nm:'Khăn quàng đỏ',lv:3},
+ {id:'crown',ic:'👑',nm:'Vương miện 9.0',lv:5},
+ {id:'aura',ic:'✨',nm:'Hào quang C2',lv:4}
+];
 
 function getBuddyStats(){
  const totalWords=Object.values(ACTV||{}).reduce((s,o)=>s+(o.words||0),0)+HIST.reduce((s,h)=>s+(h.words||0),0);
  const st=streak();
  const vocabRev=Object.values(ACTV||{}).reduce((s,o)=>s+(o.vocab||0),0);
+ // Mỗi 500 từ viết = +100 XP, mỗi ngày streak = +40 XP, mỗi lượt ôn từ = +4 XP + bonus Đấu trường
  const xp=Math.round((totalWords/5)+st*40+vocabRev*4+(BUD_ST.xpBonus||0));
  const levels=[
-  {lv:1,min:0,band:'5.5'},
-  {lv:2,min:100,band:'6.5'},
-  {lv:3,min:320,band:'7.5'},
-  {lv:4,min:700,band:'8.0'},
-  {lv:5,min:1300,band:'9.0'}
+  {lv:1,min:0,band:'5.0',owl:'Trứng Cú Non',tree:'Hạt Mầm Nhỏ'},
+  {lv:2,min:120,band:'6.0',owl:'Cú Tập Sự',tree:'Chồi Non Xanh'},
+  {lv:3,min:350,band:'7.0',owl:'Cú Học Giả',tree:'Cây Tán Rộng'},
+  {lv:4,min:750,band:'8.0',owl:'Giáo Sư Cú',tree:'Cây Nở Hoa Vàng'},
+  {lv:5,min:1400,band:'9.0',owl:'Đại Sư Cú Hoàng Kim',tree:'Cổ Thụ Ánh Sáng'}
  ];
  let cur=levels[0],nxt=levels[1];
  for(let i=0;i<levels.length;i++){
   if(xp>=levels[i].min){cur=levels[i];nxt=levels[i+1]||null}}
  const pct=nxt?Math.min(100,Math.round(((xp-cur.min)/(nxt.min-cur.min))*100)):100;
+ // Kiểm tra bỏ bê > 3 ngày không ôn từ / không hoạt động
  const activeDays=Object.keys(ACTV||{}).filter(k=>anyAct(ACTV[k])).sort();
  let idleDays=0;
  if(activeDays.length){
   const lastD=new Date(activeDays[activeDays.length-1]+'T00:00:00');
   idleDays=Math.floor((Date.now()-lastD.getTime())/864e5)}
  const due=dueN();
- const mood=Math.max(15,Math.min(100,(BUD_ST.mood||85)-idleDays*12));
- const energy=Math.max(15,Math.min(100,(BUD_ST.energy||82)-idleDays*10));
- const sad=(idleDays>=3)||mood<35;
- const sp=BUD_SPECIES[BUD_ST.type]||BUD_SPECIES.owl;
- const stageName=sp.stages[Math.min(sp.stages.length-1,cur.lv-1)];
- const displayName=(BUD_ST.name||'').trim()||sp.defName;
- const unlockedCnt=BUD_ACCS.filter(a=>cur.lv>=a.lv).length;
- return{xp,cur,nxt,pct,totalWords,st,due,idleDays,sad,mood,energy,sp,stageName,displayName,unlockedCnt}}
+ const sad=(idleDays>=3)||(due>=15&&!((ACTV[dayKey()]||{}).vocab));
+ return{xp,cur,nxt,pct,totalWords,st,due,idleDays,sad}}
 
-function renderPetAccessoryLayer(layer,acc,an,type){
- const has=id=>Array.isArray(acc)&&acc.includes(id);
- if(layer==='back'){
-  let s='';
-  if(has('aura'))s+=`<g class="pet-aura"><circle cx="50" cy="52" r="44" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/><circle cx="50" cy="8" r="2.6" fill="#fbbf24"/><circle cx="94" cy="52" r="2.4" fill="#a855f7"/><circle cx="50" cy="96" r="2.6" fill="#38bdf8"/><circle cx="6" cy="52" r="2.4" fill="#f43f5e"/></g>`;
-  if(has('flame'))s+=`<g opacity=".9"><path d="M16 74 Q8 52 20 34 Q14 54 24 64 Z" fill="#f97316"/><path d="M84 74 Q92 52 80 34 Q86 54 76 64 Z" fill="#f97316"/><path d="M22 80 Q15 62 26 48 Q22 64 30 72 Z" fill="#facc15"/><path d="M78 80 Q85 62 74 48 Q78 64 70 72 Z" fill="#facc15"/></g>`;
-  if(has('wings'))s+=`<g class="pet-wing-l"><path d="M24 54 Q4 36 8 56 Q6 66 24 66 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><path d="M22 59 Q10 50 13 61" fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-linecap="round"/></g><g class="pet-wing-r"><path d="M76 54 Q96 36 92 56 Q94 66 76 66 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/><path d="M78 59 Q90 50 87 61" fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-linecap="round"/></g>`;
-  if(has('cape'))s+=`<path d="M30 ${an.neckY+2} L15 86 Q50 93 85 86 L70 ${an.neckY+2} Z" fill="#e11d48" stroke="#9f1239" stroke-width="1.6"/>`;
-  return s}
- let f='';
- // Neck & Outfit
- if(has('scarf'))f+=`<path d="M29 ${an.neckY} Q50 ${an.neckY+9} 71 ${an.neckY} L70 ${an.neckY+8} Q50 ${an.neckY+16} 30 ${an.neckY+8} Z" fill="#e11d48" stroke="#9f1239" stroke-width="1.2"/><rect x="57" y="${an.neckY+4}" width="8" height="14" rx="3.5" fill="#be123c"/><line x1="57" y1="${an.neckY+11}" x2="65" y2="${an.neckY+11}" stroke="#fda4af" stroke-width="1.8"/>`;
- if(has('bowtie'))f+=`<g transform="translate(50,${an.neckY+4})"><polygon points="0,0 -11,-5 -11,5" fill="#2563eb" stroke="#1e40af" stroke-width="1.2"/><polygon points="0,0 11,-5 11,5" fill="#2563eb" stroke="#1e40af" stroke-width="1.2"/><circle cx="0" cy="0" r="3.4" fill="#60a5fa" stroke="#1e40af" stroke-width="1.2"/></g>`;
- if(has('medal'))f+=`<path d="M39 ${an.neckY} L50 ${an.neckY+13} L61 ${an.neckY}" fill="none" stroke="#2563eb" stroke-width="3.2" stroke-linecap="round"/><circle cx="50" cy="${an.neckY+15}" r="6.2" fill="#fbbf24" stroke="#b45309" stroke-width="1.4"/><text x="50" y="${an.neckY+17.5}" text-anchor="middle" font-size="6.5" font-weight="900" fill="#78350f">9</text>`;
- // Eyewear
- const ey=an.eyeY;
- if(has('round_glass'))f+=`<g stroke="#0f172a" stroke-width="2.1" fill="rgba(255,255,255,.18)"><circle cx="40" cy="${ey}" r="8.5"/><circle cx="60" cy="${ey}" r="8.5"/><line x1="48.5" y1="${ey}" x2="51.5" y2="${ey}"/></g>`;
- if(has('glass'))f+=`<g><rect x="30" y="${ey-6}" width="17" height="11" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1.4"/><rect x="53" y="${ey-6}" width="17" height="11" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1.4"/><line x1="47" y1="${ey-1}" x2="53" y2="${ey-1}" stroke="#0f172a" stroke-width="2.4"/><line x1="33" y1="${ey-3}" x2="39" y2="${ey-3}" stroke="#ffffff" stroke-width="1.5" opacity=".55" stroke-linecap="round"/><line x1="56" y1="${ey-3}" x2="62" y2="${ey-3}" stroke="#ffffff" stroke-width="1.5" opacity=".55" stroke-linecap="round"/></g>`;
- if(has('star_glass'))f+=`<g fill="#ec4899" stroke="#9d174d" stroke-width="1.2"><polygon points="40,${ey-9} 42.5,${ey-2.5} 49,${ey-2.5} 43.8,${ey+1.5} 45.8,${ey+8} 40,${ey+4} 34.2,${ey+8} 36.2,${ey+1.5} 31,${ey-2.5} 37.5,${ey-2.5}"/><polygon points="60,${ey-9} 62.5,${ey-2.5} 69,${ey-2.5} 63.8,${ey+1.5} 65.8,${ey+8} 60,${ey+4} 54.2,${ey+8} 56.2,${ey+1.5} 51,${ey-2.5} 57.5,${ey-2.5}"/><line x1="46" y1="${ey-1}" x2="54" y2="${ey-1}" stroke="#9d174d" stroke-width="2"/></g>`;
- if(has('monocle'))f+=`<g><circle cx="60" cy="${ey}" r="8.5" fill="rgba(254,240,138,.22)" stroke="#d97706" stroke-width="2.2"/><path d="M68 ${ey+3} Q74 ${ey+14} 67 ${ey+25}" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="2 2"/></g>`;
- // Headgear
- const hy=an.headY;
- if(has('bow'))f+=`<g transform="translate(65,${hy+6}) rotate(18)"><ellipse cx="-7" cy="0" rx="7" ry="4.8" fill="#f43f5e" stroke="#be123c" stroke-width="1.2"/><ellipse cx="7" cy="0" rx="7" ry="4.8" fill="#f43f5e" stroke="#be123c" stroke-width="1.2"/><circle cx="0" cy="0" r="3.4" fill="#fda4af" stroke="#be123c" stroke-width="1.2"/></g>`;
- if(has('cap_sport'))f+=`<g transform="translate(50,${hy+5})"><path d="M-19 2 A19 13 0 0 1 19 2 Z" fill="#2563eb" stroke="#1e40af" stroke-width="1.4"/><path d="M-6 2 L24 4 Q22 8 10 7 L-8 5 Z" fill="#1d4ed8"/><circle cx="0" cy="-11" r="2.2" fill="#93c5fd"/></g>`;
- if(has('beret'))f+=`<g transform="translate(49,${hy+4}) rotate(-8)"><ellipse cx="0" cy="0" rx="20" ry="8.5" fill="#be123c" stroke="#881337" stroke-width="1.4"/><path d="M0 -8 Q2 -14 5 -13" fill="none" stroke="#881337" stroke-width="2.2" stroke-linecap="round"/></g>`;
- if(has('cap'))f+=`<g transform="translate(50,${hy+1})"><polygon points="0,-10 24,-1 0,8 -24,-1" fill="#0f172a" stroke="#334155" stroke-width="1.2"/><rect x="-12" y="2" width="24" height="7" rx="2" fill="#1e293b"/><line x1="21" y1="-1" x2="21" y2="12" stroke="#f59e0b" stroke-width="2"/><circle cx="21" cy="13" r="2.4" fill="#fbbf24"/></g>`;
- if(has('wizard'))f+=`<g transform="translate(50,${hy+6})"><ellipse cx="0" cy="2" rx="23" ry="5" fill="#4c1d95" stroke="#2e1065" stroke-width="1.3"/><path d="M-14 2 L0 -26 L14 2 Z" fill="#6d28d9" stroke="#2e1065" stroke-width="1.4"/><path d="M-10 -4 Q0 -1 10 -4" fill="none" stroke="#fbbf24" stroke-width="2.6"/><circle cx="-2" cy="-12" r="2" fill="#fde047"/><circle cx="5" cy="-8" r="1.4" fill="#fde047"/></g>`;
- if(has('crown'))f+=`<g transform="translate(50,${hy+4})"><path d="M-15 3 L-11 -11 L-4 -3 L0 -13 L4 -3 L11 -11 L15 3 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.5" stroke-linejoin="round"/><circle cx="0" cy="-2" r="2.2" fill="#e11d48"/><circle cx="-8" cy="-1" r="1.6" fill="#2563eb"/><circle cx="8" cy="-1" r="1.6" fill="#10b981"/></g>`;
- // Held props
- if(has('book'))f+=`<g transform="translate(${an.propX},${an.propY}) rotate(-10)"><rect x="-9" y="-11" width="18" height="21" rx="2.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4"/><rect x="-7" y="-9" width="3" height="17" fill="#1d4ed8"/><line x1="-1" y1="-4" x2="6" y2="-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><line x1="-1" y1="0" x2="5" y2="0" stroke="#bfdbfe" stroke-width="1.4" stroke-linecap="round"/><text x="2" y="8" text-anchor="middle" font-size="5.5" font-weight="900" fill="#fde047">9.0</text></g>`;
- if(has('coffee'))f+=`<g transform="translate(${an.propX},${an.propY+1})"><rect x="-7" y="-7" width="14" height="15" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/><rect x="-7" y="-2" width="14" height="6" fill="#d97706" opacity=".85"/><path d="M7 -4 Q12 -4 12 1 Q12 5 7 5" fill="none" stroke="#64748b" stroke-width="1.8"/><path d="M-3 -10 Q-5 -14 -2 -16 M2 -10 Q4 -14 1 -16" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/></g>`;
- return f}
-
-function renderBuddySVG(type,lv,acc,sad,opts){
- opts=opts||{};
- const sp=BUD_SPECIES[type]||BUD_SPECIES.owl;
- const skin=sp.skins[(opts.skin!=null?opts.skin:BUD_ST.skin)%sp.skins.length]||sp.skins[0];
- const an=sp.anchors;
- const happy=!!opts.happy;
- const backAcc=renderPetAccessoryLayer('back',acc,an,sp.id);
- const frontAcc=renderPetAccessoryLayer('front',acc,an,sp.id);
-
- const eyesHTML=(ey)=>{
-  if(sad)return `<g><path d="M35 ${ey+1} Q40 ${ey-2} 45 ${ey+1}" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/><path d="M55 ${ey+1} Q60 ${ey-2} 65 ${ey+1}" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/></g>`;
-  if(happy)return `<g><path d="M34 ${ey+2} Q40 ${ey-5} 46 ${ey+2}" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/><path d="M54 ${ey+2} Q60 ${ey-5} 66 ${ey+2}" fill="none" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/></g>`;
-  return `<g class="pet-eyes"><circle cx="40" cy="${ey}" r="5.2" fill="#0f172a"/><circle cx="60" cy="${ey}" r="5.2" fill="#0f172a"/><circle cx="42" cy="${ey-2}" r="2" fill="#fff"/><circle cx="62" cy="${ey-2}" r="2" fill="#fff"/><circle cx="38.5" cy="${ey+2}" r="1" fill="#fff" opacity=".75"/><circle cx="58.5" cy="${ey+2}" r="1" fill="#fff" opacity=".75"/></g>`};
-
- let bodySVG='';
- if(sp.id==='cat'){
-  bodySVG=`
-   <ellipse cx="50" cy="89" rx="25" ry="5.5" fill="#94a3b8" opacity=".25"/>
-   <path class="pet-tail" d="M72 74 Q92 66 88 46 Q86 38 80 41 Q76 44 80 51 Q83 62 69 68 Z" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/>
-   <ellipse cx="50" cy="68" rx="22" ry="20" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/>
-   <ellipse cx="50" cy="72" rx="13" ry="13" fill="${skin.belly}"/>
-   <g class="pet-ear-l"><polygon points="27,36 22,14 43,25" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6" stroke-linejoin="round"/><polygon points="29,33 26,19 39,26" fill="#fda4af"/></g>
-   <g class="pet-ear-r"><polygon points="73,36 78,14 57,25" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6" stroke-linejoin="round"/><polygon points="71,33 74,19 61,26" fill="#fda4af"/></g>
-   <ellipse cx="50" cy="43" rx="26" ry="21" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/>
-   <path d="M44 23 L46 30 M50 22 L50 31 M56 23 L54 30" stroke="${skin.dark}" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-   <ellipse cx="50" cy="50" rx="14" ry="9" fill="${skin.belly}"/>
-   <ellipse cx="32" cy="48" rx="4.5" ry="2.6" fill="#fb7185" opacity="${happy?'.78':'.45'}"/>
-   <ellipse cx="68" cy="48" rx="4.5" ry="2.6" fill="#fb7185" opacity="${happy?'.78':'.45'}"/>
-   ${eyesHTML(41)}
-   <polygon points="47,46 53,46 50,50" fill="#f43f5e"/>
-   <path d="M44 52 Q47 55 50 51 Q53 55 56 52" fill="none" stroke="#0f172a" stroke-width="1.9" stroke-linecap="round"/>
-   <g stroke="${skin.dark}" stroke-width="1.3" stroke-linecap="round" opacity=".6">
-    <line x1="18" y1="45" x2="29" y2="47"/><line x1="18" y1="50" x2="29" y2="50"/>
-    <line x1="82" y1="45" x2="71" y2="47"/><line x1="82" y1="50" x2="71" y2="50"/>
-   </g>
-   <ellipse cx="39" cy="86" rx="6.5" ry="4" fill="${skin.belly}" stroke="${skin.dark}" stroke-width="1.4"/>
-   <ellipse cx="61" cy="86" rx="6.5" ry="4" fill="${skin.belly}" stroke="${skin.dark}" stroke-width="1.4"/>`;
- }else if(sp.id==='dog'){
-  bodySVG=`
-   <ellipse cx="50" cy="89" rx="26" ry="5.5" fill="#94a3b8" opacity=".25"/>
-   <path class="pet-tail" d="M72 72 Q91 63 87 48 Q83 44 79 52 Q78 62 69 66 Z" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/>
-   <ellipse cx="50" cy="69" rx="23" ry="19" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/>
-   <ellipse cx="50" cy="72" rx="14" ry="13" fill="${skin.belly}"/>
-   <g class="pet-ear-l"><path d="M28 36 Q18 14 34 15 Q43 18 42 29 Z" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/><path d="M30 33 Q24 20 33 20 Q38 22 38 29 Z" fill="#fecdd3"/></g>
-   <g class="pet-ear-r"><path d="M72 36 Q82 14 66 15 Q57 18 58 29 Z" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/><path d="M70 33 Q76 20 67 20 Q62 22 62 29 Z" fill="#fecdd3"/></g>
-   <ellipse cx="50" cy="44" rx="26" ry="21" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/>
-   <path d="M27 48 Q38 38 50 42 Q62 38 73 48 Q70 62 50 63 Q30 62 27 48 Z" fill="${skin.belly}"/>
-   <ellipse cx="42" cy="34" rx="4" ry="2.2" fill="#fffbeb" opacity=".85"/>
-   <ellipse cx="58" cy="34" rx="4" ry="2.2" fill="#fffbeb" opacity=".85"/>
-   <ellipse cx="32" cy="49" rx="4.5" ry="2.6" fill="#fb7185" opacity="${happy?'.78':'.45'}"/>
-   <ellipse cx="68" cy="49" rx="4.5" ry="2.6" fill="#fb7185" opacity="${happy?'.78':'.45'}"/>
-   ${eyesHTML(42)}
-   <ellipse cx="50" cy="48" rx="4.4" ry="3.2" fill="#1e293b"/>
-   <path d="M44 53 Q47 56 50 52 Q53 56 56 53" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
-   ${(!sad)?`<path d="M47 54 Q50 61 53 54 Z" fill="#fb7185" stroke="#be123c" stroke-width="1"/>`:''}
-   <rect x="34" y="59" width="32" height="5" rx="2.5" fill="${skin.accent}"/>
-   <circle cx="50" cy="64" r="3" fill="#fbbf24" stroke="#b45309" stroke-width="1"/>
-   <ellipse cx="38" cy="86" rx="7" ry="4" fill="${skin.belly}" stroke="${skin.dark}" stroke-width="1.4"/>
-   <ellipse cx="62" cy="86" rx="7" ry="4" fill="${skin.belly}" stroke="${skin.dark}" stroke-width="1.4"/>`;
- }else if(sp.id==='tree'){
-  const rCrown=lv==1?18:(lv==2?24:(lv==3?29:33));
-  const flowers=lv>=3?`<circle cx="32" cy="34" r="4" fill="#fbbf24"/><circle cx="68" cy="32" r="4.5" fill="#fb7185"/><circle cx="50" cy="21" r="4" fill="#fde047"/>`:'';
-  bodySVG=`
-   <ellipse cx="50" cy="88" rx="25" ry="6" fill="#94a3b8" opacity=".25"/>
-   <path d="M35 73 L65 73 L60 88 L40 88 Z" fill="${lv>=4?'#f59e0b':'#d97706'}" stroke="#92400e" stroke-width="1.8"/>
-   <rect x="33" y="69" width="34" height="5.5" rx="2.5" fill="${lv>=4?'#fbbf24':'#ea580c'}" stroke="#92400e" stroke-width="1.4"/>
-   <rect x="45" y="48" width="10" height="23" rx="4" fill="#78350f"/>
-   <circle cx="50" cy="41" r="${rCrown}" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/>
-   ${lv>=2?`<circle cx="31" cy="47" r="15" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.4"/><circle cx="69" cy="47" r="15" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.4"/>`:''}
+function renderBuddySVG(type,lv,acc,sad){
+ const has=id=>acc.includes(id);
+ const aura=has('aura')?`<circle cx="50" cy="52" r="44" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4" opacity=".75"/>`:'';
+ if(type=='tree'){
+  const rCrown=lv==1?14:(lv==2?22:(lv==3?29:(lv==4?33:36)));
+  const leafCol=lv>=5?'#10b981':(lv>=4?'#16a34a':'#22c55e');
+  const flowers=lv>=4?`<circle cx="34" cy="36" r="4" fill="#fbbf24"/><circle cx="66" cy="34" r="4.5" fill="#fb7185"/><circle cx="50" cy="24" r="4" fill="#fde047"/>`:'';
+  const crown=has('crown')?`<path d="M38 18 L43 8 L50 14 L57 8 L62 18 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>`:'';
+  const cap=has('cap')?`<polygon points="50,8 70,15 50,22 30,15" fill="#1e293b"/><rect x="40" y="17" width="20" height="6" rx="2" fill="#334155"/>`:'';
+  return `<svg viewBox="0 0 100 100">${aura}
+   <ellipse cx="50" cy="86" rx="26" ry="7" fill="#94a3b8" opacity=".25"/>
+   <path d="M36 74 L64 74 L60 88 L40 88 Z" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+   <rect x="46" y="${lv==1?62:48}" width="8" height="${lv==1?14:28}" rx="4" fill="#78350f"/>
+   <circle cx="50" cy="${lv==1?58:42}" r="${rCrown}" fill="${leafCol}"/>
+   ${lv>=3?`<circle cx="32" cy="48" r="16" fill="#16a34a"/><circle cx="68" cy="48" r="16" fill="#15803d"/>`:''}
    ${flowers}
-   <ellipse cx="33" cy="46" rx="4" ry="2.4" fill="#fb7185" opacity="${happy?'.75':'.4'}"/>
-   <ellipse cx="67" cy="46" rx="4" ry="2.4" fill="#fb7185" opacity="${happy?'.75':'.4'}"/>
-   ${eyesHTML(41)}
-   <path d="${sad?'M44 50 Q50 45 56 50':'M44 48 Q50 54 56 48'}" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>`;
- }else{
-  // Owl
-  bodySVG=`
-   <ellipse cx="50" cy="89" rx="24" ry="5.5" fill="#94a3b8" opacity=".25"/>
-   <g class="pet-wing-l"><ellipse cx="23" cy="59" rx="9" ry="17" transform="rotate(14 23 59)" fill="${skin.dark}"/></g>
-   <g class="pet-wing-r"><ellipse cx="77" cy="59" rx="9" ry="17" transform="rotate(-14 77 59)" fill="${skin.dark}"/></g>
-   <polygon points="31,28 24,14 41,23" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.5" stroke-linejoin="round"/>
-   <polygon points="69,28 76,14 59,23" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.5" stroke-linejoin="round"/>
-   <ellipse cx="50" cy="55" rx="28" ry="30" fill="${skin.body}" stroke="${skin.dark}" stroke-width="1.6"/>
-   <ellipse cx="50" cy="64" rx="18" ry="18" fill="${skin.belly}"/>
-   <path d="M42 62 Q45 65 48 62 M52 62 Q55 65 58 62 M47 69 Q50 72 53 69" fill="none" stroke="${skin.dark}" stroke-width="1.5" stroke-linecap="round" opacity=".35"/>
-   <circle cx="40" cy="43" r="10.8" fill="#fff" stroke="${skin.dark}" stroke-width="1.2"/>
-   <circle cx="60" cy="43" r="10.8" fill="#fff" stroke="${skin.dark}" stroke-width="1.2"/>
-   <ellipse cx="29" cy="50" rx="4" ry="2.4" fill="#fb7185" opacity="${happy?'.75':'.4'}"/>
-   <ellipse cx="71" cy="50" rx="4" ry="2.4" fill="#fb7185" opacity="${happy?'.75':'.4'}"/>
-   ${eyesHTML(43)}
-   <polygon points="50,47 45,54 55,54" fill="${skin.accent}" stroke="#92400e" stroke-width="1.1" stroke-linejoin="round"/>
-   <ellipse cx="38" cy="85" rx="6.5" ry="3.5" fill="${skin.accent}"/><ellipse cx="62" cy="85" rx="6.5" ry="3.5" fill="${skin.accent}"/>`;
- }
- return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${backAcc}${bodySVG}${frontAcc}</svg>`}
-
-function buddyToggleAccessory(id){
- const b=getBuddyStats(),ac=BUD_ACCS.find(x=>x.id==id);
- if(!ac)return false;
- if(b.cur.lv<ac.lv){
-  notify('Chưa mở khóa phụ kiện',`Đạt Lv.${ac.lv} (viết bài, ôn từ hoặc chơi Đấu trường) để mở khóa ${ac.nm}!`,'info');
-  return false}
- const idx=BUD_ST.acc.indexOf(ac.id);
- if(idx>=0){BUD_ST.acc.splice(idx,1)}
- else{
-  // Mỗi nhóm (head/eye/neck/prop) tự thay món cùng nhóm để phối đồ luôn đẹp, không chồng chéo!
-  const sameSlotIds=new Set(BUD_ACCS.filter(x=>x.slot===ac.slot).map(x=>x.id));
-  BUD_ST.acc=BUD_ST.acc.filter(x=>!sameSlotIds.has(x));
-  BUD_ST.acc.push(ac.id)}
- saveBud();
- if(typeof sfx=='function')sfx('ok');
- return true}
-
-function buddyInteract(kind,sourceEl){
- const b=getBuddyStats();
- const today=dayKey();
- if(BUD_ST.petDay!==today){BUD_ST.petDay=today;BUD_ST.petDayXp=0}
- let msg='';
- if(kind==='feed'){
-  BUD_ST.energy=Math.min(100,(BUD_ST.energy||75)+22);
-  BUD_ST.mood=Math.min(100,(BUD_ST.mood||80)+12);
-  msg=`Măm măm! Ngon quá ${b.displayName} đầy năng lượng học IELTS rồi! 🍎✨`;
-  if(BUD_ST.petDayXp<20){BUD_ST.xpBonus=(BUD_ST.xpBonus||0)+3;BUD_ST.petDayXp+=3}
- }else if(kind==='super'){
-  BUD_ST.pets=(BUD_ST.pets||0)+2;
-  BUD_ST.mood=100;
-  msg=`Á hí hí thích quá đi!! ${b.displayName} quay vòng vòng cổ vũ bạn đạt Band ${BAND}! 💖🌟`;
-  if(BUD_ST.petDayXp<20){BUD_ST.xpBonus=(BUD_ST.xpBonus||0)+5;BUD_ST.petDayXp+=5}
- }else{
-  BUD_ST.pets=(BUD_ST.pets||0)+1;
-  BUD_ST.mood=Math.min(100,(BUD_ST.mood||80)+10);
-  const lines=[
-   `Hehe thích quá! Xoa đầu nữa đi bạn ơi 💕`,
-   `${b.displayName} tin bạn chắc chắn chạm Band ${BAND}! 🎯`,
-   `Viết thêm vài câu hay ôn 5 từ vựng với mình nhé! ✨`,
-   `Cảm ơn bạn đã chăm sóc mình! Yêu bạn 3000 ❤️`
-  ];
-  msg=lines[BUD_ST.pets%lines.length];
-  if(BUD_ST.petDayXp<20){BUD_ST.xpBonus=(BUD_ST.xpBonus||0)+2;BUD_ST.petDayXp+=2}
- }
- saveBud();
- if(typeof sfx=='function')sfx(kind==='super'?'win':'ok');
- if(sourceEl)spawnPetHearts(sourceEl,kind==='super'?7:4);
- return msg}
-
-function spawnPetHearts(container,count){
- if(!container)return;
- const icons=['❤️','✨','💖','⭐','🎵','💕'];
- for(let i=0;i<(count||4);i++){
-  const sp=document.createElement('span');
-  sp.className='rpet-fx';
-  sp.textContent=icons[Math.floor(Math.random()*icons.length)];
-  sp.style.setProperty('--dx',Math.round((Math.random()-0.5)*56)+'px');
-  sp.style.animationDelay=(i*0.07)+'s';
-  container.appendChild(sp);
-  setTimeout(()=>{try{sp.remove()}catch(e){}},1050)}}
-
-/* ---- TỦ PHỤ KIỆN & TÙY BIẾN THÚ CƯNG (WARDROBE MODAL) ---- */
-let WD_TAB='head';
-function openBuddyWardrobe(){
- const b=getBuddyStats();
- const items=BUD_ACCS.filter(a=>a.slot===WD_TAB);
- const curSkins=b.sp.skins;
- modal(`
-  <div class="row between wrap gap mb">
-   <div><h3 style="margin:0">👗 Tủ Phụ Kiện &amp; Chăm Sóc Thú Cưng</h3><div class="mut sm">Đã mở khóa ${b.unlockedCnt}/${BUD_ACCS.length} phụ kiện · Đang đeo ${BUD_ST.acc.length}/4 nhóm</div></div>
-   <button class="iconbtn" data-a="close">✕</button>
-  </div>
-  <div class="wd-top">
-   <div class="wd-preview" id="wd_prev" data-a="wdpet" title="Chạm để xoa đầu ${esc(b.displayName)}">
-    ${renderBuddySVG(BUD_ST.type,b.cur.lv,BUD_ST.acc,b.sad)}
-   </div>
-   <div>
-    <div class="row gap wrap mb" style="gap:6px">
-     ${Object.values(BUD_SPECIES).map(s=>`<button type="button" class="btn sm ${BUD_ST.type===s.id?'':'sec'}" style="padding:5px 10px;font-size:12.5px" data-a="wdtype" data-v="${s.id}">${s.ic} ${esc(s.label)}</button>`).join('')}
-    </div>
-    <div class="row gap wrap mb" style="align-items:center">
-     <input id="wd_name" class="inp grow" style="padding:6px 10px;font-size:13px" maxlength="22" placeholder="Đặt tên cho thú cưng…" value="${esc(BUD_ST.name||'')}">
-     <button class="btn sm sec" data-a="wdsavename">💾 Lưu tên</button>
-    </div>
-    <div class="sm b mut">🎨 Màu lông / Phong cách (${esc(b.sp.label)}):</div>
-    <div class="wd-colors mb">
-     ${curSkins.map((sk,si)=>`<button type="button" class="wd-swatch ${BUD_ST.skin%curSkins.length===si?'on':''}" data-a="wdskin" data-i="${si}"><i style="background:${sk.body}"></i>${esc(sk.nm)}</button>`).join('')}
-    </div>
-    <div class="row gap wrap" style="gap:6px">
-     <button class="btn sm ${BUD_ST.roam?'ok':'sec'}" data-a="budroam">${BUD_ST.roam?'🐾 Đi dạo trên web: Bật':'💤 Đi dạo trên web: Tắt'}</button>
-     <button class="btn sm sec" data-a="wdrand">🎲 Phối ngẫu nhiên</button>
-     <button class="btn sm ghost" data-a="wdclear">🧹 Tháo hết</button>
-    </div>
-   </div>
-  </div>
-  <div class="tabs mb">
-   ${BUD_SLOTS.map(sl=>{
-    const eq=BUD_ACCS.find(a=>a.slot===sl.id&&BUD_ST.acc.includes(a.id));
-    return `<button data-a="wdtab" data-v="${sl.id}" class="${WD_TAB===sl.id?'on':''}">${sl.ic} ${esc(sl.nm)}${eq?' · ✓':''}</button>`}).join('')}
-  </div>
-  <div class="wd-grid">
-   ${items.map(ac=>{
-    const unlocked=b.cur.lv>=ac.lv,on=BUD_ST.acc.includes(ac.id);
-    return `<button type="button" class="wd-item ${on?'on':''} ${unlocked?'':'lock'}" data-a="wdacc" data-id="${ac.id}">
-     <span class="wd-ic">${ac.ic}</span>
-     <span class="wd-nm">${esc(ac.nm)}</span>
-     <span class="wd-rq">${on?'✓ Đang đeo':(unlocked?'Bấm để đeo':'🔒 Mở ở Lv.'+ac.lv)}</span>
-    </button>`}).join('')}
-  </div>`)}
+   ${sad?`<path d="M43 47 Q50 42 57 47" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/><circle cx="43" cy="40" r="2.2" fill="#0f172a"/><circle cx="57" cy="40" r="2.2" fill="#0f172a"/>`
+    :`<circle cx="43" cy="41" r="2.8" fill="#0f172a"/><circle cx="57" cy="41" r="2.8" fill="#0f172a"/><path d="M44 47 Q50 53 56 47" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>`}
+   ${has('glass')?`<rect x="36" y="36" width="12" height="9" rx="3" fill="none" stroke="#0f172a" stroke-width="2"/><rect x="52" y="36" width="12" height="9" rx="3" fill="none" stroke="#0f172a" stroke-width="2"/><line x1="48" y1="40" x2="52" y2="40" stroke="#0f172a" stroke-width="2"/>`:''}
+   ${has('scarf')?`<rect x="40" y="63" width="20" height="7" rx="3.5" fill="#e11d48"/>`:''}
+   ${cap}${crown}
+  </svg>`}
+ // Cú Học Thuật (Owl)
+ const bodyCol=lv>=5?'#d97706':(lv>=4?'#4f46e5':(lv>=3?'#6366f1':'#8b5cf6'));
+ const bellyCol=lv>=5?'#fef3c7':'#ede9fe';
+ const cap=has('cap')?`<polygon points="50,6 74,15 50,24 26,15" fill="#0f172a"/><rect x="38" y="18" width="24" height="7" rx="2" fill="#1e293b"/><line x1="72" y1="15" x2="72" y2="27" stroke="#f59e0b" stroke-width="2"/>`:'';
+ const crown=has('crown')?`<path d="M36 22 L41 10 L50 17 L59 10 L64 22 Z" fill="#fbbf24" stroke="#b45309" stroke-width="1.6"/>`:'';
+ const scarf=has('scarf')?`<path d="M31 61 Q50 69 69 61 L69 68 Q50 75 31 68 Z" fill="#e11d48"/><rect x="56" y="65" width="8" height="14" rx="3" fill="#be123c"/>`:'';
+ const glass=has('glass')?`<circle cx="40" cy="43" r="9.5" fill="none" stroke="#0f172a" stroke-width="2.4"/><circle cx="60" cy="43" r="9.5" fill="none" stroke="#0f172a" stroke-width="2.4"/><line x1="49.5" y1="43" x2="50.5" y2="43" stroke="#0f172a" stroke-width="2.4"/>`:'';
+ if(lv==1){
+  return `<svg viewBox="0 0 100 100">${aura}
+   <ellipse cx="50" cy="86" rx="22" ry="6" fill="#94a3b8" opacity=".25"/>
+   <ellipse cx="50" cy="56" rx="24" ry="30" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+   <path d="M32 50 L42 56 L50 48 L59 57 L69 50" fill="none" stroke="#b45309" stroke-width="2.2" stroke-linecap="round"/>
+   <circle cx="42" cy="42" r="2.6" fill="#0f172a"/><circle cx="58" cy="42" r="2.6" fill="#0f172a"/>
+   <polygon points="50,45 46,50 54,50" fill="#f59e0b"/>
+  </svg>`}
+ return `<svg viewBox="0 0 100 100">${aura}
+  <ellipse cx="50" cy="88" rx="24" ry="6" fill="#94a3b8" opacity=".25"/>
+  <polygon points="31,26 24,14 40,22" fill="${bodyCol}"/><polygon points="69,26 76,14 60,22" fill="${bodyCol}"/>
+  <ellipse cx="50" cy="54" rx="28" ry="31" fill="${bodyCol}"/>
+  <ellipse cx="50" cy="63" rx="18" ry="19" fill="${bellyCol}"/>
+  <circle cx="40" cy="43" r="10.5" fill="#fff"/><circle cx="60" cy="43" r="10.5" fill="#fff"/>
+  ${sad?`<line x1="34" y1="43" x2="46" y2="43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/><line x1="54" y1="43" x2="66" y2="43" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>`
+   :`<circle cx="41" cy="43" r="5" fill="#0f172a"/><circle cx="59" cy="43" r="5" fill="#0f172a"/><circle cx="43" cy="41" r="1.8" fill="#fff"/><circle cx="61" cy="41" r="1.8" fill="#fff"/>`}
+  <polygon points="50,48 45,55 55,55" fill="#f59e0b"/>
+  <ellipse cx="38" cy="84" rx="6" ry="3.5" fill="#f59e0b"/><ellipse cx="62" cy="84" rx="6" ry="3.5" fill="#f59e0b"/>
+  ${scarf}${glass}${cap}${crown}
+ </svg>`}
 
 function renderStudyBuddyCard(){
  const b=getBuddyStats();
+ const nm=BUD_ST.type=='tree'?b.cur.tree:b.cur.owl;
  const moodMsg=b.sad
-  ?(b.idleDays>=3?`Huhu bạn bỏ quên ${b.displayName} ${b.idleDays} ngày rồi… Xoa đầu hoặc ôn 5 từ vựng đánh thức mình nhé!`:`${b.displayName} đang hơi mệt — cho mình ăn hoặc xoa đầu nha!`)
-  :(b.st>=3?`Tuyệt đỉnh! Giữ chuỗi ${b.st} ngày — ${b.displayName} đang chạy lon ton cổ vũ bạn đó! 🔥`:`Chạm vào ${b.displayName} để chơi, mở Tủ phụ kiện 19 món, hoặc thả đi dạo khắp web nhé!`);
- const quickAccs=BUD_ACCS.filter(a=>b.cur.lv>=a.lv).slice(0,7);
+  ?(b.idleDays>=3?`Huhu bạn bỏ quên mình ${b.idleDays} ngày rồi… Viết vài câu hoặc ôn 5 từ vựng đánh thức mình dậy nhé!`:`Có ${b.due} từ đến hạn đang đợi ôn nè — cho mình ăn từ vựng kẻo mình buồn ngủ mất!`)
+  :(b.st>=3?`Tuyệt đỉnh! Giữ chuỗi ${b.st} ngày liên tiếp — mình sắp tiến hóa tiếp rồi! 🔥`:`Cố lên! Mỗi 500 từ viết được hoặc 1 trận Đấu trường sẽ giúp mình lớn nhanh hơn!`);
  return `<section class="buddy-card">
-  <div class="buddy-stage ${b.sad?'sad':''}" id="home_bud_stage" data-a="budpet" title="Chạm để xoa đầu ${esc(b.displayName)}">
+  <div class="buddy-stage ${b.sad?'sad':''}" data-a="budpet" title="Chạm để cưng nựng Study Buddy">
    ${b.sad?'<span class="buddy-zzz">zZz</span>':''}
    ${renderBuddySVG(BUD_ST.type,b.cur.lv,BUD_ST.acc,b.sad)}
   </div>
   <div class="buddy-info">
    <div class="row between wrap gap">
-    <div class="row gap wrap" style="gap:6px">
-     <b style="font-size:17px">${b.sp.ic} ${esc(b.displayName)}</b>
-     <span class="tag ${b.sad?'o':'g'}">Lv.${b.cur.lv} · ${esc(b.stageName)}</span>
+    <div class="row gap" style="gap:7px">
+     <b style="font-size:16.5px">${BUD_ST.type=='tree'?'🌱':'🦉'} ${esc(nm)}</b>
+     <span class="tag ${b.sad?'o':'g'}">Lv.${b.cur.lv} · Band ${b.cur.band}</span>
      <span class="tag n">${b.xp} XP</span>
     </div>
-    <div class="row gap" style="gap:4px">
-     ${Object.values(BUD_SPECIES).map(s=>`<button type="button" class="btn sm ${BUD_ST.type===s.id?'':'sec'}" style="padding:4px 9px;font-size:12px" data-a="budtype" data-v="${s.id}" title="${esc(s.label)}">${s.ic} ${s.id==='owl'?'Cú':s.id==='cat'?'Mèo':s.id==='dog'?'Cún':'Cây'}</button>`).join('')}
+    <div class="row gap" style="gap:5px">
+     <button class="btn sm ${BUD_ST.type=='owl'?'':'sec'}" style="padding:4px 9px;font-size:12px" data-a="budtype" data-v="owl">🦉 Cú</button>
+     <button class="btn sm ${BUD_ST.type=='tree'?'':'sec'}" style="padding:4px 9px;font-size:12px" data-a="budtype" data-v="tree">🌱 Cây</button>
     </div>
    </div>
    <div class="row gap mt" style="gap:8px;align-items:center">
     <div class="bar grow" style="height:7px"><i style="width:${b.pct}%"></i></div>
     <span class="mut" style="font-size:11.5px;white-space:nowrap">${b.nxt?`Còn ${b.nxt.min-b.xp} XP → Lv.${b.nxt.lv}`:'MAX LEVEL 🏆'}</span>
    </div>
-   <div class="buddy-meters">
-    <div class="buddy-meter">❤️ Vui vẻ <span class="buddy-mbar"><i style="width:${b.mood}%;background:#f43f5e"></i></span> ${b.mood}%</div>
-    <div class="buddy-meter">🍎 Năng lượng <span class="buddy-mbar"><i style="width:${b.energy}%;background:#10b981"></i></span> ${b.energy}%</div>
-    <div class="buddy-meter">👗 Phụ kiện: <b>${BUD_ST.acc.length}</b> (${b.unlockedCnt}/${BUD_ACCS.length} đã mở)</div>
-   </div>
    <div class="buddy-bubble">${esc(moodMsg)}</div>
    <div class="buddy-accs">
-    ${quickAccs.map(ac=>{
-     const on=BUD_ST.acc.includes(ac.id);
-     return `<button type="button" class="buddy-acc ${on?'on':''}" data-a="budacc" data-id="${ac.id}">${ac.ic} ${esc(ac.nm)}</button>`}).join('')}
-    <button type="button" class="buddy-acc" style="border-color:var(--pr);color:var(--pr)" data-a="budwardrobe">👗 Xem tất cả ${BUD_ACCS.length} món ›</button>
+    ${BUD_ACCS.map(ac=>{
+     const unlocked=b.cur.lv>=ac.lv,on=BUD_ST.acc.includes(ac.id);
+     return `<button type="button" class="buddy-acc ${on?'on':''} ${unlocked?'':'lock'}" data-a="budacc" data-id="${ac.id}" title="${unlocked?'Bấm để đeo / tháo phụ kiện':'Mở khóa ở Lv.'+ac.lv}">${ac.ic} ${esc(ac.nm)}${unlocked?'':' 🔒'}</button>`}).join('')}
    </div>
   </div>
-  <div class="buddy-acts">
-   <button class="btn sm" data-a="budwardrobe">👗 Tủ phụ kiện (${BUD_ACCS.length})</button>
-   <button class="btn sm ${BUD_ST.roam?'ok':'sec'}" data-a="budroam">${BUD_ST.roam?'🐾 Đi dạo web: Bật':'💤 Đi dạo web: Tắt'}</button>
-   <div class="row gap" style="gap:5px">
-    <button class="btn sm sec grow" data-a="budpet">🤗 Xoa đầu</button>
-    <button class="btn sm sec grow" data-a="budfeed">🍎 Cho ăn</button>
-   </div>
+  <div class="row gap" style="flex-direction:column;align-items:stretch">
+   ${b.due?`<button class="btn sm" data-a="goflash">🍎 Cho ăn (Ôn ${b.due} từ)</button>`:`<a class="btn sm" href="#/arena">⚔️ Vào Đấu trường (+XP)</a>`}
+   <a class="btn sm sec" href="#/write">✍️ Viết (+XP)</a>
   </div>
  </section>`}
 
-H.budtype=d=>{if(BUD_SPECIES[d.v]){BUD_ST.type=d.v;BUD_ST.skin=0;saveBud();pgHome()}};
-H.budacc=d=>{if(buddyToggleAccessory(d.id))pgHome()};
-H.budwardrobe=()=>{openBuddyWardrobe()};
-H.budroam=()=>{
- BUD_ST.roam=!BUD_ST.roam;saveBud();
- if(typeof applyRoamPetVisibility=='function')applyRoamPetVisibility();
- toast(BUD_ST.roam?'🐾 Đã thả thú cưng đi dạo trên web — bạn có thể chạm hoặc kéo thả bé đi chơi!':'💤 Thú cưng đã về nghỉ ngơi tại Trang chủ');
- if($('#m')&&(location.hash==''||location.hash=='#/home'||location.hash=='#home'))pgHome();
- if($('#md')&&!$('#md').classList.contains('hide'))openBuddyWardrobe()};
+H.budtype=d=>{BUD_ST.type=d.v=='tree'?'tree':'owl';saveBud();pgHome()};
+H.budacc=d=>{
+ const b=getBuddyStats(),ac=BUD_ACCS.find(x=>x.id==d.id);
+ if(!ac)return;
+ if(b.cur.lv<ac.lv)return notify('Chưa mở khóa phụ kiện',`Đạt Lv.${ac.lv} (viết thêm bài, ôn từ hoặc chơi Đấu trường) để mở khóa ${ac.nm}!`,'info');
+ const i=BUD_ST.acc.indexOf(ac.id);
+ if(i>=0)BUD_ST.acc.splice(i,1);else BUD_ST.acc.push(ac.id);
+ saveBud();pgHome()};
 H.budpet=()=>{
- const st=$('#home_bud_stage');
- const msg=buddyInteract('pet',st);
- if(st){st.classList.remove('hop');void st.offsetWidth;st.classList.add('hop');setTimeout(()=>st.classList.remove('hop'),600)}
- notify(`${BUD_SPECIES[BUD_ST.type].ic} ${getBuddyStats().displayName}`,msg,'ok',2600);
- if($('#m')&&(location.hash==''||location.hash=='#/home'||location.hash=='#home'))setTimeout(()=>pgHome(),420)};
-H.budfeed=()=>{
- const st=$('#home_bud_stage');
- const msg=buddyInteract('feed',st);
- if(st){st.classList.remove('hop');void st.offsetWidth;st.classList.add('hop')}
- notify(`🍎 Đã cho ${getBuddyStats().displayName} ăn!`,msg,'ok',2600);
- if($('#m')&&(location.hash==''||location.hash=='#/home'||location.hash=='#home'))setTimeout(()=>pgHome(),420)};
-
-H.wdtab=d=>{WD_TAB=d.v||'head';openBuddyWardrobe()};
-H.wdtype=d=>{if(BUD_SPECIES[d.v]){BUD_ST.type=d.v;BUD_ST.skin=0;saveBud();openBuddyWardrobe();if(location.hash==''||location.hash=='#/home')pgHome()}};
-H.wdskin=d=>{BUD_ST.skin=+d.i||0;saveBud();openBuddyWardrobe();if(location.hash==''||location.hash=='#/home')pgHome()};
-H.wdacc=d=>{if(buddyToggleAccessory(d.id)){openBuddyWardrobe();if(location.hash==''||location.hash=='#/home')pgHome()}};
-H.wdsavename=()=>{const el=$('#wd_name');if(!el)return;BUD_ST.name=el.value.trim().slice(0,22);saveBud();toast('✓ Đã đặt tên thú cưng: '+(BUD_ST.name||BUD_SPECIES[BUD_ST.type].defName));openBuddyWardrobe();if(location.hash==''||location.hash=='#/home')pgHome()};
-H.wdrand=()=>{
  const b=getBuddyStats();
- BUD_ST.acc=[];
- BUD_SLOTS.forEach(sl=>{
-  const pool=BUD_ACCS.filter(a=>a.slot===sl.id&&b.cur.lv>=a.lv);
-  if(pool.length)BUD_ST.acc.push(pool[Math.floor(Math.random()*pool.length)].id)});
- saveBud();if(typeof sfx=='function')sfx('win');
- openBuddyWardrobe();if(location.hash==''||location.hash=='#/home')pgHome()};
-H.wdclear=()=>{BUD_ST.acc=[];saveBud();openBuddyWardrobe();if(location.hash==''||location.hash=='#/home')pgHome()};
-H.wdpet=()=>{const pv=$('#wd_prev');const msg=buddyInteract('pet',pv);toast(msg)};
-
-/* ====================================================================
-   ROAMING INTERACTIVE WEB PET (ĐI LẠI · CHẠM · XOA ĐẦU · KÉO THẢ TOÀN WEB)
-   ==================================================================== */
-const RPET={
- ready:false,x:110,y:0,dir:1,state:'idle',
- menuOpen:false,dragging:false,dragMoved:false,startX:0,startY:0,origX:0,origY:0,
- lastTap:0,happyUntil:0,bubbleTimer:null,stepTimer:0,chatTimer:0,paused:false,_imgKey:''
-};
-
-function getRoamPetBounds(){
- const mob=window.innerWidth<=768;
- const w=mob?70:84;
- const minX=mob?10:18;
- const maxX=Math.max(minX+40,window.innerWidth-w-(mob?76:88));
- return{minX,maxX,w}}
-
-function syncRoamPetVisual(happyOverride){
- const sp=$('#rpet_sprite');
- if(!sp)return;
- const b=getBuddyStats();
- const isHappy=!!(happyOverride||(Date.now()<RPET.happyUntil));
- const isSad=b.sad&&!isHappy;
- const key=[BUD_ST.type,BUD_ST.skin,b.cur.lv,(BUD_ST.acc||[]).join(','),isSad?1:0,isHappy?1:0].join('|');
- if(RPET._imgKey===key&&sp.firstChild)return;
- RPET._imgKey=key;
- const svg=renderBuddySVG(BUD_ST.type,b.cur.lv,BUD_ST.acc,isSad,{happy:isHappy});
- const uri='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
- let img=sp.querySelector('img');
- if(!img){img=document.createElement('img');img.draggable=false;img.alt='';sp.innerHTML='';sp.appendChild(img)}
- img.src=uri}
-
-function clampRoamPopup(el){
- if(!el)return;
- el.style.marginLeft='0px';
- const r=el.getBoundingClientRect();
- const pad=10;
- if(r.left<pad)el.style.marginLeft=Math.round(pad-r.left)+'px';
- else if(r.right>window.innerWidth-pad)el.style.marginLeft=Math.round((window.innerWidth-pad)-r.right)+'px'}
-
-function showRoamPetBubble(text,ms){
- const bEl=$('#rpet_bub');if(!bEl)return;
- bEl.textContent=text;
- bEl.classList.add('show');
- requestAnimationFrame(()=>clampRoamPopup(bEl));
- clearTimeout(RPET.bubbleTimer);
- RPET.bubbleTimer=setTimeout(()=>{const x=$('#rpet_bub');if(x)x.classList.remove('show')},ms||3600)}
-
-function roamPetCelebrate(msg){
- const act=$('#rpet_actor');
- if(!act||!BUD_ST.roam)return;
- RPET.happyUntil=Date.now()+2800;
- syncRoamPetVisual(true);
- act.classList.remove('hop','spin');void act.offsetWidth;act.classList.add('spin');
- spawnPetHearts(act,6);
- if(msg)showRoamPetBubble(msg,3600);
- setTimeout(()=>{act.classList.remove('spin');syncRoamPetVisual(false)},900)}
-
-function getRoamPetChatter(){
- const b=getBuddyStats();
- const rk=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';
- const map={
-  write:[`Cố lên! Thêm 50 từ nữa mình sắp lên cấp rồi! ✍️`,`Nhớ kiểm tra Overview & câu phức nha! ✨`,`Mình đang ngồi cổ vũ bạn viết đạt Band ${BAND} đó!`],
-  speaking:[`Nói tự tin to rõ lên nha, đừng sợ um/uh! 🎙️`,`Mình đang nghe giọng tiếng Anh cực ngầu của bạn nè! 🎧`],
-  vocab:[b.due?`Có ${b.due} từ đến hạn ôn kìa, cho mình măm với! 🍎`:`Sổ từ vựng đỉnh quá! Ôn Flashcard cực mượt! ✨`],
-  arena:[`Vào Đấu trường chiến hết mình nào bạn ơi! ⚔️`,`Thử thách Từ cấm hay Đóng vai Giám khảo đều siêu vui!`],
-  roadmap:[`Hoàn thành nhiệm vụ hôm nay để giữ chuỗi ${b.st} ngày nha! 🔥`],
-  practice:[`Chọn 1 đề mới thử sức luôn nào! 📚`]
- };
- const pool=map[rk]||[`Chạm vào ${b.displayName} để xoa đầu hoặc kéo mình đi chơi nha! 💕`,`Mục tiêu Band ${BAND} thẳng tiến nào! 🎯`,`Bấm vào mình để mở Tủ phụ kiện 19 món nè! 👗`];
- return pool[Math.floor(Math.random()*pool.length)]}
-
-function applyRoamPetVisibility(){
- const w=$('#roam_pet');if(!w)return;
- w.style.display=BUD_ST.roam?'block':'none';
- if(!BUD_ST.roam){
-  RPET.menuOpen=false;const mn=$('#rpet_menu');if(mn)mn.classList.remove('open');
-  if(typeof RPET._freeze=='function')RPET._freeze(true);
- }else if(RPET.ready&&typeof RPET._resume=='function'){RPET._resume()}}
-
-function initRoamPet(){
- if(RPET.ready||typeof document=='undefined'||!document.body)return;
- RPET.ready=true;
- const wrap=document.createElement('div');
- wrap.id='roam_pet';wrap.className='rpet-wrap';
- wrap.innerHTML=`
-  <div id="rpet_actor" class="rpet-actor walk" title="Chạm để chơi hoặc kéo thả thú cưng!">
-   <div id="rpet_bub" class="rpet-bubble"></div>
-   <div id="rpet_menu" class="rpet-menu">
-    <button type="button" data-ra="pet">🤗 Xoa</button>
-    <button type="button" data-ra="feed">🍎 Ăn</button>
-    <button type="button" data-ra="ward">👗 Đồ</button>
-    <button type="button" data-ra="sleep">💤 Nghỉ</button>
-   </div>
-   <div class="rpet-shadow"></div>
-   <div id="rpet_sprite" class="rpet-sprite"></div>
-  </div>`;
- document.body.appendChild(wrap);
-
- const actor=$('#rpet_actor'),menu=$('#rpet_menu');
- const bd=getRoamPetBounds();
- RPET.x=Math.min(bd.maxX,Math.max(bd.minX,Math.round(window.innerWidth*0.24)));
- RPET.timer=3+Math.random()*3;
- syncRoamPetVisual(false);
- applyRoamPetVisibility();
-
- menu.addEventListener('click',e=>{
-  const btn=e.target.closest('[data-ra]');if(!btn)return;
-  e.stopPropagation();
-  const a=btn.dataset.ra;
-  if(a==='pet'){
-   const msg=buddyInteract('pet',actor);
-   RPET.happyUntil=Date.now()+2200;syncRoamPetVisual(true);
-   actor.classList.remove('hop');void actor.offsetWidth;actor.classList.add('hop');
-   showRoamPetBubble(msg,3200);
-   setTimeout(()=>{actor.classList.remove('hop');syncRoamPetVisual(false)},650);
-  }else if(a==='feed'){
-   const msg=buddyInteract('feed',actor);
-   RPET.happyUntil=Date.now()+2500;syncRoamPetVisual(true);
-   actor.classList.remove('hop');void actor.offsetWidth;actor.classList.add('hop');
-   showRoamPetBubble(msg,3200);
-   setTimeout(()=>{actor.classList.remove('hop');syncRoamPetVisual(false)},650);
-  }else if(a==='ward'){
-   RPET.menuOpen=false;menu.classList.remove('open');
-   openBuddyWardrobe();
-  }else if(a==='sleep'){
-   RPET.menuOpen=false;menu.classList.remove('open');
-   BUD_ST.roam=false;saveBud();applyRoamPetVisibility();
-   toast('💤 Thú cưng đã về nghỉ tại Trang chủ (bật lại bất kỳ lúc nào ở Trang chủ)');
-  }});
-
- // Click ra ngoài sẽ tự đóng thanh menu mini
- document.addEventListener('pointerdown',e=>{
-  if(RPET.menuOpen&&!actor.contains(e.target)){RPET.menuOpen=false;menu.classList.remove('open')}});
-
- // Chạm, Double-tap & Kéo thả (Pointer Events hỗ trợ cả Chuột + Cảm ứng Mobile)
- actor.addEventListener('pointerdown',e=>{
-  if(e.target.closest('#rpet_menu'))return;
-  if(typeof RPET._freeze=='function')RPET._freeze(false);
-  RPET.dragging=true;RPET.dragMoved=false;
-  RPET.startX=e.clientX;RPET.startY=e.clientY;
-  RPET.origX=RPET.x;RPET.origY=RPET.y;
-  try{actor.setPointerCapture(e.pointerId)}catch(err){}});
-
- actor.addEventListener('pointermove',e=>{
-  if(!RPET.dragging)return;
-  const dx=e.clientX-RPET.startX,dy=e.clientY-RPET.startY;
-  if(!RPET.dragMoved&&(Math.abs(dx)>6||Math.abs(dy)>6)){
-   RPET.dragMoved=true;
-   RPET.menuOpen=false;menu.classList.remove('open');
-   actor.style.transition='none';
-   actor.classList.remove('walk','idle','sleep','hop','spin','paused');
-   actor.classList.add('drag');
-   showRoamPetBubble('Á á bay lên trời rồiii! 🎈',2200)}
-  if(RPET.dragMoved){
-   const b2=getRoamPetBounds();
-   RPET.x=Math.max(6,Math.min(window.innerWidth-b2.w-6,RPET.origX+dx));
-   RPET.y=Math.max(0,Math.min(window.innerHeight-150,RPET.origY-dy));
-   if(dx!==0)RPET.dir=dx>0?1:-1;
-   actor.classList.toggle('flip',RPET.dir<0);
-   actor.style.transform=`translate3d(${Math.round(RPET.x)}px,${-Math.round(RPET.y)}px,0)`}});
-
- const endDrag=e=>{
-  if(!RPET.dragging)return;
-  RPET.dragging=false;
-  try{actor.releasePointerCapture(e.pointerId)}catch(err){}
-  if(RPET.dragMoved){
-   actor.classList.remove('drag');
-   actor.classList.add('idle');
-   // Rơi từ từ, bồng bềnh nhẹ nhàng xuống mặt sàn (chỉ chạy rAF lúc rơi, hạ cánh xong dừng hẳn rAF!)
-   const b2=getRoamPetBounds();
-   const baseX=Math.max(b2.minX,Math.min(b2.maxX,RPET.x));
-   RPET.x=baseX;
-   let prevT=0,elapsed=0;
-   const fall=ts=>{
-    if(RPET.dragging)return;
-    const dt=prevT?Math.min(0.05,(ts-prevT)/1000):0.016;
-    prevT=ts;elapsed+=dt;
-    const spd=RPET.y<70?(52+RPET.y*0.85):112;
-    RPET.y=Math.max(0,RPET.y-spd*dt);
-    const sway=Math.sin(elapsed*4.4)*Math.min(14,RPET.y*0.14);
-    const drawX=Math.max(b2.minX,Math.min(b2.maxX,baseX+sway));
-    RPET.x=drawX;
-    actor.style.transform=`translate3d(${Math.round(drawX)}px,${-Math.round(RPET.y)}px,0)`;
-    if(RPET.y>0.5)requestAnimationFrame(fall);
-    else{
-     RPET.y=0;
-     actor.style.transform=`translate3d(${Math.round(RPET.x)}px,0,0)`;
-     actor.classList.add('hop');
-     setTimeout(()=>{actor.classList.remove('hop');if(typeof RPET._schedule=='function')RPET._schedule(1800)},520);
-     showRoamPetBubble('Hạ cánh êm ái! Đi khám phá tiếp nào 🐾',2400)}};
-   requestAnimationFrame(fall);
-   return}
-  // Xử lý Chạm đơn / Chạm đúp (Double Tap)
-  const now=Date.now();
-  const isDouble=(now-RPET.lastTap)<360;
-  RPET.lastTap=now;
-  RPET.happyUntil=now+2600;
-  syncRoamPetVisual(true);
-  if(isDouble){
-   const msg=buddyInteract('super',actor);
-   actor.classList.remove('hop','spin');void actor.offsetWidth;actor.classList.add('spin');
-   showRoamPetBubble(msg,3400);
-   setTimeout(()=>{actor.classList.remove('spin');syncRoamPetVisual(false);if(typeof RPET._schedule=='function')RPET._schedule(2200)},850);
-  }else{
-   const msg=buddyInteract('pet',actor);
-   actor.classList.remove('hop');void actor.offsetWidth;actor.classList.add('hop');
-   RPET.menuOpen=!RPET.menuOpen;
-   menu.classList.toggle('open',RPET.menuOpen);
-   if(RPET.menuOpen)requestAnimationFrame(()=>clampRoamPopup(menu));
-   if(!RPET.menuOpen){showRoamPetBubble(msg,3000);if(typeof RPET._schedule=='function')RPET._schedule(2400)}
-   else{const bEl=$('#rpet_bub');if(bEl)bEl.classList.remove('show')}
-   setTimeout(()=>{actor.classList.remove('hop');syncRoamPetVisual(false)},600)}};
-
- actor.addEventListener('pointerup',endDrag);
- actor.addEventListener('pointercancel',endDrag);
-
- // Đọc vị trí X hiện tại từ CSS transform (khi cần đóng băng ngay lập tức giữa bước đi)
- const readCurX=()=>{
-  try{
-   const m=getComputedStyle(actor).transform;
-   if(m&&m!=='none'){const parts=m.replace(/^matrix\(|\)$/g,'').split(',');const tx=parseFloat(parts[4]);if(isFinite(tx))return tx}
-  }catch(e){}
-  return RPET.x};
-
- const freezePet=hard=>{
-  clearTimeout(RPET.stepTimer);RPET.stepTimer=0;
-  if(hard){clearTimeout(RPET.chatTimer);RPET.chatTimer=0}
-  RPET.x=readCurX();
-  actor.style.transition='none';
-  actor.style.transform=`translate3d(${Math.round(RPET.x)}px,${-Math.round(RPET.y)}px,0)`;
-  actor.classList.remove('walk');
-  actor.classList.add('idle');
-  if(hard)actor.classList.add('paused')};
-
- // Điều khiển đi dạo bằng CSS Transition thuần GPU (0 vòng lặp rAF liên tục → 0 FPS khi đứng yên / khi mở Taskbar!)
- const nextAction=()=>{
-  clearTimeout(RPET.stepTimer);RPET.stepTimer=0;
-  if(!BUD_ST.roam||RPET.paused||RPET.dragging||RPET.y>0||RPET.menuOpen||document.hidden||document.body.classList.contains('gated')||document.body.classList.contains('cd-exam'))return;
-  const st=getBuddyStats();
-  if(RPET.state==='walk'){
-   RPET.state=st.sad&&Math.random()<0.45?'sleep':'idle';
-   actor.classList.remove('walk');
-   actor.classList.toggle('idle',RPET.state==='idle');
-   actor.classList.toggle('sleep',RPET.state==='sleep');
-   RPET.stepTimer=setTimeout(nextAction,3200+Math.random()*3800);
-   return}
-  // Bắt đầu 1 chặng đi dạo mới bằng 1 lệnh CSS transition duy nhất
-  const b2=getRoamPetBounds();
-  const dist=110+Math.random()*220;
-  let targetX=RPET.x+(RPET.dir*dist);
-  if(targetX<b2.minX||targetX>b2.maxX){
-   RPET.dir*=-1;
-   targetX=Math.max(b2.minX,Math.min(b2.maxX,RPET.x+(RPET.dir*dist)))}
-  else if(Math.random()<0.3){
-   RPET.dir*=-1;
-   targetX=Math.max(b2.minX,Math.min(b2.maxX,RPET.x+(RPET.dir*dist)))}
-  const realDist=Math.abs(targetX-RPET.x);
-  const dur=Math.max(1.8,realDist/(38+Math.random()*14));
-  RPET.state='walk';
-  RPET.x=targetX;
-  actor.classList.remove('idle','sleep','paused');
-  actor.classList.add('walk');
-  actor.classList.toggle('flip',RPET.dir<0);
-  actor.style.transition=`transform ${dur.toFixed(2)}s linear`;
-  actor.style.transform=`translate3d(${Math.round(targetX)}px,0,0)`;
-  RPET.stepTimer=setTimeout(nextAction,Math.round(dur*1000)+60)};
-
- const scheduleChat=()=>{
-  clearTimeout(RPET.chatTimer);
-  if(!BUD_ST.roam)return;
-  RPET.chatTimer=setTimeout(()=>{
-   if(BUD_ST.roam&&!RPET.paused&&!RPET.dragging&&!RPET.menuOpen&&!document.hidden&&!document.body.classList.contains('gated')&&!document.body.classList.contains('cd-exam')){
-    showRoamPetBubble(getRoamPetChatter(),4000)}
-   scheduleChat()},26000+Math.random()*18000)};
-
- RPET._freeze=freezePet;
- RPET._schedule=ms=>{clearTimeout(RPET.stepTimer);if(BUD_ST.roam&&!RPET.paused)RPET.stepTimer=setTimeout(nextAction,ms||1600)};
- RPET._resume=()=>{
-  if(!BUD_ST.roam||RPET.paused)return;
-  actor.classList.remove('paused');
-  RPET._schedule(900);
-  scheduleChat()};
-
- // ĐÓNG BĂNG TUYỆT ĐỐI (0 FPS) khi chuột xuống vùng Taskbar (56px cuối màn hình), rời cửa sổ, hoặc mất focus
- const enterTaskbarZone=()=>{document.body.classList.add('win-idle');if(!RPET.paused){RPET.paused=true;freezePet(true)}};
- const leaveTaskbarZone=()=>{document.body.classList.remove('win-idle');if(RPET.paused&&!document.hidden){RPET.paused=false;actor.classList.remove('paused');RPET._schedule(700)}};
- window.addEventListener('blur',enterTaskbarZone);
- window.addEventListener('focus',leaveTaskbarZone);
- document.addEventListener('visibilitychange',()=>{if(document.hidden)enterTaskbarZone();else leaveTaskbarZone()});
- document.addEventListener('mouseleave',enterTaskbarZone);
- document.addEventListener('mousemove',e=>{
-  if(RPET.dragging)return;
-  if(e.clientY>=window.innerHeight-56&&!actor.contains(e.target))enterTaskbarZone();
-  else if(RPET.paused&&e.clientY<window.innerHeight-64)leaveTaskbarZone();
- },{passive:true});
-
- actor.style.transform=`translate3d(${Math.round(RPET.x)}px,0,0)`;
- if(BUD_ST.roam){RPET._schedule(1200);scheduleChat()}}
+ notify(b.sad?'Study Buddy đang đói kiến thức!':'Study Buddy rất vui! 💙',b.sad?'Hãy ôn vài từ vựng hoặc viết 1 đoạn để đánh thức bạn ấy nhé!':'Tiếp tục giữ phong độ để tiến hóa lên Band 9.0 nha!',b.sad?'warn':'ok',2600)};
 
 /* ====================================================================
    ĐẤU TRƯỜNG AI (#/arena): 1. ĐÓNG VAI GIÁM KHẢO · 2. TRANH BIỆN · 3. TỪ CẤM
@@ -16532,7 +15863,7 @@ ROUTES.settings=pgSettings;
 $('#logo').innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>';
 applyTheme();$('#gb').value=BAND;$('#gb').onchange=e=>{BAND=e.target.value;store.set('band',BAND);if(typeof QP_ST!='undefined'){QP_ST.promptKey='';QP_ST.coachData=null}updTop();typeof syncProfileToCloud=='function'&&syncProfileToCloud();if(typeof drawContextualTutor=='function')drawContextualTutor();toast('🎯 Đã chuyển mục tiêu sang Band '+BAND+' — Ý tưởng, Bài mẫu & Gia sư AI sẽ tự động căn chuẩn theo Band '+BAND+'!');const rk=(location.hash.replace(/^#\/?/,'').split('/')[0])||'home';if(rk=='write'||rk=='templates'||rk=='home'||rk=='speaking'||rk=='roadmap')route()};
 window.addEventListener('beforeunload',()=>{try{saveS()}catch(e){}});
-queueMicrotask(()=>{route();if(typeof initAuth=='function')initAuth();if(typeof initRoamPet=='function')initRoamPet()});
+queueMicrotask(()=>{route();if(typeof initAuth=='function')initAuth()});
 
 
 /* ====================================================================
