@@ -1673,6 +1673,22 @@ html:not([data-theme=dark]) .gmode-seg button.on{
 .bento-act:hover{opacity:.95}
 .im-card,.vc-card,.vcard,.spk-mock,.spk-qitem{content-visibility:visible!important}
 
+/* 50 Task 2 Sentence Structures Cheat-Sheet */
+.st-sec{padding:7px 13px;border-radius:10px;background:color-mix(in srgb,var(--pr) 9%,var(--bg));color:var(--pr);font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 8px}
+.st-list{display:flex;flex-direction:column;gap:8px}
+.st-row{display:grid;grid-template-columns:36px 1.15fr 1fr auto;gap:12px;align-items:center;padding:11px 13px;border-radius:14px;border:1px solid var(--bd);background:var(--bg)}
+.st-num{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--card);border:1px solid var(--bd);color:var(--tx)}
+.st-f{font-size:14.5px;font-weight:800;color:var(--tx);line-height:1.45}
+.st-tok{display:inline-block;padding:0 5px;border-radius:6px;background:var(--prl);color:var(--pr);font-weight:800;font-size:13px}
+.st-tip{font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.45}
+.st-ex{font-size:13.8px;color:var(--tx);line-height:1.5;opacity:.92}
+.st-acts{display:flex;gap:5px;align-items:center}
+@media(max-width:780px){
+ .st-row{grid-template-columns:30px 1fr;gap:8px}
+ .st-ex{grid-column:2}
+ .st-acts{grid-column:2;justify-content:flex-start}
+}
+
 /* Account Locked Full-Screen Modal Overlay */
 .lock-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(7,10,20,.9);pointer-events:all}
 .lock-card{width:100%;max-width:460px;background:var(--card);border:1.5px solid rgba(239,68,68,.48);border-radius:24px;padding:30px 26px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55);animation:modalPop .2s var(--ease) both}
@@ -1881,6 +1897,122 @@ t:[["Mở bài","The maps illustrate the changes that took place in [PLACE] betw
 {g:1,n:"Process (quy trình)",k:"Diagram/flow chart/life cycle (≥150 từ, ~20 phút)",s:"Không có ý kiến. 4 đoạn: giới thiệu → overview (số bước, bắt đầu/kết thúc) → 2 đoạn mô tả theo thứ tự. Dùng bị động + từ nối thời gian. (Mẫu Simon band 9: 148–184 từ)",
 t:[["Mở bài","The diagram illustrates the process of [PROCESS] / the various stages in [LIFE CYCLE]."],["Overview","It is clear that there are [N] distinct stages in this process, beginning with [FIRST STEP] and ending with [LAST STEP]."],["Thân bài 1","At the first stage, [OBJECT] is [VERB-ED]. Next / This is then [VERB-ED] before being [VERB-ED]. At stage three, [DETAIL]."],["Thân bài 2","Following this, [STEP]. Finally, [LAST STEP], which makes the end product: [PRODUCT]."],["Từ nối","First / At the first stage · Next · Then · After that · Following this · Subsequently · Once [X] has been done · Finally · which means / so that · between 9 and 10 days later"]]}
 ];
+
+const T2_STRUCTS=[
+ {id:'opinion',title:'Dạng 1: Opinion (Agree / Disagree)',short:'Opinion (Agree / Disagree)',
+  signal:'To what extent do you agree or disagree? / What is your opinion?',
+  note:'Chọn phe ngay từ mở bài và giữ nguyên đến câu cuối.',
+  matchRe:/opinion|agree|prefer|which is better|responsibility|prediction/i,
+  items:[
+   [1,'Mở bài','It is often argued that + S + V.','Mở bài bằng một quan điểm phổ biến.','It is often argued that museums should not charge an entrance fee.'],
+   [2,'Mở bài','I completely agree / disagree with this view because...','Khẳng định lập trường và nêu ngắn gọn lý do.','I completely agree with this view because culture should be open to everyone.'],
+   [3,'Mở bài','While I accept that X, I believe that Y.','Công nhận một điểm đúng, sau đó đưa ra ý của mình.','While I accept that e-books are handy, I believe that printed books aid concentration.'],
+   [4,'Thân bài','The main reason why I support this idea is that...','Trình bày lý do quan trọng nhất.','The main reason why I support this idea is that it gives poorer children a fair chance.'],
+   [5,'Thân bài','From my perspective, + S + V.','Đưa ra góc nhìn cá nhân.','From my perspective, schools should teach basic money management.'],
+   [6,'Thân bài','A compelling argument in favour of X is that...','Giới thiệu một luận điểm có sức nặng.','A compelling argument in favour of school uniforms is that they reduce peer pressure.'],
+   [7,'Thân bài','Admittedly, + S + V. However, + S + V.','Nhượng bộ trước, phản biện sau.','Admittedly, fast food saves time. However, eating it daily can harm people\'s health.'],
+   [8,'Thân bài','Opponents of this view may claim that..., but...','Nêu ý của phía phản đối rồi bác lại.','Opponents of this view may claim that zoos are cruel, but many help to save rare species.'],
+   [9,'Kết bài','In conclusion, I strongly agree / disagree that...','Nhắc lại lập trường một cách dứt khoát.','In conclusion, I strongly disagree that art subjects are a waste of school time.'],
+   [10,'Kết bài','Overall, although X, I remain convinced that Y.','Thừa nhận hạn chế nhưng không đổi quan điểm.','Overall, although cycling lanes are costly, I remain convinced that they are worth building.']
+  ]},
+ {id:'discussion',title:'Dạng 2: Discussion (Discuss Both Views)',short:'Discussion (Both Views)',
+  signal:'Discuss both views and give your own opinion.',
+  note:'Phân tích đủ hai phía, và nêu ý kiến của mình khi đề yêu cầu.',
+  matchRe:/discussion|discuss both/i,
+  items:[
+   [11,'Mở bài','While some argue that X, others believe that Y.','Đặt hai quan điểm đối lập cạnh nhau.','While some argue that children should do chores, others believe that they should focus on study.'],
+   [12,'Mở bài','Opinions are divided on the issue of + sth.','Cho thấy vấn đề đang gây tranh luận.','Opinions are divided on the issue of keeping animals for medical research.'],
+   [13,'Mở bài','Personally, I side with those who believe that...','Cho biết mình ủng hộ phía nào.','Personally, I side with those who believe that team sports should be compulsory.'],
+   [14,'Thân bài 1','On the one hand, proponents of X argue that...','Mở đoạn bằng lập luận của phe ủng hộ.','On the one hand, proponents of space research argue that it drives new technology.'],
+   [15,'Thân bài 1','The rationale behind this view is that + S + V.','Làm rõ cơ sở của quan điểm đó.','The rationale behind this view is that early habits tend to last a lifetime.'],
+   [16,'Thân bài 2','On the other hand, critics contend that + S + V.','Chuyển sang lập luận của phe phản đối.','On the other hand, critics contend that this money could be spent on hospitals.'],
+   [17,'Thân bài 2','Conversely, others maintain that + S + V.','Giới thiệu ý trái ngược theo văn phong trang trọng.','Conversely, others maintain that experience matters more than a university degree.'],
+   [18,'Thân bài 2','I am more convinced by this argument because...','Chỉ ra lý lẽ thuyết phục hơn và giải thích.','I am more convinced by this argument because employers value practical skills.'],
+   [19,'Kết bài','Having considered both views, I believe that...','Tổng hợp hai phía rồi chốt ý kiến.','Having considered both views, I believe that parents and schools should share this duty.'],
+   [20,'Kết bài','Although X has its merits, I would argue that Y.','Ghi nhận ưu điểm của X nhưng nghiêng về Y.','Although online shopping has its merits, I would argue that local shops deserve support.']
+  ]},
+ {id:'causes',title:'Dạng 3: Causes / Problems & Solutions',short:'Causes / Problems & Solutions',
+  signal:'What are the causes / problems? What solutions can be suggested?',
+  note:'Giải pháp nào cũng phải gắn với một vấn đề hoặc nguyên nhân đã nêu.',
+  matchRe:/cause.*solution|problem.*solution/i,
+  items:[
+   [21,'Mở bài','X has become a serious problem in many countries.','Xác định vấn đề cần bàn.','Plastic waste has become a serious problem in many countries.'],
+   [22,'Nguyên nhân','The primary cause of X is + sth.','Nêu nguyên nhân hàng đầu.','The primary cause of childhood obesity is an unhealthy diet.'],
+   [23,'Nguyên nhân','X can be attributed to + sth.','Quy vấn đề về một nguyên nhân.','The rise in air pollution can be attributed to the growing number of vehicles.'],
+   [24,'Nguyên nhân','X stems from + sth.','Chỉ ra gốc rễ của vấn đề.','Much workplace stress stems from unrealistic deadlines.'],
+   [25,'Hệ quả','Consequently, + S + V.','Nối từ nguyên nhân sang kết quả.','Consequently, many young families cannot afford to buy a home.'],
+   [26,'Hệ quả','X has a detrimental effect on + sth.','Diễn tả tác hại đối với một đối tượng.','Noise pollution has a detrimental effect on people\'s sleep.'],
+   [27,'Giải pháp','One effective solution would be to + V.','Đề xuất một hướng xử lý.','One effective solution would be to tax single-use plastics.'],
+   [28,'Giải pháp','Governments should take steps to + V.','Đề nghị chính phủ hành động.','Governments should take steps to protect natural habitats.'],
+   [29,'Giải pháp','X could be tackled by + V-ing.','Nói cách giải quyết vấn đề.','Traffic congestion could be tackled by improving bus services.'],
+   [30,'Kết bài','In conclusion, X is caused by A, but it can be addressed through B.','Tóm lại nguyên nhân và giải pháp.','In conclusion, food waste is caused by overbuying, but it can be addressed through education.']
+  ]},
+ {id:'adv',title:'Dạng 4: Advantages & Disadvantages',short:'Advantages & Disadvantages',
+  signal:'What are the advantages and disadvantages? / Do the advantages outweigh the disadvantages?',
+  note:'Mỗi đoạn thân bài một mặt. Đề hỏi “outweigh” thì phải nói rõ bên nào lớn hơn.',
+  matchRe:/advantage|disadvantage|outweigh/i,
+  items:[
+   [31,'Mở bài','X has become increasingly common in recent years.','Giới thiệu một xu hướng đang lan rộng.','Cashless payment has become increasingly common in recent years.'],
+   [32,'Mở bài','In my view, the advantages of X outweigh its disadvantages.','Trả lời thẳng câu hỏi “outweigh”.','In my view, the advantages of studying in groups outweigh its disadvantages.'],
+   [33,'Thân bài','The most obvious advantage of X is that + S + V.','Nêu lợi ích dễ thấy nhất.','The most obvious advantage of public transport is that it is affordable.'],
+   [34,'Thân bài','X enables / allows sb to + V.','Nói X giúp ai đó làm được việc gì.','Flexible hours enable parents to spend more time with their children.'],
+   [35,'Thân bài','X can have a positive impact on + sth.','Diễn tả ảnh hưởng tốt của X.','Green spaces can have a positive impact on residents\' well-being.'],
+   [36,'Thân bài','However, X is not without its drawbacks.','Câu chuyển sang phần hạn chế.','However, international tourism is not without its drawbacks.'],
+   [37,'Thân bài','The main disadvantage of X is that + S + V.','Nêu hạn chế lớn nhất.','The main disadvantage of living in a big city is that rent is very high.'],
+   [38,'Thân bài','X may lead to / result in + sth.','Chỉ ra hệ quả có thể xảy ra.','Too much screen time may result in poor sleep.'],
+   [39,'Kết bài','Although X has certain drawbacks, its benefits are more significant.','Chốt rằng lợi nhiều hơn hại.','Although remote work has certain drawbacks, its benefits are more significant.'],
+   [40,'Kết bài','On balance, X is a positive / negative development because...','Đánh giá chung kèm lý do.','On balance, online banking is a positive development because it saves time.']
+  ]},
+ {id:'twopart',title:'Dạng 5: Two-Part Question',short:'Two-Part Question',
+  signal:'Why is this happening? Is this a positive or negative development?',
+  note:'Trả lời đủ cả hai câu hỏi, mỗi câu một đoạn thân bài.',
+  matchRe:/two-part/i,
+  items:[
+   [41,'Mở bài','Nowadays, more and more people + V.','Giới thiệu xu hướng trong đề.','Nowadays, more and more people are choosing to live alone.'],
+   [42,'Mở bài','In my opinion, the main reason is X, and this trend should be encouraged.','Trả lời gọn cả lý do lẫn đánh giá.','In my opinion, the main reason is greater health awareness, and this trend should be encouraged.'],
+   [43,'Câu hỏi 1','There are several reasons why + S + V.','Mở đoạn trả lời câu hỏi “why”.','There are several reasons why young people move to big cities.'],
+   [44,'Câu hỏi 1','The main reason for this trend is that + S + V.','Nêu lý do chốt.','The main reason for this trend is that cities offer better-paid jobs.'],
+   [45,'Câu hỏi 1','This can largely be explained by + sth.','Giải thích phần lớn nguyên do.','This can largely be explained by the spread of cheap smartphones.'],
+   [46,'Câu hỏi 2','Turning to the second question, + S + V.','Chuyển sang câu hỏi còn lại.','Turning to the second question, I believe that this change is mostly harmful.'],
+   [47,'Câu hỏi 2','This trend is largely beneficial because + S + V.','Đánh giá tích cực và giải thích.','This trend is largely beneficial because it helps people become more independent.'],
+   [48,'Câu hỏi 2','However, this development is worrying because + S + V.','Chỉ ra điểm đáng lo ngại.','However, this development is worrying because rural areas are losing young workers.'],
+   [49,'Kết bài','In conclusion, X happens because of A, and I believe it is a positive / negative trend.','Gói lại cả hai câu trả lời.','In conclusion, online learning is growing because of its convenience, and I believe it is a positive trend.'],
+   [50,'Kết bài','To sum up, + S + V, and + S + V.','Tóm tắt hai ý trong một câu.','To sum up, busy lifestyles explain this habit, and its effects are largely negative.']
+  ]},
+ {id:'posneg',title:'Dạng 6: Positive or Negative Development',short:'Positive / Negative',
+  signal:'Is this a positive or negative development?',
+  note:'Đánh giá xu hướng ngay ở mở bài, rồi chứng minh bằng hệ quả của nó.',
+  matchRe:/positive\/negative|positive or negative/i,
+  items:[
+   [51,'Mở bài','There has been a growing tendency for sb to + V.','Giới thiệu xu hướng đang tăng.','There has been a growing tendency for students to take a gap year.'],
+   [52,'Mở bài','I consider this a largely positive / negative development.','Nêu đánh giá của mình thật rõ.','I consider the decline of handwriting a largely negative development.'],
+   [53,'Mở bài','Despite some concerns, I believe this shift is beneficial.','Ghi nhận lo ngại nhưng vẫn ủng hộ thay đổi.','Despite some concerns, I believe this shift towards online study is beneficial.'],
+   [54,'Thân bài','One clear benefit of this change is that + S + V.','Nêu một lợi ích rõ rệt của thay đổi.','One clear benefit of this change is that people waste less time commuting.'],
+   [55,'Thân bài','This, in turn, + V.','Phát triển ý thành hệ quả tiếp theo.','This, in turn, improves their quality of life.'],
+   [56,'Thân bài','Not only does this trend + V, but it also + V.','Đảo ngữ để nêu hai tác động cùng lúc.','Not only does this trend save money, but it also reduces waste.'],
+   [57,'Thân bài','That said, there is a risk that + S + V.','Cân bằng bằng một mặt đáng lo.','That said, there is a risk that older people will be left behind.'],
+   [58,'Thân bài','This drawback is minor compared with + sth.','Cho thấy hạn chế nhỏ hơn lợi ích.','This drawback is minor compared with the convenience gained.'],
+   [59,'Kết bài','In conclusion, this is a welcome / worrying development, mainly because...','Chốt đánh giá kèm lý do chính.','In conclusion, this is a worrying development, mainly because it weakens family ties.'],
+   [60,'Kết bài','All things considered, the benefits / risks of this trend are far greater.','Cân đo tổng thể được và mất.','All things considered, the benefits of this trend are far greater.']
+  ]},
+ {id:'causes_effects',title:'Dạng 7: Causes & Effects',short:'Causes & Effects',
+  signal:'What are the causes of this? What effects does it have?',
+  note:'Nguyên nhân và hệ quả viết thành hai đoạn riêng. Không tự thêm giải pháp nếu đề không hỏi.',
+  matchRe:/causes\s*&\s*effects/i,
+  items:[
+   [61,'Mở bài','The number of people who + V has risen sharply.','Giới thiệu hiện tượng đang gia tăng.','The number of people who skip breakfast has risen sharply.'],
+   [62,'Mở bài','This essay will examine why this is happening and how it affects + sb.','Báo trước hai nội dung của bài.','This essay will examine why this is happening and how it affects young people.'],
+   [63,'Nguyên nhân','A key factor behind this is + sth.','Nêu một yếu tố then chốt.','A key factor behind this is the pressure of long working hours.'],
+   [64,'Nguyên nhân','Another contributing factor is that + S + V.','Bổ sung nguyên nhân thứ hai.','Another contributing factor is that healthy food is often expensive.'],
+   [65,'Nguyên nhân','This is largely due to the fact that + S + V.','Giải thích sâu hơn cho nguyên nhân.','This is largely due to the fact that many people go to bed very late.'],
+   [66,'Hệ quả','The most immediate effect is that + S + V.','Nêu hệ quả xuất hiện sớm nhất.','The most immediate effect is that students find it hard to concentrate.'],
+   [67,'Hệ quả','In the long run, this may + V.','Nói về ảnh hưởng lâu dài.','In the long run, this may damage their health.'],
+   [68,'Hệ quả','This often gives rise to + sth.','Nối sang một hệ quả kéo theo.','This often gives rise to unhealthy snacking later in the day.'],
+   [69,'Kết bài','In conclusion, this trend results mainly from A and leads to B.','Tóm tắt nguyên nhân và hệ quả chính.','In conclusion, this trend results mainly from busy schedules and leads to poorer health.'],
+   [70,'Kết bài','To summarise, the causes are largely + adj, while the effects are + adj.','Khái quát tính chất của hai phần.','To summarise, the causes are largely social, while the effects are mainly physical.']
+  ]}
+];
+const t2StructsForTpl=name=>T2_STRUCTS.find(g=>g.matchRe&&g.matchRe.test(String(name||'')))||null;
 
 const IDX={
 Education:`improves employability · develops critical thinking · equal opportunities · raises earning power · builds social skills | exam pressure & stress · widens rich–poor gap · rote learning · tuition debt · mismatch with job market | career guidance · teacher training · update curriculum · scholarships · more vocational courses | rural students lacking teachers · online courses in lockdown · graduates with debt but no job | tuition fees · compulsory education · academic performance · hands-on experience · lifelong learning`,
@@ -7810,6 +7942,32 @@ function drawLeft(){const el=$('#stlb');if(!el)return;
   +items.map(([k,ik,tt,sub])=>`<button class="ai-btn" data-a="ask" data-k="${k}"><span class="e">${icSvg(ik)}</span><span>${tt}<small>${sub}</small></span></button>`).join('')
   +`<button class="ai-btn" data-a="aiwords"><span class="e">${icSvg('vocab')}</span><span>Thêm 8 từ vựng Band ${BAND} cho đề này<small>AI lưu thẳng vào Sổ từ &amp; Giấy nhớ từ vựng</small></span></button>`}}
 
+function insertStructIntoDraft(txt){
+ const clean=String(txt||'').trim();if(!clean)return;
+ const ta=S.mode=='guided'?$(`#psec_${W_ACT}`):$('#we');
+ if(ta){
+  const st=ta.selectionStart??ta.value.length,en=ta.selectionEnd??ta.value.length;
+  const pre=ta.value.slice(0,st),suf=ta.value.slice(en);
+  const pad=(pre&&!/[\s\n]$/.test(pre))?' ':'';
+  ta.value=pre+pad+clean+suf;
+  ta.dispatchEvent(new Event('input'));
+  ta.focus();
+  const pos=(pre+pad+clean).length;
+  try{ta.setSelectionRange(pos,pos)}catch(e){}
+  toast('✍️ Đã chèn cấu trúc vào bài viết!')
+ }else{
+  copyText(clean,()=>toast('✓ Đã copy cấu trúc: '+clean))}}
+
+function renderStructMatchesHTML(tplName){
+ const g=typeof t2StructsForTpl=='function'?t2StructsForTpl(tplName):null;
+ if(!g)return '';
+ return `<details class="kv mt" style="margin:6px 0 0;cursor:pointer"><summary class="sm b" style="color:var(--pr);list-style:none">💎 ${g.items.length} cấu trúc ăn điểm cho ${esc(g.short)} (bấm để chèn) ▾</summary>
+  <div class="col mt" style="gap:6px">${g.items.map(([num,part,f,tip,ex])=>`<div class="row between gap" style="padding:7px 9px;border-radius:10px;background:var(--card);border:1px solid var(--bd)">
+   <div class="grow" style="min-width:0"><div class="sm b"><span class="tag n" style="font-size:10.5px;margin-right:5px">${esc(part)}</span>${esc(f)}</div><div class="mut" style="font-size:12px;margin-top:2px">${esc(tip)} · <i>${esc(ex)}</i></div></div>
+   <div class="row" style="gap:4px;flex-shrink:0"><button type="button" class="btn sm sec" style="padding:4px 8px;font-size:11.5px" data-a="insstruct" data-s="${esc(f)}">✍️ Chèn</button></div>
+  </div>`).join('')}</div>
+ </details>`}
+
 /* ---- cột phải: Workspace thống nhất (Viết bài + 5 tab Cathoven cạnh Đề bài) ---- */
 function drawRight(){const el=$('#strb');if(!el)return;
  if(typeof CAT!='undefined'&&CAT.tab!='write'){return drawCatStudio()}
@@ -7840,6 +7998,7 @@ function drawRight(){const el=$('#strb');if(!el)return;
    ${extras.length?`<details class="kv mt" style="margin:6px 0 0;cursor:pointer"><summary class="sm b" style="color:var(--pr);list-style:none">💡 Xem thêm cụm từ &amp; lưu ý cho dạng ${esc(tpl.n)} ▾</summary>${extras.map(([h,b])=>`<div class="sm" style="margin-top:6px"><b style="display:inline;text-transform:none">${esc(h)}:</b> ${esc(b)}</div>`).join('')}</details>`:''}
   </div>`
   :`<textarea id="we" class="editor" data-lookup="1" placeholder="Viết toàn bộ bài làm của bạn ở đây… (Task 2 ≥ 250 từ, Task 1 ≥ 150 từ)">${esc(S.e)}</textarea>`}
+  ${S.m!='1'?`<div style="padding:0 16px 12px">${renderStructMatchesHTML(tpl.n)}</div>`:''}
   <div class="row between wrap" style="padding:10px 16px;border-top:1px solid var(--bd);background:var(--bg)">
    <div class="row gap wrap"><button class="btn sm sec" data-a="rundiff">${ic('scale')}Nâng Band (Diff)</button><button class="btn sm sec" data-a="catcefr">${ic('palette')}CEFR</button><button class="btn sm sec" data-a="runrev">${ic('write')}Sửa từng câu</button><button class="btn sm sec" data-a="ask" data-k="tpl">${ic('bookOpen')}Bài mẫu + Cấu trúc</button></div>
    <span class="mut sm" id="wsv">✓ Tự động lưu nháp</span>
@@ -7982,12 +8141,74 @@ const T1BANK=`<div class="card pad"><h3>📈 Ngân hàng từ vựng Task 1</h3>
 <div class="kv"><b>Đỉnh / đáy</b>peak at · reach a high of · hit a low of · bottom out at</div><div class="kv"><b>Mức độ</b>sharply · dramatically · significantly | steadily · gradually · slightly · marginally</div>
 <div class="kv"><b>Tỷ lệ</b>a quarter · one third · a half · the majority · a minority · nearly / roughly / just over</div><div class="kv"><b>So sánh</b>twice as high as · considerably higher than · the same as · whereas · in contrast</div></div>
 <p class="mut sm" style="margin:8px 0 0">Nhớ: Academic không nêu ý kiến; bắt buộc có overview; chọn số liệu chính, đừng liệt kê hết.</p></div>`;
-let TG=2,TI=0;
-function pgTemplates(){const L=TT(TG);if(TI>=L.length)TI=0;const t=L[TI];
- $('#m').innerHTML=`<div class="page-h"><div><h1>${hIc('templates')}Kho Template</h1><div class="mut">Khung câu chuẩn theo từng dạng bài IELTS</div></div><div class="tabs"><button data-a="tg" data-v="2" class="${TG==2?'on':''}">Task 2 · ${TT(2).length} dạng</button><button data-a="tg" data-v="1" class="${TG==1?'on':''}">Task 1 · ${TT(1).length} dạng</button></div></div>
+let TG=2,TI=0,ST_I=0,ST_Q='';
+function stFmtFormula(f){
+ return esc(f).replace(/\b(S \+ V|V-ing|sth|sb|adj|X|Y|A|B|V)\b/g,'<span class="st-tok">$1</span>')}
+function renderStructGroupCard(g,q){
+ const ql=String(q||'').toLowerCase().trim();
+ const items=ql?g.items.filter(([,part,f,tip,ex])=>(part+' '+f+' '+tip+' '+ex).toLowerCase().includes(ql)):g.items;
+ if(!items.length)return '';
+ const parts=[];const seenP=new Map();
+ items.forEach(it=>{if(!seenP.has(it[1])){const grp={part:it[1],rows:[]};seenP.set(it[1],grp);parts.push(grp)}seenP.get(it[1]).rows.push(it)});
+ return `<div class="card pad mb">
+  <div class="row between wrap gap mb">
+   <div><h3 style="font-size:19px;margin:0">${esc(g.title)}</h3><div class="mut sm mt" style="margin-top:4px"><b>Dấu hiệu:</b> ${esc(g.signal)}</div></div>
+   <span class="tag n">${items.length} cấu trúc</span>
+  </div>
+  <div class="kv mb" style="margin-top:0"><b>💡 Lưu ý</b>${esc(g.note)}</div>
+  ${parts.map(p=>`<div class="st-sec">${esc(p.part)}</div>
+   <div class="st-list">${p.rows.map(([num,part,f,tip,ex])=>`<div class="st-row">
+    <div class="st-num">${num}</div>
+    <div style="min-width:0"><div class="st-f">${stFmtFormula(f)}</div><div class="st-tip">${esc(tip)}</div></div>
+    <div class="st-ex" data-lookup="1">${esc(ex)}</div>
+    <div class="st-acts">
+     <button type="button" class="iconbtn" style="height:30px;min-width:30px" data-a="say" data-w="${esc(ex)}" title="Nghe ví dụ">🔊</button>
+     <button type="button" class="btn sm sec" style="padding:5px 9px;font-size:12px" data-a="cpst" data-s="${esc(f)}" title="Copy cấu trúc">Copy</button>
+    </div>
+   </div>`).join('')}</div>`).join('')}
+ </div>`}
+
+function pgTemplates(){
+ if(TG==='s'&&typeof T2_STRUCTS!='undefined'){
+  const list=T2_STRUCTS;
+  const totCnt=list.reduce((a,g)=>a+g.items.length,0);
+  const showAll=ST_I===-1;
+  const cur=showAll?null:(list[ST_I]||list[0]);
+  const groupsHtml=showAll?list.map(g=>renderStructGroupCard(g,ST_Q)).filter(Boolean).join(''):renderStructGroupCard(cur,ST_Q);
+  $('#m').innerHTML=`<div class="page-h"><div><h1>${hIc('templates')}Kho Template</h1><div class="mut">${totCnt} cấu trúc câu ăn điểm Writing Task 2 theo ${list.length} dạng bài chuẩn</div></div>
+   <div class="tabs"><button data-a="tg" data-v="2">Task 2 · ${TT(2).length} dạng</button><button data-a="tg" data-v="1">Task 1 · ${TT(1).length} dạng</button><button data-a="tg" data-v="s" class="on">✨ ${totCnt} Cấu trúc Task 2</button></div></div>
+  <div class="two">
+   <div class="card pad tpl-side"><ul class="lst">
+    <li class="${showAll?'on':''}" data-a="sti" data-i="-1">📚 Tất cả ${list.length} dạng (${totCnt} câu)</li>
+    ${list.map((g,i)=>`<li class="${!showAll&&i==ST_I?'on':''}" data-a="sti" data-i="${i}">${esc(g.title)}</li>`).join('')}
+   </ul></div>
+   <div class="col">
+    <div class="card pad mb row gap wrap"><input class="inp grow" id="st_q" style="min-width:220px" placeholder="🔍 Tìm cấu trúc, ví dụ hoặc mẹo dùng (vd: outweigh, stems from, conversely…)" value="${esc(ST_Q)}"><button type="button" class="btn sm sec" data-a="cpallst">📋 Copy ${showAll?'cả '+totCnt:'10'} cấu trúc</button></div>
+    ${groupsHtml||`<div class="card pad">${empty('search','Không tìm thấy cấu trúc phù hợp','Thử đổi từ khóa tìm kiếm hoặc chọn Tất cả '+list.length+' dạng.')}</div>`}
+   </div>
+  </div>`;
+  const qEl=$('#st_q');
+  if(qEl){let _t=null;qEl.oninput=e=>{ST_Q=e.target.value;clearTimeout(_t);_t=setTimeout(()=>{pgTemplates();const x=$('#st_q');if(x){x.focus();x.setSelectionRange(x.value.length,x.value.length)}},120)}}
+  return}
+ const L=TT(TG);if(TI>=L.length)TI=0;const t=L[TI];
+ const matchSt=TG==2&&typeof t2StructsForTpl=='function'?t2StructsForTpl(t.n):null;
+ const stCnt=typeof T2_STRUCTS!='undefined'?T2_STRUCTS.reduce((a,g)=>a+g.items.length,0):70;
+ $('#m').innerHTML=`<div class="page-h"><div><h1>${hIc('templates')}Kho Template</h1><div class="mut">Khung câu chuẩn theo từng dạng bài IELTS</div></div><div class="tabs"><button data-a="tg" data-v="2" class="${TG==2?'on':''}">Task 2 · ${TT(2).length} dạng</button><button data-a="tg" data-v="1" class="${TG==1?'on':''}">Task 1 · ${TT(1).length} dạng</button><button data-a="tg" data-v="s">✨ ${stCnt} Cấu trúc Task 2</button></div></div>
  <div class="two"><div class="card pad tpl-side"><ul class="lst">${L.map((x,i)=>`<li class="${i==TI?'on':''}" data-a="ti" data-i="${i}">${esc(x.n)}</li>`).join('')}</ul></div>
  <div class="col"><div class="card pad"><div class="row between wrap"><h3 style="font-size:20px;margin:0">${esc(t.n)}</h3><div class="row gap wrap"><button class="btn sm" data-a="usetpl">✍️ Luyện theo mẫu này</button><button class="btn sm sec" data-a="cpall">📋 Copy cả bài</button></div></div><div class="mut sm mt">Nhận diện: ${esc(t.k)}</div><div class="kv mt"><b>💡 Chiến lược</b>${esc(t.s)}</div>
   ${t.t.map((x,j)=>`<div class="tplb big"><b class="h">${esc(x[0])}</b>${tplHL(x[1])}<div class="ac"><button class="btn sm sec" data-a="cpb" data-j="${j}">Copy</button></div></div>`).join('')}</div>
+  ${matchSt?`<div class="card pad">
+   <div class="row between wrap gap mb"><div><h3 style="margin:0">✨ ${esc(matchSt.title)}</h3><div class="mut sm">${esc(matchSt.note)}</div></div><button class="btn sm sec" data-a="tg" data-v="s">Xem đủ ${stCnt} cấu trúc →</button></div>
+   <div class="st-list">${matchSt.items.map(([num,part,f,tip,ex])=>`<div class="st-row">
+    <div class="st-num">${num}</div>
+    <div style="min-width:0"><div class="st-f">${stFmtFormula(f)}</div><div class="st-tip"><b>${esc(part)}:</b> ${esc(tip)}</div></div>
+    <div class="st-ex" data-lookup="1">${esc(ex)}</div>
+    <div class="st-acts">
+     <button type="button" class="iconbtn" style="height:30px;min-width:30px" data-a="say" data-w="${esc(ex)}" title="Nghe ví dụ">🔊</button>
+     <button type="button" class="btn sm sec" style="padding:5px 9px;font-size:12px" data-a="cpst" data-s="${esc(f)}">Copy</button>
+    </div>
+   </div>`).join('')}</div>
+  </div>`:''}
   ${TG==1?T1BANK:`<div class="card pad"><h3>Công thức P-E-E-L (mỗi thân bài)</h3><div class="grid g4" style="gap:8px"><div class="kv"><b>P · Point</b>Ý chính</div><div class="kv"><b>E · Explain</b>Giải thích</div><div class="kv"><b>E · Example</b>Ví dụ cụ thể</div><div class="kv"><b>L · Link</b>Nối lại đề</div></div><p class="mut sm" style="margin:0">Body ≈ 5 câu / 85–95 từ; mở bài 2 câu; kết bài 1–2 câu. Thay cả cụm trong [ ].</p></div>`}
   <div class="card pad"><h3>🤖 AI điền template chuẩn Band ${BAND} (${TG==1?'170–210':'270–310'} từ)</h3><div class="row gap wrap"><input class="inp grow" id="tq" placeholder="Dán đề bài dạng chữ vào đây (hoặc bấm Ctrl+V dán ảnh đề)…" style="min-width:220px"><button class="btn" id="tb">Điền template</button></div>
    <div class="imgdrop" id="imgdrop"><div class="imgdrop-bar"><span>🖼️ Dán ảnh đề (<kbd>Ctrl+V</kbd>) hoặc kéo thả vào đây</span><label class="btn sec sm" style="padding:4px 10px">📁 Chọn ảnh<input type="file" id="tiimg" accept="image/*" multiple hidden></label></div><div id="wimbox">${imgGridHTML()}</div></div>
@@ -7996,7 +8217,11 @@ function pgTemplates(){const L=TT(TG);if(TI>=L.length)TI=0;const t=L[TI];
  $('#tb').onclick=e=>{const q=$('#tq').value.trim();if(!q&&!hasImg())return toast('Hãy dán đề bài hoặc dán ảnh đề (Ctrl+V).');
   const len=TG==1?'175–210 từ (tuyệt đối ≥ 150 từ)':'275–310 từ (tuyệt đối ≥ 250 từ)';
   aiOut(`IELTS Writing Task ${TG}. Đề: ${q?`"${q}"`:'(xem đề/biểu đồ trong ảnh đính kèm)'}\nDùng dạng bài "${t.n}" (nếu đề thuộc dạng khác, nêu rõ và dùng đúng dạng chuẩn IELTS).\nTrình bày đủ 4 mục:\n## 1. Bài mẫu tiếng Anh hoàn chỉnh chuẩn Band ${BAND}\n- Độ dài BẮT BUỘC **${len}**, chia đoạn rõ ràng, KHÔNG để dấu [...], đáp ứng chuẩn Band ${BAND}: ${BAND_SPEC[BAND]||BAND_SPEC['7.0']}\n- Ghi **[Số từ: ~XXX từ]** ở cuối bài.\n## 2. Bản dịch tiếng Việt đầy đủ (theo từng đoạn)\n- Dịch sát nghĩa, tự nhiên từng đoạn để dễ học theo.\n## 3. Giải thích Idea & Hướng mở rộng lập luận\n- Giải thích ngắn lý do chọn lập luận này và gợi ý **2–3 ý mở rộng / góc nhìn thay thế** kèm cụm tiếng Anh để học sinh mở rộng bài.\n## 4. Từ vựng & Cấu trúc ăn điểm 4 tiêu chí (${TG==1?'TA':'TR'}, CC, LR, GRA)\nTemplate tham khảo:\n`+t.t.map(x=>x[0]+': '+x[1]).join('\n'),$('#to'),e.target,null,'long')}}
-H.tg=d=>{TG=+d.v;TI=0;pgTemplates()};H.ti=d=>{TI=+d.i;pgTemplates()};
+H.tg=d=>{TG=d.v=='s'?'s':(+d.v||2);TI=0;pgTemplates()};H.ti=d=>{TI=+d.i;pgTemplates()};
+H.sti=d=>{ST_I=+d.i;pgTemplates()};
+H.cpst=(d,b)=>copyText(d.s||'',()=>{b.textContent='✓';setTimeout(()=>b.textContent='Copy',1200)});
+H.cpallst=()=>{if(typeof T2_STRUCTS=='undefined')return;const arr=ST_I===-1?T2_STRUCTS:[T2_STRUCTS[ST_I]||T2_STRUCTS[0]];const txt=arr.map(g=>`${g.title}\nDấu hiệu: ${g.signal}\nLưu ý: ${g.note}\n`+g.items.map(([n,p,f,tip,ex])=>`${n}. [${p}] ${f} (${tip}) — VD: ${ex}`).join('\n')).join('\n\n');copyText(txt,()=>toast('✓ Đã copy bộ cấu trúc câu Task 2!'))};
+H.insstruct=d=>insertStructIntoDraft(d.s||'');
 H.cpb=(d,b)=>copyText(TT(TG)[TI].t[+d.j][1],()=>{b.textContent='✓';setTimeout(()=>b.textContent='Copy',1200)});
 H.cpall=()=>copyText(TT(TG)[TI].t.map(x=>x[0]+'\n'+x[1]).join('\n\n'),()=>toast('✓ Đã copy toàn bộ template'));
 H.usetpl=()=>{const t=TT(TG)[TI];archiveDraft();S={id:uid(),p:'',e:'',m:String(TG),t:TG==1?t.n:'',secs:0,mode:'guided',guide:true,tplIdx:TI,parts:null};clearImgs();W_EDIT=true;W_LT='prompt';W_ACT=0;saveS();tmReset();nav('write');toast('Đã mở phòng viết với khung “'+t.n+'”')};
